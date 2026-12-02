@@ -124,6 +124,51 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .bulkbar + .bulkhint{font-size:10.5px;color:var(--dim);line-height:1.4;margin:0 2px 9px}
 .capbtn{border-color:rgba(90,169,255,.4);background:#121d26;color:#bcdcff}
 
+/* 운동 버튼 3종 (2+1 배치) · 음성 기록 */
+.bulkbar.sportbulk{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bulkbar.sportbulk .bulkbtn{width:100%;justify-content:center;padding:8px 6px}
+.bulkbar.sportbulk #btnSportCaptureAI{grid-column:1 / -1}
+.micbtn{border-color:rgba(242,193,78,.45);background:#1d1a10;color:#ffe1a3}
+
+/* 쿼터 선택 바 (경기 기록) */
+.sqbar{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:2px 2px 6px;margin:0;scrollbar-width:none}
+.sqbar::-webkit-scrollbar{display:none}
+.sqchip{flex:0 0 auto;font-size:11.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#0d1510;color:var(--muted);white-space:nowrap;position:relative}
+.sqchip.on{background:var(--green-t);border-color:rgba(25,195,125,.5);color:#b9f5d6;font-weight:700}
+.sqchip.has:not(.on)::after{content:'';position:absolute;top:3px;right:4px;width:4px;height:4px;border-radius:50%;background:var(--green)}
+.sqhint{font-size:10.5px;color:var(--dim);margin:0 2px 8px;line-height:1.4}
+
+/* 음성 기록 모달 */
+.vmic{display:flex;gap:7px;margin:2px 0 6px}
+.vmic .btn{flex:1;min-height:42px;font-size:13px}
+.vmic #voiceMic.von{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.14);color:#ffb3b3}
+.vinterim{font-size:11px;color:#8df3c1;background:var(--green-t);border:1px dashed rgba(25,195,125,.3);border-radius:8px;padding:5px 8px;margin:0 0 6px;line-height:1.4}
+.vqbar{display:flex;gap:5px;overflow-x:auto;padding:2px 0 4px;margin-top:5px;scrollbar-width:none}
+.vqbar::-webkit-scrollbar{display:none}
+.vqchip{flex:0 0 auto;font-size:11.5px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0d1510;color:var(--muted);white-space:nowrap}
+.vqchip.on{background:var(--yellow-t);border-color:rgba(242,193,78,.5);color:#ffe6ab;font-weight:700}
+.vempty{border:1px dashed var(--line);border-radius:11px;padding:16px 12px;text-align:center;font-size:11.5px;color:var(--dim);line-height:1.7;background:#0d1510;margin-top:10px}
+.vlist{margin-top:10px;border:1px solid rgba(25,195,125,.35);border-radius:12px;background:#0d1510;overflow:hidden}
+.vlist-h{display:flex;align-items:center;gap:6px;padding:8px 11px;background:rgba(25,195,125,.1);border-bottom:1px solid rgba(25,195,125,.25);font-size:12px;font-weight:700;color:#b9f5d6}
+.vlist-h .n{margin-left:auto;font-size:10.5px;color:#8df3c1;font-weight:600}
+.vrow{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+.vrow:last-child{border-bottom:0}
+.vrow.off{opacity:.45}
+.vtop{display:flex;align-items:center;gap:6px}
+.vchk{display:flex;align-items:center;gap:6px;min-width:0;flex:1;cursor:pointer}
+.vchk input{appearance:auto;-webkit-appearance:auto;width:17px;height:17px;flex:0 0 17px;accent-color:var(--green);margin:0;padding:0;border:0;background:none}
+.vq{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#ffe6ab;border:1px solid rgba(242,193,78,.4);border-radius:5px;padding:1px 4px;background:var(--yellow-t)}
+.vname{font-size:12.5px;font-weight:700;color:#e9f2ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vwarn{font-style:normal;font-size:9.5px;color:#e7b06a;border:1px solid rgba(242,193,78,.35);border-radius:5px;padding:1px 4px;margin-left:2px;white-space:nowrap}
+.vres{margin-left:auto;font-size:10px;color:#8df3c1;white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.vstats{display:flex;gap:5px;margin-top:5px;padding-left:23px;flex-wrap:wrap}
+.vstat{display:inline-flex;align-items:center;gap:1px;border:1px solid var(--line);border-radius:8px;background:#0e1712;padding:2px 3px;font-size:10.5px;color:#c8dccf}
+.vstat i{font-style:normal;padding:0 2px 0 3px}
+.vstat b{min-width:11px;text-align:center;font-size:12px;color:#fff;font-variant-numeric:tabular-nums}
+.vstat button{width:19px;height:21px;padding:0;border:0;background:transparent;color:#9fb8a9;font-size:14px;line-height:1;border-radius:5px}
+.vstat button:active{background:var(--green-t);color:#b9f5d6}
+.vstat.zero{opacity:.45}
+
 /* capture AI */
 .aikey{background:#0d1510;border:1px solid var(--line);border-radius:11px;padding:10px 11px}
 .aikey-top{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#dcece3;margin-bottom:7px}
@@ -662,12 +707,23 @@ details.card[open] summary{margin-bottom:9px}
         <select id="sportWeekSel"></select>
       </div>
       <p class="hint">행정 탭과 같은 연도·주차입니다. 골·어시·디월을 <b>− / +</b>로 기록하면 바로 저장되고, 운동 랭킹과 운동 일지에 함께 반영됩니다.</p>
+      <div class="sqbar" id="sportQuarterBar" role="tablist" aria-label="쿼터 선택">
+        <button type="button" class="sqchip on" data-q="all">전체 합계</button>
+        <button type="button" class="sqchip" data-q="1">1Q</button>
+        <button type="button" class="sqchip" data-q="2">2Q</button>
+        <button type="button" class="sqchip" data-q="3">3Q</button>
+        <button type="button" class="sqchip" data-q="4">4Q</button>
+        <button type="button" class="sqchip" data-q="5">5Q</button>
+        <button type="button" class="sqchip" data-q="6">6Q</button>
+      </div>
+      <div class="sqhint" id="sportQuarterHint">전체 합계입니다. 쿼터를 누르면 그 쿼터 기록만 보고 +/−로 고칠 수 있습니다.</div>
     </div>
-    <div class="bulkbar">
-      <button type="button" class="btn bulkbtn capbtn" id="btnSportCaptureAI">📷 운동 캡처 자동인식</button>
+    <div class="bulkbar sportbulk">
+      <button type="button" class="btn bulkbtn micbtn" id="btnSportVoice">🎤 음성 기록</button>
       <button type="button" class="btn bulkbtn" id="btnSportLog">📋 운동 일지</button>
+      <button type="button" class="btn bulkbtn capbtn" id="btnSportCaptureAI">📷 운동 캡처 자동인식</button>
     </div>
-    <div class="bulkhint">고알레 경기 기록·스탯 캡처를 올리면 골·어시·디월을 읽어 채웁니다 (Gemini 키 공유)</div>
+    <div class="bulkhint">말로 기록하거나 고알레 캡처를 올리면 골·어시·디월을 쿼터별로 채웁니다 (Gemini 키 공유)</div>
     <div class="searchbar">
       <input type="search" id="sportSearch" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off">
       <button class="btn" id="sportSearchClear" title="지우기">✕</button>
@@ -991,30 +1047,64 @@ function normalizeYearWeeks(raw, year, fromLegacy){
   return out;
 }
 
-/* 한 연도의 운동 기록 정리 — goals/assists/walls 맵, 1 이상 정수만 */
+/* 한 연도의 운동 기록 정리 — goals/assists/walls 맵(주차 합계) + quarters(1~6Q) */
 function normalizeSportWeeks(raw, year){
   var src = (raw && typeof raw === 'object') ? raw : {};
   var maxWeek = sundaysOf(year).length;
   var out = {};
+  function cleanMap(map){
+    var clean = {}, any = false;
+    if (!map || typeof map !== 'object') return {map: clean, any: any};
+    Object.keys(map).forEach(function(mid){
+      var v = Number(map[mid]);
+      if (!isFinite(v) || v <= 0) return;
+      clean[mid] = Math.min(999, Math.floor(v));
+      any = true;
+    });
+    return {map: clean, any: any};
+  }
+  function cleanStatNode(src2){
+    var node = {}, any = false;
+    ['goals','assists','walls'].forEach(function(key){
+      var r = cleanMap(src2 && src2[key]);
+      node[key] = r.map;
+      if (r.any) any = true;
+    });
+    return {node: node, any: any};
+  }
   Object.keys(src).forEach(function(k){
     var n = Number(k);
     if (!isFinite(n) || n < 1 || Math.floor(n) !== n || n > maxWeek) return;
     var w = src[k];
     if (!w || typeof w !== 'object') return;
-    var node = {};
-    var any = false;
-    ['goals','assists','walls'].forEach(function(key){
-      var map = (w[key] && typeof w[key] === 'object') ? w[key] : {};
-      var clean = {};
-      Object.keys(map).forEach(function(mid){
-        var v = Number(map[mid]);
-        if (!isFinite(v) || v <= 0) return;
-        clean[mid] = Math.min(999, Math.floor(v));
-        any = true;
+    var base = cleanStatNode(w);
+    var node = base.node, any = base.any;
+    if (w.quarters && typeof w.quarters === 'object'){
+      var qout = {};
+      Object.keys(w.quarters).forEach(function(qk){
+        var q = Number(qk);
+        if (!isFinite(q) || q < 1 || q > 99 || Math.floor(q) !== q) return;
+        var qr = cleanStatNode(w.quarters[qk]);
+        if (qr.any){ qout[String(q)] = qr.node; any = true; }
       });
-      node[key] = clean;
-    });
-    if (any) out[String(n)] = node;
+      if (Object.keys(qout).length) node.quarters = qout;
+    }
+    if (!any) return;
+    /* 쿼터 기록만 있고 주차 합계가 비어 있으면 쿼터 합으로 채운다 (기존 값은 그대로 둔다) */
+    if (node.quarters){
+      var empty = ['goals','assists','walls'].every(function(key){ return !Object.keys(node[key]).length; });
+      if (empty){
+        Object.keys(node.quarters).forEach(function(qk){
+          ['goals','assists','walls'].forEach(function(key){
+            var map = node.quarters[qk][key] || {};
+            Object.keys(map).forEach(function(mid){
+              node[key][mid] = Math.min(999, (Number(node[key][mid]) || 0) + Number(map[mid] || 0));
+            });
+          });
+        });
+      }
+    }
+    out[String(n)] = node;
   });
   return out;
 }
@@ -1102,6 +1192,106 @@ function sportWeekNode(n, year, create){
 }
 function sportStat(w, mid, key){
   return (w && w[key] && Number(w[key][mid])) || 0;
+}
+/* ---------------- 운동 쿼터(1~6Q) 기록 ----------------
+   기존 w.goals/assists/walls 는 주차 전체 합계로 그대로 두고(랭킹·시트·백업 호환),
+   쿼터별 기록은 w.quarters = {"1":{goals,assists,walls}, …} 에 따로 담는다.
+   쿼터에 기록하면 같은 수만큼 주차 합계에도 더해져 기존 합계와 섞이지 않는다. */
+var SPORT_QUARTERS = [1, 2, 3, 4, 5, 6];
+function sportQuarterKey(q){ return String(Number(q) || 1); }
+function sportQuarterLabel(q){ return (q === 'all') ? '전체' : (Number(q) || 1) + 'Q'; }
+function sportQuarterNode(w, q, create){
+  if (!w) return null;
+  var k = sportQuarterKey(q);
+  if (!w.quarters || typeof w.quarters !== 'object'){
+    if (!create) return null;
+    w.quarters = {};
+  }
+  var node = w.quarters[k] || null;
+  if (!node && create){
+    node = {goals:{}, assists:{}, walls:{}};
+    w.quarters[k] = node;
+  }
+  if (node && create){
+    if (!node.goals || typeof node.goals !== 'object') node.goals = {};
+    if (!node.assists || typeof node.assists !== 'object') node.assists = {};
+    if (!node.walls || typeof node.walls !== 'object') node.walls = {};
+  }
+  return node;
+}
+function sportQuarterStat(w, mid, q, key){
+  var node = sportQuarterNode(w, q, false);
+  return (node && node[key] && Number(node[key][mid])) || 0;
+}
+function sportQuarterHasData(w, q){
+  var node = sportQuarterNode(w, q, false);
+  if (!node) return false;
+  var keys = ['goals','assists','walls'];
+  for (var i = 0; i < keys.length; i++){
+    for (var mid in (node[keys[i]] || {})) if (node[keys[i]][mid]) return true;
+  }
+  return false;
+}
+function sportQuarterNumbers(w){
+  if (!w || !w.quarters || typeof w.quarters !== 'object') return [];
+  var out = [];
+  Object.keys(w.quarters).forEach(function(k){
+    var q = Number(k);
+    if (isFinite(q) && q >= 1 && q <= 99 && sportQuarterHasData(w, q)) out.push(q);
+  });
+  out.sort(function(a, b){ return a - b; });
+  return out;
+}
+function sportQuarterTotals(n, q, year){
+  var w = sportWeekNode(n, year, false);
+  var out = {goals:0, assists:0, walls:0, ap:0, players:0};
+  var node = w ? sportQuarterNode(w, q, false) : null;
+  if (!node) return out;
+  var touched = {};
+  ['goals','assists','walls'].forEach(function(key){
+    var map = node[key] || {};
+    Object.keys(map).forEach(function(mid){
+      var v = Number(map[mid]) || 0;
+      out[key] += v;
+      if (v) touched[mid] = true;
+    });
+  });
+  out.ap = out.goals + out.assists;
+  out.players = Object.keys(touched).length;
+  return out;
+}
+/* 주차 합계를 delta 만큼 조정 (0~99) */
+function sportAdjustWeekStat(w, mid, key, delta){
+  if (!w[key]) w[key] = {};
+  var next = sportStat(w, mid, key) + Number(delta || 0);
+  if (next < 0) next = 0;
+  if (next > 99) next = 99;
+  if (next) w[key][mid] = next; else delete w[key][mid];
+  return next;
+}
+/* 쿼터 기록 조정 — 쿼터 값과 주차 합계를 같은 수만큼 움직인다 */
+function sportAdjustQuarterStat(w, mid, q, key, delta){
+  var node = sportQuarterNode(w, q, true);
+  if (!node[key]) node[key] = {};
+  var cur = Number(node[key][mid]) || 0;
+  var next = cur + Number(delta || 0);
+  if (next < 0) next = 0;
+  if (next > 99) next = 99;
+  var applied = next - cur;
+  if (next) node[key][mid] = next; else delete node[key][mid];
+  if (applied) sportAdjustWeekStat(w, mid, key, applied);
+  return next;
+}
+function sportPruneQuarter(w, q){
+  if (!w || !w.quarters) return;
+  if (sportQuarterHasData(w, q)) return;
+  delete w.quarters[sportQuarterKey(q)];
+  if (!Object.keys(w.quarters).length) delete w.quarters;
+}
+/* 지금 화면에서 보는 값 (전체 합계 또는 선택한 쿼터) */
+function sportViewedStat(w, mid, key){
+  if (ui.sportQuarter === 'all') return sportStat(w, mid, key);
+  return sportQuarterStat(w, mid, ui.sportQuarter, key);
 }
 function sportWeekHasData(n, year){
   var w = sportWeeksOf(year)[String(n)];
@@ -1444,10 +1634,33 @@ function buildSportLogText(weekNo, year){
   var date = weekDateOf(n, y);
   var rows = sportWeekRows(n, y);
   var t = sportWeekTotals(n, y);
+  var w = sportWeekNode(n, y, false);
+  var qs = sportQuarterNumbers(w);
   var L = [];
   L.push('⚽ FC 라피아노 ' + y + ' ' + n + '주차 운동 일지');
   L.push('📅 경기일: ' + date + ' (' + weekdayKo(date) + ')');
   L.push('👥 기록 ' + rows.length + '명 · ⚽ 골 ' + t.goals + ' · 🎯 어시 ' + t.assists + ' · 🛡 디월 ' + t.walls + ' · 공격P ' + t.ap);
+  if (qs.length){
+    L.push('');
+    L.push('▶ 쿼터별 기록');
+    qs.forEach(function(q){
+      var qt = sportQuarterTotals(n, q, y);
+      L.push('');
+      L.push('[' + q + '쿼터] ⚽ ' + qt.goals + ' · 🎯 ' + qt.assists + ' · 🛡 ' + qt.walls);
+      var segs = [];
+      sortMembers(state.members || []).forEach(function(m){
+        var g = sportQuarterStat(w, m.id, q, 'goals');
+        var a = sportQuarterStat(w, m.id, q, 'assists');
+        var d = sportQuarterStat(w, m.id, q, 'walls');
+        if (g) segs.push(m.name + ' ' + g + '골');
+        if (a) segs.push(m.name + ' ' + a + '어시');
+        if (d) segs.push(m.name + ' ' + d + '디월');
+      });
+      L.push('  · ' + (segs.length ? segs.join(', ') : '기록 없음'));
+    });
+    L.push('');
+    L.push('▶ 전체 합계');
+  }
   L.push('');
   L.push('▶ 득점 (' + t.goals + '골)');
   L.push('  ' + (sportStatNames(rows, 'goals') ? '· ' + sportStatNames(rows, 'goals') : '· 없음'));
@@ -1557,6 +1770,7 @@ var ui = {
   rankOpen: {},
   sportSearch: '',
   sportFilter: 'all',
+  sportQuarter: 'all',
   sportRankSearch: '',
   sportSort: 'ap'
 };
@@ -1694,7 +1908,7 @@ function sportAttOf(mid){
 }
 function sportHasStat(mid){
   var w = sportWeekNode(ui.week, undefined, false);
-  return !!(sportStat(w, mid, 'goals') || sportStat(w, mid, 'assists') || sportStat(w, mid, 'walls'));
+  return !!(sportViewedStat(w, mid, 'goals') || sportViewedStat(w, mid, 'assists') || sportViewedStat(w, mid, 'walls'));
 }
 function sportFiltered(){
   var q = String(ui.sportSearch || '').trim();
@@ -1722,7 +1936,7 @@ function sportAttBadge(mid){
 }
 function sportStatCellHtml(mid, st){
   var w = sportWeekNode(ui.week, undefined, false);
-  var v = sportStat(w, mid, st.key);
+  var v = sportViewedStat(w, mid, st.key);
   return '<div class="spstat' + (v ? ' has' : '') + '">' +
     '<span class="sp-l">' + st.icon + ' ' + st.label + '</span>' +
     '<div class="sp-ctl">' +
@@ -1733,7 +1947,7 @@ function sportStatCellHtml(mid, st){
 }
 function sportRowInnerHtml(m){
   var w = sportWeekNode(ui.week, undefined, false);
-  var ap = sportStat(w, m.id, 'goals') + sportStat(w, m.id, 'assists');
+  var ap = sportViewedStat(w, m.id, 'goals') + sportViewedStat(w, m.id, 'assists');
   return '<div class="sp-top"><span class="sp-name">' + esc(m.name) + '</span>' + sportAttBadge(m.id) +
     '<span class="sp-ap">공격P ' + ap + '</span></div>' +
     '<div class="sp-stats">' + SPORT_STATS.map(function(st){ return sportStatCellHtml(m.id, st); }).join('') + '</div>';
@@ -1758,25 +1972,43 @@ function renderSportWeekControls(){
   var yd = $('#sportWkYear'); if (yd) yd.textContent = y + '년';
 }
 function updateSportSummary(){
-  var t = sportWeekTotals(ui.week);
+  var isAll = (ui.sportQuarter === 'all');
+  var t = isAll ? sportWeekTotals(ui.week) : sportQuarterTotals(ui.week, ui.sportQuarter);
+  var tag = isAll ? '' : ' ' + sportQuarterLabel(ui.sportQuarter);
   var att = 0;
   state.members.forEach(function(m){ if (sportAttOf(m.id)) att++; });
   var box = $('#sportStats');
   if (box){
-    box.innerHTML = '<div class="stat acc"><b>' + t.goals + '</b><span>⚽ 골</span></div>' +
-      '<div class="stat acc"><b>' + t.assists + '</b><span>🎯 어시</span></div>' +
-      '<div class="stat acc"><b>' + t.walls + '</b><span>🛡 디월</span></div>' +
+    box.innerHTML = '<div class="stat acc"><b>' + t.goals + '</b><span>⚽ 골' + tag + '</span></div>' +
+      '<div class="stat acc"><b>' + t.assists + '</b><span>🎯 어시' + tag + '</span></div>' +
+      '<div class="stat acc"><b>' + t.walls + '</b><span>🛡 디월' + tag + '</span></div>' +
       '<div class="stat"><b>' + t.ap + '</b><span>공격P (골+어시)</span></div>' +
-      '<div class="stat"><b>' + t.players + '</b><span>기록 인원</span></div>' +
+      '<div class="stat"><b>' + t.players + '</b><span>기록 인원' + tag + '</span></div>' +
       '<div class="stat"><b>' + att + '</b><span>출석 / ' + state.members.length + '명</span></div>';
   }
-  var bbA = $('#bbAttend'); if (bbA) bbA.textContent = '⚽ 골 ' + t.goals + ' · 🎯 어시 ' + t.assists;
+  var pre = tag ? tag + ' ' : '';
+  var bbA = $('#bbAttend'); if (bbA) bbA.textContent = '⚽ ' + pre + '골 ' + t.goals + ' · 🎯 어시 ' + t.assists;
   var bbP = $('#bbPoints'); if (bbP) bbP.textContent = '🛡 디월 ' + t.walls + ' · 공격P ' + t.ap;
   var bbS = $('#bbSub'); if (bbS) bbS.textContent = '기록 ' + t.players + '명 · ' + ui.week + '주차 운동';
+}
+function renderSportQuarterBar(){
+  var bar = $('#sportQuarterBar');
+  if (!bar) return;
+  var w = sportWeekNode(ui.week, undefined, false);
+  $$('.sqchip', bar).forEach(function(b){
+    var q = b.getAttribute('data-q');
+    b.classList.toggle('on', q === ui.sportQuarter);
+    b.classList.toggle('has', q !== 'all' && sportQuarterHasData(w, q));
+  });
+  var hint = $('#sportQuarterHint');
+  if (hint) hint.textContent = (ui.sportQuarter === 'all')
+    ? '전체 합계입니다. 쿼터를 누르면 그 쿼터 기록만 보고 +/−로 고칠 수 있습니다.'
+    : sportQuarterLabel(ui.sportQuarter) + ' 기록만 표시 중 · +/−는 ' + sportQuarterLabel(ui.sportQuarter) + '에 기록됩니다.';
 }
 function renderSport(){
   if (!HAS_DOM) return;
   renderSportWeekControls();
+  renderSportQuarterBar();
   var si = $('#sportSearch');
   if (si && si.value !== ui.sportSearch) si.value = ui.sportSearch;
   $$('#sportFilters .fchip').forEach(function(b){ b.classList.toggle('on', b.dataset.f === ui.sportFilter); });
@@ -1801,15 +2033,17 @@ function pruneSportWeek(n){
   if (!w) return;
   var any = false;
   ['goals','assists','walls'].forEach(function(k){ if (w[k] && Object.keys(w[k]).length) any = true; });
+  if (w.quarters && typeof w.quarters === 'object' && Object.keys(w.quarters).length) any = true;
   if (!any) delete ws[String(n)];
 }
 function bumpSportStat(mid, key, delta){
   var w = sportWeekNode(ui.week, undefined, true);
-  if (!w[key]) w[key] = {};
-  var next = sportStat(w, mid, key) + Number(delta || 0);
-  if (next < 0) next = 0;
-  if (next > 99) next = 99;
-  if (next) w[key][mid] = next; else delete w[key][mid];
+  if (ui.sportQuarter === 'all'){
+    sportAdjustWeekStat(w, mid, key, delta);
+  } else {
+    sportAdjustQuarterStat(w, mid, ui.sportQuarter, key, delta);
+    sportPruneQuarter(w, ui.sportQuarter);
+  }
   pruneSportWeek(ui.week);
   updateSportRow(mid);
   updateSportSummary();
@@ -3086,7 +3320,11 @@ function applySportPlan(plan, opts){
   var addMembers = opts.addMembers === undefined ? true : !!opts.addMembers;
   var overwrite = !!opts.overwrite;
   var w = sportWeekNode(ui.week, undefined, true);
-  if (overwrite){ w.goals = {}; w.assists = {}; w.walls = {}; }
+  if (overwrite){
+    w.goals = {}; w.assists = {}; w.walls = {};
+    /* 캡처는 주차 전체 스탯이므로 기존 쿼터 세분은 비운다 */
+    delete w.quarters;
+  }
   var applied = 0, added = 0, skipped = [];
   (plan.records || []).forEach(function(rec){
     var m = findMemberByName(rec.name);
@@ -3105,6 +3343,643 @@ function applySportPlan(plan, opts){
   });
   pruneSportWeek(ui.week);
   return {ok: applied > 0, applied: applied, added: added, skipped: skipped};
+}
+
+/* =========================================================
+   🎤 음성 기록 — 말한 내용을 골·어시·디월(쿼터별)로 정리
+   ========================================================= */
+var VOICE_STAT_WORDS = {
+  goals:   ['결승골', '득점', '골', '넣'],
+  assists: ['어시스트', '어시', '도움', '패스', '줬'],
+  walls:   ['실점방어', '클린시트', '클린', '선방', '디월', '수비', '방어', '막']
+};
+var VOICE_NUM_KO = {'한':1, '두':2, '세':3, '네':4, '다섯':5, '여섯':6, '일곱':7, '여덟':8, '아홉':9, '열':10};
+var VOICE_Q_KO = {'일':1, '한':1, '이':2, '두':2, '삼':3, '세':3, '사':4, '네':4, '오':5, '다섯':5, '육':6, '여섯':6, '칠':7, '팔':8};
+var voice = {text:'', items:[], source:'rule', listening:false, want:false, rec:null, interim:'', busy:false, quarter:'1'};
+var voiceParseTimer = null;
+
+function voiceEscRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function voiceStatInfo(){
+  var words = [];
+  ['goals','assists','walls'].forEach(function(k){
+    VOICE_STAT_WORDS[k].forEach(function(w){ words.push({k:k, w:w}); });
+  });
+  words.sort(function(a, b){ return (b.w.length - a.w.length) || String(a.w).localeCompare(String(b.w)); });
+  var map = {};
+  words.forEach(function(x){ if (!map[x.w]) map[x.w] = x.k; });
+  return {map: map, re: new RegExp(words.map(function(x){ return voiceEscRe(x.w); }).join('|'), 'g')};
+}
+/* 쿼터 표기: 1쿼터 · 1Q · 일쿼터 · 첫쿼터 … */
+function voiceQuarterOf(tok){
+  var t = String(tok || '').replace(/\s+/g, '');
+  var m = t.match(/^([1-8])(?:쿼터|Q|q)$/);
+  if (m) return Number(m[1]);
+  m = t.match(/^(일|한|이|두|삼|세|사|네|오|다섯|육|여섯|칠|팔)(?:쿼터|Q|q)$/);
+  if (m) return VOICE_Q_KO[m[1]] || 0;
+  return 0;
+}
+function voiceQuarterRegex(){
+  return /([1-8])\s*(?:쿼터|Q|q)|(일|한|이|두|삼|세|사|네|오|다섯|육|여섯|칠|팔)\s*(?:쿼터|Q|q)/g;
+}
+/* "1쿼터부터 6쿼터까지" 같은 범위 표현은 쿼터 지정이 아니므로 지운다 */
+function voiceStripRanges(text){
+  return String(text || '').replace(/([1-8]|[일한이두삼세사네오다섯육여섯칠팔])\s*(?:쿼터|Q|q)\s*(?:부터|에서|~|-|–|—)\s*([1-8]|[일한이두삼세사네오다섯육여섯칠팔])\s*(?:쿼터|Q|q)\s*(?:까지)?/g, ' ');
+}
+function voiceFindQuarter(text, from){
+  var re = voiceQuarterRegex(), sub = text.slice(from), m;
+  while ((m = re.exec(sub))){
+    var q = m[1] ? Number(m[1]) : (VOICE_Q_KO[m[2]] || 0);
+    if (q) return {index: from + m.index, len: m[0].length, q: q};
+  }
+  return null;
+}
+function voiceNameCandidates(){
+  var list = [], byMatch = {};
+  function push(match, name, member, kind){
+    var s = String(match || '').trim();
+    if (!s || byMatch[s]) return;
+    var o = {match: s, name: name, member: member, kind: kind};
+    byMatch[s] = o;
+    list.push(o);
+  }
+  (state.members || []).forEach(function(m){ if (m && m.name) push(m.name, m.name, m, 'full'); });
+  var amap = aliasMap();
+  Object.keys(amap).forEach(function(a){
+    var target = findMemberByName(amap[a]);
+    if (target) push(a, target.name, target, 'alias');
+  });
+  /* 성을 뺀 2글자 — 같은 끝 2글자를 가진 회원이 한 명일 때만 보조로 쓴다 */
+  var suf = {};
+  (state.members || []).forEach(function(m){
+    var n = String((m && m.name) || '').replace(/\s+/g, '');
+    if (n.length < 3) return;
+    var s = n.slice(-2);
+    (suf[s] = suf[s] || []).push(m);
+  });
+  Object.keys(suf).forEach(function(s){
+    if (suf[s].length === 1) push(s, suf[s][0].name, suf[s][0], 'short');
+  });
+  return list;
+}
+function voiceNextName(text, from, cands){
+  var best = null;
+  for (var i = 0; i < cands.length; i++){
+    var c = cands[i];
+    var idx = text.indexOf(c.match, from);
+    if (idx < 0) continue;
+    if (!best || idx < best.index || (idx === best.index && c.match.length > best.cand.match.length)){
+      best = {index: idx, cand: c};
+    }
+  }
+  return best;
+}
+function voiceNumBefore(s){
+  var t = String(s || '');
+  var m = t.match(/(\d+)\s*(?:개|골|번|점|회)?\s*$/);
+  if (m) return Math.min(99, Number(m[1]));
+  var k = t.match(/(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*$/);
+  if (k) return VOICE_NUM_KO[k[1]] || null;
+  return null;
+}
+function voiceNumAfter(s){
+  var t = String(s || '');
+  var m = t.match(/^\s*(\d+)\s*(?:개|번|점|회)?/);
+  if (m) return Math.min(99, Number(m[1]));
+  var k = t.match(/^\s*(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(?:개|번|점|회)?/);
+  if (k) return VOICE_NUM_KO[k[1]] || null;
+  return null;
+}
+/* 한 사람의 구간에서 스탯 키워드 + 횟수 추출 ("두 골 1어시" → 2/1) */
+function voiceParseSegment(seg, info){
+  var out = {goals:0, assists:0, walls:0}, cut = 0, m;
+  var re = new RegExp(info.re.source, 'g');
+  while ((m = re.exec(seg))){
+    var key = info.map[m[0]];
+    if (!key) continue;
+    var n = voiceNumBefore(seg.slice(cut, m.index));
+    if (n === null) n = voiceNumAfter(seg.slice(m.index + m[0].length));
+    if (n === null) n = 1;
+    out[key] += n;
+    cut = m.index + m[0].length;
+  }
+  return out;
+}
+/* 문장 → [{member, name, q, goals, assists, walls}] (API 키 없이 동작) */
+function voiceParseText(text, defaultQ){
+  var src = voiceStripRanges(String(text === undefined || text === null ? '' : text));
+  var info = voiceStatInfo();
+  var cands = voiceNameCandidates();
+  var dq = String(defaultQ === undefined || defaultQ === null ? voice.quarter : defaultQ);
+  if (dq !== 'all' && !(Number(dq) >= 1)) dq = '1';
+  var items = [], byKey = {}, curQ = dq, cursor = 0;
+  while (cursor < src.length){
+    var nh = voiceNextName(src, cursor, cands);
+    var qh = voiceFindQuarter(src, cursor);
+    if (!nh && !qh) break;
+    if (qh && (!nh || qh.index <= nh.index)){
+      curQ = String(qh.q);
+      cursor = qh.index + qh.len;
+      continue;
+    }
+    var stop = src.length;
+    var n2 = voiceNextName(src, nh.index + nh.cand.match.length, cands);
+    if (n2) stop = n2.index;
+    var q2 = voiceFindQuarter(src, nh.index + nh.cand.match.length);
+    if (q2 && q2.index < stop) stop = q2.index;
+    var got = voiceParseSegment(src.slice(nh.index + nh.cand.match.length, stop), info);
+    cursor = stop;
+    if (!got.goals && !got.assists && !got.walls) continue;
+    var member = nh.cand.member;
+    var key = (member ? member.id : ('raw:' + normName(nh.cand.name))) + '@' + curQ;
+    if (!byKey[key]){
+      byKey[key] = {key:key, member:member || null, name: member ? member.name : nh.cand.name,
+                    rawName: nh.cand.name, q: curQ, goals:0, assists:0, walls:0, enabled:true};
+      items.push(byKey[key]);
+    }
+    byKey[key].goals += got.goals;
+    byKey[key].assists += got.assists;
+    byKey[key].walls += got.walls;
+  }
+  return {items: items};
+}
+/* 미리보기 항목을 주차/쿼터에 실제 반영 (DOM 없이도 호출 가능 — 테스트용) */
+function voiceApplyItems(items, opts){
+  opts = opts || {};
+  var overwrite = !!opts.overwrite;
+  var addMembers = !!opts.addMembers;
+  var n = opts.week === undefined ? ui.week : opts.week;
+  var w = sportWeekNode(n, opts.year, true);
+  if (overwrite){
+    w.goals = {}; w.assists = {}; w.walls = {};
+    delete w.quarters;
+  }
+  var applied = 0, added = 0, skipped = [];
+  (items || []).forEach(function(it){
+    if (!it || it.enabled === false) return;
+    if (!(it.goals || it.assists || it.walls)) return;
+    var m = it.member || findMemberByName(it.name);
+    if (!m && addMembers){
+      m = {id: uid(), name: it.name, alias:'', number:'', foot:'', position:'', note:''};
+      state.members.push(m);
+      added++;
+    }
+    if (!m){ skipped.push(it.name); return; }
+    ['goals','assists','walls'].forEach(function(k){
+      var v = Math.floor(Number(it[k]) || 0);
+      if (!v) return;
+      if (it.q === 'all'){
+        sportAdjustWeekStat(w, m.id, k, v);
+      } else {
+        var node = sportQuarterNode(w, it.q, true);
+        if (!node[k]) node[k] = {};
+        node[k][m.id] = Math.min(99, (Number(node[k][m.id]) || 0) + v);
+        sportAdjustWeekStat(w, m.id, k, v);
+      }
+    });
+    applied++;
+  });
+  pruneSportWeek(n);
+  return {ok: applied > 0, applied: applied, added: added, skipped: skipped};
+}
+
+/* ---------- 음성 모달 UI ---------- */
+function voiceMsg(text, isErr){
+  var el = $('#voiceMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.style.color = isErr ? '#e7b06a' : '';
+}
+function voiceSupported(){
+  return !!(typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition));
+}
+function voiceKeyBoxHtml(){
+  var key = aiGetKey();
+  if (key){
+    return '<div class="aikey"><div class="aikey-top">🔑 Gemini AI 분석 <span class="st ok">키 연결됨 · ' + esc(aiMaskKey(key)) + '</span></div>' +
+      '<p class="hint" style="margin:0">구어체는 <b>🤖 AI로 문장 분석</b>을 누르면 더 정확하게 정리됩니다.</p></div>';
+  }
+  return '<div class="aikey"><div class="aikey-top">🔑 Gemini AI 분석 (선택) <span class="st no">키 없음</span></div>' +
+    '<div class="aikey-row"><input type="password" id="voiceKeyInput" placeholder="AIza… Gemini API 키" autocomplete="off" spellcheck="false"></div>' +
+    '<div class="aikey-btns"><button type="button" class="btn" id="voiceKeySave">저장</button></div>' +
+    '<p class="hint" style="margin:6px 0 0">규칙 분석은 키 없이도 바로 됩니다. 키는 이 폰에만 저장됩니다.</p></div>';
+}
+function voiceQBarHtml(){
+  var out = SPORT_QUARTERS.map(function(q){
+    return '<button type="button" class="vqchip' + (String(q) === voice.quarter ? ' on' : '') + '" data-q="' + q + '">' + q + '쿼터</button>';
+  }).join('');
+  out += '<button type="button" class="vqchip' + (voice.quarter === 'all' ? ' on' : '') + '" data-q="all">전체</button>';
+  return out;
+}
+function voiceSheetBodyHtml(){
+  var L = [];
+  L.push('<p class="hint" style="margin:0">운동 중 말한 내용을 그대로 받아 적어 <b>골·어시·디월</b>로 정리합니다. 마이크가 안 되거나 시끄러우면 직접 입력하거나 키보드의 🎤 마이크로 말해도 됩니다.</p>');
+  L.push('<div class="aisec" style="margin-top:9px;padding-top:8px"><div class="aisec-t"><span class="n">Q</span>기록할 쿼터</div>' +
+    '<div class="vqbar" id="voiceQBar">' + voiceQBarHtml() + '</div>' +
+    '<p class="hint" style="margin:0 2px">문장에 “2쿼터”처럼 말하면 그 쿼터로 자동 이동합니다. 쿼터 말이 없으면 위에서 고른 쿼터에 들어갑니다.</p></div>');
+  L.push('<div class="vmic"><button type="button" class="btn primary" id="voiceMic">🎤 말하기 시작</button>' +
+    '<button type="button" class="btn" id="voiceClear">지우기</button></div>');
+  L.push('<div class="vinterim" id="voiceInterim" style="display:none"></div>');
+  L.push('<div class="hint" id="voiceMsg" style="white-space:pre-line;margin:6px 0;min-height:14px"></div>');
+  L.push('<textarea id="voiceText" rows="4" placeholder="예) 1쿼터 오민후 골, 고동경 어시&#10;2쿼터 임종원 두 골 이승호 디월"></textarea>');
+  L.push('<div class="row" style="margin-top:7px"><button type="button" class="btn" id="voiceAi">🤖 AI로 문장 분석</button>' +
+    '<button type="button" class="btn" id="voiceRule">🔁 규칙으로 다시 분석</button></div>');
+  L.push('<div id="voiceKeyBox" style="margin-top:8px">' + voiceKeyBoxHtml() + '</div>');
+  L.push('<div class="aisec"><div class="aisec-t"><span class="n">✓</span>반영 방식</div>' +
+    '<label class="chkrow" style="margin-top:0"><input type="checkbox" id="voiceOverwrite"> 이번 주차 덮어쓰기 <span>체크 안 하면 기존 기록에 더하기</span></label>' +
+    '<label class="chkrow"><input type="checkbox" id="voiceAddMember"> 명단에 없는 이름은 신규 회원으로 추가</label></div>');
+  L.push('<div id="voicePreview"></div>');
+  return L.join('');
+}
+function voiceSheetFootHtml(){
+  return '<button class="btn primary" id="voiceApply">✅ 운동 일지에 반영</button>' +
+         '<button class="btn" id="voiceCancel">닫기</button>';
+}
+function voiceSetText(v){
+  var ta = $('#voiceText');
+  if (!ta) return;
+  ta.value = v;
+  try { ta.scrollTop = ta.scrollHeight; } catch (e){}
+}
+function voiceShowInterim(t){
+  var el = $('#voiceInterim');
+  if (!el) return;
+  var on = !!(voice.listening || t);
+  el.style.display = on ? '' : 'none';
+  el.textContent = t ? '듣는 중… ' + t : (voice.listening ? '듣는 중… 말씀하세요' : '');
+}
+function voiceUpdateMicUi(){
+  var b = $('#voiceMic');
+  if (!b) return;
+  b.classList.toggle('von', !!voice.listening);
+  b.innerHTML = voice.listening ? '⏹ 멈춤' : '🎤 말하기 시작';
+}
+function voiceUpdateApplyBtn(){
+  var b = $('#voiceApply');
+  if (!b) return;
+  var n = (voice.items || []).filter(function(x){ return x.enabled && (x.goals || x.assists || x.walls); }).length;
+  b.disabled = (!n || voice.busy);
+  b.textContent = '✅ 운동 일지에 반영' + (n ? ' (' + n + '명)' : '');
+}
+function voiceRenderPreview(){
+  var box = $('#voicePreview');
+  if (!box) return;
+  var items = voice.items || [];
+  if (!items.length){
+    box.innerHTML = '<div class="vempty">' + (String(voice.text || '').trim()
+      ? '이름과 골·어시·디월을 찾지 못했습니다.<br>예) “1쿼터 오민후 골, 고동경 어시”<br>구어체는 🤖 AI로 문장 분석을 눌러 보세요.'
+      : '말하거나 입력하면 여기에 골·어시·디월이 쿼터별로 정리됩니다.') + '</div>';
+    voiceUpdateApplyBtn();
+    return;
+  }
+  var w = sportWeekNode(ui.week, undefined, false);
+  var sum = {goals:0, assists:0, walls:0};
+  items.forEach(function(it){ if (it.enabled){ sum.goals += it.goals; sum.assists += it.assists; sum.walls += it.walls; } });
+  var rows = items.map(function(it, i){
+    var mid = it.member ? it.member.id : '';
+    var after = {};
+    ['goals','assists','walls'].forEach(function(k){
+      var base = 0;
+      if (mid) base = (it.q === 'all') ? sportStat(w, mid, k) : sportQuarterStat(w, mid, it.q, k);
+      after[k] = base + Number(it[k] || 0);
+    });
+    var chips = ['goals','assists','walls'].map(function(k){
+      var st = k === 'goals' ? {i:'⚽', l:'골'} : (k === 'assists' ? {i:'🎯', l:'어시'} : {i:'🛡', l:'디월'});
+      return '<span class="vstat' + (it[k] ? '' : ' zero') + '"><i>' + st.i + '</i>' +
+        '<button type="button" data-act="vstep" data-i="' + i + '" data-k="' + k + '" data-d="-1" aria-label="' + st.l + ' 줄이기">−</button>' +
+        '<b>' + it[k] + '</b>' +
+        '<button type="button" data-act="vstep" data-i="' + i + '" data-k="' + k + '" data-d="1" aria-label="' + st.l + ' 늘리기">+</button></span>';
+    }).join('');
+    return '<div class="vrow' + (it.enabled ? '' : ' off') + '" data-i="' + i + '">' +
+      '<div class="vtop"><label class="vchk"><input type="checkbox" data-act="vtoggle" data-i="' + i + '"' + (it.enabled ? ' checked' : '') + '>' +
+        '<span class="vq">' + (it.q === 'all' ? '전체' : it.q + 'Q') + '</span>' +
+        '<span class="vname">' + esc(it.name) + '</span>' +
+        (it.member ? '' : '<em class="vwarn">명단에 없음</em>') +
+      '</label><span class="vres">→ ⚽ ' + after.goals + ' · 🎯 ' + after.assists + ' · 🛡 ' + after.walls + '</span></div>' +
+      '<div class="vstats">' + chips + '</div></div>';
+  }).join('');
+  box.innerHTML = '<div class="vlist"><div class="vlist-h">🎤 정리 결과 <span class="n">' + items.length + '명 · ⚽ ' + sum.goals + ' · 🎯 ' + sum.assists + ' · 🛡 ' + sum.walls + '</span></div>' +
+    '<div>' + rows + '</div></div>' +
+    '<p class="hint" style="margin:7px 2px 0">체크를 풀면 빼고, −/+로 수량을 고친 뒤 <b>✅ 운동 일지에 반영</b>을 누르세요. “→”는 반영 후 값입니다.</p>';
+  voiceUpdateApplyBtn();
+}
+function voiceStep(i, key, d){
+  var it = (voice.items || [])[i];
+  if (!it || !key) return;
+  var v = (Number(it[key]) || 0) + (Number(d) || 0);
+  if (v < 0) v = 0;
+  if (v > 99) v = 99;
+  it[key] = v;
+  voiceRenderPreview();
+}
+function voiceToggle(i, on){
+  var it = (voice.items || [])[i];
+  if (!it) return;
+  it.enabled = !!on;
+  voiceRenderPreview();
+}
+function voiceReparse(){
+  var ta = $('#voiceText');
+  if (ta) voice.text = ta.value;
+  voice.items = voiceParseText(voice.text).items;
+  voice.source = 'rule';
+  voiceRenderPreview();
+}
+function voiceOnInput(){
+  var ta = $('#voiceText');
+  if (ta) voice.text = ta.value;
+  voiceMsg('');
+  clearTimeout(voiceParseTimer);
+  voiceParseTimer = setTimeout(voiceReparse, 180);
+}
+function voiceSetQuarter(q){
+  voice.quarter = String(q || '1');
+  if (voice.quarter !== 'all' && !(Number(voice.quarter) >= 1)) voice.quarter = '1';
+  var bar = $('#voiceQBar');
+  if (bar){
+    $$('.vqchip', bar).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-q') === voice.quarter); });
+  }
+  voiceReparse();
+  voiceMsg('기록 쿼터: ' + (voice.quarter === 'all' ? '전체(쿼터 미지정)' : voice.quarter + '쿼터'));
+}
+function voiceClear(){
+  voiceStop();
+  voice.text = '';
+  voice.items = [];
+  voiceSetText('');
+  voiceShowInterim('');
+  voiceMsg('');
+  voiceRenderPreview();
+}
+
+/* ---------- 음성 인식 (Web Speech API) ---------- */
+function voiceStart(){
+  if (voice.listening || voice.want) return;
+  if (!voiceSupported()){
+    voiceMsg('이 브라우저는 음성 인식을 지원하지 않습니다. 아래에 직접 입력하거나 키보드의 🎤 마이크를 쓰세요.', true);
+    return;
+  }
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec;
+  try { rec = new SR(); } catch (e){ voiceMsg('음성 인식을 시작하지 못했습니다. 직접 입력해 주세요.', true); return; }
+  rec.lang = 'ko-KR';
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  voice.rec = rec;
+  voice.want = true;
+  rec.onstart = function(){ voice.listening = true; voiceUpdateMicUi(); voiceShowInterim(''); };
+  rec.onresult = function(e){
+    var finalTxt = '', interim = '';
+    for (var i = e.resultIndex; i < e.results.length; i++){
+      var r = e.results[i];
+      var t = (r[0] && r[0].transcript) || '';
+      if (r.isFinal) finalTxt += t; else interim += t;
+    }
+    if (finalTxt){
+      voice.text = (voice.text ? voice.text.replace(/\s+$/, '') + ' ' : '') + finalTxt;
+      voiceSetText(voice.text);
+      voice.items = voiceParseText(voice.text).items;
+      voice.source = 'rule';
+      voiceRenderPreview();
+    }
+    voiceShowInterim(interim);
+  };
+  rec.onerror = function(e){
+    var code = (e && e.error) || '';
+    voice.want = false;
+    voice.listening = false;
+    voiceUpdateMicUi();
+    if (code === 'not-allowed' || code === 'service-not-allowed'){
+      voiceMsg('마이크 권한이 거부되었습니다. 주소창의 자물쇠(권한)에서 마이크를 허용한 뒤 다시 눌러 주세요. 직접 입력하거나 키보드 🎤로도 할 수 있습니다.', true);
+    } else if (code === 'no-speech'){
+      voiceMsg('소리가 들리지 않았습니다. 🎤 말하기 시작을 다시 누르거나 직접 입력해 주세요.');
+    } else if (code === 'audio-capture'){
+      voiceMsg('마이크를 찾지 못했습니다. 직접 입력해 주세요.', true);
+    } else if (code === 'network'){
+      voiceMsg('음성 인식 서버에 연결하지 못했습니다. 잠시 후 다시 시도하거나 직접 입력해 주세요.', true);
+    } else if (code !== 'aborted'){
+      voiceMsg('음성 인식이 멈췄습니다(' + code + '). 직접 입력하거나 다시 시도해 주세요.', true);
+    }
+  };
+  rec.onend = function(){
+    voice.listening = false;
+    voiceUpdateMicUi();
+    voiceShowInterim('');
+    if (voice.want){
+      try { rec.start(); } catch (e){}   /* continuous 가 침묵으로 끊기면 이어서 듣는다 */
+    }
+  };
+  try { rec.start(); } catch (e){ voiceMsg('음성 인식을 시작하지 못했습니다. 직접 입력해 주세요.', true); return; }
+  voice.listening = true;
+  voiceUpdateMicUi();
+}
+function voiceStop(){
+  voice.want = false;
+  voice.listening = false;
+  if (voice.rec){ try { voice.rec.stop(); } catch (e){} }
+  voiceUpdateMicUi();
+  voiceShowInterim('');
+}
+function voiceCleanup(){
+  voice.want = false;
+  voice.listening = false;
+  voice.interim = '';
+  if (voice.rec){
+    try { voice.rec.onresult = null; voice.rec.onend = null; voice.rec.onerror = null; voice.rec.stop(); } catch (e){}
+  }
+  voice.rec = null;
+}
+function voiceToggleMic(){
+  if (voice.listening || voice.want) voiceStop();
+  else voiceStart();
+}
+
+/* ---------- Gemini AI 해석 (선택) ---------- */
+function voiceAiPrompt(text){
+  var L = [];
+  L.push('너는 조기축구회(FC 라피아노) 경기 기록 앱의 문장 해석기다.');
+  L.push('사람이 말한 문장에서 선수별 골·어시·디월과 쿼터를 뽑아 JSON 하나로만 답한다.');
+  L.push('');
+  L.push('[회원 명단] ' + (state.members || []).map(function(m){ return m.name; }).join(', '));
+  var al = aiAliasLine();
+  if (al) L.push('[별칭] ' + al + ' — 최종 name 은 명단 이름으로 적는다.');
+  L.push('');
+  L.push('규칙:');
+  L.push('- goals: 골 · 득점 · 넣었다 · 결승골');
+  L.push('- assists: 어시 · 도움 · 어시스트 · 패스 · 줬다');
+  L.push('- walls: 디월 · 수비 · 실점방어 · 클린시트 · 선방 · 막았다');
+  L.push('- "두 골"=2, "한 골"=1, "2개"=2, "세 골"=3 처럼 수를 읽는다. 수가 없으면 1이다.');
+  L.push('- "1쿼터"·"2Q"·"이쿼터" 같은 표현이 있으면 그 선수의 quarter 에 1~6 을 적는다. 쿼터 언급이 없는 선수는 quarter 를 null 로 둔다.');
+  L.push('- 명단에 없는 이름은 읽은 그대로 name 에 적고 matched=false 로 둔다.');
+  L.push('- 문장에 없는 선수는 넣지 않는다. 확인할 수 없는 값은 0으로 적는다.');
+  L.push('');
+  L.push('[출력] 설명·인사말·코드블록 없이 JSON 하나: {"entries":[{"name":"오민후","quarter":1,"goals":1,"assists":0,"walls":0,"matched":true}]}');
+  L.push('');
+  L.push('[문장] ' + text);
+  return L.join('\n');
+}
+function voiceAiBody(text){
+  return {contents:[{role:'user', parts:[{text: voiceAiPrompt(text)}]}],
+    generationConfig:{temperature:0, topP:0.1, maxOutputTokens:2048, responseMimeType:'application/json'}};
+}
+function voiceTryModels(key, body, models, idx){
+  if (!models || idx >= models.length || idx >= 4) return Promise.resolve(null);
+  return aiWait(AI_FALLBACK_DELAY_MS).then(function(){
+    return aiRequestOnce(key, body, models[idx]);
+  }).then(function(r){
+    if (r.ok || !aiIsFallbackStatus(r.status)) return r;
+    return voiceTryModels(key, body, models, idx + 1);
+  });
+}
+function voiceAiQuarter(qRaw, fallback){
+  if (qRaw === null || qRaw === undefined || qRaw === '') return String(fallback);
+  var s = String(qRaw).trim();
+  if (/^(all|전체|미지정)$/i.test(s)) return 'all';
+  var m = s.match(/^([1-8])$/);
+  if (m) return String(Number(m[1]));
+  var q = voiceQuarterOf(s.replace(/\s+/g, '') + '쿼터');
+  if (!q){ m = s.match(/([1-8])/); if (m) q = Number(m[1]); }
+  return q ? String(q) : String(fallback);
+}
+function voiceNormalizeAi(data){
+  var arr = null;
+  if (Array.isArray(data)) arr = data;
+  else if (data && typeof data === 'object') arr = data.entries || data.players || data.stats || data.items || data.기록;
+  if (!Array.isArray(arr)) throw new Error('AI 응답에서 선수 기록(entries)을 찾지 못했습니다. 다시 시도해 주세요.');
+  var items = [], byKey = {};
+  arr.forEach(function(r){
+    if (!r || typeof r !== 'object') return;
+    var raw = String(r.name !== undefined ? r.name : (r.이름 !== undefined ? r.이름 : '')).trim();
+    if (!raw) return;
+    var m = findMemberByName(raw);
+    var q = voiceAiQuarter(r.quarter !== undefined ? r.quarter : r.쿼터, voice.quarter);
+    var key = (m ? m.id : ('raw:' + normName(raw))) + '@' + q;
+    if (!byKey[key]){
+      byKey[key] = {key:key, member:m, name: m ? m.name : raw, rawName: raw, q: q, goals:0, assists:0, walls:0, enabled:true};
+      items.push(byKey[key]);
+    }
+    byKey[key].goals += aiSportNum(r.goals !== undefined ? r.goals : r.골);
+    byKey[key].assists += aiSportNum(r.assists !== undefined ? r.assists : (r.어시 !== undefined ? r.어시 : r.도움));
+    byKey[key].walls += aiSportNum(r.walls !== undefined ? r.walls : (r.디월 !== undefined ? r.디월 : (r.defense !== undefined ? r.defense : r.수비)));
+  });
+  return {items: items};
+}
+function voiceAiAnalyze(){
+  if (voice.busy) return Promise.resolve(null);
+  var key = aiGetKey();
+  if (!key){
+    voiceMsg('⚠️ Gemini API 키가 없습니다. 아래 🔑 칸에 키를 넣고 저장하거나, 규칙 분석 결과를 그대로 쓰세요.', true);
+    return Promise.resolve(null);
+  }
+  var ta = $('#voiceText');
+  if (ta) voice.text = ta.value;
+  var text = String(voice.text || '').trim();
+  if (!text){ voiceMsg('⚠️ 분석할 문장이 없습니다. 먼저 말하거나 입력해 주세요.', true); return Promise.resolve(null); }
+  voice.busy = true;
+  voiceUpdateApplyBtn();
+  voiceMsg('🤖 AI가 문장을 해석하는 중…');
+  var body = voiceAiBody(text);
+  var primary = aiPreferredModel || GEMINI_MODEL;
+  return aiRequestOnce(key, body, primary).then(function(r){
+    if (r.ok || !aiIsFallbackStatus(r.status)) return r;
+    voiceMsg('⚠️ AI 서버가 잠시 과부하입니다. 다른 모델로 다시 시도합니다…', true);
+    return aiFallbackCandidates(key, primary).then(function(cands){
+      return voiceTryModels(key, body, cands, 0).then(function(rr){
+        if (rr && rr.ok) return rr;
+        return aiPickFinalResponse(r, rr);
+      });
+    });
+  }).then(function(r){
+    if (!r.ok) throw aiErrorFromResponse(r);
+    var json = null;
+    try { json = JSON.parse(r.text); } catch (e){ throw new Error('AI 응답을 읽지 못했습니다. 다시 시도해 주세요.'); }
+    var out = aiExtractText(json);
+    var res = voiceNormalizeAi(parseAiJson(out));
+    voice.items = res.items;
+    voice.source = 'ai';
+    voice.busy = false;
+    voiceMsg(res.items.length ? '🤖 AI 해석 결과입니다. 다르게 들은 부분은 −/+로 고쳐 주세요.' : '🤖 AI가 기록을 찾지 못했습니다. 문장을 조금 더 자세히 말해 보세요.', !res.items.length);
+    voiceRenderPreview();
+    voiceUpdateApplyBtn();
+    return res;
+  }).catch(function(err){
+    voice.busy = false;
+    voiceUpdateApplyBtn();
+    voiceMsg('⚠️ ' + ((err && err.message) || 'AI 분석에 실패했습니다.'), true);
+    return null;
+  });
+}
+
+/* ---------- 반영 / 열기 / 닫기 ---------- */
+function voiceApply(){
+  var picked = (voice.items || []).filter(function(x){ return x.enabled && (x.goals || x.assists || x.walls); });
+  if (!picked.length){ voiceMsg('⚠️ 반영할 기록이 없습니다. 미리보기를 확인해 주세요.', true); return null; }
+  var overwrite = !!($('#voiceOverwrite') && $('#voiceOverwrite').checked);
+  var addMembers = !!($('#voiceAddMember') && $('#voiceAddMember').checked);
+  if (overwrite && typeof confirm === 'function' && !confirm('이번 주 운동 기록(쿼터 포함)을 지우고 이 내용으로 바꿉니다.\n계속할까요?')) return null;
+  var r = voiceApplyItems(picked, {overwrite: overwrite, addMembers: addMembers});
+  saveNow();
+  renderSport(); renderSportRank(); renderData(); renderSquad();
+  toast(r.applied + '명 운동 기록 반영' + (r.added ? ' · 신규 ' + r.added + '명' : '') + (r.skipped.length ? ' · 제외 ' + r.skipped.length + '명' : ''));
+  closeSheet();
+  return r;
+}
+function bindVoiceSheet(){
+  var mic = $('#voiceMic'); if (mic) mic.onclick = voiceToggleMic;
+  var clr = $('#voiceClear'); if (clr) clr.onclick = voiceClear;
+  var aiBtn = $('#voiceAi'); if (aiBtn) aiBtn.onclick = voiceAiAnalyze;
+  var ruleBtn = $('#voiceRule'); if (ruleBtn) ruleBtn.onclick = function(){
+    voice.items = voiceParseText(voice.text).items;
+    voice.source = 'rule';
+    voiceMsg('🔁 규칙으로 다시 분석했습니다.');
+    voiceRenderPreview();
+  };
+  var ta = $('#voiceText'); if (ta) ta.oninput = voiceOnInput;
+  var qbar = $('#voiceQBar');
+  if (qbar && qbar.addEventListener) qbar.addEventListener('click', function(e){
+    var b = (e.target && e.target.closest) ? e.target.closest('.vqchip') : null;
+    if (b) voiceSetQuarter(b.getAttribute('data-q'));
+  });
+  var box = $('#voicePreview');
+  if (box){
+    box.addEventListener('click', function(e){
+      var b = (e.target && e.target.closest) ? e.target.closest('[data-act="vstep"]') : null;
+      if (b) voiceStep(Number(b.getAttribute('data-i')), b.getAttribute('data-k'), Number(b.getAttribute('data-d')));
+    });
+    box.addEventListener('change', function(e){
+      var t = e.target;
+      if (t && t.getAttribute && t.getAttribute('data-act') === 'vtoggle') voiceToggle(Number(t.getAttribute('data-i')), !!t.checked);
+    });
+  }
+  var kb = $('#voiceKeyBox');
+  if (kb && kb.addEventListener) kb.addEventListener('click', function(e){
+    var b = (e.target && e.target.closest) ? e.target.closest('button') : null;
+    if (!b || b.id !== 'voiceKeySave') return;
+    var inp = $('#voiceKeyInput');
+    var v = inp ? inp.value : '';
+    if (!String(v).trim()){ voiceMsg('⚠️ API 키를 입력해 주세요.', true); return; }
+    if (!aiSaveKey(v)){ voiceMsg('⚠️ 이 브라우저에서는 키를 저장할 수 없습니다.', true); return; }
+    var box2 = $('#voiceKeyBox'); if (box2) box2.innerHTML = voiceKeyBoxHtml();
+    voiceMsg('🔑 키를 저장했습니다. 이제 🤖 AI로 문장 분석을 눌러 보세요.');
+  });
+  var ap = $('#voiceApply'); if (ap) ap.onclick = voiceApply;
+  var cc = $('#voiceCancel'); if (cc) cc.onclick = closeSheet;
+}
+function openVoiceSheet(){
+  voiceCleanup();
+  voice.text = '';
+  voice.items = [];
+  voice.source = 'rule';
+  voice.busy = false;
+  voice.interim = '';
+  voice.quarter = '1';
+  openSheet('🎤 음성 기록', voiceSheetBodyHtml(), voiceSheetFootHtml());
+  bindVoiceSheet();
+  voiceRenderPreview();
+  voiceUpdateMicUi();
+  if (!voiceSupported()){
+    voiceMsg('이 브라우저는 음성 인식을 지원하지 않아 텍스트로 입력합니다. 키보드의 🎤 마이크를 눌러 말해도 됩니다.');
+  }
 }
 
 /* ---------- 이미지 준비(읽기·리사이즈·썸네일) ---------- */
@@ -4033,6 +4908,8 @@ function openSheet(title, bodyHtml, footHtml){
   document.body.style.overflow = 'hidden';
 }
 function closeSheet(){
+  try { voiceCleanup(); } catch (e){}
+  clearTimeout(voiceParseTimer);
   $('#backdrop').classList.remove('show');
   $('#sheet').classList.remove('show');
   document.body.style.overflow = '';
@@ -4156,6 +5033,15 @@ function init(){
   if (btnSportCap) btnSportCap.addEventListener('click', function(){ openCaptureSheet(AI_MODE_SPORT); });
   var btnSportLog = $('#btnSportLog');
   if (btnSportLog) btnSportLog.addEventListener('click', openSportLogSheet);
+  var btnSportVoice = $('#btnSportVoice');
+  if (btnSportVoice) btnSportVoice.addEventListener('click', openVoiceSheet);
+  var sportQB = $('#sportQuarterBar');
+  if (sportQB) sportQB.addEventListener('click', function(e){
+    var b = e.target.closest('.sqchip');
+    if (!b) return;
+    ui.sportQuarter = b.getAttribute('data-q') || 'all';
+    renderSport();
+  });
   var srs = $('#sportRankSearch');
   if (srs) srs.addEventListener('input', function(){ ui.sportRankSearch = this.value; renderSportRank(); });
   var srt = $('#sportRankSort');
