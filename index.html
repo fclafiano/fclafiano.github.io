@@ -143,7 +143,7 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .vmic .btn{flex:1;min-height:42px;font-size:13px}
 .vmic #voiceMic.von{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.14);color:#ffb3b3}
 .vinterim{font-size:11px;color:#8df3c1;background:var(--green-t);border:1px dashed rgba(25,195,125,.3);border-radius:8px;padding:5px 8px;margin:0 0 6px;line-height:1.4}
-.vqbar{display:flex;gap:5px;overflow-x:auto;padding:2px 0 4px;margin-top:5px;scrollbar-width:none}
+.vqbar{display:flex;gap:5px;overflow-x:auto;padding:4px 1px 6px;margin-top:5px;scrollbar-width:none}
 .vqbar::-webkit-scrollbar{display:none}
 .vqchip{flex:0 0 auto;font-size:11.5px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0d1510;color:var(--muted);white-space:nowrap}
 .vqchip.on{background:var(--yellow-t);border-color:rgba(242,193,78,.5);color:#ffe6ab;font-weight:700}
@@ -442,7 +442,7 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .sheet-h{display:flex;align-items:center;gap:8px;padding:14px 14px 9px;border-bottom:1px solid var(--line)}
 .sheet-h h3{font-size:15px}
 .sheet-h .x{margin-left:auto;font-size:18px;color:var(--muted);padding:0 6px}
-.sheet-b{padding:12px 14px;overflow:auto;-webkit-overflow-scrolling:touch}
+.sheet-b{padding:14px 14px 12px;overflow:auto;-webkit-overflow-scrolling:touch;overflow-anchor:none}
 .sheet-f{padding:9px 14px 14px;border-top:1px solid var(--line);display:flex;gap:8px}
 .sheet-f .btn{flex:1}
 
@@ -3349,13 +3349,14 @@ function applySportPlan(plan, opts){
    🎤 음성 기록 — 말한 내용을 골·어시·디월(쿼터별)로 정리
    ========================================================= */
 var VOICE_STAT_WORDS = {
-  goals:   ['결승골', '득점', '골', '넣'],
-  assists: ['어시스트', '어시', '도움', '패스', '줬'],
-  walls:   ['실점방어', '클린시트', '클린', '선방', '디월', '수비', '방어', '막']
+  goals:   ['결승골', '득점', '고올', '골', '꼴', '콜', '넣'],
+  assists: ['어시스트', '어시스', '어시', '워시', '어씨', '도움', '패스', '줬'],
+  walls:   ['실점방어', '디펜스월', '클린시트', '디월', '디워', '뒤월', '클린', '선방', '수비', '방어', '막']
 };
 var VOICE_NUM_KO = {'한':1, '두':2, '세':3, '네':4, '다섯':5, '여섯':6, '일곱':7, '여덟':8, '아홉':9, '열':10};
 var VOICE_Q_KO = {'일':1, '한':1, '이':2, '두':2, '삼':3, '세':3, '사':4, '네':4, '오':5, '다섯':5, '육':6, '여섯':6, '칠':7, '팔':8};
-var voice = {text:'', items:[], source:'rule', listening:false, want:false, rec:null, interim:'', busy:false, quarter:'1'};
+var voice = {text:'', items:[], source:'rule', listening:false, want:false, rec:null, interim:'', busy:false, quarter:'1',
+             recBase:'', recDedupe:false, recRestart:false, autoAiText:''};
 var voiceParseTimer = null;
 
 function voiceEscRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -3368,6 +3369,87 @@ function voiceStatInfo(){
   var map = {};
   words.forEach(function(x){ if (!map[x.w]) map[x.w] = x.k; });
   return {map: map, re: new RegExp(words.map(function(x){ return voiceEscRe(x.w); }).join('|'), 'g')};
+}
+
+/* ---------- STT 이름 발음 보정 (자모 유사도) ----------
+   받아쓰기는 ㅎ 탈락·모음 변화로 이름을 비슷하게 적는다(오민후→오민우·우미누).
+   정확 일치·별칭·성 제외 2글자로 못 찾을 때만, 자모가 가장 가까운 한 명을
+   임계값과 2등과의 차이를 모두 넘을 때만 고른다 — 모호하면 매칭하지 않는다. */
+var VOICE_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+var VOICE_JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+var VOICE_JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+var VOICE_CHO_GROUPS = [['ㅇ','ㅎ'],['ㄱ','ㄲ','ㅋ'],['ㄷ','ㄸ','ㅌ'],['ㅂ','ㅃ','ㅍ'],['ㅅ','ㅆ'],['ㅈ','ㅉ','ㅊ'],['ㄴ','ㄹ'],['ㅁ','ㅂ']];
+var VOICE_JUNG_GROUPS = [['ㅏ','ㅑ'],['ㅓ','ㅕ'],['ㅗ','ㅛ'],['ㅜ','ㅠ'],['ㅡ','ㅓ'],['ㅣ','ㅔ','ㅐ'],['ㅖ','ㅒ','ㅔ'],['ㅘ','ㅙ','ㅚ'],['ㅝ','ㅞ','ㅟ'],['ㅗ','ㅜ']];
+var VOICE_JONG_GROUPS = [['ㄱ','ㄲ','ㅋ'],['ㄷ','ㅌ'],['ㅂ','ㅍ'],['ㅅ','ㅆ'],['ㅈ','ㅊ'],['ㄴ','ㅇ','ㅁ'],['ㄹ']];
+var VOICE_FUZZY_MIN = 0.72;   /* 이보다 낮으면 다른 이름으로 본다 */
+var VOICE_FUZZY_GAP = 0.10;   /* 2등과 이만큼 차이가 나야 확정한다 */
+var VOICE_STT_TAIL_RE = /^(.{2,}?)(이랑|랑|부터|까지|에게|에서|으로|로|가|이|은|는|을|를|에|와|과|도|요)$/;
+var VOICE_STT_GLUED_RE = /^(.{2,3}?)(쿼터|어시스트|어시스|어시|어씨|워시|디펜스월|디월|디워|뒤월|실점방어|클린시트|클린|선방|수비|방어|득점|결승골|고올|골|꼴|콜|막|넣|줬|패스|도움)$/;
+function voiceJamoGroups(groups, a, b){
+  if (a === b) return 1;
+  for (var i = 0; i < groups.length; i++){
+    if (groups[i].indexOf(a) >= 0 && groups[i].indexOf(b) >= 0) return 0.55;
+  }
+  return 0;
+}
+function voiceSyllables(s){
+  var out = [], t = String(s === undefined || s === null ? '' : s).replace(/\s+/g, '');
+  for (var i = 0; i < t.length; i++){
+    var c = t.charCodeAt(i);
+    if (c < 0xAC00 || c > 0xD7A3) return [];
+    var n = c - 0xAC00;
+    out.push([VOICE_CHO[Math.floor(n / 588)], VOICE_JUNG[Math.floor((n % 588) / 28)], VOICE_JONG[n % 28]]);
+  }
+  return out;
+}
+function voiceSyllableScore(a, b){
+  return 0.46 * voiceJamoGroups(VOICE_CHO_GROUPS, a[0], b[0]) +
+         0.36 * voiceJamoGroups(VOICE_JUNG_GROUPS, a[1], b[1]) +
+         0.18 * voiceJamoGroups(VOICE_JONG_GROUPS, a[2], b[2]);
+}
+function voiceNameSimilarity(x, y){
+  var a = voiceSyllables(x), b = voiceSyllables(y);
+  if (!a.length || a.length !== b.length) return -1;
+  var sum = 0;
+  for (var i = 0; i < a.length; i++) sum += voiceSyllableScore(a[i], b[i]);
+  return sum / a.length;
+}
+function findMemberByVoiceName(name){
+  var hit = findMemberByName(name);
+  if (hit) return hit;
+  var n = String(name === undefined || name === null ? '' : name).replace(/\s+/g, '');
+  if (voiceSyllables(n).length < 3) return null;   /* 3음절 이름만 발음 비교한다 */
+  var best = null, bestScore = -1, second = -1;
+  (state.members || []).forEach(function(m){
+    var s = voiceNameSimilarity(n, m && m.name);
+    if (s < 0) return;
+    if (s > bestScore){ second = bestScore; bestScore = s; best = m; }
+    else if (s > second) second = s;
+  });
+  if (!best || bestScore < VOICE_FUZZY_MIN) return null;
+  if (second >= 0 && bestScore - second < VOICE_FUZZY_GAP) return null;
+  return best;
+}
+/* 받아쓴 문장에서 이름처럼 생긴 토큰만 골라 명단 이름으로 바꾼다 (오민우→오민후, 우미누→오민후) */
+function voiceSkipSttToken(tok){
+  return /골|꼴|콜|고올|막|넣|줬|패스|도움|득점|결승|어시|어씨|워시|디월|디워|뒤월|디펜스|클린|선방|수비|방어|쿼터|전체|참석|불참|풀참|오늘|내일/.test(tok);
+}
+function voiceNormalizeSttNames(text){
+  return String(text === undefined || text === null ? '' : text).replace(/[가-힣]{2,6}/g, function(tok){
+    if (findMemberByName(tok)) return tok;
+    if (voiceSkipSttToken(tok)){
+      /* 이름에 스탯 낱말이 붙어 있으면(오민우골) 앞의 이름만 본다 */
+      var g = tok.match(VOICE_STT_GLUED_RE);
+      if (!g) return tok;
+      var gm = findMemberByVoiceName(g[1]);
+      return gm ? gm.name + g[2] : tok;
+    }
+    var core = tok, tail = '';
+    var pm = tok.match(VOICE_STT_TAIL_RE);
+    if (pm){ core = pm[1]; tail = pm[2]; }
+    var m = findMemberByVoiceName(core);
+    return m ? m.name + tail : tok;
+  });
 }
 /* 쿼터 표기: 1쿼터 · 1Q · 일쿼터 · 첫쿼터 … */
 function voiceQuarterOf(tok){
@@ -3466,7 +3548,7 @@ function voiceParseSegment(seg, info){
 }
 /* 문장 → [{member, name, q, goals, assists, walls}] (API 키 없이 동작) */
 function voiceParseText(text, defaultQ){
-  var src = voiceStripRanges(String(text === undefined || text === null ? '' : text));
+  var src = voiceNormalizeSttNames(voiceStripRanges(String(text === undefined || text === null ? '' : text)));
   var info = voiceStatInfo();
   var cands = voiceNameCandidates();
   var dq = String(defaultQ === undefined || defaultQ === null ? voice.quarter : defaultQ);
@@ -3549,6 +3631,11 @@ function voiceMsg(text, isErr){
   el.textContent = text || '';
   el.style.color = isErr ? '#e7b06a' : '';
 }
+/* 모달 본문을 항상 맨 위에서 연다 (폰에서 쿼터 칩 윗부분이 잘려 보이던 문제) */
+function voiceScrollTop(){
+  var b = $('#sheetBody');
+  if (b && b.scrollTop) b.scrollTop = 0;
+}
 function voiceSupported(){
   return !!(typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition));
 }
@@ -3556,7 +3643,7 @@ function voiceKeyBoxHtml(){
   var key = aiGetKey();
   if (key){
     return '<div class="aikey"><div class="aikey-top">🔑 Gemini AI 분석 <span class="st ok">키 연결됨 · ' + esc(aiMaskKey(key)) + '</span></div>' +
-      '<p class="hint" style="margin:0">구어체는 <b>🤖 AI로 문장 분석</b>을 누르면 더 정확하게 정리됩니다.</p></div>';
+      '<p class="hint" style="margin:0">구어체는 <b>🤖 AI로 문장 분석</b>을 누르면 더 정확하게 정리됩니다. 이름·용어를 못 찾으면 <b>멈출 때 자동으로</b> 한 번 더 분석합니다.</p></div>';
   }
   return '<div class="aikey"><div class="aikey-top">🔑 Gemini AI 분석 (선택) <span class="st no">키 없음</span></div>' +
     '<div class="aikey-row"><input type="password" id="voiceKeyInput" placeholder="AIza… Gemini API 키" autocomplete="off" spellcheck="false"></div>' +
@@ -3626,7 +3713,7 @@ function voiceRenderPreview(){
   var items = voice.items || [];
   if (!items.length){
     box.innerHTML = '<div class="vempty">' + (String(voice.text || '').trim()
-      ? '이름과 골·어시·디월을 찾지 못했습니다.<br>예) “1쿼터 오민후 골, 고동경 어시”<br>구어체는 🤖 AI로 문장 분석을 눌러 보세요.'
+      ? '이름과 골·어시·디월을 찾지 못했습니다.<br>예) “1쿼터 오민후 골, 고동경 어시”<br>구어체는 ⏹ 멈춤을 누르면 AI가 자동으로 한 번 더 분석합니다.'
       : '말하거나 입력하면 여기에 골·어시·디월이 쿼터별로 정리됩니다.') + '</div>';
     voiceUpdateApplyBtn();
     return;
@@ -3705,13 +3792,53 @@ function voiceClear(){
   voiceStop();
   voice.text = '';
   voice.items = [];
+  voice.autoAiText = '';
   voiceSetText('');
   voiceShowInterim('');
   voiceMsg('');
   voiceRenderPreview();
 }
 
-/* ---------- 음성 인식 (Web Speech API) ---------- */
+/* ---------- 음성 인식 (Web Speech API) ----------
+   안드로이드 크롬은 continuous 재시작 때 event.results 를 0부터 다시 주거나
+   이전 세션 문장을 겹쳐 준다. 그래서 세션 시작 시점의 글자(recBase)를 고정해 두고
+   그 세션의 results 는 매번 0부터 다시 모아 base + sessionFinal 로만 다시 만든다.
+   (final 을 누적 += 하지 않으므로 같은 말이 두 번 붙지 않는다) */
+function voiceAppendChunks(base, chunks, dedupe){
+  var b = String(base === undefined || base === null ? '' : base).replace(/\s+$/, '');
+  var parts = [];
+  (chunks || []).forEach(function(c){
+    var a = String(c === undefined || c === null ? '' : c).replace(/\s+/g, ' ').trim();
+    if (a) parts.push(a);
+  });
+  if (!parts.length) return b;
+  var skip = 0;
+  if (dedupe && b){
+    /* 재시작한 세션이 이전 문장을 다시 줄 때: 새 결과의 앞부분이 이미 붙어 있는 글자의 끝과 같으면 건너뛴다 */
+    var bn = b.replace(/\s+/g, ' '), acc = '';
+    for (var i = 0; i < parts.length; i++){
+      acc = acc ? acc + ' ' + parts[i] : parts[i];
+      if (bn === acc || (bn.length > acc.length && bn.slice(-(acc.length + 1)) === ' ' + acc)) skip = i + 1;
+    }
+  }
+  var add = parts.slice(skip);
+  if (!add.length) return b;
+  var tail = add.join(' ');
+  return b ? b + ' ' + tail : tail;
+}
+/* 규칙 파서가 아무것도 못 찾았고 Gemini 키가 있으면, 멈출 때 AI 문장 분석을 한 번 자동 실행 */
+function voiceMaybeAutoAi(){
+  if (voice.busy || voice.source === 'ai') return false;
+  if (!aiGetKey()) return false;
+  var text = String(voice.text || '').trim();
+  if (!text) return false;
+  if ((voice.items || []).length) return false;
+  if (voice.autoAiText === text) return false;
+  voice.autoAiText = text;
+  voiceMsg('🔎 규칙으로 찾지 못해 Gemini AI로 다시 분석합니다…');
+  voiceAiAnalyze();
+  return true;
+}
 function voiceStart(){
   if (voice.listening || voice.want) return;
   if (!voiceSupported()){
@@ -3727,18 +3854,31 @@ function voiceStart(){
   rec.maxAlternatives = 1;
   voice.rec = rec;
   voice.want = true;
-  rec.onstart = function(){ voice.listening = true; voiceUpdateMicUi(); voiceShowInterim(''); };
+  voice.recRestart = false;
+  voice.autoAiText = '';
+  rec.onstart = function(){
+    /* 이 세션은 지금 글자 뒤에만 붙인다 */
+    voice.recBase = String(voice.text || '').replace(/\s+$/, '');
+    voice.recDedupe = !!voice.recRestart;
+    voice.listening = true;
+    voiceUpdateMicUi();
+    voiceShowInterim('');
+  };
   rec.onresult = function(e){
-    var finalTxt = '', interim = '';
-    for (var i = e.resultIndex; i < e.results.length; i++){
-      var r = e.results[i];
-      var t = (r[0] && r[0].transcript) || '';
-      if (r.isFinal) finalTxt += t; else interim += t;
+    var res = (e && e.results) || [], finals = [], interim = '';
+    for (var i = 0; i < res.length; i++){
+      var r = res[i];
+      if (!r || !r[0]) continue;
+      var t = String(r[0].transcript || '').replace(/\s+/g, ' ').trim();
+      if (!t) continue;
+      if (r.isFinal) finals.push(t);
+      else interim += (interim ? ' ' : '') + t;
     }
-    if (finalTxt){
-      voice.text = (voice.text ? voice.text.replace(/\s+$/, '') + ' ' : '') + finalTxt;
-      voiceSetText(voice.text);
-      voice.items = voiceParseText(voice.text).items;
+    var committed = voiceAppendChunks(voice.recBase, finals, voice.recDedupe);
+    if (committed !== voice.text){
+      voice.text = committed;
+      voiceSetText(committed);
+      voice.items = voiceParseText(committed).items;
       voice.source = 'rule';
       voiceRenderPreview();
     }
@@ -3760,13 +3900,18 @@ function voiceStart(){
     } else if (code !== 'aborted'){
       voiceMsg('음성 인식이 멈췄습니다(' + code + '). 직접 입력하거나 다시 시도해 주세요.', true);
     }
+    if (code === 'no-speech' || code === 'aborted') voiceMaybeAutoAi();
   };
   rec.onend = function(){
     voice.listening = false;
     voiceUpdateMicUi();
     voiceShowInterim('');
     if (voice.want){
-      try { rec.start(); } catch (e){}   /* continuous 가 침묵으로 끊기면 이어서 듣는다 */
+      voice.recRestart = true;   /* 이어 듣기: 새 세션에 이전 문장이 섞여 와도 중복으로 붙이지 않는다 */
+      try { rec.start(); }
+      catch (e){ voice.want = false; voiceMaybeAutoAi(); }
+    } else {
+      voiceMaybeAutoAi();
     }
   };
   try { rec.start(); } catch (e){ voiceMsg('음성 인식을 시작하지 못했습니다. 직접 입력해 주세요.', true); return; }
@@ -3776,9 +3921,11 @@ function voiceStart(){
 function voiceStop(){
   voice.want = false;
   voice.listening = false;
+  voice.recRestart = false;
   if (voice.rec){ try { voice.rec.stop(); } catch (e){} }
   voiceUpdateMicUi();
   voiceShowInterim('');
+  voiceMaybeAutoAi();
 }
 function voiceCleanup(){
   voice.want = false;
@@ -3808,6 +3955,9 @@ function voiceAiPrompt(text){
   L.push('- goals: 골 · 득점 · 넣었다 · 결승골');
   L.push('- assists: 어시 · 도움 · 어시스트 · 패스 · 줬다');
   L.push('- walls: 디월 · 수비 · 실점방어 · 클린시트 · 선방 · 막았다');
+  L.push('- 이 문장은 음성인식(받아쓰기) 결과여서 발음 오타가 섞여 있다. 이름은 [회원 명단]에서 가장 가까운 이름으로 고쳐 적는다: 오민우·우미누·오민구·오민호 → 오민후.');
+  L.push('- 축구 용어도 발음대로 적혀 있을 수 있다: 꼴·콜·고올·꼬올 → 골, 워시·어씨·어시스·워시트 → 어시, 디워·뒤월·뒤워·디펜스월 → 디월.');
+  L.push('- 같은 문장이 두 번 이어 붙어 있으면(예: “1쿼터 오민후 골 1쿼터 오민후 골”) 한 번만 기록한다. 안드로이드 음성인식이 같은 말을 중복해 주는 경우다.');
   L.push('- "두 골"=2, "한 골"=1, "2개"=2, "세 골"=3 처럼 수를 읽는다. 수가 없으면 1이다.');
   L.push('- "1쿼터"·"2Q"·"이쿼터" 같은 표현이 있으면 그 선수의 quarter 에 1~6 을 적는다. 쿼터 언급이 없는 선수는 quarter 를 null 로 둔다.');
   L.push('- 명단에 없는 이름은 읽은 그대로 name 에 적고 matched=false 로 둔다.');
@@ -3851,7 +4001,7 @@ function voiceNormalizeAi(data){
     if (!r || typeof r !== 'object') return;
     var raw = String(r.name !== undefined ? r.name : (r.이름 !== undefined ? r.이름 : '')).trim();
     if (!raw) return;
-    var m = findMemberByName(raw);
+    var m = findMemberByName(raw) || findMemberByVoiceName(raw);
     var q = voiceAiQuarter(r.quarter !== undefined ? r.quarter : r.쿼터, voice.quarter);
     var key = (m ? m.id : ('raw:' + normName(raw))) + '@' + q;
     if (!byKey[key]){
@@ -3973,10 +4123,16 @@ function openVoiceSheet(){
   voice.busy = false;
   voice.interim = '';
   voice.quarter = '1';
+  voice.recBase = '';
+  voice.recDedupe = false;
+  voice.recRestart = false;
+  voice.autoAiText = '';
   openSheet('🎤 음성 기록', voiceSheetBodyHtml(), voiceSheetFootHtml());
   bindVoiceSheet();
   voiceRenderPreview();
   voiceUpdateMicUi();
+  voiceScrollTop();
+  setTimeout(voiceScrollTop, 80);
   if (!voiceSupported()){
     voiceMsg('이 브라우저는 음성 인식을 지원하지 않아 텍스트로 입력합니다. 키보드의 🎤 마이크를 눌러 말해도 됩니다.');
   }
