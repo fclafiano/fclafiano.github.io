@@ -1,0 +1,4196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c09">
+<title>FC 라피아노 운동기록지</title>
+<style>
+:root{
+  --bg:#070c09; --card:#111a14; --card2:#16211a; --line:#26332b;
+  --txt:#e9f2ec; --muted:#8ba396; --dim:#63786c;
+  --green:#19c37d; --green-d:#0d8757; --green-t:rgba(25,195,125,.14);
+  --yellow:#f2c14e; --yellow-t:rgba(242,193,78,.14);
+  --blue:#5aa9ff; --blue-t:rgba(90,169,255,.14);
+  --red:#ff6b6b; --red-t:rgba(255,107,107,.13);
+  --purple:#b58cff;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 420px at 50% -180px, rgba(25,195,125,.20), transparent 65%),
+    var(--bg);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:15px;line-height:1.45;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+body.notoday{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--txt);background:#0c140f;border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green-d);box-shadow:0 0 0 3px rgba(25,195,125,.12)}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+h1,h2,h3,h4{margin:0;font-weight:700}
+.app{max-width:640px;margin:0 auto;padding:0 12px}
+
+/* header */
+.appbar{position:sticky;top:0;z-index:60;background:rgba(7,12,9,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.appbar-in{max-width:640px;margin:0 auto;padding:9px 12px 0}
+.brand{display:flex;align-items:center;gap:8px;min-height:26px}
+.brand b{font-size:16px;letter-spacing:-.2px}
+.brand .season{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.brand select.season{width:auto;min-height:0;font-size:11px;font-weight:700;color:#cfe6d8;border:1px solid var(--line);border-radius:999px;padding:2px 7px;background:#101a14;background-image:none;appearance:auto;-webkit-appearance:auto}
+.brand select.season:focus{box-shadow:none}
+.brand .save{margin-left:auto;font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px}
+.brand .save .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.brand .save.err .dot{background:var(--red)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:7px;padding-bottom:7px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:7px;padding:3px;background:#0b130e;border:1px solid var(--line);border-radius:11px}
+.cat{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px;border-radius:8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:-.2px}
+.cat.on{background:var(--green-t);color:#dffbea;border:1px solid rgba(25,195,125,.38)}
+body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(90,169,255,.42)}
+.tabs.two{grid-template-columns:repeat(2,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:11px;font-size:11px;color:var(--muted);border:1px solid transparent;line-height:1.15}
+.tab i{font-style:normal;font-size:16px;line-height:1}
+.tab.on{color:#dffbea;background:var(--green-t);border-color:rgba(25,195,125,.35)}
+.tab.on i{filter:drop-shadow(0 0 6px rgba(25,195,125,.6))}
+
+/* views */
+.view{display:none;padding-top:12px}
+.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;margin-bottom:11px}
+.card h3{font-size:13px;color:#cfe6d8;letter-spacing:-.1px;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.card h3 .sub{font-weight:400;font-size:11px;color:var(--dim)}
+.hint{font-size:11.5px;color:var(--dim);line-height:1.5;margin:6px 0 0}
+.hint.warn{color:#e7b06a}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.05)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:600}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:13px;font-weight:600;color:#dcece3;min-height:42px}
+.btn:active{transform:scale(.985)}
+.btn.wide{width:100%;margin-top:8px}
+.btn.primary{background:linear-gradient(180deg,#1bcf85,#0f9e63);border-color:#0b7c4d;color:#03150d}
+.btn.ghost{background:transparent}
+.btn.dangerbtn{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.4);color:#ffb3b3}
+
+/* week controls */
+.wk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11px;color:var(--muted);padding-left:2px}
+.field.full{grid-column:1 / -1}
+.wkbar{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.wkbar .wtitle{font-size:15px;font-weight:700;letter-spacing:-.2px;min-width:52px}
+.wknav{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#0e1712;color:#b7c9be;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.wknav:active{background:var(--green-t);border-color:rgba(25,195,125,.4)}
+.wkbar .wdate{font-size:11.5px;color:var(--muted);margin-left:auto}
+.labelyear{color:var(--green);font-weight:700;font-size:10.5px;margin-left:4px}
+.wkmore{margin-top:10px;border-top:1px dashed rgba(255,255,255,.07);padding-top:8px}
+.wkmore summary{cursor:pointer;list-style:none;font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:5px}
+.wkmore summary::-webkit-details-marker{display:none}
+.wkmore summary::after{content:'▾';font-size:10px;color:var(--dim);margin-left:auto}
+.wkmore[open] summary::after{content:'▴'}
+.wkmore .hint{margin-top:6px}
+
+/* search & filters */
+.searchbar{display:flex;gap:7px;align-items:center;margin-bottom:8px}
+.searchbar input{flex:1}
+.filters{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;margin-bottom:9px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{flex:0 0 auto;font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#0d1510;white-space:nowrap}
+.fchip.on{background:var(--green-t);border-color:rgba(25,195,125,.5);color:#b9f5d6;font-weight:600}
+
+/* bulk paste */
+.bulkbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bulkbtn{padding:8px 12px;min-height:38px;font-size:12.5px;background:#16211a;border-color:rgba(25,195,125,.35);color:#b9f5d6;flex:0 0 auto}
+.bulkbar .bulkhint{font-size:10.5px;color:var(--dim);line-height:1.3;flex:1;min-width:0}
+.chkrow{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-top:10px;color:#c8dccf;line-height:1.35}
+.chkrow input[type=checkbox]{appearance:auto;-webkit-appearance:auto;width:18px;height:18px;flex:0 0 18px;padding:0;margin:0;border:0;background:none;border-radius:4px;accent-color:var(--green)}
+.chkrow span{color:var(--dim);font-size:10.5px}
+.bulkhelp{margin-top:11px;border:1px solid var(--line);border-radius:10px;background:#0d1510;padding:9px 11px}
+.bulkhelp summary{cursor:pointer;font-size:12px;color:#b9c9bf;list-style:none}
+.bulkhelp summary::-webkit-details-marker{display:none}
+.bulkhelp summary::after{content:'▾';float:right;color:var(--dim);font-size:10px}
+.bulkhelp[open] summary::after{content:'▴'}
+.bulkhelp .taglist{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.bulkhelp .taglist code{font-size:10.5px;background:#101a14;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:#a8d3ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.bulkhelp .taglist.plus code{color:#9df5cd}
+.bulkhelp .taglist.minus code{color:#ffbcbc}
+.bulkhelp .taglist.alias code{color:#ffe6ab}
+.bulkbar + .bulkhint{font-size:10.5px;color:var(--dim);line-height:1.4;margin:0 2px 9px}
+.capbtn{border-color:rgba(90,169,255,.4);background:#121d26;color:#bcdcff}
+
+/* capture AI */
+.aikey{background:#0d1510;border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+.aikey-top{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#dcece3;margin-bottom:7px}
+.aikey-top .st{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--dim)}
+.aikey-top .st.ok{color:#8df3c1}
+.aikey-top .st.no{color:#e7b06a}
+.aikey-row{display:flex;gap:5px;align-items:center}
+.aikey-row input{flex:1;min-width:0;font-size:12.5px;padding:9px 10px;letter-spacing:.4px}
+.aikey-btns{display:flex;gap:5px;margin-top:6px}
+.aikey-btns .btn{flex:1;min-height:34px;padding:6px 8px;font-size:12px}
+.aikey-guide{margin:9px 0 0;padding:0;font-size:11px;color:var(--dim);line-height:1.7;list-style:none}
+.aikey-guide li{padding-left:12px;position:relative}
+.aikey-guide li::before{content:'·';position:absolute;left:2px;color:var(--green)}
+.aikey-guide a{color:#8fc7ff;text-decoration:none;border-bottom:1px dotted rgba(143,199,255,.5)}
+.aikey-guide b{color:#b7c9be}
+.aisec{border-top:1px dashed rgba(255,255,255,.08);padding-top:10px;margin-top:11px}
+.aisec-t{font-size:11.5px;font-weight:700;color:#cfe6d8;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.aisec-t .n{display:inline-flex;width:17px;height:17px;border-radius:50%;background:var(--green-t);color:#8df3c1;font-size:10.5px;align-items:center;justify-content:center;border:1px solid rgba(25,195,125,.35);font-weight:700}
+.aisec-t .sub{margin-left:auto;font-weight:400;font-size:10.5px;color:var(--dim)}
+.aimodes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.aimode{text-align:left;border:1px solid var(--line);background:#0e1712;border-radius:11px;padding:9px 10px;line-height:1.3}
+.aimode b{display:block;font-size:12.5px;color:#cfe6d8;font-weight:700}
+.aimode em{display:block;font-style:normal;font-size:10.5px;color:var(--dim);margin-top:3px}
+.aimode.on{border-color:rgba(25,195,125,.55);background:var(--green-t)}
+.aimode.on b{color:#b9f5d6}
+.aimode.on em{color:#7fc9a4}
+.aimode[data-mode="sport"]{grid-column:1 / -1}
+.aipick{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px dashed rgba(90,169,255,.45);border-radius:11px;background:rgba(90,169,255,.07);color:#bcdcff;font-size:13px;font-weight:700;cursor:pointer}
+.aipick:active{background:rgba(90,169,255,.14)}
+.aithumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.athumb{position:relative;aspect-ratio:3/4;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0a120d}
+.athumb img{width:100%;height:100%;object-fit:cover;display:block}
+.athumb .del{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.68);color:#ffd0d0;font-size:11px;line-height:20px;text-align:center;padding:0}
+.athumb .sz{position:absolute;left:0;right:0;bottom:0;font-size:9px;text-align:center;background:rgba(0,0,0,.55);color:#cfe6d8;padding:1px 0}
+.athumb.loading::after{content:'⏳';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(0,0,0,.4)}
+.athumb.err{border-color:rgba(255,107,107,.5)}
+.athumb.err::after{content:'⚠️';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(0,0,0,.35)}
+.aiavail{margin-top:7px;font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;line-height:1.4}
+.aiavail b{color:#b7c9be;font-variant-numeric:tabular-nums}
+.aires{margin-top:11px;border:1px solid rgba(25,195,125,.35);border-radius:12px;background:#0d1510;overflow:hidden}
+.aires-h{display:flex;align-items:center;gap:6px;padding:9px 11px;background:rgba(25,195,125,.1);border-bottom:1px solid rgba(25,195,125,.25);font-size:12.5px;font-weight:700;color:#b9f5d6}
+.aires-h .n{margin-left:auto;font-size:10.5px;color:#8df3c1;font-weight:600}
+.aires-list{max-height:264px;overflow:auto;padding:3px 0;overscroll-behavior:contain}
+.aiitem{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:5px 11px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.aiitem:last-child{border-bottom:0}
+.aiitem .rk{flex:0 0 20px;font-size:10.5px;font-weight:800;color:#ffd67d;text-align:center;font-variant-numeric:tabular-nums}
+.aiitem .nm{font-weight:700;color:#e9f2ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+.aiitem .st{font-size:10px;padding:1px 5px;border-radius:5px;border:1px solid;white-space:nowrap;flex:0 0 auto}
+.aiitem .st.o{color:#8df3c1;border-color:rgba(25,195,125,.4);background:var(--green-t)}
+.aiitem .st.x{color:#ffb3b3;border-color:rgba(255,107,107,.35);background:var(--red-t)}
+.aiitem .st.q{color:#c3d3c9;border-color:var(--line);background:#101a14}
+.aiitem .tg{font-size:9.5px;color:#a8d3ff;border:1px solid rgba(90,169,255,.3);border-radius:5px;padding:1px 5px;background:var(--blue-t);white-space:nowrap;flex:0 0 auto}
+.aiitem .tg.qt{color:#ffdf9a;border-color:rgba(242,193,78,.35);background:var(--yellow-t)}
+.aiitem .st.a{color:#ffdf9a;border-color:rgba(242,193,78,.4);background:var(--yellow-t)}
+.aiitem .st.s{color:#b4d9ff;border-color:rgba(90,169,255,.4);background:var(--blue-t)}
+.aiitem .tm{margin-left:auto;font-size:9.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto}
+.aiwarn{padding:8px 11px;border-top:1px dashed rgba(255,255,255,.08);font-size:11px;color:#e7b06a;line-height:1.55;white-space:pre-line}
+.aiapply{padding:9px 11px;border-top:1px solid rgba(25,195,125,.25);background:#0f1a13}
+.aiapply .btn{width:100%}
+.aiapply .btn[disabled]{opacity:.5}
+.aispin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.25);border-top-color:#8df3c1;border-radius:50%;animation:aispin .7s linear infinite;vertical-align:-2px;margin-right:5px}
+@keyframes aispin{to{transform:rotate(360deg)}}
+
+/* quick tag */
+.quicksel{font-size:12px;padding:6px 26px 6px 9px;height:34px;border-radius:9px;width:100%;margin-bottom:7px;background-position:calc(100% - 14px) 14px,calc(100% - 9px) 14px}
+.qdetails summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;min-height:24px}
+.qdetails summary::-webkit-details-marker{display:none}
+.qdetails summary .qhint{margin-left:auto;font-size:10.5px;color:var(--dim);white-space:nowrap}
+.qdetails summary::after{content:'▾';font-size:10px;color:var(--dim);margin-left:4px}
+.qdetails[open] summary::after{content:'▴'}
+.qdetails[open] summary{margin-bottom:8px}
+.qbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.qbar::-webkit-scrollbar{display:none}
+.qchip{flex:0 0 auto;font-size:11.5px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#0d1510;color:#c8dccf;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.qchip em{font-style:normal;font-size:10.5px;color:var(--dim)}
+.qchip.plus em{color:#6fe0aa}
+.qchip.minus em{color:#ff9a9a}
+.qchip.on{border-color:var(--yellow);background:var(--yellow-t);color:#ffe6ab}
+.qchip.on em{color:#f2c14e}
+.qchip.att{border-color:rgba(90,169,255,.32);background:#111d26;color:#cfe6ff}
+.qchip.att em{color:#8fc7ff}
+.qchip.att.on{border-color:var(--blue);background:var(--blue-t);color:#e3f1ff}
+.qchip.att.on em{color:#bcdcff}
+.qsep{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--dim);letter-spacing:.4px;align-self:center;padding:0 2px 0 4px;border-left:1px solid var(--line);margin-left:2px}
+.qbar .qsep:first-child{border-left:0;margin-left:0;padding-left:0}
+.qbanner{display:flex;align-items:center;gap:8px;background:var(--yellow-t);border:1px solid rgba(242,193,78,.4);border-radius:11px;padding:8px 11px;font-size:12px;color:#ffe6ab;margin-bottom:8px}
+.qbanner b{color:#ffd67d}
+.qbanner button{margin-left:auto;font-size:11.5px;color:#ffd67d;border:1px solid rgba(242,193,78,.45);border-radius:999px;padding:3px 9px}
+
+/* 출석 배점 기준 (상단) */
+.attcrit-card{margin-bottom:10px}
+.attcrit-h{display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:700;color:#cfe6d8;margin-bottom:7px}
+.attcrit-h span{font-weight:400;font-size:10.5px;color:var(--dim);margin-left:auto}
+.attcrit{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ac{position:relative;border:1px solid var(--line);border-radius:10px;padding:7px 9px 8px;line-height:1.2;background:#0e1712}
+.ac b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.2px;padding-right:36px}
+.ac em{position:absolute;top:7px;right:8px;font-style:normal;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.ac span{display:block;font-size:9.5px;color:var(--dim);margin-top:3px;line-height:1.25}
+.ac.o{border-color:rgba(25,195,125,.38);background:var(--green-t)}
+.ac.o b,.ac.o em{color:#8df3c1}
+.ac.a{border-color:rgba(242,193,78,.36);background:var(--yellow-t)}
+.ac.a b,.ac.a em{color:#ffdf9a}
+.ac.s{border-color:rgba(90,169,255,.36);background:var(--blue-t)}
+.ac.s b,.ac.s em{color:#bcdcff}
+
+/* member rows */
+.mlist{display:flex;flex-direction:column;gap:6px}
+.mrow{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s,background .15s}
+.mrow.has-att{border-color:rgba(25,195,125,.32)}
+.mrow.neg{border-color:rgba(255,107,107,.38)}
+.mrow-top{display:flex;align-items:center;gap:8px;padding:9px 11px 7px}
+.mrow-name{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1}
+.mrow-name .nm{font-size:14.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow-name .meta{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.tagbadge{font-size:10px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:rgba(90,169,255,.2);color:#a8d3ff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.pts{font-size:12px;font-weight:700;color:var(--dim);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.pts.p{color:#6fe0aa}
+.pts.n{color:#ff9a9a}
+.chev{font-size:10px;color:var(--dim);transition:transform .15s}
+.mrow.open .chev{transform:rotate(180deg)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 11px 10px}
+.segbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:#0e1712;color:#93a89c;font-size:12.5px;font-weight:700;line-height:1.15;padding:4px 2px}
+.segbtn b{font-size:12.5px;font-weight:800;white-space:nowrap;letter-spacing:-.3px}
+.segbtn em{font-style:normal;font-size:9px;font-weight:600;color:var(--dim);white-space:nowrap;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.segbtn.o.on{background:var(--green-t);border-color:var(--green);color:#8df3c1}
+.segbtn.o.on em{color:#8df3c1}
+.segbtn.a.on{background:var(--yellow-t);border-color:var(--yellow);color:#ffdf9a}
+.segbtn.a.on em{color:#ffdf9a}
+.segbtn.s.on{background:var(--blue-t);border-color:var(--blue);color:#b4d9ff}
+.segbtn.s.on em{color:#b4d9ff}
+.segbtn.x.on{background:rgba(255,255,255,.06);border-color:#5c6f63;color:#c7d6cc}
+.tagbox{border-top:1px dashed rgba(255,255,255,.08);padding:9px 11px 11px;background:#0d1510}
+.chipgrp + .chipgrp{margin-top:9px}
+.chipgrp-t{font-size:10.5px;color:var(--dim);margin-bottom:5px;letter-spacing:.3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:#101a14;color:#b9c9bf;line-height:1.1}
+.chip em{font-style:normal;font-size:10px;color:var(--dim)}
+.chip.plus.on{background:var(--green-t);border-color:rgba(25,195,125,.55);color:#9df5cd}
+.chip.plus.on em{color:#7ae3b0}
+.chip.minus.on{background:var(--red-t);border-color:rgba(255,107,107,.5);color:#ffbcbc}
+.chip.minus.on em{color:#ff9a9a}
+.mlist.quickmode .mrow-top{background:rgba(242,193,78,.04)}
+
+/* 운동(경기 기록) */
+.sprow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px}
+.sp-top{display:flex;align-items:center;gap:6px;margin-bottom:7px;min-width:0}
+.sp-name{font-size:14.5px;font-weight:800;letter-spacing:-.2px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-att{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:6px;padding:1px 5px;border:1px solid var(--line);color:var(--dim)}
+.sp-att.o{color:#8df3c1;border-color:rgba(25,195,125,.4);background:var(--green-t)}
+.sp-att.a{color:#ffdf9a;border-color:rgba(242,193,78,.4);background:var(--yellow-t)}
+.sp-att.s{color:#b4d9ff;border-color:rgba(90,169,255,.4);background:var(--blue-t)}
+.sp-ap{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.spstat{background:#0e1712;border:1px solid var(--line);border-radius:10px;padding:5px 4px 6px;text-align:center;line-height:1.1}
+.spstat .sp-l{font-size:9.5px;color:var(--muted);display:block}
+.sp-ctl{display:flex;align-items:center;justify-content:space-between;gap:2px;margin-top:4px}
+.sp-ctl button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:#121d16;color:#cfe6d8;font-size:15px;line-height:1;padding:0}
+.sp-ctl button:active{background:var(--green-t)}
+.sp-ctl b{font-size:15px;font-variant-numeric:tabular-nums;min-width:16px}
+.spstat.has{border-color:rgba(25,195,125,.42);background:var(--green-t)}
+.spstat.has b{color:#8df3c1}
+.shead,.srow{display:grid;grid-template-columns:28px minmax(0,1fr) 30px 34px 38px 32px;gap:3px;align-items:center}
+.shead{font-size:10px;color:var(--dim);padding:0 10px 5px}
+.shead div{text-align:right}
+.shead .c1{text-align:center}
+.shead .c2{text-align:left}
+.srow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:5px;font-size:12.5px}
+.srow>div{text-align:right;font-variant-numeric:tabular-nums}
+.srow .c2{text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .rk{color:var(--dim);font-weight:800;text-align:center}
+.srow.top1{border-color:rgba(242,193,78,.5)}
+.srow.top1 .rk{color:#ffd67d}
+
+/* summary */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stat{background:#0e1712;border:1px solid var(--line);border-radius:11px;padding:9px 8px;text-align:center}
+.stat b{display:block;font-size:17px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;color:var(--muted)}
+.stat.acc b{color:#8df3c1}
+.stat.neg b{color:#ff9a9a}
+.tally{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tally span{font-size:11px;background:#0e1712;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:#b7c9be}
+.tally span b{color:#e6f6ec;margin-left:3px}
+.legend{font-size:10.5px;color:var(--dim);margin:8px 2px 0;line-height:1.6}
+.legend b{color:#b7c9be;font-weight:700}
+
+/* 일지 요약 (엑셀 경기 일지 순서) */
+.logsum{margin-top:10px;border:1px solid var(--line);border-radius:11px;background:#0d1510;overflow:hidden}
+.logmeta{font-size:10.5px;color:var(--muted);margin:0 2px 8px;line-height:1.5}
+.ls-title{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:11.5px;font-weight:800;color:#cfe6d8;background:#101a14;border-bottom:1px solid rgba(255,255,255,.05)}
+.ls-title span{margin-left:auto;font-weight:500;font-size:10px;color:var(--dim);text-align:right}
+.ls-row{display:flex;align-items:flex-start;gap:6px;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.04);font-size:11.5px;line-height:1.4}
+.ls-row:last-child{border-bottom:0}
+.ls-row b{flex:0 0 auto;font-weight:800;color:#dcece3;font-size:11.5px}
+.ls-row em{flex:0 0 auto;font-style:normal;font-weight:700;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-row .ls-names{flex:1;min-width:0;color:#b7c9be;word-break:keep-all}
+.ls-row.o b{color:#8df3c1}
+.ls-row.a b{color:#ffdf9a}
+.ls-row.s b{color:#bcdcff}
+.ls-empty{padding:7px 10px;font-size:11px;color:var(--dim);border-bottom:1px solid rgba(255,255,255,.04)}
+.ls-total{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0f1a13;border-top:1px solid rgba(25,195,125,.25);font-size:11.5px;color:#b7c9be}
+.ls-total b{margin-left:auto;font-size:13.5px;color:#8df3c1;font-variant-numeric:tabular-nums}
+.ls-total b.neg{color:#ff9a9a}
+.ls-total span{font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+
+/* bottom bar */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(9,15,11,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.bottombar-in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:9px}
+.bbinfo{flex:1;min-width:0;line-height:1.2}
+.bbinfo .l1{font-size:13.5px;font-weight:700}
+.bbinfo .l1 b{color:#8df3c1}
+.bbinfo .l2{font-size:10.5px;color:var(--muted);margin-top:1px}
+.bbbtn{background:linear-gradient(180deg,#1bcf85,#0f9e63);color:#04170e;font-weight:800;font-size:13px;border-radius:11px;padding:11px 15px;display:flex;align-items:center;gap:6px;border:1px solid #0b7c4d;white-space:nowrap}
+.bbbtn.alt{background:#16211a;color:#cfe6d8;border-color:var(--line)}
+
+/* squad */
+.scard{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.scard .num{flex:0 0 34px;height:34px;border-radius:10px;background:#0e1712;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#a9c4b4}
+.scard .num.empty{color:#405248}
+.scard .mid{flex:1;min-width:0}
+.scard .sname{font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px}
+.scard .smeta{font-size:11px;color:var(--muted);margin-top:2px;display:flex;gap:5px;flex-wrap:wrap}
+.scard .snote{font-size:11px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:10px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:#b7c9be;background:#0e1712;font-weight:700}
+.badge.FW{color:#ffb4a2;border-color:rgba(255,140,110,.35)}
+.badge.MF{color:#a8d3ff;border-color:rgba(90,169,255,.35)}
+.badge.DF{color:#9df5cd;border-color:rgba(25,195,125,.35)}
+.badge.GK{color:#ffe6ab;border-color:rgba(242,193,78,.35)}
+.ebtn{flex:0 0 auto;font-size:11.5px;color:#b7c9be;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#0e1712}
+
+/* ranking */
+.rhead{display:flex;font-size:10.5px;color:var(--dim);padding:0 12px 6px;gap:8px}
+.rhead .c1{width:34px}
+.rhead .c2{flex:1}
+.rhead .c3{width:62px;text-align:right}
+.rlist{display:flex;flex-direction:column;gap:5px}
+.rrow{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.rrow.top1{border-color:rgba(242,193,78,.5);background:linear-gradient(180deg,rgba(242,193,78,.09),var(--card) 60%)}
+.rrow.top2{border-color:rgba(200,214,208,.35)}
+.rrow.top3{border-color:rgba(205,150,105,.35)}
+.rtop{display:flex;align-items:center;gap:9px;padding:10px 11px}
+.rk{flex:0 0 30px;font-size:13px;font-weight:800;color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
+.rrow.top1 .rk{color:#ffd67d}
+.rrow.top2 .rk{color:#dbe6e0}
+.rrow.top3 .rk{color:#e0ae86}
+.rmain{flex:1;min-width:0}
+.rname{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rsub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.rpts{flex:0 0 auto;font-size:14px;font-weight:800;color:#8df3c1;font-variant-numeric:tabular-nums;text-align:right}
+.rpts.zero{color:var(--dim)}
+.grade{font-size:9.5px;font-weight:800;letter-spacing:.2px;padding:2px 6px;border-radius:6px;border:1px solid;white-space:nowrap}
+.g1{color:#1d1603;background:linear-gradient(180deg,#ffd76e,#e9a922);border-color:#c98f13}
+.g2{color:#e6d9ff;background:rgba(181,140,255,.18);border-color:rgba(181,140,255,.5)}
+.g3{color:#bcdcff;background:rgba(90,169,255,.16);border-color:rgba(90,169,255,.45)}
+.g4{color:#9df5cd;background:rgba(25,195,125,.15);border-color:rgba(25,195,125,.4)}
+.g5{color:#c3d3c9;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.g6{color:#8ba396;background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
+.g0{color:var(--dim);background:transparent;border-color:var(--line)}
+.rdetail{border-top:1px dashed rgba(255,255,255,.08);padding:9px 12px;background:#0d1510;font-size:11.5px;color:#b7c9be}
+.rdetail .dline{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.rdetail .dline span{color:var(--muted)}
+.rdetail .dline b{font-variant-numeric:tabular-nums}
+
+/* sheet */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;opacity:0;pointer-events:none;transition:opacity .18s}
+.backdrop.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#101a14;border-top-left-radius:20px;border-top-right-radius:20px;border-top:1px solid var(--line);max-height:88vh;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .22s cubic-bezier(.3,.9,.3,1);padding-bottom:env(safe-area-inset-bottom)}
+.sheet.show{transform:translateY(0)}
+.sheet-in{max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0}
+.sheet-h{display:flex;align-items:center;gap:8px;padding:14px 14px 9px;border-bottom:1px solid var(--line)}
+.sheet-h h3{font-size:15px}
+.sheet-h .x{margin-left:auto;font-size:18px;color:var(--muted);padding:0 6px}
+.sheet-b{padding:12px 14px;overflow:auto;-webkit-overflow-scrolling:touch}
+.sheet-f{padding:9px 14px 14px;border-top:1px solid var(--line);display:flex;gap:8px}
+.sheet-f .btn{flex:1}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:#dffbea;color:#04170e;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* misc */
+.empty{text-align:center;color:var(--dim);font-size:12.5px;padding:26px 10px;line-height:1.7}
+textarea{resize:vertical;line-height:1.5;font-size:12.5px;min-height:96px}
+.copyarea{width:100%;min-height:250px;font-size:12.5px;font-family:inherit;background:#0a120d;border:1px solid var(--line);border-radius:10px;padding:11px;color:#dff0e6;white-space:pre;overflow:auto}
+details.card summary{cursor:pointer;font-size:13px;font-weight:700;color:#cfe6d8;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"▾";float:right;color:var(--dim);font-size:11px}
+details.card[open] summary::after{content:"▴"}
+details.card[open] summary{margin-bottom:9px}
+.errbar{background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.45);color:#ffc9c9;font-size:12px;padding:10px 12px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-all}
+@media (max-width:360px){
+  .segbtn{font-size:11.5px;padding:4px 1px}.segbtn b{font-size:11.5px}.segbtn em{font-size:8.5px}
+  .attcrit{gap:5px}.ac{padding:6px 6px 7px}.ac b{font-size:11px;padding-right:0}.ac em{position:static;display:block;font-size:11px;margin-top:2px}.ac span{font-size:8.5px}
+  .tab{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div id="errbar" class="errbar app" style="display:none"></div>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand">
+      <b>⚽ FC 라피아노</b><select class="season" id="yearSel" aria-label="연도"></select>
+      <span class="save" id="saveState"><span class="dot"></span><span id="saveTxt">자동 저장</span></span>
+    </div>
+    <div class="cats" id="catTabs">
+      <button type="button" class="cat on" data-cat="admin">📋 행정</button>
+      <button type="button" class="cat" data-cat="sport">⚽ 운동</button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-tab="today"><i>📋</i><span>오늘 일지</span></button>
+      <button class="tab" data-tab="squad"><i>👥</i><span>스쿼드</span></button>
+      <button class="tab" data-tab="rank"><i>🏆</i><span>랭킹</span></button>
+      <button class="tab" data-tab="data"><i>💾</i><span>데이터</span></button>
+    </nav>
+    <nav class="tabs two" id="sportTabs" style="display:none">
+      <button class="tab on" data-tab="sport"><i>⚽</i><span>경기 기록</span></button>
+      <button class="tab" data-tab="sportrank"><i>🏅</i><span>운동 랭킹</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="app">
+  <!-- ================= TAB 1 ================= -->
+  <section class="view on" id="view-today">
+    <div class="errbar" id="storageWarn" style="display:none">⚠️ 이 브라우저에서는 자동 저장이 막혀 있습니다. 앱은 그대로 쓸 수 있지만 새로고침하면 입력한 내용이 사라집니다. 작업 후 <b>데이터 → JSON 백업</b>으로 파일을 받아 두세요.</div>
+    <div class="card">
+      <div class="wkbar">
+        <button type="button" class="wknav" id="wkPrev" aria-label="이전 주차">‹</button>
+        <div class="wtitle" id="wkTitle">1주차</div>
+        <button type="button" class="wknav" id="wkNext" aria-label="다음 주차">›</button>
+        <div class="wdate" id="wkDateTxt">2026-01-04 (일)</div>
+      </div>
+      <div class="field">
+        <label>주차 · 경기일 <span id="wkYearTxt" class="labelyear">2026년</span></label>
+        <select id="weekSel"></select>
+      </div>
+      <div class="wk" style="margin-top:8px">
+        <div class="field">
+          <label>날씨</label>
+          <select id="weatherSel"></select>
+        </div>
+        <div class="field">
+          <label>작성자</label>
+          <input type="text" id="authorInput" list="memberNames" placeholder="정현철">
+          <datalist id="memberNames"></datalist>
+        </div>
+      </div>
+      <details class="wkmore">
+        <summary>공휴일 등 예외 경기일 변경</summary>
+        <div class="field" style="margin-top:7px">
+          <label>경기일 (기본: 그 주 일요일)</label>
+          <input type="date" id="weekDate">
+        </div>
+        <p class="hint">바꾼 날짜는 주차 목록에 `· 변경`으로 표시됩니다. 그 주 일요일로 두면 자동으로 돌아갑니다.</p>
+      </details>
+    </div>
+
+    <div class="card attcrit-card">
+      <div class="attcrit-h">🎯 출석 배점 기준 <span>엑셀 리워드 · 쿼터 기준</span></div>
+      <div class="attcrit" id="attCriteria">
+        <div class="ac o"><b>O 풀참</b><em>+300</em><span>1~6쿼터 이상<br>(6쿼터↑)</span></div>
+        <div class="ac a"><b>△ 풀참외</b><em>+100</em><span>1~5쿼터 이하<br>(1~4경기 포함)</span></div>
+        <div class="ac s"><b>□ 번복참석</b><em>+50</em><span>전날·당일<br>카톡 번복</span></div>
+      </div>
+    </div>
+
+    <div class="bulkbar">
+      <button type="button" class="btn bulkbtn" id="btnBulkPaste">📥 일괄 붙여넣기</button>
+      <button type="button" class="btn bulkbtn capbtn" id="btnCaptureAI">📷 캡처 자동인식</button>
+    </div>
+    <div class="bulkhint">AI가 만든 JSON을 붙여넣거나, 고알레 캡처 사진을 올리면 한 번에 반영됩니다</div>
+    <div class="searchbar">
+      <input type="search" id="searchInput" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off">
+      <button class="btn" id="btnSearchClear" title="지우기">✕</button>
+    </div>
+    <div class="filters" id="attFilters">
+      <button class="fchip on" data-f="all">전체</button>
+      <button class="fchip" data-f="attend">참석</button>
+      <button class="fchip" data-f="none">미참</button>
+      <button class="fchip" data-f="tags">태그 있음</button>
+    </div>
+
+    <div class="card" style="padding:9px 11px">
+      <details class="qdetails" id="quickDetails">
+        <summary><span style="font-size:11.5px;color:var(--muted);white-space:nowrap">⚡ 빠른 태그</span><span class="qhint">같은 태그를 여러 명에게 한 번에</span></summary>
+        <select id="quickSel" class="quicksel"></select>
+        <div class="qbar" id="quickBar"></div>
+      </details>
+      <div class="qbanner" id="quickBanner" style="display:none;margin:8px 0 0">
+        <span><b id="qbName">조기 도착</b> 적용 중 · 이름을 눌러 토글</span>
+        <button id="qbClose">종료</button>
+      </div>
+    </div>
+
+    <div class="mlist" id="memberList"></div>
+    <div class="legend"><b>O 풀참</b> 6쿼터↑ +300 · <b>△ 풀참외</b> 1~5쿼터 +100 · <b>□ 번복참석</b> +50 · <b>✕ 미참</b> 0 &nbsp;|&nbsp; 가점·감점은 이름을 눌러 펼친 뒤 태그</div>
+
+    <div class="card" style="margin-top:11px">
+      <h3>📊 이번 주 요약 <span class="sub" id="sumWeek"></span></h3>
+      <div id="summaryBody"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section class="view" id="view-squad">
+    <div class="card">
+      <h3>👥 스쿼드 <span class="sub" id="squadCount"></span></h3>
+      <div class="searchbar" style="margin-bottom:0">
+        <input type="search" id="squadSearch" placeholder="이름 검색" autocomplete="off">
+        <button class="btn primary" id="btnAddMember">+ 추가</button>
+      </div>
+      <div class="wk" style="margin-top:8px">
+        <div class="field">
+          <label>주발</label>
+          <select id="footFilter">
+            <option value="all">전체</option><option value="오른발">오른발</option>
+            <option value="왼발">왼발</option><option value="양발">양발</option>
+            <option value="none">미입력</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>포지션</label>
+          <select id="posFilter">
+            <option value="all">전체</option><option value="FW">FW</option><option value="MF">MF</option>
+            <option value="DF">DF</option><option value="GK">GK</option><option value="none">미입력</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">등번호·주발·포지션은 고알레 연동 전이라 비어 있습니다. 편집으로 직접 입력하거나 아래 JSON으로 한 번에 넣을 수 있습니다. 이름이 고알레와 다르면 <b>별칭</b>을 넣어 두세요 (예: 오민후의 별칭 오영진 → 일괄 붙여넣기에서 자동으로 이어 줌). <b>회원 명단은 연도와 상관없이 공통</b>으로 쓰입니다.</p>
+    </div>
+    <div class="slist" id="squadList" style="display:flex;flex-direction:column;gap:6px"></div>
+
+    <details class="card" style="margin-top:11px">
+      <summary>📥 명단 JSON 일괄 반영</summary>
+      <p class="hint">형식: <code>[{"이름":"고동경","등번호":7,"주발":"오른발","포지션":"MF","메모":""}, …]</code></p>
+      <textarea id="rosterJson" placeholder='[{"이름":"고동경","등번호":7,"주발":"오른발","포지션":"MF","메모":""}]'></textarea>
+      <div class="row">
+        <button class="btn" id="btnFillRoster">현재 명단 불러오기</button>
+        <button class="btn primary" id="btnApplyRoster">반영</button>
+        <button class="btn" id="btnCopyRoster">복사</button>
+      </div>
+      <div class="hint" id="rosterMsg"></div>
+    </details>
+  </section>
+
+  <!-- ================= TAB 3 ================= -->
+  <section class="view" id="view-rank">
+    <div class="card">
+      <h3>🏆 <span id="rankTitle">2026 시즌 랭킹</span> <span class="sub" id="rankSub"></span></h3>
+      <div class="searchbar" style="margin-bottom:6px">
+        <input type="search" id="rankSearch" placeholder="이름 검색" autocomplete="off">
+      </div>
+      <div class="stats" id="rankStats"></div>
+      <p class="hint">0점은 순위 미정으로 표시됩니다. 순위가 같으면 같은 등급입니다.</p>
+    </div>
+    <div class="rhead"><div class="c1">순위</div><div class="c2">회원</div><div class="c3">누적</div></div>
+    <div class="rlist" id="rankList"></div>
+    <details class="card" style="margin-top:11px">
+      <summary>등급 기준</summary>
+      <div class="kv"><span>1위</span><b>ICON (아이콘)</b></div>
+      <div class="kv"><span>2~5위</span><b>World Class (월드 클래스)</b></div>
+      <div class="kv"><span>6~10위</span><b>Professional (프로페셔널)</b></div>
+      <div class="kv"><span>11~20위</span><b>Semi-Pro (세미 프로)</b></div>
+      <div class="kv"><span>21~40위</span><b>Amateur (아마추어)</b></div>
+      <div class="kv"><span>41위 이하</span><b>Beginner (비기너)</b></div>
+    </details>
+  </section>
+
+  <!-- ================= TAB 4 ================= -->
+  <section class="view" id="view-data">
+    <div class="card">
+      <h3>💾 저장 상태</h3>
+      <div class="kv"><span>저장 방식</span><b>이 브라우저 자동 저장</b></div>
+      <div class="kv"><span>마지막 저장</span><b id="dLastSave">-</b></div>
+      <div class="kv"><span>연도</span><b id="dYear">2026년</b></div>
+      <div class="kv"><span>출결 기록 주차</span><b id="dWeeks">0 / 52</b></div>
+      <div class="kv"><span>운동 기록 주차</span><b id="dSportWeeks">0 / 52</b></div>
+      <div class="kv"><span>등록 회원</span><b id="dMembers">57명</b></div>
+      <p class="hint">새로고침·앱 종료 후에도 유지됩니다. 기기를 바꾸거나 총무단과 공유하려면 JSON 백업을 쓰세요. 백업에는 출결·포인트와 함께 운동(골·어시·디월) 기록도 담깁니다.</p>
+    </div>
+    <div class="card">
+      <h3>📤 CSV 내보내기 <span class="sub">엑셀용 · UTF-8 BOM</span></h3>
+      <button class="btn wide" id="btnCsvWeek">주차별 경기 일지 CSV</button>
+      <button class="btn wide" id="btnCsvYear">연간 출결·포인트 요약 CSV</button>
+      <button class="btn wide" id="btnCsvSport">운동 기록 CSV (골·어시·디월)</button>
+      <p class="hint">위에서 고른 연도(<b id="dYearHint">2026년</b>) 기록을 내보냅니다. BOM을 포함해 엑셀에서 한글이 깨지지 않습니다. 파일은 다운로드 폴더에 저장됩니다.</p>
+    </div>
+    <div class="card">
+      <h3>🗂 JSON 백업</h3>
+      <button class="btn wide primary" id="btnJsonSave">백업 파일 내보내기 (.json)</button>
+      <label class="btn wide" for="jsonFile" style="margin-top:8px">백업 불러오기</label>
+      <input type="file" id="jsonFile" accept=".json,application/json" style="display:none">
+      <p class="hint">불러오면 지금 데이터를 덮어씁니다. 먼저 현재 백업을 받아 두세요. Gemini API 키는 보안상 백업 파일에 담기지 않습니다.</p>
+    </div>
+    <div class="card">
+      <h3>🧾 데이터 요약</h3>
+      <div class="kv"><span>선택 연도 누적 포인트</span><b id="dTotalPts">0점</b></div>
+      <div class="kv"><span>출석 기록</span><b id="dAttCnt">0건</b></div>
+      <div class="kv"><span>태그 기록</span><b id="dTagCnt">0건</b></div>
+    </div>
+    <div class="card" style="border-color:rgba(255,107,107,.3)">
+      <h3 style="color:#ffb3b3">⚠️ 초기화</h3>
+      <button class="btn wide" id="btnResetRecords">선택 연도 기록만 초기화 (출결·운동)</button>
+      <button class="btn wide dangerbtn" id="btnResetAll">전체 초기화 (명단·모든 연도)</button>
+      <p class="hint warn">되돌릴 수 없습니다. 초기화 전에 JSON 백업을 받아 두세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= SPORT 1 ================= -->
+  <section class="view" id="view-sport">
+    <div class="card">
+      <div class="wkbar">
+        <button type="button" class="wknav" id="sportWkPrev" aria-label="이전 주차">‹</button>
+        <div class="wtitle" id="sportWkTitle">1주차</div>
+        <button type="button" class="wknav" id="sportWkNext" aria-label="다음 주차">›</button>
+        <div class="wdate" id="sportWkDate">2026-01-04 (일)</div>
+      </div>
+      <div class="field">
+        <label>주차 · 경기일 <span id="sportWkYear" class="labelyear">2026년</span></label>
+        <select id="sportWeekSel"></select>
+      </div>
+      <p class="hint">행정 탭과 같은 연도·주차입니다. 골·어시·디월을 <b>− / +</b>로 기록하면 바로 저장되고, 운동 랭킹과 운동 일지에 함께 반영됩니다.</p>
+    </div>
+    <div class="bulkbar">
+      <button type="button" class="btn bulkbtn capbtn" id="btnSportCaptureAI">📷 운동 캡처 자동인식</button>
+      <button type="button" class="btn bulkbtn" id="btnSportLog">📋 운동 일지</button>
+    </div>
+    <div class="bulkhint">고알레 경기 기록·스탯 캡처를 올리면 골·어시·디월을 읽어 채웁니다 (Gemini 키 공유)</div>
+    <div class="searchbar">
+      <input type="search" id="sportSearch" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off">
+      <button class="btn" id="sportSearchClear" title="지우기">✕</button>
+    </div>
+    <div class="filters" id="sportFilters">
+      <button type="button" class="fchip on" data-f="all">전체</button>
+      <button type="button" class="fchip" data-f="attend">출석</button>
+      <button type="button" class="fchip" data-f="none">미참</button>
+      <button type="button" class="fchip" data-f="stat">기록 있음</button>
+    </div>
+    <div class="stats" id="sportStats"></div>
+    <div class="mlist" id="sportList" style="margin-top:10px"></div>
+    <div class="legend">⚽ 골 · 🎯 어시 · 🛡 디월(실점방어) &nbsp;|&nbsp; O/△/□ 배지는 행정 탭 출석, 공격P = 골 + 어시</div>
+  </section>
+
+  <!-- ================= SPORT 2 ================= -->
+  <section class="view" id="view-sportrank">
+    <div class="card">
+      <h3>🏅 <span id="sportRankTitle">2026 운동 랭킹</span> <span class="sub" id="sportRankSub"></span></h3>
+      <div class="searchbar" style="margin-bottom:6px">
+        <input type="search" id="sportRankSearch" placeholder="이름 검색" autocomplete="off">
+      </div>
+      <div class="field" style="margin-bottom:8px">
+        <label>정렬 기준</label>
+        <select id="sportRankSort">
+          <option value="ap">공격포인트 (골+어시)</option>
+          <option value="goals">골</option>
+          <option value="assists">어시</option>
+          <option value="walls">디월</option>
+        </select>
+      </div>
+      <div class="stats" id="sportRankStats"></div>
+      <p class="hint">0은 순위 미정입니다. 같은 기록이면 같은 순위입니다. 선택한 연도의 누적 기록입니다.</p>
+    </div>
+    <div class="shead"><div class="c1">순위</div><div class="c2">회원</div><div>골</div><div>어시</div><div>공격P</div><div>디월</div></div>
+    <div id="sportRankList"></div>
+  </section>
+</main>
+
+<div class="bottombar" id="bottombar">
+  <div class="bottombar-in">
+    <div class="bbinfo">
+      <div class="l1"><b id="bbAttend">0명 참석</b> · <span id="bbPoints">0점</span></div>
+      <div class="l2" id="bbSub">미참 57명</div>
+    </div>
+    <button class="bbbtn" id="btnCopyLog">📋 카톡 복사</button>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-in">
+    <div class="sheet-h"><h3 id="sheetTitle">제목</h3><button class="x" id="sheetClose">✕</button></div>
+    <div class="sheet-b" id="sheetBody"></div>
+    <div class="sheet-f" id="sheetFoot"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   FC 라피아노 운동기록지 — 단일 파일 웹앱 (연도별 · 매주 일요일)
+   데이터: 'FC라피아노 리워드시스템 (행정).xlsx'
+   ========================================================= */
+
+var STORAGE_KEY = 'fcRapianoLog_v1';
+var YEAR_START = 2026;      /* 앱을 쓰기 시작한 해 (이전 연도는 만들지 않음) */
+var YEAR_DEFAULT = 2026;
+var YEAR_AHEAD = 3;         /* 올해 + 이만큼까지 연도 선택지로 보여 준다 */
+
+/* 엑셀 [1주차] 시트 A3:A59 / 연간 출결 체크 — 57명 (가나다순) */
+var ROSTER = ['고동경','공경도','권순영','김근석','김낙유','김동현','김명수','김상진','김새암','김성수','김영훈','김용섭','김용욱','김중섭','김태영','김태윤','동용진','박기태','박동제','배한주','백성현','백종찬','선호철','안희준','양범석','염두환','오민후','유명관','유승혁','이갑선','이단열','이성균','이성섭','이승호','이영재','이종호','이중훈','이찬종','이한용','임정택','임종원','장창민','장희성','전승민','정현철','조배환','조선희','조성운','주종철','진수범','진찬규','추병수','피승제','하옥찬','한제민','허석재','홍성일'];
+
+/* 고알레 닉네임 → 명단 이름. 같은 사람이 앱 명단과 다른 이름으로 올라올 때 자동으로 이어 준다.
+   (예: 오영진 = 오민후) 회원별 별칭은 회원 편집의 '별칭' 칸에서 추가할 수 있다. */
+var NAME_ALIASES = {'오영진':'오민후'};
+/* 기본 명단에서 미리 채워 둘 별칭 */
+var DEFAULT_ALIASES = {'오민후':'오영진'};
+
+/* 엑셀 [포인트 트래커 (결과)] 1~2행 — 33개 항목/배점 (가점 19, 감점 14) */
+var ITEMS = [
+  {key:'vote15',  label:'투표 1~5위',        pts:100,  group:'plus'},
+  {key:'vote610', label:'투표 6~10위',       pts:80,   group:'plus'},
+  {key:'vote1120',label:'투표 11~20위',      pts:60,   group:'plus'},
+  {key:'early',   label:'조기 도착',         pts:100,  group:'plus'},
+  {key:'uniform', label:'유니폼 착용',       pts:100,  group:'plus'},
+  {key:'errand',  label:'업무 대행',         pts:300,  group:'plus'},
+  {key:'homerun', label:'홈런볼 회수',       pts:50,   group:'plus'},
+  {key:'rain',    label:'수중전 참석',       pts:200,  group:'plus'},
+  {key:'streak3', label:'연속참석 3주',      pts:200,  group:'plus'},
+  {key:'streak6', label:'연속참석 6주',      pts:400,  group:'plus'},
+  {key:'streak12',label:'연속참석 12주',     pts:1000, group:'plus'},
+  {key:'fee1',    label:'빠른 회비(1일)',    pts:300,  group:'plus'},
+  {key:'fee25',   label:'빠른 회비(2~5일)',  pts:100,  group:'plus'},
+  {key:'recruit', label:'신규 회원 유치',    pts:2000, group:'plus'},
+  {key:'care',    label:'장기 결석자 케어',  pts:300,  group:'plus'},
+  {key:'meeting', label:'분기 총회 참석',    pts:1000, group:'plus'},
+  {key:'noshow',  label:'당일 노쇼',         pts:-1000,group:'minus'},
+  {key:'cancel',  label:'당일 아침 취소',    pts:-500, group:'minus'},
+  {key:'latenight',label:'심야 번복',        pts:-300, group:'minus'},
+  {key:'late',    label:'지각',              pts:-100, group:'minus'},
+  {key:'late30',  label:'지각 +30분',        pts:-200, group:'minus'},
+  {key:'late60',  label:'지각 +60분',        pts:-300, group:'minus'},
+  {key:'late2',   label:'지각 누적 2회',     pts:-200, group:'minus'},
+  {key:'late4',   label:'지각 누적 4회',     pts:-400, group:'minus'},
+  {key:'late6',   label:'지각 누적 6회',     pts:-1000,group:'minus'},
+  {key:'feedelay',label:'회비 납부 지연',    pts:-300, group:'minus'},
+  {key:'novote',  label:'투표기간 미투표',   pts:-300, group:'minus'},
+  {key:'absent3', label:'연속 불참 3주',     pts:-500, group:'minus'},
+  {key:'absent5', label:'연속 불참 5주',     pts:-1000,group:'minus'},
+  {key:'absent10',label:'연속 불참 10주',    pts:-2000,group:'minus'}
+];
+var ITEM_MAP = {};
+ITEMS.forEach(function(it){ ITEM_MAP[it.key] = it; });
+
+/* 출석 3종 = 엑셀 '게임 풀참(300)', '게임 풀참 외(100)', '번복 참석(50)'
+   쿼터 기준: 1~6쿼터 이상 = 풀참(O), 1~5쿼터 이하(1~4경기 포함) = 풀참외(△),
+   전날·당일 카톡으로 나온 번복 참석 = 번복참석(□) */
+var ATT = {
+  O: {mark:'O', label:'풀참',    pts:300, need:'6쿼터↑',  desc:'1~6쿼터 이상 (6쿼터↑)'},
+  A: {mark:'△', label:'풀참외',  pts:100, need:'1~5쿼터',  desc:'1~5쿼터 이하 (1~4경기 포함)'},
+  S: {mark:'□', label:'번복참석',pts:50,  need:'카톡 번복', desc:'전날·당일 카톡 번복 참석'}
+};
+var ATT_KEYS = ['full','partial','revert'];
+var ATT_ORDER = ['O','A','S'];
+/* 운동(경기 기록) 3종 — 골 / 어시 / 디월(Defense Wall, 실점방어) */
+var SPORT_STATS = [
+  {key:'goals',   label:'골',   icon:'⚽'},
+  {key:'assists', label:'어시', icon:'🎯'},
+  {key:'walls',   label:'디월', icon:'🛡'}
+];
+/* 엑셀 [경기 일지 (리워드)] 섹션 순서 — 가점 */
+var LOG_PLUS_ORDER = ['early','uniform','homerun','rain','vote15','vote610','vote1120',
+  'errand','streak3','streak6','streak12','fee1','fee25','recruit','care','meeting'];
+/* 엑셀 [경기 일지 (리워드)] 섹션 순서 — 감점 */
+var LOG_MINUS_ORDER = ['noshow','cancel','latenight','late','late30','late60',
+  'late2','late4','late6','feedelay','novote','absent3','absent5','absent10'];
+/* 빠른 태그 바 — 현장에서 자주 누르는 순서 (나머지는 뒤에 자동으로 붙는다) */
+var QUICK_TAG_ORDER = ['early','uniform','late','cancel','noshow','homerun','rain','latenight'];
+function attNeedText(v){ return (ATT[v] && ATT[v].need) || ''; }
+function attNeedDesc(v){ return (ATT[v] && ATT[v].desc) || ''; }
+/* 버튼·라벨에 같이 쓰는 문구: "6쿼터↑ +300" */
+function attNeedPts(v){
+  var a = ATT[v];
+  if (!a) return '';
+  return a.need + ' ' + fmtPts(a.pts);
+}
+
+var WEATHERS = ['맑음','흐림','비','소나기','눈','바람','무더위','추위','미세먼지 나쁨','수중전'];
+var WEMOJI = {'맑음':'☀️','흐림':'⛅','비':'🌧️','소나기':'🌦️','눈':'🌨️','바람':'💨','무더위':'🥵','추위':'🥶','미세먼지 나쁨':'😷','수중전':'🌊'};
+
+/* 경기일: 매주 일요일. 그 해의 첫 일요일부터 12월 마지막 일요일까지 (52~53주) */
+var WEEK_CACHE = {};
+function sundaysOf(year){
+  var key = String(year);
+  if (WEEK_CACHE[key]) return WEEK_CACHE[key];
+  var out = [];
+  var d = new Date(year, 0, 1);
+  while (d.getDay() !== 0) d.setDate(d.getDate() + 1);
+  while (d.getFullYear() === year){
+    out.push(isoOf(new Date(d.getFullYear(), d.getMonth(), d.getDate())));
+    d.setDate(d.getDate() + 7);
+  }
+  WEEK_CACHE[key] = out;
+  return out;
+}
+
+/* ---------------- utils ---------------- */
+function $(sel, el){
+  var root = el || (typeof document !== 'undefined' ? document : null);
+  if (!root) return null;
+  return root.querySelector(sel);
+}
+function $$(sel, el){
+  var root = el || (typeof document !== 'undefined' ? document : null);
+  if (!root) return [];
+  return Array.prototype.slice.call(root.querySelectorAll(sel));
+}
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function isoOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+function mdOf(iso){
+  if (!iso) return '';
+  var p = String(iso).split('-');
+  return p.length === 3 ? p[1] + '/' + p[2] : iso;
+}
+function weekdayKo(iso){
+  if (!iso) return '';
+  var p = String(iso).split('-');
+  if (p.length !== 3) return '';
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  if (isNaN(d.getTime())) return '';
+  return ['일','월','화','수','목','금','토'][d.getDay()];
+}
+function fmtNum(n){ return Number(n).toLocaleString('ko-KR'); }
+function fmtPts(n){ return (n > 0 ? '+' : '') + fmtNum(n); }
+function esc(s){
+  return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function uid(){ return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function sortMembers(list){
+  return list.slice().sort(function(a, b){ return String(a.name).localeCompare(String(b.name), 'ko'); });
+}
+
+/* 초성 검색: 이름 각 글자가 검색어 글자와 같거나, 그 글자의 초성과 같으면 매치 */
+var CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function choOf(ch){
+  var code = ch.charCodeAt(0) - 0xAC00;
+  if (code < 0 || code > 11171) return ch;
+  return CHO[Math.floor(code / 588)];
+}
+function matchName(name, q){
+  if (!q) return true;
+  var n = String(name).replace(/\s+/g, '');
+  var s = String(q).replace(/\s+/g, '');
+  if (!s) return true;
+  for (var i = 0; i + s.length <= n.length; i++){
+    var ok = true;
+    for (var j = 0; j < s.length; j++){
+      var nc = n.charAt(i + j), sc = s.charAt(j);
+      if (nc !== sc && choOf(nc) !== sc){ ok = false; break; }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+/* ---------------- state ---------------- */
+function defaultState(){
+  var members = ROSTER.map(function(name, i){
+    return {id:'m' + (i + 1), name:name, alias:DEFAULT_ALIASES[name] || '', number:'', foot:'', position:'', note:''};
+  });
+  var st = {
+    version: 2,
+    authorDefault: '정현철',
+    members: members,
+    activeYear: YEAR_DEFAULT,
+    years: {},
+    createdAt: new Date().toISOString(),
+    updatedAt: ''
+  };
+  st.years[String(YEAR_DEFAULT)] = {weeks: {}, sportsWeeks: {}};
+  return st;
+}
+
+function normalizeMemberList(src, fallback){
+  var list = (Array.isArray(src) && src.length) ? src : fallback;
+  return list.map(function(m, i){
+    var nm = String(m.name || '').trim();
+    var hasAliasField = !(m.alias === undefined || m.alias === null);
+    return {
+      id: m.id || ('m' + (i + 1) + Math.random().toString(36).slice(2,5)),
+      name: nm,
+      /* 별칭 칸이 아예 없는 예전 백업은 기본 별칭으로 채우고, 사용자가 지운 ''는 그대로 둔다 */
+      alias: hasAliasField ? String(m.alias).trim() : (DEFAULT_ALIASES[nm] || ''),
+      number: m.number === undefined || m.number === null ? '' : String(m.number),
+      foot: m.foot || '',
+      position: m.position || '',
+      note: m.note || ''
+    };
+  }).filter(function(m){ return m.name; });
+}
+
+/* 예전(토요일 기준) 앱이 자동으로 넣던 경기일 — 마이그레이션 때 일요일로 바꿔 준다 */
+function legacySaturdayOf(n){
+  var d = new Date(YEAR_DEFAULT, 0, 3);
+  d.setDate(d.getDate() + 7 * (n - 1));
+  return isoOf(d);
+}
+
+/* 한 연도의 주차 기록 정리 — 숫자 키만, att/tags 객체 보장, 빈 날짜는 그 해 일요일로 */
+function normalizeYearWeeks(raw, year, fromLegacy){
+  var src = (raw && typeof raw === 'object') ? raw : {};
+  var dates = sundaysOf(year);
+  var out = {};
+  Object.keys(src).forEach(function(k){
+    var n = Number(k);
+    if (!isFinite(n) || n < 1 || Math.floor(n) !== n) return;
+    var w = src[k];
+    if (!w || typeof w !== 'object') return;
+    var date = w.date ? String(w.date) : (dates[n - 1] || '');
+    if (fromLegacy && year === YEAR_DEFAULT && date && date === legacySaturdayOf(n)) date = dates[n - 1] || date;
+    out[String(n)] = {
+      date: date,
+      weather: w.weather === undefined || w.weather === null ? '' : String(w.weather),
+      author: w.author === undefined || w.author === null ? '' : String(w.author),
+      att: (w.att && typeof w.att === 'object') ? w.att : {},
+      tags: (w.tags && typeof w.tags === 'object') ? w.tags : {}
+    };
+  });
+  return out;
+}
+
+/* 한 연도의 운동 기록 정리 — goals/assists/walls 맵, 1 이상 정수만 */
+function normalizeSportWeeks(raw, year){
+  var src = (raw && typeof raw === 'object') ? raw : {};
+  var maxWeek = sundaysOf(year).length;
+  var out = {};
+  Object.keys(src).forEach(function(k){
+    var n = Number(k);
+    if (!isFinite(n) || n < 1 || Math.floor(n) !== n || n > maxWeek) return;
+    var w = src[k];
+    if (!w || typeof w !== 'object') return;
+    var node = {};
+    var any = false;
+    ['goals','assists','walls'].forEach(function(key){
+      var map = (w[key] && typeof w[key] === 'object') ? w[key] : {};
+      var clean = {};
+      Object.keys(map).forEach(function(mid){
+        var v = Number(map[mid]);
+        if (!isFinite(v) || v <= 0) return;
+        clean[mid] = Math.min(999, Math.floor(v));
+        any = true;
+      });
+      node[key] = clean;
+    });
+    if (any) out[String(n)] = node;
+  });
+  return out;
+}
+
+function normalize(s){
+  var d = defaultState();
+  if (!s || typeof s !== 'object') return d;
+  var out = {
+    version: 2,
+    authorDefault: s.authorDefault || d.authorDefault,
+    members: normalizeMemberList(s.members, d.members),
+    activeYear: 0,
+    years: {},
+    createdAt: s.createdAt || d.createdAt,
+    updatedAt: s.updatedAt || ''
+  };
+
+  /* v2: {years:{2026:{weeks:{}, sportsWeeks:{}}}} / v1: {season, weeks:{}} 그대로 읽어 준다 */
+  if (s.years && typeof s.years === 'object' && !Array.isArray(s.years)){
+    Object.keys(s.years).forEach(function(yk){
+      var y = Number(yk);
+      if (!isFinite(y) || y < 2000 || y > 2200) return;
+      var node = s.years[yk] || {};
+      out.years[String(y)] = {
+        weeks: normalizeYearWeeks(node.weeks || node, y),
+        sportsWeeks: normalizeSportWeeks(node.sportsWeeks, y)
+      };
+    });
+  } else {
+    var y0 = Number(s.season) || YEAR_DEFAULT;
+    if (y0 < YEAR_START || y0 > 2200) y0 = YEAR_DEFAULT;
+    out.years[String(y0)] = {weeks: normalizeYearWeeks(s.weeks, y0, true), sportsWeeks: {}};
+  }
+
+  var ay = Number(s.activeYear);
+  if (!out.years[String(ay)]) ay = Number(s.season) || 0;
+  if (!out.years[String(ay)]) ay = guessYear();
+  if (!out.years[String(ay)]) out.years[String(ay)] = {weeks: {}, sportsWeeks: {}};
+  out.activeYear = ay;
+  return out;
+}
+
+function guessYear(){
+  var y = new Date().getFullYear();
+  return y >= YEAR_START ? y : YEAR_DEFAULT;
+}
+
+function loadState(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw){
+      var parsed = JSON.parse(raw);
+      return normalize(parsed);
+    }
+  } catch (e){
+    if (typeof console !== 'undefined') console.warn('저장된 데이터를 읽지 못했습니다.', e);
+  }
+  return defaultState();
+}
+
+var state = loadState();
+
+/* ---------------- 연도·주차 접근 ---------------- */
+function activeYear(){
+  var y = Number(state.activeYear);
+  return (y >= YEAR_START && y <= 2200) ? y : YEAR_DEFAULT;
+}
+function yearNode(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  if (!state.years || typeof state.years !== 'object') state.years = {};
+  var k = String(y);
+  if (!state.years[k] || typeof state.years[k] !== 'object') state.years[k] = {weeks:{}, sportsWeeks:{}};
+  if (!state.years[k].weeks || typeof state.years[k].weeks !== 'object') state.years[k].weeks = {};
+  if (!state.years[k].sportsWeeks || typeof state.years[k].sportsWeeks !== 'object') state.years[k].sportsWeeks = {};
+  return state.years[k];
+}
+function weeksOf(year){ return yearNode(year).weeks; }
+function sportWeeksOf(year){ return yearNode(year).sportsWeeks; }
+/* 운동 주차 노드 — create=true 일 때만 만든다 (읽기만 할 때 빈 주차를 저장하지 않음) */
+function sportWeekNode(n, year, create){
+  var ws = sportWeeksOf(year);
+  var k = String(n);
+  if (!ws[k] && create) ws[k] = {goals:{}, assists:{}, walls:{}};
+  return ws[k] || null;
+}
+function sportStat(w, mid, key){
+  return (w && w[key] && Number(w[key][mid])) || 0;
+}
+function sportWeekHasData(n, year){
+  var w = sportWeeksOf(year)[String(n)];
+  if (!w) return false;
+  var keys = ['goals','assists','walls'];
+  for (var i = 0; i < keys.length; i++){
+    for (var mid in (w[keys[i]] || {})) if (w[keys[i]][mid]) return true;
+  }
+  return false;
+}
+function recordedSportWeeks(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var out = [], n = totalWeeks(y);
+  for (var i = 1; i <= n; i++) if (sportWeekHasData(i, y)) out.push(i);
+  return out;
+}
+function weekDateOf(n, year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var w = weeksOf(y)[String(n)];
+  return (w && w.date) || weekDatesOf(y)[n - 1] || '';
+}
+function weekDatesOf(year){ return sundaysOf(year === undefined ? activeYear() : Number(year)); }
+function totalWeeks(year){ return weekDatesOf(year).length; }
+function knownYears(){
+  var set = {};
+  Object.keys(state.years || {}).forEach(function(k){ var n = Number(k); if (isFinite(n) && n >= 2000 && n <= 2200) set[n] = true; });
+  set[activeYear()] = true;
+  set[guessYear()] = true;
+  var top = guessYear() + YEAR_AHEAD, first = YEAR_START;
+  Object.keys(set).forEach(function(k){ if (Number(k) > top) top = Number(k); if (Number(k) < first) first = Number(k); });
+  var out = [];
+  for (var y = first; y <= top; y++) out.push(y);
+  return out;
+}
+
+function getWeek(n, year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var ws = weeksOf(y);
+  var k = String(n);
+  if (!ws[k]) ws[k] = {date:'', weather:'', author:'', att:{}, tags:{}};
+  var w = ws[k];
+  if (!w.att) w.att = {};
+  if (!w.tags) w.tags = {};
+  if (!w.date) w.date = weekDatesOf(y)[n - 1] || '';
+  if (w.author === undefined || w.author === null || w.author === '') w.author = state.authorDefault || '정현철';
+  if (w.weather === undefined || w.weather === null) w.weather = '';
+  return w;
+}
+
+function weekHasData(n, year){
+  var w = weeksOf(year)[String(n)];
+  if (!w) return false;
+  var k;
+  for (k in (w.att || {})) if (w.att[k]) return true;
+  for (k in (w.tags || {})){
+    var t = w.tags[k];
+    for (var ik in t) if (t[ik]) return true;
+  }
+  return false;
+}
+function recordedWeeks(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var out = [], n = totalWeeks(y);
+  for (var i = 1; i <= n; i++) if (weekHasData(i, y)) out.push(i);
+  return out;
+}
+/* 경기일(그 해 일요일 또는 예외로 바꾼 날짜)에 맞는 주차 찾기 */
+function findWeekByDate(iso){
+  var s = String(iso || '').trim();
+  if (!s) return null;
+  var y = Number(s.slice(0, 4));
+  var i, n;
+  if (y >= YEAR_START && y <= 2200){
+    var dates = sundaysOf(y);
+    for (i = 0; i < dates.length; i++) if (dates[i] === s) return {year:y, week:i + 1};
+  }
+  var yrs = Object.keys(state.years || {});
+  for (var j = 0; j < yrs.length; j++){
+    var ws = (state.years[yrs[j]] || {}).weeks || {};
+    for (var k in ws){
+      n = Number(k);
+      if (ws[k] && ws[k].date === s && n >= 1) return {year:Number(yrs[j]), week:n};
+    }
+  }
+  return null;
+}
+
+/* ---------------- 계산 (엑셀 로직) ---------------- */
+function weekBreakdown(w, mid){
+  var items = [], a = w.att ? w.att[mid] : '';
+  if (a === 'O') items.push({key:'full', label:'풀참 O', pts:ATT.O.pts});
+  else if (a === 'A') items.push({key:'partial', label:'풀참외 △', pts:ATT.A.pts});
+  else if (a === 'S') items.push({key:'revert', label:'번복 □', pts:ATT.S.pts});
+  var t = (w.tags && w.tags[mid]) || {};
+  for (var i = 0; i < ITEMS.length; i++){
+    if (t[ITEMS[i].key]) items.push(ITEMS[i]);
+  }
+  var total = 0;
+  for (var j = 0; j < items.length; j++) total += items[j].pts;
+  return {items: items, total: total};
+}
+
+function buildAggregate(members, year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var list = members || state.members;
+  var ws = weeksOf(y);
+  var res = {};
+  list.forEach(function(m){
+    res[m.id] = {id:m.id, name:m.name, total:0, plus:0, minus:0,
+                 att:{O:0, A:0, S:0}, counts:{}, attendance:0, late:0, noshow:0};
+  });
+  var count = totalWeeks(y);
+  for (var n = 1; n <= count; n++){
+    var w = ws[String(n)];
+    if (!w) continue;
+    for (var i = 0; i < list.length; i++){
+      var m = list[i], r = res[m.id];
+      var a = w.att ? w.att[m.id] : '';
+      if (a && r.att[a] !== undefined){ r.att[a]++; r.attendance++; }
+      var t = (w.tags && w.tags[m.id]) || {};
+      for (var k in t){
+        if (t[k] && ITEM_MAP[k]) r.counts[k] = (r.counts[k] || 0) + 1;
+      }
+      var b = weekBreakdown(w, m.id);
+      r.total += b.total;
+      if (b.total > 0) r.plus += b.total; else if (b.total < 0) r.minus += b.total;
+    }
+  }
+  for (var id in res){
+    var x = res[id];
+    x.late = (x.counts.late || 0) + (x.counts.late30 || 0) + (x.counts.late60 || 0);
+    x.noshow = (x.counts.noshow || 0);
+    x.absent = x.counts.cancel || 0;
+  }
+  return res;
+}
+
+function rankMembers(agg){
+  var arr = Object.keys(agg).map(function(k){ return agg[k]; });
+  arr.sort(function(a, b){
+    if (b.total !== a.total) return b.total - a.total;
+    return String(a.name).localeCompare(String(b.name), 'ko');
+  });
+  var prev = null, prevRank = 0;
+  for (var i = 0; i < arr.length; i++){
+    if (arr[i].total === 0){ arr[i].rank = 0; }
+    else if (prev !== null && arr[i].total === prev){ arr[i].rank = prevRank; }
+    else { arr[i].rank = i + 1; prevRank = i + 1; }
+    prev = arr[i].total;
+  }
+  return arr;
+}
+
+function gradeOf(rank){
+  if (!rank) return {name:'순위 미정', cls:'g0'};
+  if (rank === 1) return {name:'ICON', full:'ICON (아이콘)', cls:'g1'};
+  if (rank <= 5) return {name:'World Class', full:'World Class (월드 클래스)', cls:'g2'};
+  if (rank <= 10) return {name:'Professional', full:'Professional (프로페셔널)', cls:'g3'};
+  if (rank <= 20) return {name:'Semi-Pro', full:'Semi-Pro (세미 프로)', cls:'g4'};
+  if (rank <= 40) return {name:'Amateur', full:'Amateur (아마추어)', cls:'g5'};
+  return {name:'Beginner', full:'Beginner (비기너)', cls:'g6'};
+}
+
+/* ---------------- 운동 기록 계산 (골·어시·디월) ---------------- */
+function buildSportAggregate(members, year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var list = members || state.members;
+  var res = {};
+  list.forEach(function(m){
+    res[m.id] = {id:m.id, name:m.name, goals:0, assists:0, walls:0, ap:0, weeks:0};
+  });
+  var ws = sportWeeksOf(y);
+  Object.keys(ws).forEach(function(k){
+    var w = ws[k] || {};
+    var touched = {};
+    ['goals','assists','walls'].forEach(function(key){
+      var map = w[key] || {};
+      Object.keys(map).forEach(function(mid){
+        if (!res[mid]) return;
+        var v = Number(map[mid]) || 0;
+        if (!v) return;
+        res[mid][key] += v;
+        touched[mid] = true;
+      });
+    });
+    Object.keys(touched).forEach(function(mid){ res[mid].weeks++; });
+  });
+  Object.keys(res).forEach(function(id){ res[id].ap = res[id].goals + res[id].assists; });
+  return res;
+}
+/* sortKey: ap(골+어시) | goals | assists | walls */
+function sportRankMembers(agg, sortKey){
+  var key = (sortKey === 'goals' || sortKey === 'assists' || sortKey === 'walls') ? sortKey : 'ap';
+  var arr = Object.keys(agg).map(function(k){ return agg[k]; });
+  arr.sort(function(a, b){
+    if (b[key] !== a[key]) return b[key] - a[key];
+    if (b.goals !== a.goals) return b.goals - a.goals;
+    if (b.assists !== a.assists) return b.assists - a.assists;
+    if (b.walls !== a.walls) return b.walls - a.walls;
+    return String(a.name).localeCompare(String(b.name), 'ko');
+  });
+  var prev = null, prevRank = 0;
+  for (var i = 0; i < arr.length; i++){
+    var v = arr[i][key];
+    if (!v) arr[i].rank = 0;
+    else if (prev !== null && v === prev) arr[i].rank = prevRank;
+    else { arr[i].rank = i + 1; prevRank = i + 1; }
+    prev = v;
+  }
+  return arr;
+}
+function sportWeekTotals(n, year){
+  var w = sportWeekNode(n, year, false);
+  var out = {goals:0, assists:0, walls:0, ap:0, players:0};
+  if (!w) return out;
+  var touched = {};
+  ['goals','assists','walls'].forEach(function(key){
+    var map = w[key] || {};
+    Object.keys(map).forEach(function(mid){
+      var v = Number(map[mid]) || 0;
+      out[key] += v;
+      if (v) touched[mid] = true;
+    });
+  });
+  out.ap = out.goals + out.assists;
+  out.players = Object.keys(touched).length;
+  return out;
+}
+
+/* ---------------- 카톡 복사용 텍스트 ---------------- */
+/* 엑셀 [경기 일지 (리워드)] 순서로 이번 주 명단을 모은다.
+   반환: {att:{O:[],A:[],S:[]}, plus:[{key,item,names}], minus:[...], attend, plusPts, minusPts} */
+function logItemOrder(group, order){
+  var out = [];
+  (order || []).forEach(function(k){ if (ITEM_MAP[k] && ITEM_MAP[k].group === group && out.indexOf(k) < 0) out.push(k); });
+  ITEMS.forEach(function(it){ if (it.group === group && out.indexOf(it.key) < 0) out.push(it.key); });
+  return out;
+}
+function weekLogData(w){
+  var att = {O:[], A:[], S:[]}, byKey = {};
+  sortMembers(state.members || []).forEach(function(m){
+    var a = (w.att && w.att[m.id]) || '';
+    if (a && att[a]) att[a].push(m.name);
+    var t = (w.tags && w.tags[m.id]) || {};
+    for (var k in t){
+      if (t[k] && ITEM_MAP[k]) (byKey[k] = byKey[k] || []).push(m.name);
+    }
+  });
+  function collect(group, order){
+    var out = [];
+    logItemOrder(group, order).forEach(function(k){
+      var names = byKey[k];
+      if (names && names.length) out.push({key:k, item:ITEM_MAP[k], names:names});
+    });
+    return out;
+  }
+  var plus = collect('plus', LOG_PLUS_ORDER);
+  var minus = collect('minus', LOG_MINUS_ORDER);
+  var plusPts = 0, minusPts = 0;
+  plus.forEach(function(r){ plusPts += r.item.pts * r.names.length; });
+  minus.forEach(function(r){ minusPts += r.item.pts * r.names.length; });
+  return {
+    att: att,
+    plus: plus,
+    minus: minus,
+    attend: att.O.length + att.A.length + att.S.length,
+    plusPts: plusPts,
+    minusPts: minusPts
+  };
+}
+function attNamesText(arr){
+  return arr && arr.length ? (' : ' + arr.join(', ')) : '';
+}
+function buildLogText(weekNo, year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var w = getWeek(weekNo, y);
+  var date = w.date || weekDatesOf(y)[weekNo - 1] || '';
+  var d = weekLogData(w);
+  var total = 0, attPts = 0;
+  state.members.forEach(function(m){
+    var a = (w.att && w.att[m.id]) || '';
+    if (ATT[a]) attPts += ATT[a].pts;
+    total += weekBreakdown(w, m.id).total;
+  });
+
+  var L = [];
+  L.push('⚽ FC 라피아노 ' + y + ' ' + weekNo + '주차 경기 일지');
+  L.push('📅 경기일: ' + date + ' (' + weekdayKo(date) + ')');
+  L.push('🌤 날씨: ' + (WEMOJI[w.weather] || '🌤') + ' ' + (w.weather || '미기록'));
+  L.push('✍️ 작성자: ' + (w.author || '정현철'));
+  L.push('');
+
+  L.push('▶ 출석 ' + d.attend + '/' + state.members.length + '명  (O ' + d.att.O.length + ' · △ ' + d.att.A.length + ' · □ ' + d.att.S.length + ')');
+  ATT_ORDER.forEach(function(v){
+    var a = ATT[v];
+    L.push('  ' + a.mark + ' ' + a.label + ' (' + a.need + ' ' + fmtPts(a.pts) + ') ' + d.att[v].length + '명' + attNamesText(d.att[v]));
+  });
+  L.push('  ✕ 미참 ' + (state.members.length - d.attend) + '명');
+
+  L.push('');
+  L.push('▶ 리워드 (가점 ' + fmtPts(d.plusPts) + ')');
+  if (d.plus.length){
+    d.plus.forEach(function(r){
+      L.push('  · ' + r.item.label + ' ' + fmtPts(r.item.pts) + ' (' + r.names.length + '명)' + attNamesText(r.names));
+    });
+  } else {
+    L.push('  · 없음');
+  }
+
+  L.push('');
+  L.push('▶ 감점 (' + fmtPts(d.minusPts) + ')');
+  if (d.minus.length){
+    d.minus.forEach(function(r){
+      L.push('  · ' + r.item.label + ' ' + fmtPts(r.item.pts) + ' (' + r.names.length + '명)' + attNamesText(r.names));
+    });
+  } else {
+    L.push('  · 없음');
+  }
+
+  L.push('');
+  L.push('💰 오늘 합계: ' + fmtPts(total) + '점  (출석 ' + fmtPts(attPts) + ' · 가점 ' + fmtPts(d.plusPts) + ' · 감점 ' + fmtPts(d.minusPts) + ')');
+  return L.join('\n');
+}
+
+/* ---------------- 운동 일지 텍스트 ---------------- */
+function sportWeekRows(n, year){
+  var w = sportWeekNode(n, year, false), out = [];
+  sortMembers(state.members || []).forEach(function(m){
+    var g = sportStat(w, m.id, 'goals'), a = sportStat(w, m.id, 'assists'), d = sportStat(w, m.id, 'walls');
+    if (g || a || d) out.push({name:m.name, goals:g, assists:a, walls:d, ap:g + a});
+  });
+  return out;
+}
+function sportStatNames(rows, key){
+  return rows.filter(function(r){ return r[key] > 0; }).map(function(r){ return r.name + ' ' + r[key]; }).join(', ');
+}
+function buildSportLogText(weekNo, year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var n = Number(weekNo);
+  var date = weekDateOf(n, y);
+  var rows = sportWeekRows(n, y);
+  var t = sportWeekTotals(n, y);
+  var L = [];
+  L.push('⚽ FC 라피아노 ' + y + ' ' + n + '주차 운동 일지');
+  L.push('📅 경기일: ' + date + ' (' + weekdayKo(date) + ')');
+  L.push('👥 기록 ' + rows.length + '명 · ⚽ 골 ' + t.goals + ' · 🎯 어시 ' + t.assists + ' · 🛡 디월 ' + t.walls + ' · 공격P ' + t.ap);
+  L.push('');
+  L.push('▶ 득점 (' + t.goals + '골)');
+  L.push('  ' + (sportStatNames(rows, 'goals') ? '· ' + sportStatNames(rows, 'goals') : '· 없음'));
+  L.push('▶ 도움 (' + t.assists + ')');
+  L.push('  ' + (sportStatNames(rows, 'assists') ? '· ' + sportStatNames(rows, 'assists') : '· 없음'));
+  L.push('▶ 디월 (' + t.walls + ')');
+  L.push('  ' + (sportStatNames(rows, 'walls') ? '· ' + sportStatNames(rows, 'walls') : '· 없음'));
+  var apRows = rows.filter(function(r){ return r.ap > 0; });
+  L.push('▶ 공격포인트 (' + t.ap + ')');
+  if (apRows.length){
+    apRows.forEach(function(r){
+      L.push('  · ' + r.name + ' ' + r.ap + ' (골 ' + r.goals + ' · 어시 ' + r.assists + ')');
+    });
+  } else {
+    L.push('  · 없음');
+  }
+  L.push('');
+  L.push('💰 오늘 합계: ⚽ 골 ' + t.goals + ' · 🎯 어시 ' + t.assists + ' · 🛡 디월 ' + t.walls + ' · 공격P ' + t.ap);
+  return L.join('\n');
+}
+
+/* ---------------- CSV ---------------- */
+function csvCell(v){
+  var s = String(v === undefined || v === null ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvRows(rows){
+  return rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+}
+function attendanceMark(v){ return v === 'O' ? 'O' : v === 'A' ? '△' : v === 'S' ? '□' : ''; }
+
+function buildWeekCsv(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var dates = weekDatesOf(y), ws = weeksOf(y);
+  var rec = recordedWeeks(y);
+  var head = ['회원명'];
+  dates.forEach(function(d, i){ head.push((i+1) + '주차(' + mdOf(d) + ')'); });
+  head = head.concat(['참석', 'O 풀참', '△ 풀참외', '□ 번복', '미참', '총점']);
+  var rows = [head];
+  sortMembers(state.members).forEach(function(m){
+    var marks = [], o = 0, a = 0, s = 0, total = 0;
+    for (var n = 1; n <= dates.length; n++){
+      var w = ws[String(n)];
+      var v = (w && w.att) ? w.att[m.id] : '';
+      marks.push(attendanceMark(v));
+      if (v === 'O') o++; else if (v === 'A') a++; else if (v === 'S') s++;
+      if (w) total += weekBreakdown(w, m.id).total;
+    }
+    var attended = o + a + s;
+    rows.push([m.name].concat(marks, [attended, o, a, s, Math.max(0, rec.length - attended), total]));
+  });
+  return csvRows(rows);
+}
+
+function buildYearCsv(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var agg = buildAggregate(null, y);
+  var ranked = rankMembers(agg);
+  var head = ['연도', '회원명', '순위', '등급', '총점', '출석', 'O 풀참', '△ 풀참외', '□ 번복', '미참', '지각계', '노쇼'];
+  ITEMS.forEach(function(it){ head.push(it.label + '(' + fmtPts(it.pts) + ') 횟수'); });
+  var rows = [head];
+  var recCount = recordedWeeks(y).length;
+  ranked.forEach(function(r){
+    var g = gradeOf(r.rank);
+    rows.push([
+      y, r.name, r.rank || '-', g.name, r.total, r.attendance,
+      r.att.O, r.att.A, r.att.S,
+      Math.max(0, recCount - r.attendance), r.late, r.noshow
+    ].concat(ITEMS.map(function(it){ return r.counts[it.key] || 0; })));
+  });
+  return csvRows(rows);
+}
+
+function buildSportCsv(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var head = ['연도', '주차', '경기일', '회원명', '골', '어시', '디월', '공격포인트'];
+  var rows = [head];
+  recordedSportWeeks(y).forEach(function(n){
+    var date = weekDateOf(n, y);
+    sportWeekRows(n, y).forEach(function(r){
+      rows.push([y, n, date, r.name, r.goals, r.assists, r.walls, r.ap]);
+    });
+  });
+  return csvRows(rows);
+}
+
+/* =========================================================
+   DOM / UI
+   ========================================================= */
+var HAS_DOM = (typeof document !== 'undefined');
+var ui = {
+  tab: 'today',
+  cat: 'admin',
+  tabAdmin: 'today',
+  tabSport: 'sport',
+  week: 1,
+  search: '',
+  filter: 'all',
+  quickTag: null,
+  quickAtt: null,
+  expanded: {},
+  squadSearch: '',
+  squadFoot: 'all',
+  squadPos: 'all',
+  rankSearch: '',
+  rankOpen: {},
+  sportSearch: '',
+  sportFilter: 'all',
+  sportRankSearch: '',
+  sportSort: 'ap'
+};
+var listEl = null, squadEl = null, rankEl = null;
+var saveTimer = null, toastTimer = null;
+
+function toast(msg){
+  var t = $('#toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1700);
+}
+
+function saveNow(){
+  try {
+    state.updatedAt = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    var d = new Date();
+    var el = $('#saveTxt');
+    if (el) el.textContent = '저장됨 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    var st = $('#saveState');
+    if (st) st.classList.remove('err');
+    var ls = $('#dLastSave');
+    if (ls) ls.textContent = d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    return true;
+  } catch (e){
+    var st2 = $('#saveState');
+    if (st2){ st2.classList.add('err'); var tx = $('#saveTxt'); if (tx) tx.textContent = '저장 불가'; }
+    var wn = $('#storageWarn');
+    if (wn) wn.style.display = 'block';
+    return false;
+  }
+}
+function save(){
+  if (!HAS_DOM) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 160);
+}
+
+/* ---------- 주차 기본값 ---------- */
+function currentWeekNo(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var dates = weekDatesOf(y);
+  var today = isoOf(new Date());
+  for (var i = 0; i < dates.length; i++){
+    if (dates[i] >= today) return i + 1;
+  }
+  return dates.length || 1;
+}
+
+/* ---------- 탭 ---------- */
+function showTab(name){
+  ui.tab = name;
+  if (ui.cat === 'sport') ui.tabSport = name; else ui.tabAdmin = name;
+  $$('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === name); });
+  ['today', 'squad', 'rank', 'data', 'sport', 'sportrank'].forEach(function(t){
+    var v = $('#view-' + t);
+    if (v) v.classList.toggle('on', t === name);
+  });
+  var bb = $('#bottombar');
+  if (bb) bb.style.display = (name === 'today' || name === 'sport') ? '' : 'none';
+  document.body.classList.toggle('notoday', name !== 'today' && name !== 'sport');
+  if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
+  if (name === 'today') renderToday();
+  if (name === 'squad') renderSquad();
+  if (name === 'rank') renderRank();
+  if (name === 'data') renderData();
+  if (name === 'sport') renderSport();
+  if (name === 'sportrank') renderSportRank();
+}
+
+/* 카테고리 전환: 📋 행정(출결·포인트) ↔ ⚽ 운동(골·어시·디월) */
+function setCategory(cat){
+  ui.cat = (cat === 'sport') ? 'sport' : 'admin';
+  $$('#catTabs .cat').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-cat') === ui.cat); });
+  var adminTabs = $('#tabs'), sportTabs = $('#sportTabs');
+  if (adminTabs) adminTabs.style.display = (ui.cat === 'admin') ? '' : 'none';
+  if (sportTabs) sportTabs.style.display = (ui.cat === 'sport') ? '' : 'none';
+  if (typeof document !== 'undefined' && document.body && document.body.classList) document.body.classList.toggle('sportcat', ui.cat === 'sport');
+  var bl = $('#btnCopyLog');
+  if (bl) bl.textContent = ui.cat === 'sport' ? '📋 운동 일지' : '📋 카톡 복사';
+  if (ui.cat === 'sport'){
+    renderSport();
+    showTab(ui.tabSport || 'sport');
+  } else {
+    renderToday();
+    showTab(ui.tabAdmin || 'today');
+  }
+}
+
+function goWeek(n){
+  var total = totalWeeks();
+  if (n < 1) n = total;
+  if (n > total) n = 1;
+  ui.week = n;
+  renderToday();
+}
+function goSportWeek(n){
+  var total = totalWeeks();
+  if (n < 1) n = total;
+  if (n > total) n = 1;
+  ui.week = n;
+  renderSport();
+}
+
+/* 연도 바꾸기 — 그 해 첫 일요일 기준 주차로 이동 */
+function setYear(y, keepWeek){
+  y = Number(y);
+  if (!(y >= 2000 && y <= 2200)) return;
+  state.activeYear = y;
+  yearNode(y);
+  if (keepWeek){
+    ui.week = Math.min(Math.max(1, ui.week), totalWeeks(y));
+  } else {
+    ui.week = currentWeekNo(y);
+  }
+  saveNow();
+  renderToday();
+  renderRank();
+  renderData();
+  renderSport();
+  renderSportRank();
+}
+
+/* ---------- 운동 탭: 경기 기록 (골·어시·디월) ---------- */
+function memberById(mid){
+  for (var i = 0; i < state.members.length; i++) if (state.members[i].id === mid) return state.members[i];
+  return null;
+}
+function sportAttOf(mid){
+  var w = weeksOf(activeYear())[String(ui.week)];
+  return (w && w.att && w.att[mid]) || '';
+}
+function sportHasStat(mid){
+  var w = sportWeekNode(ui.week, undefined, false);
+  return !!(sportStat(w, mid, 'goals') || sportStat(w, mid, 'assists') || sportStat(w, mid, 'walls'));
+}
+function sportFiltered(){
+  var q = String(ui.sportSearch || '').trim();
+  var list = sortMembers(state.members).filter(function(m){
+    if (q && !matchName(m.name, q)) return false;
+    var a = sportAttOf(m.id);
+    if (ui.sportFilter === 'attend') return !!a;
+    if (ui.sportFilter === 'none') return !a;
+    if (ui.sportFilter === 'stat') return sportHasStat(m.id);
+    return true;
+  });
+  /* 출석한 회원을 목록 위로 */
+  list.sort(function(a, b){
+    var aa = sportAttOf(a.id) ? 0 : 1, bb = sportAttOf(b.id) ? 0 : 1;
+    if (aa !== bb) return aa - bb;
+    return String(a.name).localeCompare(String(b.name), 'ko');
+  });
+  return list;
+}
+function sportAttBadge(mid){
+  var a = sportAttOf(mid);
+  if (!a) return '<span class="sp-att">미참</span>';
+  var cls = a === 'O' ? 'o' : (a === 'A' ? 'a' : 's');
+  return '<span class="sp-att ' + cls + '">' + attendanceMark(a) + ' ' + ATT[a].label + '</span>';
+}
+function sportStatCellHtml(mid, st){
+  var w = sportWeekNode(ui.week, undefined, false);
+  var v = sportStat(w, mid, st.key);
+  return '<div class="spstat' + (v ? ' has' : '') + '">' +
+    '<span class="sp-l">' + st.icon + ' ' + st.label + '</span>' +
+    '<div class="sp-ctl">' +
+      '<button type="button" data-act="sp" data-k="' + st.key + '" data-d="-1" aria-label="' + st.label + ' 빼기">−</button>' +
+      '<b>' + v + '</b>' +
+      '<button type="button" data-act="sp" data-k="' + st.key + '" data-d="1" aria-label="' + st.label + ' 더하기">+</button>' +
+    '</div></div>';
+}
+function sportRowInnerHtml(m){
+  var w = sportWeekNode(ui.week, undefined, false);
+  var ap = sportStat(w, m.id, 'goals') + sportStat(w, m.id, 'assists');
+  return '<div class="sp-top"><span class="sp-name">' + esc(m.name) + '</span>' + sportAttBadge(m.id) +
+    '<span class="sp-ap">공격P ' + ap + '</span></div>' +
+    '<div class="sp-stats">' + SPORT_STATS.map(function(st){ return sportStatCellHtml(m.id, st); }).join('') + '</div>';
+}
+function sportRowHtml(m){
+  return '<div class="sprow" data-mid="' + m.id + '">' + sportRowInnerHtml(m) + '</div>';
+}
+function renderSportWeekControls(){
+  var y = activeYear(), dates = weekDatesOf(y), ws = weeksOf(y);
+  var sel = $('#sportWeekSel');
+  if (sel){
+    sel.innerHTML = dates.map(function(d, i){
+      var ww = ws[String(i + 1)];
+      var dd = (ww && ww.date) || d;
+      return '<option value="' + (i+1) + '"' + ((i+1) === ui.week ? ' selected' : '') + '>' + weekLabel(i + 1, dd) + '</option>';
+    }).join('');
+    sel.value = String(ui.week);
+  }
+  var t = $('#sportWkTitle'); if (t) t.textContent = ui.week + '주차';
+  var d0 = weekDateOf(ui.week, y);
+  var dt = $('#sportWkDate'); if (dt) dt.textContent = d0 + ' (' + weekdayKo(d0) + ')';
+  var yd = $('#sportWkYear'); if (yd) yd.textContent = y + '년';
+}
+function updateSportSummary(){
+  var t = sportWeekTotals(ui.week);
+  var att = 0;
+  state.members.forEach(function(m){ if (sportAttOf(m.id)) att++; });
+  var box = $('#sportStats');
+  if (box){
+    box.innerHTML = '<div class="stat acc"><b>' + t.goals + '</b><span>⚽ 골</span></div>' +
+      '<div class="stat acc"><b>' + t.assists + '</b><span>🎯 어시</span></div>' +
+      '<div class="stat acc"><b>' + t.walls + '</b><span>🛡 디월</span></div>' +
+      '<div class="stat"><b>' + t.ap + '</b><span>공격P (골+어시)</span></div>' +
+      '<div class="stat"><b>' + t.players + '</b><span>기록 인원</span></div>' +
+      '<div class="stat"><b>' + att + '</b><span>출석 / ' + state.members.length + '명</span></div>';
+  }
+  var bbA = $('#bbAttend'); if (bbA) bbA.textContent = '⚽ 골 ' + t.goals + ' · 🎯 어시 ' + t.assists;
+  var bbP = $('#bbPoints'); if (bbP) bbP.textContent = '🛡 디월 ' + t.walls + ' · 공격P ' + t.ap;
+  var bbS = $('#bbSub'); if (bbS) bbS.textContent = '기록 ' + t.players + '명 · ' + ui.week + '주차 운동';
+}
+function renderSport(){
+  if (!HAS_DOM) return;
+  renderSportWeekControls();
+  var si = $('#sportSearch');
+  if (si && si.value !== ui.sportSearch) si.value = ui.sportSearch;
+  $$('#sportFilters .fchip').forEach(function(b){ b.classList.toggle('on', b.dataset.f === ui.sportFilter); });
+  var list = sportFiltered();
+  var el = $('#sportList');
+  if (el){
+    el.innerHTML = list.length ? list.map(sportRowHtml).join('') : '<div class="empty">해당하는 회원이 없습니다.<br>검색어나 필터를 바꿔 보세요.</div>';
+  }
+  updateSportSummary();
+}
+function updateSportRow(mid){
+  var el = $('#sportList');
+  if (!el) return;
+  var row = el.querySelector('[data-mid="' + mid + '"]');
+  var m = memberById(mid);
+  if (!row || !m) return;
+  row.innerHTML = sportRowInnerHtml(m);
+}
+function pruneSportWeek(n){
+  var ws = sportWeeksOf();
+  var w = ws[String(n)];
+  if (!w) return;
+  var any = false;
+  ['goals','assists','walls'].forEach(function(k){ if (w[k] && Object.keys(w[k]).length) any = true; });
+  if (!any) delete ws[String(n)];
+}
+function bumpSportStat(mid, key, delta){
+  var w = sportWeekNode(ui.week, undefined, true);
+  if (!w[key]) w[key] = {};
+  var next = sportStat(w, mid, key) + Number(delta || 0);
+  if (next < 0) next = 0;
+  if (next > 99) next = 99;
+  if (next) w[key][mid] = next; else delete w[key][mid];
+  pruneSportWeek(ui.week);
+  updateSportRow(mid);
+  updateSportSummary();
+  save();
+}
+function setSportStatValue(mid, key, val){
+  var w = sportWeekNode(ui.week, undefined, true);
+  if (!w[key]) w[key] = {};
+  var v = Math.floor(Number(val) || 0);
+  if (v > 99) v = 99;
+  if (v > 0) w[key][mid] = v; else delete w[key][mid];
+}
+
+/* ---------- 운동 탭: 랭킹 ---------- */
+function sportRankRowHtml(r){
+  var cls = 'srow' + (r.rank === 1 ? ' top1' : '');
+  return '<div class="' + cls + '">' +
+    '<div class="rk">' + (r.rank || '–') + '</div>' +
+    '<div class="c2">' + esc(r.name) + '</div>' +
+    '<div>' + r.goals + '</div>' +
+    '<div>' + r.assists + '</div>' +
+    '<div><b>' + r.ap + '</b></div>' +
+    '<div>' + r.walls + '</div>' +
+  '</div>';
+}
+function renderSportRank(){
+  if (!HAS_DOM) return;
+  var y = activeYear();
+  var title = $('#sportRankTitle'); if (title) title.textContent = y + ' 운동 랭킹';
+  var agg = buildSportAggregate(null, y);
+  var ranked = sportRankMembers(agg, ui.sportSort);
+  var tot = {goals:0, assists:0, walls:0, ap:0, players:0};
+  ranked.forEach(function(r){
+    tot.goals += r.goals; tot.assists += r.assists; tot.walls += r.walls; tot.ap += r.ap;
+    if (r.goals || r.assists || r.walls) tot.players++;
+  });
+  var top = ranked.filter(function(r){ return r.rank === 1; })[0];
+  var box = $('#sportRankStats');
+  if (box){
+    box.innerHTML = '<div class="stat acc"><b>' + tot.goals + '</b><span>⚽ 골</span></div>' +
+      '<div class="stat acc"><b>' + tot.assists + '</b><span>🎯 어시</span></div>' +
+      '<div class="stat acc"><b>' + tot.walls + '</b><span>🛡 디월</span></div>' +
+      '<div class="stat"><b>' + tot.ap + '</b><span>공격P</span></div>' +
+      '<div class="stat"><b>' + tot.players + '</b><span>기록 인원</span></div>' +
+      '<div class="stat"><b style="font-size:13px">' + (top ? esc(top.name) : '-') + '</b><span>1위</span></div>';
+  }
+  var sub = $('#sportRankSub'); if (sub) sub.textContent = recordedSportWeeks(y).length + '주 기록';
+  var q = String(ui.sportRankSearch || '').trim();
+  var rows = q ? ranked.filter(function(r){ return matchName(r.name, q); }) : ranked;
+  var el = $('#sportRankList');
+  if (el) el.innerHTML = rows.length ? rows.map(sportRankRowHtml).join('') : '<div class="empty">해당하는 회원이 없습니다.</div>';
+}
+
+/* ---------- 운동 일지 카톡 복사 ---------- */
+function openSportLogSheet(){
+  var text = buildSportLogText(ui.week, activeYear());
+  var body = '<textarea class="copyarea" id="copyArea" readonly></textarea>' +
+    '<p class="hint">카톡방에 붙여넣으면 그대로 정리됩니다.</p>';
+  var foot = '<button class="btn primary" id="btnDoCopy">복사</button>' +
+    '<button class="btn" id="sheetCancel2">닫기</button>';
+  openSheet(activeYear() + '년 ' + ui.week + '주차 운동 일지 · 카톡 복사', body, foot);
+  var ta = $('#copyArea');
+  ta.value = text;
+  $('#btnDoCopy').onclick = function(){ doCopy(text); };
+  $('#sheetCancel2').onclick = closeSheet;
+}
+
+/* ---------- 탭1: 오늘 일지 ---------- */
+function renderYearControls(){
+  var sel = $('#yearSel');
+  if (!sel) return;
+  var y = activeYear();
+  var years = knownYears();
+  sel.innerHTML = years.map(function(v){
+    return '<option value="' + v + '"' + (v === y ? ' selected' : '') + '>' + v + '년</option>';
+  }).join('');
+  if (sel.value !== String(y)) sel.value = String(y);
+  if (typeof document !== 'undefined' && document.title) document.title = 'FC 라피아노 운동기록지 ' + y;
+}
+
+function weekLabel(n, date){
+  return n + '주차 · ' + date + ' (' + weekdayKo(date) + ')';
+}
+
+function renderWeekControls(){
+  var y = activeYear();
+  var dates = weekDatesOf(y);
+  var ws = weeksOf(y);
+  var total = dates.length;
+  if (ui.week > total) ui.week = total || 1;
+  if (ui.week < 1) ui.week = 1;
+  var w = getWeek(ui.week);
+
+  renderYearControls();
+
+  var sel = $('#weekSel');
+  if (sel){
+    var opts = dates.map(function(d, i){
+      var ww = ws[String(i + 1)];
+      var dd = (ww && ww.date) || d;
+      var changed = ww && ww.date && ww.date !== d;
+      return '<option value="' + (i+1) + '"' + ((i+1) === ui.week ? ' selected' : '') + '>' +
+        weekLabel(i + 1, dd) + (changed ? ' · 변경' : '') + '</option>';
+    }).join('');
+    sel.innerHTML = opts;
+    sel.value = String(ui.week);
+  }
+
+  var dt = $('#weekDate');
+  if (dt) dt.value = w.date || dates[ui.week - 1] || '';
+  var we = $('#weatherSel');
+  if (we){
+    we.innerHTML = '<option value="">선택</option>' + WEATHERS.map(function(x){
+      return '<option value="' + esc(x) + '"' + (w.weather === x ? ' selected' : '') + '>' + (WEMOJI[x] || '') + ' ' + esc(x) + '</option>';
+    }).join('');
+  }
+  var au = $('#authorInput');
+  if (au) au.value = w.author || state.authorDefault || '정현철';
+  var title = $('#wkTitle');
+  if (title) title.textContent = ui.week + '주차';
+  var wt = $('#wkDateTxt');
+  if (wt){
+    var sched = dates[ui.week - 1] || '';
+    var suffix = (w.date && sched && w.date !== sched) ? ' · 변경' : '';
+    wt.textContent = (w.date || '') + ' (' + weekdayKo(w.date) + ')' + suffix;
+  }
+  var yd = $('#wkYearTxt');
+  if (yd) yd.textContent = y + '년';
+  var dl = $('#memberNames');
+  if (dl){
+    dl.innerHTML = state.members.map(function(m){ return '<option value="' + esc(m.name) + '"></option>'; }).join('');
+  }
+}
+
+function filteredMembers(){
+  var w = getWeek(ui.week);
+  var q = ui.search.trim();
+  var list = sortMembers(state.members).filter(function(m){
+    if (q && !matchName(m.name, q)) return false;
+    var a = w.att[m.id] || '';
+    var tagN = 0, t = w.tags[m.id] || {};
+    for (var k in t) if (t[k]) tagN++;
+    if (ui.filter === 'attend') return !!a;
+    if (ui.filter === 'none') return !a;
+    if (ui.filter === 'tags') return tagN > 0;
+    return true;
+  });
+  return list;
+}
+
+function chipsHtml(mid){
+  var w = getWeek(ui.week);
+  var t = w.tags[mid] || {};
+  function group(g){
+    return ITEMS.filter(function(i){ return i.group === g; }).map(function(i){
+      return '<button type="button" class="chip ' + g + (t[i.key] ? ' on' : '') + '" data-act="tag" data-k="' + i.key + '">' +
+        '<span>' + esc(i.label) + '</span><em>' + fmtPts(i.pts) + '</em></button>';
+    }).join('');
+  }
+  return '<div class="chipgrp"><div class="chipgrp-t">가점</div><div class="chips">' + group('plus') + '</div></div>' +
+         '<div class="chipgrp"><div class="chipgrp-t">감점</div><div class="chips">' + group('minus') + '</div></div>';
+}
+
+function extraTagCount(w, mid){
+  var t = w.tags[mid] || {}, n = 0;
+  for (var k in t) if (t[k] && ITEM_MAP[k]) n++;
+  return n;
+}
+
+function rightHtml(w, mid){
+  var b = weekBreakdown(w, mid);
+  var n = extraTagCount(w, mid);
+  var cls = b.total > 0 ? 'p' : (b.total < 0 ? 'n' : '');
+  return (n ? '<span class="tagbadge">' + n + '</span>' : '') +
+    '<span class="pts ' + cls + '" data-pts>' + (b.total ? fmtPts(b.total) + '점' : '0점') + '</span>' +
+    '<span class="chev">▾</span>';
+}
+
+function attBtnHtml(cur, v){
+  var x = ATT[v];
+  var cls = v === 'O' ? 'o' : (v === 'A' ? 'a' : 's');
+  return '<button type="button" class="segbtn ' + cls + (cur === v ? ' on' : '') + '" data-act="att" data-v="' + v + '">' +
+    '<b>' + x.mark + ' ' + x.label + '</b><em>' + attNeedPts(v) + '</em></button>';
+}
+
+function rowHtml(m){
+  var w = getWeek(ui.week);
+  var a = w.att[m.id] || '';
+  var b = weekBreakdown(w, m.id);
+  var meta = [];
+  if (m.number) meta.push('#' + m.number);
+  if (m.position) meta.push(m.position);
+  if (m.foot) meta.push(m.foot);
+  var open = !!ui.expanded[m.id];
+  var cls = 'mrow' + (a ? ' has-att' : '') + (b.total < 0 ? ' neg' : '') + (open ? ' open' : '');
+  return '<div class="' + cls + '" data-mid="' + m.id + '">' +
+    '<div class="mrow-top" data-act="row">' +
+      '<div class="mrow-name"><span class="nm">' + esc(m.name) + '</span>' +
+        (meta.length ? '<span class="meta">' + esc(meta.join(' · ')) + '</span>' : '') + '</div>' +
+      '<div class="mrow-right">' + rightHtml(w, m.id) + '</div>' +
+    '</div>' +
+    '<div class="seg">' +
+      attBtnHtml(a, 'O') +
+      attBtnHtml(a, 'A') +
+      attBtnHtml(a, 'S') +
+      '<button type="button" class="segbtn x' + (a === '' ? ' on' : '') + '" data-act="att" data-v=""><b>✕ 미참</b><em>0점</em></button>' +
+    '</div>' +
+    '<div class="tagbox"' + (open ? '' : ' hidden') + '>' + (open ? chipsHtml(m.id) : '') + '</div>' +
+  '</div>';
+}
+
+function renderMemberList(){
+  var list = filteredMembers();
+  var html = list.map(rowHtml).join('');
+  if (!list.length){
+    html = '<div class="empty">해당하는 회원이 없습니다.<br>검색어나 필터를 바꿔 보세요.</div>';
+  }
+  listEl.innerHTML = html;
+  listEl.classList.toggle('quickmode', !!(ui.quickTag || ui.quickAtt));
+}
+
+function quickTagKeys(){
+  var out = [];
+  QUICK_TAG_ORDER.forEach(function(k){ if (ITEM_MAP[k] && out.indexOf(k) < 0) out.push(k); });
+  ITEMS.forEach(function(it){ if (out.indexOf(it.key) < 0) out.push(it.key); });
+  return out;
+}
+function quickAttChipsHtml(){
+  return ATT_ORDER.map(function(v){
+    var x = ATT[v];
+    return '<button type="button" class="qchip att ' + v.toLowerCase() + (ui.quickAtt === v ? ' on' : '') + '" data-act="qa" data-v="' + v + '">' +
+      '<span>' + x.mark + ' ' + x.label + '</span><em>' + fmtPts(x.pts) + '</em></button>';
+  }).join('');
+}
+function renderQuickBar(){
+  var bar = $('#quickBar');
+  var sel = $('#quickSel');
+  if (sel){
+    var opts = '<option value="">빠른 적용 선택…</option>' +
+      '<optgroup label="출석">' + ATT_ORDER.map(function(v){
+        var x = ATT[v];
+        return '<option value="att:' + v + '"' + (ui.quickAtt === v ? ' selected' : '') + '>' +
+          x.mark + ' ' + x.label + ' · ' + x.need + ' ' + fmtPts(x.pts) + '</option>';
+      }).join('') + '</optgroup>';
+    opts += '<optgroup label="자주 쓰는 태그">' + QUICK_TAG_ORDER.map(function(k){
+      var it = ITEM_MAP[k];
+      if (!it) return '';
+      return '<option value="' + k + '"' + (ui.quickTag === k ? ' selected' : '') + '>' + fmtPts(it.pts) + ' ' + esc(it.label) + '</option>';
+    }).join('') + '</optgroup>';
+    var rest = ITEMS.filter(function(it){ return QUICK_TAG_ORDER.indexOf(it.key) < 0; });
+    if (rest.length){
+      opts += '<optgroup label="그 외 태그">' + rest.map(function(it){
+        return '<option value="' + it.key + '"' + (ui.quickTag === it.key ? ' selected' : '') + '>' + fmtPts(it.pts) + ' ' + esc(it.label) + '</option>';
+      }).join('') + '</optgroup>';
+    }
+    sel.innerHTML = opts;
+  }
+  if (!bar) return;
+  var tags = quickTagKeys().map(function(k){
+    var it = ITEM_MAP[k];
+    return '<button type="button" class="qchip ' + it.group + (ui.quickTag === k ? ' on' : '') + '" data-act="quick" data-k="' + k + '">' +
+      '<span>' + esc(it.label) + '</span><em>' + fmtPts(it.pts) + '</em></button>';
+  }).join('');
+  bar.innerHTML = '<span class="qsep">출석</span>' + quickAttChipsHtml() +
+    '<span class="qsep">태그</span>' + tags;
+  var banner = $('#quickBanner');
+  if (banner){
+    if (ui.quickAtt && ATT[ui.quickAtt]){
+      banner.style.display = '';
+      $('#qbName').textContent = ATT[ui.quickAtt].mark + ' ' + ATT[ui.quickAtt].label + ' ' + fmtPts(ATT[ui.quickAtt].pts) + ' (' + ATT[ui.quickAtt].need + ') · 출석';
+    } else if (ui.quickTag && ITEM_MAP[ui.quickTag]){
+      banner.style.display = '';
+      $('#qbName').textContent = ITEM_MAP[ui.quickTag].label + ' ' + fmtPts(ITEM_MAP[ui.quickTag].pts);
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+}
+
+function updateRow(mid){
+  if (!listEl) return;
+  var row = listEl.querySelector('[data-mid="' + mid + '"]');
+  if (!row) return;
+  var w = getWeek(ui.week);
+  var a = w.att[mid] || '';
+  var b = weekBreakdown(w, mid);
+  $$('.segbtn', row).forEach(function(btn){ btn.classList.toggle('on', btn.dataset.v === a); });
+  var right = $('.mrow-right', row);
+  if (right) right.innerHTML = rightHtml(w, mid);
+  row.classList.toggle('has-att', !!a);
+  row.classList.toggle('neg', b.total < 0);
+  var box = $('.tagbox', row);
+  if (box && !box.hidden) box.innerHTML = chipsHtml(mid);
+}
+
+function setAtt(mid, v){
+  var w = getWeek(ui.week);
+  if (v && w.att[mid] === v) delete w.att[mid];
+  else if (v) w.att[mid] = v;
+  else delete w.att[mid];
+  updateRow(mid);
+  updateSummary();
+  save();
+}
+
+function toggleTag(mid, key){
+  var w = getWeek(ui.week);
+  if (!w.tags[mid]) w.tags[mid] = {};
+  if (w.tags[mid][key]) delete w.tags[mid][key];
+  else w.tags[mid][key] = true;
+  if (!Object.keys(w.tags[mid]).length) delete w.tags[mid];
+  updateRow(mid);
+  updateSummary();
+  save();
+}
+
+function toggleExpand(row, mid){
+  var open = row.classList.toggle('open');
+  var box = $('.tagbox', row);
+  if (open){
+    ui.expanded[mid] = true;
+    box.innerHTML = chipsHtml(mid);
+    box.hidden = false;
+  } else {
+    delete ui.expanded[mid];
+    box.hidden = true;
+    box.innerHTML = '';
+  }
+}
+
+function logItemRowHtml(r){
+  return '<div class="ls-row"><b>' + esc(r.item.label) + '</b><em>' + fmtPts(r.item.pts) + '</em>' +
+    '<span class="ls-names">' + r.names.length + '명 · ' + esc(r.names.join(', ')) + '</span></div>';
+}
+
+function updateSummary(){
+  var w = getWeek(ui.week);
+  var d = weekLogData(w);
+  var o = d.att.O.length, a = d.att.A.length, s = d.att.S.length;
+  var attend = d.attend;
+  var miss = state.members.length - attend;
+  var total = 0, attPts = 0;
+  state.members.forEach(function(m){
+    var v = (w.att && w.att[m.id]) || '';
+    if (ATT[v]) attPts += ATT[v].pts;
+    total += weekBreakdown(w, m.id).total;
+  });
+
+  var bbA = $('#bbAttend'); if (bbA) bbA.textContent = attend + '명 참석';
+  var bbP = $('#bbPoints'); if (bbP) bbP.textContent = fmtPts(total) + '점';
+  var bbS = $('#bbSub'); if (bbS) bbS.textContent = '미참 ' + miss + '명 · O ' + o + ' · △ ' + a + ' · □ ' + s;
+  var bl = $('#btnCopyLog'); if (bl) bl.textContent = '📋 카톡 복사';
+  var sw = $('#sumWeek'); if (sw) sw.textContent = ui.week + '주차 · ' + (w.date || '');
+
+  var body = $('#summaryBody');
+  if (!body) return;
+  var html = '<div class="logmeta">📅 경기일 ' + esc(w.date || '') + ' (' + weekdayKo(w.date) + ') · ' +
+    (WEMOJI[w.weather] || '🌤') + ' 날씨 ' + esc(w.weather || '미기록') + ' · ✍️ 작성자 ' + esc(w.author || '정현철') + '</div>';
+  html += '<div class="stats">' +
+    '<div class="stat acc"><b>' + attend + '</b><span>참석 / ' + state.members.length + '명</span></div>' +
+    '<div class="stat"><b>' + o + '</b><span>O 풀참 · 6쿼터↑</span></div>' +
+    '<div class="stat"><b>' + a + '</b><span>△ 풀참외 · 1~5쿼터</span></div>' +
+    '<div class="stat"><b>' + s + '</b><span>□ 번복참석 · +50</span></div>' +
+    '<div class="stat"><b>' + miss + '</b><span>미참</span></div>' +
+    '<div class="stat ' + (total < 0 ? 'neg' : 'acc') + '"><b>' + fmtPts(total) + '</b><span>오늘 점수</span></div>' +
+    '</div>';
+
+  /* 엑셀 [경기 일지 (리워드)] 순서대로 명단을 그대로 보여 준다 */
+  html += '<div class="logsum">';
+  html += '<div class="ls-title">✅ 출석 명단 <span>O 6쿼터↑ +300 · △ 1~5쿼터 +100 · □ 번복 +50</span></div>';
+  ATT_ORDER.forEach(function(v){
+    var x = ATT[v], names = d.att[v];
+    html += '<div class="ls-row ' + v.toLowerCase() + '"><b>' + x.mark + ' ' + x.label + '</b><em>' + x.need + ' ' + fmtPts(x.pts) + '</em>' +
+      '<span class="ls-names">' + (names.length ? names.length + '명 · ' + esc(names.join(', ')) : '없음') + '</span></div>';
+  });
+  html += '<div class="ls-title">🎁 리워드 <span>가점 ' + fmtPts(d.plusPts) + '</span></div>';
+  html += d.plus.length ? d.plus.map(logItemRowHtml).join('') : '<div class="ls-empty">체크된 리워드가 없습니다.</div>';
+  html += '<div class="ls-title">⚠️ 감점 <span>' + fmtPts(d.minusPts) + '</span></div>';
+  html += d.minus.length ? d.minus.map(logItemRowHtml).join('') : '<div class="ls-empty">체크된 감점이 없습니다.</div>';
+  html += '<div class="ls-total">오늘 합계 <b class="' + (total < 0 ? 'neg' : '') + '">' + fmtPts(total) + '점</b>' +
+    '<span>출석 ' + fmtPts(attPts) + ' · 가점 ' + fmtPts(d.plusPts) + ' · 감점 ' + fmtPts(d.minusPts) + '</span></div>';
+  html += '</div>';
+  if (!attend && !d.plus.length && !d.minus.length){
+    html += '<p class="hint">아직 출석·태그 기록이 없습니다. 위 명단에서 O / △ / □ 를 눌러 체크하세요.</p>';
+  }
+  body.innerHTML = html;
+}
+
+function renderToday(){
+  if (!HAS_DOM) return;
+  renderWeekControls();
+  var si = $('#searchInput');
+  if (si && si.value !== ui.search) si.value = ui.search;
+  $$('#attFilters .fchip').forEach(function(b){ b.classList.toggle('on', b.dataset.f === ui.filter); });
+  renderQuickBar();
+  renderMemberList();
+  updateSummary();
+}
+
+/* ---------- 탭1-1: 일지 일괄 붙여넣기 ---------- */
+function normName(s){
+  return String(s === undefined || s === null ? '' : s).replace(/\s+/g, '').toLowerCase();
+}
+function aliasList(m){
+  return String((m && m.alias) || '').split(/[,;\/|\n]+/).map(function(x){ return x.trim(); }).filter(Boolean);
+}
+/* 이름 → 명단 이름 (내장 별칭 + 회원별 별칭) */
+function aliasMap(){
+  var map = {};
+  for (var k in NAME_ALIASES) map[normName(k)] = NAME_ALIASES[k];
+  (state.members || []).forEach(function(m){
+    aliasList(m).forEach(function(a){ if (!map[normName(a)]) map[normName(a)] = m.name; });
+  });
+  return map;
+}
+function findMemberByName(name){
+  var n = normName(name);
+  if (!n) return null;
+  var i;
+  for (i = 0; i < state.members.length; i++) if (normName(state.members[i].name) === n) return state.members[i];
+  var target = aliasMap()[n];
+  if (target){
+    var tn = normName(target);
+    for (i = 0; i < state.members.length; i++) if (normName(state.members[i].name) === tn) return state.members[i];
+  }
+  return null;
+}
+
+function normalizeAttText(v){
+  if (v === undefined || v === null) return undefined;
+  var s = String(v).replace(/\s+/g, '');
+  if (!s) return '';
+  var t = s.toLowerCase();
+  if (t === 'o' || t === 'full' || s === '○' || s === '●' || s === '풀참' || s === '참석') return 'O';
+  if (t === 'a' || t === 'partial' || s === '△' || s === '▲' || s === '풀참외') return 'A';
+  if (t === 's' || t === 'revert' || s === '□' || s === '■' || s === '번복' || s === '번복참석') return 'S';
+  if (t === 'x' || t === 'none' || t === 'absent' || s === '✕' || s === '✖' || s === '-' || s === '–' || s === '없음' || s === '미참') return '';
+  return undefined;
+}
+function normalizeTagKey(raw){
+  var s = String(raw === undefined || raw === null ? '' : raw).trim();
+  if (!s) return '';
+  if (ITEM_MAP[s]) return s;
+  var low = s.toLowerCase();
+  if (ITEM_MAP[low]) return low;
+  var compact = low.replace(/[\s_\-–~·.,:/+]/g, '');
+  if (ITEM_MAP[compact]) return compact;
+  var flat = s.replace(/\s+/g, '');
+  for (var i = 0; i < ITEMS.length; i++){
+    if (String(ITEMS[i].label).replace(/\s+/g, '') === flat) return ITEMS[i].key;
+  }
+  return '';
+}
+
+/* 붙여넣은 JSON → {date, week, records:[{rawName, hasAtt, attRaw, att, tags, unknownTags}]} */
+function parseBulkJson(text){
+  var txt = String(text === undefined || text === null ? '' : text).trim();
+  if (!txt) throw new Error('붙여넣은 내용이 없습니다.');
+  txt = txt.replace(/^\uFEFF/, '').trim();
+  var fence = txt.match(/^```[a-zA-Z0-9_-]*\s*([\s\S]*?)```\s*$/);
+  if (fence) txt = fence[1].trim();
+  var data;
+  try { data = JSON.parse(txt); }
+  catch (e){ throw new Error('JSON 형식이 아닙니다 — ' + (e && e.message ? e.message : e)); }
+
+  var out = {date:'', week:0, year:0, records:[]}, arr = null;
+  if (Array.isArray(data)){
+    arr = data;
+  } else if (data && typeof data === 'object'){
+    var d = data.date !== undefined ? data.date : data.날짜;
+    if (d !== undefined && d !== null) out.date = String(d).trim();
+    var wk = data.week !== undefined ? data.week : data.주차;
+    if (wk !== undefined && wk !== null) out.week = Number(String(wk).replace(/[^0-9]/g, '')) || 0;
+    var yr = data.year !== undefined ? data.year : data.연도;
+    if (yr !== undefined && yr !== null) out.year = Number(String(yr).replace(/[^0-9]/g, '')) || 0;
+    var cand = data.records || data.entries || data.items || data.list || data.일지 || data.기록 || data.members || data.명단;
+    if (Array.isArray(cand)) arr = cand;
+  }
+  if (!arr) throw new Error('records 배열을 찾지 못했습니다. {"date":"2026-12-06","records":[…] } 또는 […] 형식으로 붙여넣어 주세요.');
+
+  out.records = arr.filter(function(r){ return r && typeof r === 'object'; }).map(function(r){
+    var nm = r.name !== undefined ? r.name : (r.이름 !== undefined ? r.이름 : (r.회원 !== undefined ? r.회원 : r.회원명));
+    var hasAtt = (r.att !== undefined) || (r.출석 !== undefined) || (r.attendance !== undefined);
+    var attRaw = r.att !== undefined ? r.att : (r.출석 !== undefined ? r.출석 : r.attendance);
+    var tagRaw = r.tags !== undefined ? r.tags : (r.태그 !== undefined ? r.태그 : r.tag);
+    var tags = [], unknownTags = [];
+    var rawTags = [];
+    if (Array.isArray(tagRaw)) rawTags = tagRaw.slice();
+    else if (typeof tagRaw === 'string') rawTags = tagRaw.split(/[\s,]+/);
+    else if (tagRaw && typeof tagRaw === 'object'){ for (var k in tagRaw) if (tagRaw[k]) rawTags.push(k); }
+    rawTags.forEach(function(x){
+      var key = normalizeTagKey(x);
+      if (!key){ if (String(x).trim()) unknownTags.push(String(x).trim()); return; }
+      if (tags.indexOf(key) < 0) tags.push(key);
+    });
+    return {
+      rawName: String(nm === undefined || nm === null ? '' : nm).trim(),
+      hasAtt: hasAtt,
+      attRaw: attRaw,
+      att: normalizeAttText(attRaw),
+      tags: tags,
+      unknownTags: unknownTags
+    };
+  });
+  return out;
+}
+
+function parseIsoDate(dateStr){
+  var s = String(dateStr || '').trim();
+  var m = s.match(/(\d{4})[-\/.년]\s*(\d{1,2})[-\/.월]\s*(\d{1,2})/);
+  if (!m) return '';
+  return m[1] + '-' + pad2(Number(m[2])) + '-' + pad2(Number(m[3]));
+}
+/* 그 날짜가 속한 연도·주차 (현재 연도 우선) */
+function weekNoForDate(dateStr){
+  var iso = parseIsoDate(dateStr);
+  if (!iso) return 0;
+  var hit = findWeekByDate(iso);
+  if (!hit) return 0;
+  return hit.year === activeYear() ? hit.week : 0;
+}
+function weekRefForDate(dateStr){
+  var iso = parseIsoDate(dateStr);
+  if (!iso) return null;
+  return findWeekByDate(iso);
+}
+
+/* 핵심 로직: DOM 없이도 동작. state를 직접 고치고 결과 요약을 돌려준다. */
+function applyBulkPayload(text, opts){
+  opts = opts || {};
+  var overwrite = !!opts.overwrite;
+  var addMembers = opts.addMembers === undefined ? true : !!opts.addMembers;
+  var res = {ok:false, error:'', weekNo:ui.week, year:activeYear(), jumped:false, yearChanged:false,
+             applied:0, added:0, mapped:[], unknownTags:[], badAtt:[], skipped:[], notes:[]};
+  var parsed;
+  try { parsed = parseBulkJson(text); }
+  catch (e){ res.error = e.message || String(e); return res; }
+
+  var target = 0, targetYear = 0;
+  if (parsed.year >= YEAR_START) targetYear = parsed.year;
+  if (parsed.date){
+    var ref = weekRefForDate(parsed.date);
+    if (ref){ target = ref.week; targetYear = ref.year; }
+    else res.notes.push('날짜 ' + parsed.date + '는 주차 일정에 없어 현재 주차에 적용했습니다.');
+  }
+  if (!target && parsed.week >= 1){
+    target = parsed.week;
+    if (!targetYear) targetYear = activeYear();
+  }
+  if (targetYear && targetYear !== activeYear()){
+    state.activeYear = targetYear;
+    yearNode(targetYear);
+    res.yearChanged = true;
+    res.jumped = true;
+    res.notes.push(targetYear + '년 기록으로 전환해 적용했습니다.');
+  }
+  if (target > totalWeeks()) target = totalWeeks();
+  if (target && target !== ui.week){ ui.week = target; res.jumped = true; }
+  res.weekNo = ui.week;
+  res.year = activeYear();
+
+  if (!parsed.records.length){ res.error = '반영할 기록이 없습니다.'; return res; }
+
+  var w = getWeek(ui.week);
+  var order = [], buckets = {};
+  parsed.records.forEach(function(r, idx){
+    if (!r.rawName){ res.skipped.push('이름 없는 항목 #' + (idx + 1)); return; }
+    var m = findMemberByName(r.rawName);
+    var key = m ? m.id : ('new:' + normName(r.rawName));
+    if (!buckets[key]){
+      buckets[key] = {member:m || null, name:m ? m.name : r.rawName, att:undefined, tags:[]};
+      order.push(key);
+      if (m && normName(m.name) !== normName(r.rawName)) res.mapped.push(r.rawName + '→' + m.name);
+    }
+    var b = buckets[key];
+    if (r.hasAtt){
+      if (r.att === undefined){ res.badAtt.push(r.rawName + ' "' + r.attRaw + '"'); }
+      else b.att = r.att;
+    }
+    r.tags.forEach(function(k){ if (b.tags.indexOf(k) < 0) b.tags.push(k); });
+    r.unknownTags.forEach(function(x){ if (res.unknownTags.indexOf(x) < 0) res.unknownTags.push(x); });
+  });
+
+  order.forEach(function(key){
+    var b = buckets[key];
+    if (!b.member){
+      if (!addMembers){ res.skipped.push(b.name + ' (명단에 없음)'); return; }
+      var exists = findMemberByName(b.name);
+      if (exists) b.member = exists;
+      else {
+        b.member = {id: uid(), name: b.name, alias:'', number:'', foot:'', position:'', note:''};
+        state.members.push(b.member);
+        res.added++;
+      }
+    }
+    var mid = b.member.id;
+    var touched = false;
+    if (overwrite){ delete w.att[mid]; if (w.tags[mid]) delete w.tags[mid]; touched = true; }
+    if (b.att !== undefined){ if (b.att) w.att[mid] = b.att; else delete w.att[mid]; touched = true; }
+    if (b.tags.length){
+      if (!w.tags[mid]) w.tags[mid] = {};
+      b.tags.forEach(function(k){ w.tags[mid][k] = true; });
+      touched = true;
+    }
+    if (w.tags[mid] && !Object.keys(w.tags[mid]).length) delete w.tags[mid];
+    if (touched) res.applied++;
+    else res.skipped.push(b.name + ' (출석·태그 없음)');
+  });
+
+  res.ok = res.applied > 0;
+  if (!res.ok && !res.error) res.error = '반영된 기록이 없습니다. 이름과 att/tags를 확인해 주세요.';
+  return res;
+}
+
+function bulkResultText(res){
+  var out = res.error ? ('⚠️ ' + res.error)
+    : ('✅ ' + (res.year || activeYear()) + '년 ' + res.weekNo + '주차 · ' + res.applied + '명 반영 완료' + (res.added ? ' (신규 ' + res.added + '명)' : ''));
+  if (res.mapped.length) out += '\n🔁 별칭으로 이어 줌: ' + res.mapped.join(', ');
+  if (res.notes.length) out += '\nℹ️ ' + res.notes.join(' ');
+  if (res.badAtt.length) out += '\n⚠️ 출석값을 알아보지 못함: ' + res.badAtt.join(', ');
+  if (res.unknownTags.length) out += '\n⚠️ 없는 태그: ' + res.unknownTags.join(', ');
+  if (res.skipped.length) out += '\n⏭ 건너뜀: ' + res.skipped.join(', ');
+  return out;
+}
+
+function bulkTagHelpHtml(){
+  function group(g){
+    return '<div class="taglist ' + g + '">' + ITEMS.filter(function(i){ return i.group === g; }).map(function(i){
+      return '<code>' + esc(i.key) + '</code>';
+    }).join('') + '</div>';
+  }
+  var map = aliasMap(), aliasRows = [];
+  for (var k in map) aliasRows.push(k + ' → ' + map[k]);
+  return '<details class="bulkhelp"><summary>태그 ID · 출석 기호 · 이름 별칭 보기</summary>' +
+    '<div class="chipgrp-t" style="margin-top:9px">att 출석값</div>' +
+    '<div class="taglist"><code>"O" 풀참 6쿼터↑ +300</code><code>"△" 풀참외 1~5쿼터 +100</code><code>"□" 번복참석 +50</code><code>"" 미참</code></div>' +
+    '<div class="chipgrp-t" style="margin-top:9px">가점 태그</div>' + group('plus') +
+    '<div class="chipgrp-t" style="margin-top:9px">감점 태그</div>' + group('minus') +
+    (aliasRows.length ? '<div class="chipgrp-t" style="margin-top:9px">이름 별칭</div><div class="taglist alias">' + aliasRows.map(function(x){ return '<code>' + esc(x) + '</code>'; }).join('') + '</div>' : '') +
+    '<p class="hint" style="margin-top:9px">예시<br>{"date":"2026-12-06","records":[{"name":"고동경","att":"O","tags":["vote15"]}]}<br>배열만 붙여넣어도 됩니다. vote1_5 처럼 밑줄이 섞여도 알아서 맞춥니다.</p>' +
+    '</details>';
+}
+
+var bulkLastResult = null;
+function bulkSheetBodyHtml(){
+  return '' +
+    '<p class="hint" style="margin:0 0 8px">AI가 만들어 준 JSON을 붙여넣고 [적용]을 누르면 한 번에 반영됩니다.</p>' +
+    '<textarea id="bulkJson" style="min-height:170px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45" placeholder=\'{"date":"2026-12-06","records":[{"name":"고동경","att":"O","tags":["vote15"]}]}\'></textarea>' +
+    '<label class="chkrow"><input type="checkbox" id="bulkOverwrite"> 기존 기록에 덮어쓰기 <span>체크 안 하면 합치기(권장)</span></label>' +
+    '<label class="chkrow"><input type="checkbox" id="bulkAddMember" checked> 명단에 없는 이름은 신규 회원으로 추가</label>' +
+    bulkTagHelpHtml() +
+    '<div class="hint" id="bulkMsg" style="white-space:pre-line;margin-top:10px"></div>';
+}
+function bulkSheetFootHtml(){
+  return '<button class="btn primary" id="bulkApply">적용</button>' +
+    '<button class="btn" id="bulkCancel">닫기</button>';
+}
+function openBulkSheet(){
+  var body = bulkSheetBodyHtml();
+  var foot = bulkSheetFootHtml();
+  openSheet('📥 일지 일괄 붙여넣기', body, foot);
+
+  var ta = $('#bulkJson');
+  if (ta) ta.focus();
+  $('#bulkCancel').onclick = closeSheet;
+  $('#bulkApply').onclick = function(){
+    var txt = ta ? ta.value : '';
+    var msg = $('#bulkMsg');
+    var overwrite = !!($('#bulkOverwrite') && $('#bulkOverwrite').checked);
+    var addMembers = !!($('#bulkAddMember') && $('#bulkAddMember').checked);
+    if (!String(txt).trim()){ if (msg) msg.textContent = '⚠️ 붙여넣은 내용이 없습니다.'; return; }
+    if (overwrite && !confirm('이번에 붙여넣은 회원의 기존 출석·태그를 지우고 JSON 내용으로 바꿉니다.\n계속할까요?')) return;
+    var res = applyBulkPayload(txt, {overwrite: overwrite, addMembers: addMembers});
+    bulkLastResult = res;
+    if (msg) msg.textContent = bulkResultText(res);
+    if (!res.ok) return;
+    saveNow();
+    renderToday();
+    renderSquad();
+    renderRank();
+    renderData();
+    toast(res.applied + '명 반영 완료');
+    if (!res.skipped.length && !res.unknownTags.length && !res.badAtt.length && !res.notes.length) closeSheet();
+  };
+}
+
+/* ---------- 탭1-2: 캡처 이미지 AI 자동인식 (Gemini) ---------- */
+var GEMINI_KEY_STORAGE = 'fc_rapiano_gemini_key';
+var GEMINI_MODEL = 'gemini-3.8-flash';
+var GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+/* 기본 모델이 404(신규 사용자 제공 중단)이거나 500/503(서버 과부하·일시 장애)이면
+   모델 목록에서 쓸 수 있는 flash 모델을 찾아 자동 재시도한다. */
+var GEMINI_FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.0-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+var AI_FALLBACK_STATUSES = [404, 500, 503];
+var AI_FALLBACK_DELAY_MS = 400;
+var GEMINI_ENDPOINT = GEMINI_API_BASE + '/models/' + GEMINI_MODEL + ':generateContent';
+var aiPreferredModel = '';
+var AI_MAX_DIM = 1600;
+var AI_MAX_TOTAL = 14 * 1024 * 1024;
+var AI_MODE_VOTE = 'vote';
+var AI_MODE_ATTEND = 'attend';
+var AI_MODE_SPORT = 'sport';
+var AI_VOTE_TAGS = ['vote15', 'vote610', 'vote1120'];
+
+var ai = {mode: AI_MODE_VOTE, images: [], busy: false, result: null, keyShown: false, seq: 0};
+
+/* ---------- API 키 (state와 분리 저장 → 백업 JSON 미포함) ---------- */
+function aiGetKey(){
+  try { return String(localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(); }
+  catch (e){ return ''; }
+}
+function aiSaveKey(k){
+  var v = String(k === undefined || k === null ? '' : k).replace(/\s+/g, '');
+  try {
+    if (v) localStorage.setItem(GEMINI_KEY_STORAGE, v);
+    else localStorage.removeItem(GEMINI_KEY_STORAGE);
+    return true;
+  } catch (e){ return false; }
+}
+function aiMaskKey(k){
+  var s = String(k || '');
+  if (!s) return '';
+  if (s.length <= 10) return s.slice(0, 2) + '…' + s.slice(-2);
+  return s.slice(0, 6) + '…' + s.slice(-4);
+}
+
+/* ---------- 프롬프트 · 요청 ---------- */
+function aiRosterLine(){
+  return (state.members || []).map(function(m){ return m.name; }).join(', ');
+}
+function aiAliasLine(){
+  var map = aliasMap(), out = [];
+  for (var k in map){
+    if (normName(k) !== normName(map[k])) out.push(k + ' = ' + map[k]);
+  }
+  return out.join(', ');
+}
+function buildAiPrompt(mode){
+  var L = [];
+  L.push('너는 조기축구회(FC 라피아노) 관리 앱의 화면 판독기다. 첨부한 이미지는 휴대폰으로 캡처한 고알레(Goale) 앱 화면 또는 출석 명단이다.');
+  L.push('아래 회원 명단에 있는 이름을 기준으로 읽는다. 명단에 없는 이름도 읽은 그대로 적고 matched 를 false 로 둔다.');
+  L.push('');
+  L.push('[회원 명단 ' + (state.members || []).length + '명]');
+  L.push(aiRosterLine());
+  var al = aiAliasLine();
+  if (al){ L.push(''); L.push('[별칭] 같은 사람이다. 최종 이름은 명단 이름으로 적는다: ' + al); }
+  L.push('');
+  if (mode === AI_MODE_VOTE){
+    L.push('[화면 종류] 고알레 투표 화면 (쿼터별 참석)');
+    L.push('- 한 줄은 "이름 | 참석표시 | 시각(HH:MM)" 이다. 예: "이성섭 | 1~6쿼터 ○  16:20"');
+    L.push('- 참석표시의 쿼터 범위를 읽어 quarters 에 적는다. (예: "1~6쿼터 ○" → "1~6", "1~5쿼터 ○" → "1~5", "6쿼터 ○" → "6")');
+    L.push('- 쿼터 범위의 끝이 6 이상이면 풀참이다: status="참석", att="O". (1~6쿼터, 1~7쿼터, 6쿼터 … +300점)');
+    L.push('- 쿼터 범위의 끝이 5 이하면 풀참외다: status="참석", att="A". (1~5쿼터, 1~4쿼터, 1~3쿼터 … +100점)');
+    L.push('- “1~4경기”처럼 쿼터 대신 경기로 적혀 있어도 같은 기준으로 본다. (5 이하 → △, 6 이상 → O)');
+    L.push('- "불참 ✕" 이면 status="불참", att="", quarters="" 로 적는다.');
+    L.push('- 화면 가운데의 날짜 구분선 "2026.11.29 (일)" 은 그 아래 줄들의 투표 날짜다. 다음 날짜 구분선이 나오면 그 아래부터 새 날짜를 적용한다.');
+    L.push('- 시각은 24시간제 HH:MM 로 적는다. (예: 16:20, 05:36)');
+    L.push('- 여러 장의 캡처가 겹칠 수 있다. 같은 이름이 여러 번 나오면 가장 이른 날짜·시각 하나로 합친다.');
+    L.push('- 잘리거나 흐려서 확실하지 않은 줄은 추측하지 말고 빼라. 이름 철자를 임의로 바꾸지 마라.');
+  } else if (mode === AI_MODE_ATTEND){
+    L.push('[화면 종류] 당일 출석/기타 명단 캡처');
+    L.push('- 이름 옆이나 아래의 표시를 읽는다: ○ 또는 O = 참석(att "O"), △ = 풀참외(att "A"), □ = 번복참석(att "S"), ✕ 또는 X = 미참(att "")');
+    L.push('- "1~6쿼터 ○"처럼 쿼터가 적혀 있으면 투표 화면과 같은 기준을 쓴다: 끝이 6 이상 → att "O"(풀참 +300), 5 이하(1~5·1~4쿼터) → att "A"(풀참외 +100).');
+    L.push('- "지각"이 보이면 tags 에 "late", "지각 30분"은 "late30", "지각 60분"은 "late60", "노쇼"는 "noshow", "당일취소"는 "cancel", "심야번복"은 "latenight" 를 넣는다. 해당 없으면 tags 는 빈 배열 [].');
+    L.push('- 이름만 있고 표시가 없으면 att 키를 아예 넣지 마라(빈 문자열도 넣지 않는다). status 는 "모름" 으로 적는다.');
+    L.push('- 잘리거나 흐려서 확실하지 않은 줄은 추측하지 말고 빼라.');
+  } else {
+    L.push('[화면 종류] 고알레 경기 기록·스탯 화면 (골·어시·디월)');
+    L.push('- 선수별로 이번 경기의 **골(득점), 어시(도움), 디월(수비·실점방어·클린시트)** 횟수를 읽는다.');
+    L.push('- 열 이름 매핑: 골/득점/Goal → goals, 어시/도움/Assist → assists, 디월/수비/실점방어/클린시트 → walls.');
+    L.push('- “공격포인트”는 골+어시라서 따로 넣지 않는다. goals·assists 만 읽고 합산은 앱이 한다.');
+    L.push('- 이름과 숫자가 같은 줄(또는 같은 카드)에 있어야 한다. 짝을 확신할 수 없으면 그 선수를 뺀다.');
+    L.push('- 득점자·도움 명단처럼 이름만 나열된 화면은 이름 한 명당 goals(또는 assists) 1로 센다.');
+    L.push('- 표에 없는 항목은 0 으로 적는다. 이름 철자를 임의로 바꾸지 마라.');
+    L.push('- 여러 장의 캡처가 겹칠 수 있다. 같은 이름이 여러 번 나오면 항목별로 큰 값을 적는다.');
+  }
+  L.push('');
+  L.push('[출력] 설명·인사말·코드블록 표시 없이 아래 형식의 JSON 객체 하나만 출력한다.');
+  if (mode === AI_MODE_VOTE){
+    L.push('{"type":"vote","detectedDate":"2026-11-29","entries":[{"name":"이성섭","status":"참석","att":"O","quarters":"1~6","voteDate":"2026-11-29","voteTime":"16:20","matched":true}]}');
+  } else if (mode === AI_MODE_ATTEND){
+    L.push('{"type":"attend","detectedDate":"2026-11-29","entries":[{"name":"고동경","status":"참석","att":"O","tags":[],"matched":true}]}');
+  } else {
+    L.push('{"type":"sport","detectedDate":"2026-12-06","entries":[{"name":"고동경","goals":2,"assists":1,"walls":0,"matched":true}]}');
+  }
+  L.push('entries 에는 이미지에서 읽은 모든 사람을 넣는다. 읽은 사람이 없으면 entries 는 [] 이다.');
+  return L.join('\n');
+}
+function aiSplitDataUrl(dataUrl){
+  var m = String(dataUrl || '').match(/^data:([^;,]+)?(;base64)?,([\s\S]*)$/);
+  if (!m) return {mime: 'image/jpeg', base64: String(dataUrl || '')};
+  return {mime: m[1] || 'image/jpeg', base64: m[3] || ''};
+}
+function aiBuildRequest(mode, images, withThinkingOff){
+  var parts = [{text: buildAiPrompt(mode)}];
+  (images || []).forEach(function(img, i){
+    var meta = aiSplitDataUrl(img.dataUrl || '');
+    parts.push({text: '--- 이미지 ' + (i + 1) + ' ---'});
+    parts.push({inline_data: {mime_type: img.mime || meta.mime, data: img.base64 || meta.base64}});
+  });
+  var gen = {temperature: 0, topP: 0.1, maxOutputTokens: 16384, responseMimeType: 'application/json'};
+  if (withThinkingOff) gen.thinkingConfig = {thinkingBudget: 0};
+  return {contents: [{role: 'user', parts: parts}], generationConfig: gen};
+}
+function aiEndpoint(model){
+  return GEMINI_API_BASE + '/models/' + (model || GEMINI_MODEL) + ':generateContent';
+}
+function aiFetchText(url, opts){
+  if (typeof fetch !== 'function'){
+    var e = new Error('no_fetch');
+    e.aiKind = 'no_fetch';
+    return Promise.reject(e);
+  }
+  opts = opts || {};
+  if (typeof AbortController === 'function' && typeof setTimeout === 'function'){
+    var ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    var timer = setTimeout(function(){ try { ctrl.abort(); } catch (e){} }, 120000);
+    return fetch(url, opts).then(function(r){ clearTimeout(timer); return r; }, function(e){ clearTimeout(timer); throw e; });
+  }
+  return fetch(url, opts);
+}
+function aiPostGenerate(key, body, model){
+  return aiFetchText(aiEndpoint(model) + '?key=' + encodeURIComponent(key), {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  });
+}
+function aiRequestOnce(key, body, model){
+  var m = model || GEMINI_MODEL;
+  return aiPostGenerate(key, body, m).then(function(res){
+    return res.text().then(function(txt){ return {status: res.status, ok: res.ok, text: txt, model: m}; });
+  });
+}
+function aiRequestModel(key, model, mode, images){
+  return aiRequestOnce(key, aiBuildRequest(mode, images, true), model).then(function(r){
+    /* thinkingConfig 를 모르는 응답(400)이면 한 번만 빼고 재시도 */
+    if (!r.ok && r.status === 400 && /thinking/i.test(String(r.text || ''))){
+      return aiRequestOnce(key, aiBuildRequest(mode, images, false), model);
+    }
+    return r;
+  });
+}
+
+/* ---------- 모델 자동 폴백 (404 제공 중단 · 500/503 과부하) ---------- */
+function aiStripModel(id){
+  return String(id === undefined || id === null ? '' : id).replace(/^models\//, '');
+}
+function aiModelVersion(id){
+  var m = aiStripModel(id).match(/(\d+(?:\.\d+)?)/);
+  return m ? parseFloat(m[1]) : 0;
+}
+function aiIsFlashModel(id){
+  var s = aiStripModel(id);
+  if (!/^gemini-/i.test(s)) return false;
+  if (!/flash/i.test(s)) return false;
+  if (/lite|image|tts|audio|embedding|vision|learnlm|embed/i.test(s)) return false;
+  return true;
+}
+/* flash-lite: 기본 flash 가 503 과부하일 때 쓸 만한 예비 후보 (일반 flash 보다 후순위) */
+function aiIsFlashLiteModel(id){
+  var s = aiStripModel(id);
+  if (!/^gemini-/i.test(s)) return false;
+  if (!/flash/i.test(s) || !/lite/i.test(s)) return false;
+  if (/image|tts|audio|embedding|vision|learnlm|embed/i.test(s)) return false;
+  return true;
+}
+function aiIsFallbackModel(id){
+  return aiIsFlashModel(id) || aiIsFlashLiteModel(id);
+}
+/* 404(모델 제공 중단) · 500/503(서버 과부하·일시 장애)만 다른 모델로 다시 시도한다.
+   400(잘못된 키) · 403(권한) · 429(할당량) 등은 즉시 중단하고 안내한다. */
+function aiIsFallbackStatus(status){
+  return AI_FALLBACK_STATUSES.indexOf(status) >= 0;
+}
+function aiWait(ms){
+  if (typeof setTimeout !== 'function') return Promise.resolve();
+  return new Promise(function(res){ setTimeout(res, ms); });
+}
+/* 목록 응답에서 generateContent 를 지원하는 모델을 고른다.
+   일반 flash 를 최신 버전 순으로 먼저, flash-lite 는 그다음 후순위로 둔다. */
+function aiPickFallbackModels(models, exclude){
+  var out = [], seen = {};
+  var ex = aiStripModel(exclude);
+  (models || []).forEach(function(m){
+    if (!m) return;
+    var methods = m.supportedGenerationMethods || [];
+    if (methods.indexOf('generateContent') < 0) return;
+    var id = aiStripModel(m.name);
+    if (!id || seen[id] || id === ex || !aiIsFallbackModel(id)) return;
+    seen[id] = true;
+    out.push(id);
+  });
+  out.sort(function(a, b){
+    var la = aiIsFlashLiteModel(a) ? 1 : 0, lb = aiIsFlashLiteModel(b) ? 1 : 0;
+    if (la !== lb) return la - lb;
+    return aiModelVersion(b) - aiModelVersion(a);
+  });
+  return out;
+}
+/* GET /v1beta/models 로 사용 가능한 모델 목록을 읽는다. 실패하면 빈 배열 */
+function aiListModels(key){
+  if (typeof fetch !== 'function') return Promise.resolve([]);
+  var url = GEMINI_API_BASE + '/models?key=' + encodeURIComponent(key) + '&pageSize=1000';
+  return aiFetchText(url, {method: 'GET'}).then(function(res){
+    return res.text().then(function(txt){
+      var j = null;
+      try { j = JSON.parse(txt); } catch (e){ j = null; }
+      return (j && Array.isArray(j.models)) ? j.models : [];
+    }, function(){ return []; });
+  }, function(){ return []; });
+}
+function aiFallbackCandidates(key, exclude){
+  return aiListModels(key).then(function(models){
+    var found = aiPickFallbackModels(models, exclude);
+    if (found.length) return found;
+    /* 목록 조회가 실패했거나 쓸 만한 후보가 없으면 예비 목록을 순서대로 */
+    var ex = aiStripModel(exclude);
+    return GEMINI_FALLBACK_MODELS.filter(function(m){ return m !== ex; });
+  });
+}
+function aiTryFallbackModels(key, mode, images, models, idx){
+  if (!models || idx >= models.length || idx >= 4) return Promise.resolve(null);
+  /* 과부하(503)가 잠깐 풀릴 시간을 준 뒤 다음 모델로 시도 */
+  return aiWait(AI_FALLBACK_DELAY_MS).then(function(){
+    return aiRequestModel(key, models[idx], mode, images);
+  }).then(function(r){
+    if (r.ok || !aiIsFallbackStatus(r.status)) return r;
+    return aiTryFallbackModels(key, mode, images, models, idx + 1);
+  });
+}
+/* 폴백까지 모두 실패했을 때 어느 응답으로 안내할지 고른다.
+   대체 모델의 400/403 같은 오류보다, 원래의 404/5xx(폴백 사유)를 보여 주는 편이 정확하다. */
+function aiPickFinalResponse(primary, last){
+  if (!last) return primary;
+  if (last.ok) return last;
+  if (aiIsFallbackStatus(last.status)) return last;
+  return primary;
+}
+function aiRequestGenerate(key, mode, images){
+  var primary = aiPreferredModel || GEMINI_MODEL;
+  return aiRequestModel(key, primary, mode, images).then(function(r){
+    if (r.ok || !aiIsFallbackStatus(r.status)) return r;
+    /* 404 = 이 키로는 그 모델을 쓸 수 없음, 500/503 = 서버 일시 과부하
+       → 쓸 수 있는 flash(또는 flash-lite) 모델을 찾아 잠깐 쉬었다 자동 재시도 */
+    aiMsg(r.status === 404
+      ? '⚠️ 이 모델을 쓸 수 없어 다른 모델로 다시 시도합니다…'
+      : '⚠️ AI 서버가 잠시 과부하입니다. 다른 모델로 다시 시도합니다…', true);
+    return aiFallbackCandidates(key, primary).then(function(cands){
+      return aiTryFallbackModels(key, mode, images, cands, 0).then(function(rr){
+        if (rr && rr.ok){
+          /* 404(제공 중단)일 때만 기억한다. 500/503 과부하는 일시적이므로 다음엔 기본 모델부터 시도 */
+          if (r.status === 404) aiPreferredModel = rr.model;
+          return rr;
+        }
+        var final = aiPickFinalResponse(r, rr);
+        if (cands && cands.length) final.aiFallbackTried = true;
+        return final;
+      });
+    });
+  });
+}
+function aiErrorFromResponse(r){
+  var detail = '';
+  try {
+    var j = JSON.parse(r.text);
+    detail = (j && j.error && (j.error.message || j.error.status)) || '';
+  } catch (e){ detail = String(r.text || '').slice(0, 160); }
+  var msg;
+  if (r.status === 400){
+    if (/api key|API_KEY_INVALID/i.test(detail)) msg = 'API 키가 올바르지 않습니다. Google AI Studio에서 키를 다시 복사해 붙여넣어 주세요. (400)';
+    else msg = '요청이 거부되었습니다(400). 이미지를 바꿔 다시 시도해 주세요.';
+  } else if (r.status === 401 || r.status === 403){
+    msg = '이 키로는 Gemini를 쓸 수 없습니다(403). AI Studio에서 새 키를 만들거나 API 사용 설정을 확인해 주세요.';
+  } else if (r.status === 404){
+    msg = 'AI 모델(' + (r.model || GEMINI_MODEL) + ')을 찾지 못했습니다(404). 자동 대체 모델도 쓸 수 없습니다. 잠시 후 다시 시도해 주세요.';
+  } else if (r.status === 429){
+    msg = '오늘 쓸 수 있는 무료 사용량을 넘었습니다(429). 잠시 후 또는 내일 다시 시도해 주세요.';
+  } else if (r.status >= 500){
+    msg = '구글 AI 서버가 잠시 응답하지 않습니다(' + r.status + ').';
+    if (r.aiFallbackTried) msg += ' 다른 모델로도 시도했지만 모두 응답하지 않았습니다.';
+    msg += ' 1~2분 뒤 다시 시도해 주세요.';
+  } else {
+    msg = '인식에 실패했습니다(' + r.status + ').';
+  }
+  if (detail) msg += '\n· ' + String(detail).replace(/\s+/g, ' ').slice(0, 180);
+  var err = new Error(msg);
+  err.aiKind = 'http';
+  err.status = r.status;
+  return err;
+}
+function aiExtractText(json){
+  if (!json) throw new Error('AI 응답이 비어 있습니다. 다시 시도해 주세요.');
+  if (json.promptFeedback && json.promptFeedback.blockReason){
+    throw new Error('구글이 이 이미지를 읽지 않았습니다(' + json.promptFeedback.blockReason + '). 다른 캡처로 다시 시도해 주세요.');
+  }
+  var cands = json.candidates || [];
+  if (!cands.length) throw new Error('AI가 아무 결과도 보내지 않았습니다. 다시 시도해 주세요.');
+  var c0 = cands[0];
+  if (c0.finishReason === 'MAX_TOKENS') throw new Error('AI 응답이 너무 길어 잘렸습니다. 이미지를 2~3장씩 나눠서 인식해 주세요.');
+  var parts = (c0.content && c0.content.parts) || [];
+  var txt = parts.filter(function(p){ return !p.thought; }).map(function(p){ return p.text || ''; }).join('');
+  if (!String(txt).trim()){
+    if (c0.finishReason === 'SAFETY') throw new Error('구글이 이 이미지를 읽지 않았습니다(SAFETY). 다른 캡처로 다시 시도해 주세요.');
+    throw new Error('AI가 빈 응답을 보냈습니다. 다시 시도해 주세요.');
+  }
+  return txt;
+}
+
+/* ---------- 응답 파싱 ---------- */
+function stripCodeFence(text){
+  var t = String(text === undefined || text === null ? '' : text).trim();
+  if (!t) return '';
+  if (t.indexOf('```') >= 0){
+    var m = t.match(/```[a-zA-Z0-9_-]*\s*([\s\S]*?)```/);
+    if (m && String(m[1]).trim()) return String(m[1]).trim();
+  }
+  if (t.charAt(0) === '{' || t.charAt(0) === '[') return t;
+  var s = t.indexOf('{'), e = t.lastIndexOf('}');
+  if (s >= 0 && e > s) return t.slice(s, e + 1).trim();
+  var s2 = t.indexOf('['), e2 = t.lastIndexOf(']');
+  if (s2 >= 0 && e2 > s2) return t.slice(s2, e2 + 1).trim();
+  return t;
+}
+function parseAiJson(text){
+  var body = stripCodeFence(text);
+  if (!body) throw new Error('AI 응답이 비어 있습니다. 다시 시도해 주세요.');
+  var data;
+  try { data = JSON.parse(body); }
+  catch (e){
+    var err = new Error('AI 응답을 JSON으로 읽지 못했습니다. 이미지를 다시 올려 시도해 주세요.');
+    err.aiKind = 'json';
+    err.raw = String(text || '').slice(0, 300);
+    throw err;
+  }
+  if (Array.isArray(data)) data = {entries: data};
+  if (!data || typeof data !== 'object') throw new Error('AI 응답 형식이 올바르지 않습니다.');
+  return data;
+}
+function aiIsoDate(dateStr){
+  var m = String(dateStr || '').match(/(\d{4})\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})/);
+  if (!m) return '';
+  return m[1] + '-' + pad2(Number(m[2])) + '-' + pad2(Number(m[3]));
+}
+function aiTimeMs(dateStr, timeStr){
+  var dm = String(dateStr || '').match(/(\d{4})\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})/);
+  var tm = String(timeStr || '').match(/(\d{1,2})\s*[:시]\s*(\d{1,2})/);
+  if (!dm || !tm) return null;
+  var y = Number(dm[1]), mo = Number(dm[2]), d = Number(dm[3]);
+  var hh = Number(tm[1]), mm = Number(tm[2]);
+  if (!(y >= 2000 && y <= 2200) || mo < 1 || mo > 12 || d < 1 || d > 31 || hh > 23 || mm > 59) return null;
+  return new Date(y, mo - 1, d, hh, mm).getTime();
+}
+/* 고알레 화면의 쿼터 범위를 읽는다: "1~6쿼터", "1~5쿼터 ○", "1~4경기", "6쿼터 이상" */
+function aiQuarterOf(){
+  var src = Array.prototype.slice.call(arguments).map(function(x){
+    return String(x === undefined || x === null ? '' : x);
+  }).join(' ');
+  var m = src.match(/(\d{1,2})\s*[~\u2013\u2014\-]\s*(\d{1,2})\s*(?:쿼터|경기|Q|q)?/);
+  if (m){
+    var a = Number(m[1]), b = Number(m[2]);
+    if (a >= 1 && b >= a && b <= 12) return {min:a, max:b, label:a + '~' + b};
+  }
+  m = src.match(/(\d{1,2})\s*(?:쿼터|경기|Q|q)\s*(?:이상|↑|\+)?/);
+  if (m){
+    var n = Number(m[1]);
+    if (n >= 1 && n <= 12) return {min:n, max:n, label:String(n)};
+  }
+  return null;
+}
+/* 6쿼터 이상 = O 풀참(+300) / 1~5쿼터 이하 = △ 풀참외(+100) */
+function aiAttByQuarters(q){
+  if (!q) return '';
+  return q.max >= 6 ? 'O' : 'A';
+}
+function aiNormalizeEntries(data, mode){
+  var arr = data.entries;
+  if (!Array.isArray(arr)) arr = data.members;
+  if (!Array.isArray(arr)) throw new Error('AI 응답에 인식 결과(entries)가 없습니다. 다시 시도해 주세요.');
+  var items = [], byKey = {}, unknown = [], missingTime = 0, ignored = 0;
+  arr.forEach(function(r){
+    if (!r || typeof r !== 'object'){ ignored++; return; }
+    var raw = String(r.name !== undefined ? r.name : (r.이름 !== undefined ? r.이름 : '')).trim();
+    if (!raw){ ignored++; return; }
+    var member = findMemberByName(raw);
+    var key = member ? member.id : ('raw:' + normName(raw));
+    var status = String(r.status !== undefined ? r.status : (r.참석 !== undefined ? r.참석 : '')).trim();
+    var q = aiQuarterOf(r.quarters !== undefined ? r.quarters : (r.쿼터 !== undefined ? r.쿼터 : ''), status);
+    var attendLike = /참석|출석|attend|쿼터|^o$|○/i.test(status) && !/불참|미참|미출석|absent/i.test(status);
+    var att;
+    if (r.att !== undefined && r.att !== null){ att = normalizeAttText(r.att); }
+    /* 화면에 쿼터가 적혀 있으면 그 기준이 우선: 6쿼터 이상 → O, 1~5쿼터 → △ */
+    if (q && attendLike && (att === undefined || att === 'O' || att === 'A')) att = aiAttByQuarters(q);
+    if (att === undefined){
+      if (/불참|미참|absent/i.test(status)) att = '';
+      else if (/참석|출석|attend|쿼터|^o$/i.test(status)) att = q && q.max < 6 ? 'A' : 'O';
+    } else if (att === '' && attendLike){
+      att = q ? aiAttByQuarters(q) : 'O';
+    }
+    var tags = [], unknownTags = [];
+    var rawTags = Array.isArray(r.tags) ? r.tags : (typeof r.tags === 'string' ? r.tags.split(/[\s,]+/) : []);
+    rawTags.forEach(function(x){
+      var k = normalizeTagKey(x);
+      if (!k){ if (String(x).trim()) unknownTags.push(String(x).trim()); return; }
+      if (tags.indexOf(k) < 0) tags.push(k);
+    });
+    var at = mode === AI_MODE_VOTE ? aiTimeMs(r.voteDate || r.date, r.voteTime || r.time) : null;
+    var it = {rawName: raw, name: member ? member.name : raw, member: member || null, matched: !!member,
+              status: status, att: att, tags: tags, unknownTags: unknownTags,
+              quarters: q ? q.label : '', quarterMax: q ? q.max : 0,
+              voteDate: aiIsoDate(r.voteDate || r.date || data.detectedDate),
+              voteTime: String(r.voteTime || r.time || '').trim(), at: at};
+    if (byKey[key]){
+      var prev = byKey[key];
+      if (at !== null && (prev.at === null || at < prev.at)){ prev.at = at; prev.voteDate = it.voteDate; prev.voteTime = it.voteTime; }
+      it.tags.forEach(function(k){ if (prev.tags.indexOf(k) < 0) prev.tags.push(k); });
+      prev.unknownTags = prev.unknownTags.concat(it.unknownTags);
+      if (!prev.status && it.status) prev.status = it.status;
+      if (prev.att === undefined && it.att !== undefined) prev.att = it.att;
+      if (!prev.quarters && it.quarters){ prev.quarters = it.quarters; prev.quarterMax = it.quarterMax; }
+      return;
+    }
+    byKey[key] = it;
+    items.push(it);
+    if (!member) unknown.push(raw);
+    if (mode === AI_MODE_VOTE && at === null) missingTime++;
+  });
+  /* 캡처 맨 위 줄은 날짜 구분선이 화면 밖이라 날짜가 없을 수 있다.
+     목록이 최신순이므로 ‘가장 최근 날짜’로 보고 순위를 매기고, 화면에 추정 표시를 남긴다. */
+  if (mode === AI_MODE_VOTE){
+    var maxDate = '';
+    items.forEach(function(it){ if (it.voteDate && it.voteDate > maxDate) maxDate = it.voteDate; });
+    if (maxDate){
+      items.forEach(function(it){
+        if (it.at === null && it.voteTime){
+          it.voteDate = maxDate;
+          it.at = aiTimeMs(maxDate, it.voteTime);
+          if (it.at !== null){ it.dateGuessed = true; missingTime--; }
+        }
+      });
+    }
+  }
+  return {items: items, unknown: unknown, missingTime: missingTime, ignored: ignored,
+          detectedDate: aiIsoDate(data.detectedDate || data.date || '')};
+}
+function aiAssignRanks(items, skipAbsent){
+  items.forEach(function(it){
+    it.rank = 0;
+    it.tags = it.tags.filter(function(k){ return AI_VOTE_TAGS.indexOf(k) < 0; });
+  });
+  var pool = [];
+  items.forEach(function(it){
+    if (it.at === null || it.at === undefined) return;
+    if (skipAbsent && (/불참|미참|absent/i.test(it.status) || it.att === '')) return;
+    pool.push(it);
+  });
+  pool.sort(function(a, b){
+    if (a.at !== b.at) return a.at - b.at;
+    return String(a.name).localeCompare(String(b.name), 'ko');
+  });
+  pool.forEach(function(it, i){
+    it.rank = i + 1;
+    var tag = it.rank <= 5 ? 'vote15' : (it.rank <= 10 ? 'vote610' : (it.rank <= 20 ? 'vote1120' : ''));
+    if (tag && it.tags.indexOf(tag) < 0) it.tags.push(tag);
+  });
+  return pool.length;
+}
+function aiBuildRecords(res, opts){
+  opts = opts || {};
+  var applyAtt = !!opts.applyAtt;
+  var out = {records: [], skipped: []};
+  (res.items || []).forEach(function(it){
+    var tags = it.tags.slice(), rec = {name: it.matched ? it.name : it.rawName}, has = false;
+    if (res.mode === AI_MODE_VOTE){
+      if (it.rank){
+        var k = it.rank <= 5 ? 'vote15' : (it.rank <= 10 ? 'vote610' : (it.rank <= 20 ? 'vote1120' : ''));
+        if (k){ if (tags.indexOf(k) < 0) tags.push(k); has = true; }
+      }
+      if (applyAtt){
+        var av = (it.att === 'O' || it.att === 'A' || it.att === 'S') ? it.att : '';
+        /* 쿼터가 읽혔으면 6쿼터 이상만 O, 1~5쿼터는 △ */
+        if (!av && it.quarterMax) av = aiAttByQuarters({max: it.quarterMax});
+        else if (!av && /참석|출석|쿼터/.test(it.status)) av = 'O';
+        if (av){ rec.att = av; has = true; }
+      }
+    } else {
+      if (it.att !== undefined){ rec.att = it.att; has = true; }
+    }
+    if (tags.length){ rec.tags = tags; has = true; }
+    if (!has){ out.skipped.push(it.name); return; }
+    out.records.push(rec);
+  });
+  return out;
+}
+
+/* ---------- 운동 기록(골·어시·디월) 인식 ---------- */
+function aiSportNum(v){
+  if (v === undefined || v === null || v === '') return 0;
+  var n = Number(String(v).replace(/[^0-9]/g, ''));
+  if (!isFinite(n) || n < 0) return 0;
+  return Math.min(99, Math.floor(n));
+}
+function aiNormalizeSportEntries(data){
+  var arr = data.entries || data.members || data.players || data.stats;
+  if (!Array.isArray(arr)) throw new Error('AI 응답에 인식 결과(entries)가 없습니다. 다시 시도해 주세요.');
+  var items = [], byKey = {}, unknown = [], ignored = 0;
+  arr.forEach(function(r){
+    if (!r || typeof r !== 'object'){ ignored++; return; }
+    var raw = String(r.name !== undefined ? r.name : (r.이름 !== undefined ? r.이름 : '')).trim();
+    if (!raw){ ignored++; return; }
+    var member = findMemberByName(raw);
+    var key = member ? member.id : ('raw:' + normName(raw));
+    var it = {
+      rawName: raw, name: member ? member.name : raw, member: member || null, matched: !!member,
+      goals: aiSportNum(r.goals !== undefined ? r.goals : r.골),
+      assists: aiSportNum(r.assists !== undefined ? r.assists : (r.어시 !== undefined ? r.어시 : r.도움)),
+      walls: aiSportNum(r.walls !== undefined ? r.walls : (r.디월 !== undefined ? r.디월 : (r.defense !== undefined ? r.defense : r.수비)))
+    };
+    if (byKey[key]){
+      /* 여러 장에 같은 선수가 겹치면 항목별로 큰 값을 쓴다 (중복 합산 방지) */
+      var prev = byKey[key];
+      prev.goals = Math.max(prev.goals, it.goals);
+      prev.assists = Math.max(prev.assists, it.assists);
+      prev.walls = Math.max(prev.walls, it.walls);
+      return;
+    }
+    byKey[key] = it;
+    items.push(it);
+    if (!member) unknown.push(raw);
+  });
+  return {items: items, unknown: unknown, ignored: ignored, detectedDate: aiIsoDate(data.detectedDate || data.date || '')};
+}
+function aiSportPlan(res){
+  var records = [], skipped = [];
+  (res.items || []).forEach(function(it){
+    if (!(it.goals || it.assists || it.walls)){ skipped.push(it.name); return; }
+    records.push({name: it.matched ? it.name : it.rawName, goals: it.goals, assists: it.assists, walls: it.walls});
+  });
+  return {records: records, skipped: skipped};
+}
+function applySportPlan(plan, opts){
+  opts = opts || {};
+  var addMembers = opts.addMembers === undefined ? true : !!opts.addMembers;
+  var overwrite = !!opts.overwrite;
+  var w = sportWeekNode(ui.week, undefined, true);
+  if (overwrite){ w.goals = {}; w.assists = {}; w.walls = {}; }
+  var applied = 0, added = 0, skipped = [];
+  (plan.records || []).forEach(function(rec){
+    var m = findMemberByName(rec.name);
+    if (!m && addMembers){
+      m = {id: uid(), name: rec.name, alias:'', number:'', foot:'', position:'', note:''};
+      state.members.push(m);
+      added++;
+    }
+    if (!m){ skipped.push(rec.name); return; }
+    ['goals','assists','walls'].forEach(function(k){
+      var v = Math.floor(Number(rec[k]) || 0);
+      if (v > 0) w[k][m.id] = Math.min(99, v);
+      else delete w[k][m.id];
+    });
+    applied++;
+  });
+  pruneSportWeek(ui.week);
+  return {ok: applied > 0, applied: applied, added: added, skipped: skipped};
+}
+
+/* ---------- 이미지 준비(읽기·리사이즈·썸네일) ---------- */
+function aiFmtSize(b){
+  var n = Number(b) || 0;
+  if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + 'MB';
+  if (n >= 1024) return Math.round(n / 1024) + 'KB';
+  return n + 'B';
+}
+function aiTotalBytes(){
+  var total = 0;
+  ai.images.forEach(function(img){ if (img.dataUrl) total += Math.round(aiSplitDataUrl(img.dataUrl).base64.length * 0.75); });
+  return total;
+}
+function aiReadFile(file){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){ resolve(String(fr.result || '')); };
+    fr.onerror = function(){ reject(new Error('파일을 읽지 못했습니다.')); };
+    fr.readAsDataURL(file);
+  });
+}
+function aiResizeDataUrl(dataUrl, mime){
+  var fallback = {dataUrl: dataUrl, width: 0, height: 0, resized: false};
+  if (typeof document === 'undefined' || typeof Image === 'undefined') return Promise.resolve(fallback);
+  return new Promise(function(resolve){
+    var im = new Image(), done = false;
+    function finish(v){ if (done) return; done = true; resolve(v); }
+    im.onload = function(){
+      try {
+        var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+        if (!w || !h) return finish(fallback);
+        var scale = Math.min(1, AI_MAX_DIM / Math.max(w, h));
+        if (scale >= 0.999) return finish({dataUrl: dataUrl, width: w, height: h, resized: false});
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var cv = document.createElement('canvas');
+        cv.width = cw; cv.height = ch;
+        var cx = cv.getContext && cv.getContext('2d');
+        if (!cx) return finish(fallback);
+        cx.drawImage(im, 0, 0, cw, ch);
+        var outMime = /png/i.test(mime) ? 'image/png' : 'image/jpeg';
+        finish({dataUrl: cv.toDataURL(outMime, 0.9), width: cw, height: ch, resized: true});
+      } catch (e){ finish(fallback); }
+    };
+    im.onerror = function(){ finish(fallback); };
+    try { im.src = dataUrl; } catch (e){ finish(fallback); }
+  });
+}
+function aiReadAndPrepare(file){
+  if (!file) return Promise.resolve({error: '파일이 없습니다.'});
+  if (String(file.type || '').indexOf('image/') !== 0) return Promise.resolve({error: '이미지 파일이 아닙니다.'});
+  if (typeof FileReader === 'undefined') return Promise.resolve({error: '이 브라우저에서는 이미지를 읽을 수 없습니다.'});
+  return aiReadFile(file).then(function(dataUrl){
+    var meta = aiSplitDataUrl(dataUrl);
+    return aiResizeDataUrl(dataUrl, meta.mime).then(function(r){
+      return {dataUrl: r.dataUrl, mime: aiSplitDataUrl(r.dataUrl).mime || meta.mime,
+              width: r.width, height: r.height, resized: !!r.resized};
+    });
+  });
+}
+function aiAddOne(file){
+  var img = {id: 'ai' + (++ai.seq), name: String((file && file.name) || 'image'), size: (file && file.size) || 0,
+             dataUrl: '', mime: String((file && file.type) || 'image/jpeg'), width: 0, height: 0,
+             loading: true, error: '', resized: false, promise: null};
+  ai.images.push(img);
+  renderAiThumbs();
+  img.promise = aiReadAndPrepare(file).then(function(prep){
+    if (prep.error){ img.error = prep.error; }
+    else {
+      img.dataUrl = prep.dataUrl; img.mime = prep.mime || img.mime;
+      img.width = prep.width; img.height = prep.height; img.resized = !!prep.resized;
+    }
+    img.loading = false;
+    renderAiThumbs();
+    return img;
+  }).catch(function(err){
+    img.loading = false;
+    img.error = (err && err.message) || '이미지를 읽지 못했습니다.';
+    renderAiThumbs();
+    return img;
+  });
+  return img.promise;
+}
+function aiAddFiles(files){
+  var list = [], i;
+  for (i = 0; i < (files ? files.length : 0); i++) list.push(files[i]);
+  if (!list.length) return Promise.resolve([]);
+  return Promise.all(list.map(aiAddOne));
+}
+function aiRemoveImage(id){
+  ai.images = ai.images.filter(function(x){ return x.id !== id; });
+  renderAiThumbs();
+  if (ai.result) renderAiResult();
+}
+function aiClearImages(){
+  ai.images = [];
+  renderAiThumbs();
+}
+function renderAiThumbs(){
+  var box = $('#aiThumbs'), cnt = $('#aiImgCount');
+  if (cnt) cnt.textContent = ai.images.length + '장';
+  if (!box) return;
+  box.innerHTML = ai.images.map(function(img){
+    var cls = 'athumb' + (img.loading ? ' loading' : '') + (img.error ? ' err' : '');
+    return '<div class="' + cls + '" title="' + esc(img.name) + '">' +
+      (img.dataUrl ? '<img src="' + img.dataUrl + '" alt="">' : '') +
+      '<button type="button" class="del" data-del="' + img.id + '" aria-label="삭제">✕</button>' +
+      '<span class="sz">' + aiFmtSize(img.size) + '</span>' +
+    '</div>';
+  }).join('');
+  var av = $('#aiAvail');
+  if (av){
+    var ready = ai.images.filter(function(x){ return !!x.dataUrl; }).length;
+    var bytes = aiTotalBytes();
+    av.innerHTML = '<span>준비 <b>' + ready + '</b>/' + ai.images.length + '장 · 약 <b>' + aiFmtSize(bytes) + '</b></span>' +
+      (bytes > AI_MAX_TOTAL ? '<span style="color:#e7b06a">너무 큽니다. 나눠서 인식하세요</span>' : '<span>전송 전에 자동으로 줄입니다</span>');
+  }
+}
+
+/* ---------- 모달 UI ---------- */
+function aiKeyAreaHtml(){
+  var key = aiGetKey(), shown = ai.keyShown;
+  return '<div class="aikey-top">🔑 Gemini API 키 <span class="st ' + (key ? 'ok' : 'no') + '" id="aiKeyState">' +
+      (key ? '저장됨 · ' + esc(aiMaskKey(key)) : '아직 없음') + '</span></div>' +
+    '<div class="aikey-row">' +
+      '<input type="' + (shown ? 'text' : 'password') + '" id="aiKeyInput" value="' + esc(key) + '" placeholder="AIza… 키를 붙여넣으세요" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+    '</div>' +
+    '<div class="aikey-btns">' +
+      '<button type="button" class="btn" id="aiKeyToggle" aria-label="키 보기">' + (shown ? '🙈 키 숨기기' : '👁 키 보기') + '</button>' +
+      '<button type="button" class="btn primary" id="aiKeySave">저장</button>' +
+      (key ? '<button type="button" class="btn dangerbtn" id="aiKeyClear">삭제</button>' : '') +
+    '</div>' +
+    (key ? '' : '<ul class="aikey-guide">' +
+      '<li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 접속 (구글 로그인)</li>' +
+      '<li>오른쪽 위 <b>Create API key</b> → <b>키 복사</b></li>' +
+      '<li>위 칸에 붙여넣고 <b>저장</b> (이 폰에만 저장 · 백업 파일엔 안 담김)</li>' +
+    '</ul>');
+}
+function renderAiKeyBox(){
+  var box = $('#aiKeyBox');
+  if (box) box.innerHTML = aiKeyAreaHtml();
+}
+function aiMsg(text, isErr){
+  var el = $('#aiMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.style.color = isErr ? '#e7b06a' : '';
+}
+function aiAttLabel(att){
+  if (att === 'O') return 'O 풀참';
+  if (att === 'A') return '△ 풀참외';
+  if (att === 'S') return '□ 번복';
+  if (att === '') return '미참';
+  return '—';
+}
+function captureSheetBodyHtml(){
+  var L = [];
+  L.push('<p class="hint" style="margin:0 0 10px">고알레 화면 캡처를 올리면 AI가 이름·시간·출석·골·어시·디월을 읽어 자동으로 채워 줍니다. 투표 화면은 <b>1~6쿼터 ○ → O 풀참(+300)</b>, <b>1~5쿼터 ○ → △ 풀참외(+100)</b>로 구분합니다. 사진은 구글 Gemini로 전송되며, 키를 넣지 않아도 나머지 기능은 그대로 쓸 수 있습니다.</p>');
+  L.push('<div class="aikey" id="aiKeyBox">' + aiKeyAreaHtml() + '</div>');
+  L.push('<div class="aisec"><div class="aisec-t"><span class="n">1</span>인식 유형</div>' +
+    '<div class="aimodes" id="aiModes">' +
+      '<button type="button" class="aimode on" data-mode="vote"><b>고알레 투표 화면</b><em>6쿼터↑ O · 1~5쿼터 △</em></button>' +
+      '<button type="button" class="aimode" data-mode="attend"><b>출석·기타 명단</b><em>O △ □ 지각 등</em></button>' +
+      '<button type="button" class="aimode" data-mode="sport"><b>⚽ 운동 기록·스탯</b><em>골 · 어시 · 디월을 읽어 운동 일지에 반영</em></button>' +
+    '</div></div>');
+  L.push('<div class="aisec"><div class="aisec-t"><span class="n">2</span>캡처 이미지 <span class="sub" id="aiImgCount">0장</span></div>' +
+    '<label class="aipick" for="aiFileInput">🖼 이미지 선택 (여러 장 한 번에)</label>' +
+    '<input type="file" id="aiFileInput" accept="image/*" multiple style="display:none">' +
+    '<div class="aithumbs" id="aiThumbs"></div>' +
+    '<div class="aiavail" id="aiAvail"></div>' +
+    '<div class="row" style="margin-top:6px"><button type="button" class="btn" id="aiClearImgs" style="min-height:34px;padding:6px 11px;font-size:12px">전체 지우기</button></div>' +
+  '</div>');
+  L.push('<div class="aisec"><div class="aisec-t"><span class="n">3</span>옵션</div>' +
+    '<div id="aiVoteOpts">' +
+      '<label class="chkrow"><input type="checkbox" id="aiApplyAtt"> 참석(○) 투표는 출석도 반영 (6쿼터↑ O · 1~5쿼터 △)</label>' +
+      '<p class="hint" style="margin:2px 0 6px 2px">1~5쿼터 ○는 △ 풀참외(+100), 6쿼터 이상 ○만 O 풀참(+300)으로 들어갑니다.</p>' +
+      '<label class="chkrow"><input type="checkbox" id="aiSkipAbsent"> 불참(✕) 투표는 순위에서 빼기</label>' +
+    '</div>' +
+    '<div id="aiAttOpts" style="display:none">' +
+      '<p class="hint" style="margin:0 0 4px">명단의 O/△/□/✕ 를 그대로 출석에 반영합니다. (O 6쿼터↑ +300 · △ 1~5쿼터 +100 · □ 번복 +50)</p>' +
+    '</div>' +
+    '<div id="aiSportOpts" style="display:none">' +
+      '<p class="hint" style="margin:0 0 4px">읽은 <b>골·어시·디월(실점방어)</b> 횟수를 회원별로 채웁니다. 같은 회원이 여러 장에 겹치면 가장 큰 값을 씁니다.</p>' +
+    '</div>' +
+    '<label class="chkrow"><input type="checkbox" id="aiOverwrite"> 기존 기록에 덮어쓰기 <span id="aiOverwriteHint">체크 안 하면 합치기(권장)</span></label>' +
+    '<label class="chkrow"><input type="checkbox" id="aiAddMember"> 명단에 없는 이름은 신규 회원으로 추가</label>' +
+  '</div>');
+  L.push('<div class="hint" id="aiMsg" style="white-space:pre-line;margin-top:9px;min-height:14px"></div>');
+  L.push('<div id="aiResult"></div>');
+  return L.join('');
+}
+function captureSheetFootHtml(){
+  return '<button class="btn primary" id="aiRun">🔍 AI로 인식하기</button>' +
+         '<button class="btn" id="aiCancel">닫기</button>';
+}
+function aiSetMode(mode){
+  if (mode !== AI_MODE_VOTE && mode !== AI_MODE_ATTEND && mode !== AI_MODE_SPORT) return;
+  ai.mode = mode;
+  if (ai.result && ai.result.mode !== mode) ai.result = null;
+  $$('.aimode').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); });
+  var vo = $('#aiVoteOpts');
+  if (vo) vo.style.display = (mode === AI_MODE_VOTE) ? '' : 'none';
+  var ao = $('#aiAttOpts');
+  if (ao) ao.style.display = (mode === AI_MODE_ATTEND) ? '' : 'none';
+  var so = $('#aiSportOpts');
+  if (so) so.style.display = (mode === AI_MODE_SPORT) ? '' : 'none';
+  var oh = $('#aiOverwriteHint');
+  if (oh) oh.textContent = mode === AI_MODE_SPORT ? '체크 안 하면 인식된 회원만 갱신' : '체크 안 하면 합치기(권장)';
+  renderAiResult();
+  aiMsg('');
+}
+function aiKeyAction(id){
+  var input = $('#aiKeyInput');
+  if (id === 'aiKeyToggle'){
+    ai.keyShown = !ai.keyShown;
+    renderAiKeyBox();
+    return;
+  }
+  if (id === 'aiKeySave'){
+    var v = input ? input.value : '';
+    if (!String(v).trim()){ aiMsg('⚠️ API 키를 입력해 주세요.', true); return; }
+    if (!aiSaveKey(v)){ aiMsg('⚠️ 이 브라우저에서는 키를 저장할 수 없습니다.', true); return; }
+    renderAiKeyBox();
+    aiMsg('🔑 키를 저장했습니다. 이제 이미지를 고르고 [AI로 인식하기]를 누르세요.');
+    return;
+  }
+  if (id === 'aiKeyClear'){
+    if (typeof confirm === 'function' && !confirm('저장된 Gemini API 키를 이 기기에서 삭제할까요?')) return;
+    aiSaveKey('');
+    ai.keyShown = false;
+    renderAiKeyBox();
+    aiMsg('키를 삭제했습니다. 기존 기록은 그대로입니다.');
+  }
+}
+function bindCaptureSheet(){
+  var run = $('#aiRun');
+  if (run) run.onclick = aiRunRecognition;
+  var cancel = $('#aiCancel');
+  if (cancel) cancel.onclick = closeSheet;
+  var keyBox = $('#aiKeyBox');
+  if (keyBox && keyBox.addEventListener) keyBox.addEventListener('click', function(e){
+    var b = (e.target && e.target.closest) ? e.target.closest('button') : null;
+    if (b && b.id) aiKeyAction(b.id);
+  });
+  var modes = $('#aiModes');
+  if (modes && modes.addEventListener) modes.addEventListener('click', function(e){
+    var b = (e.target && e.target.closest) ? e.target.closest('[data-mode]') : null;
+    if (b) aiSetMode(b.getAttribute('data-mode'));
+  });
+  var fi = $('#aiFileInput');
+  if (fi && fi.addEventListener) fi.addEventListener('change', function(){
+    aiAddFiles(this.files || []);
+    this.value = '';
+  });
+  var thumbs = $('#aiThumbs');
+  if (thumbs && thumbs.addEventListener) thumbs.addEventListener('click', function(e){
+    var b = (e.target && e.target.closest) ? e.target.closest('[data-del]') : null;
+    if (b) aiRemoveImage(b.getAttribute('data-del'));
+  });
+  var clr = $('#aiClearImgs');
+  if (clr) clr.onclick = aiClearImages;
+  var skip = $('#aiSkipAbsent');
+  if (skip && skip.addEventListener) skip.addEventListener('change', aiRecalcRanks);
+}
+function openCaptureSheet(mode){
+  if (ai.busy) return;
+  ai.mode = (mode === AI_MODE_SPORT || mode === AI_MODE_ATTEND) ? mode : AI_MODE_VOTE;
+  ai.images = [];
+  ai.result = null;
+  ai.keyShown = false;
+  openSheet('📷 캡처 자동인식', captureSheetBodyHtml(), captureSheetFootHtml());
+  bindCaptureSheet();
+  aiSetMode(ai.mode);
+  renderAiThumbs();
+}
+
+/* ---------- 결과 미리보기 · 적용 ---------- */
+function aiRecalcRanks(){
+  if (!ai.result || ai.result.mode !== AI_MODE_VOTE) return;
+  var skip = !!($('#aiSkipAbsent') && $('#aiSkipAbsent').checked);
+  ai.result.ranked = aiAssignRanks(ai.result.items, skip);
+  renderAiResult();
+}
+function renderAiResult(){
+  var box = $('#aiResult');
+  if (!box) return;
+  var res = ai.result;
+  if (!res){ box.innerHTML = ''; return; }
+  if (res.mode === AI_MODE_SPORT){ renderAiSportResult(box, res); return; }
+  var items = res.items || [];
+  var applyAtt = !!($('#aiApplyAtt') && $('#aiApplyAtt').checked);
+  var plan = aiBuildRecords(res, {applyAtt: applyAtt});
+  var shown = items.slice().sort(function(a, b){
+    if (res.mode === AI_MODE_VOTE){
+      if (!!b.rank !== !!a.rank) return b.rank ? 1 : -1;
+      if (a.rank !== b.rank) return (a.rank || 999) - (b.rank || 999);
+    }
+    return String(a.name).localeCompare(String(b.name), 'ko');
+  });
+  var rows = shown.map(function(it){
+    var st = {cls: 'q', txt: '—'}, att = it.att;
+    if (res.mode === AI_MODE_VOTE){
+      if (att === 'A') st = {cls: 'a', txt: '△ 풀참외'};
+      else if (att === 'S') st = {cls: 's', txt: '□ 번복'};
+      else if (it.status === '불참' || att === '') st = {cls: 'x', txt: '불참'};
+      else if (att === 'O' || it.status === '참석') st = {cls: 'o', txt: 'O 풀참'};
+      else if (it.status) st = {cls: 'q', txt: it.status};
+    } else {
+      if (att === undefined) st = {cls: 'q', txt: it.status || '표시 없음'};
+      else if (att === '') st = {cls: 'x', txt: '미참'};
+      else st = {cls: 'o', txt: aiAttLabel(att)};
+    }
+    var tagHtml = it.tags.map(function(k){
+      return '<span class="tg">' + esc(ITEM_MAP[k] ? ITEM_MAP[k].label : k) + '</span>';
+    }).join('');
+    var tm = it.voteDate ? (mdOf(it.voteDate) + ' ' + (it.voteTime || '')) : (it.voteTime || '');
+    if (it.dateGuessed) tm = '≈' + tm;
+    var qtag = it.quarters ? '<span class="tg qt">' + esc(it.quarters) + '쿼터</span>' : '';
+    return '<div class="aiitem">' +
+      '<span class="rk">' + (it.rank ? it.rank : '–') + '</span>' +
+      '<span class="nm"' + (it.matched ? '' : ' style="color:#e7b06a"') + '>' + esc(it.name) + '</span>' +
+      '<span class="st ' + st.cls + '">' + esc(st.txt) + '</span>' +
+      qtag +
+      tagHtml +
+      '<span class="tm"' + (it.dateGuessed ? ' style="color:#e7b06a"' : '') + '>' + esc(tm) + '</span>' +
+    '</div>';
+  }).join('');
+  var warns = [];
+  if (res.unknown.length) warns.push('명단에 없는 이름 ' + res.unknown.length + '명: ' + res.unknown.join(', ') + ' (별칭을 넣거나 신규 회원으로 추가하세요)');
+  if (res.missingTime) warns.push('시간을 읽지 못해 순위에서 뺀 사람 ' + res.missingTime + '명');
+  var guessed = items.filter(function(x){ return !!x.dateGuessed; });
+  if (guessed.length) warns.push('날짜가 화면에 없던 ' + guessed.length + '명은 목록이 최신순인 점을 이용해 ' + guessed[0].voteDate + ' 로 보고 순위를 매겼습니다 (≈ 표시).');
+  if (res.ignored) warns.push('읽을 수 없어 건너뛴 줄 ' + res.ignored + '개');
+  if (plan.skipped.length) warns.push('적용할 내용이 없어 뺀 사람: ' + plan.skipped.join(', '));
+  var y = activeYear(), wk = ui.week, w = getWeek(ui.week);
+  var target = y + '년 ' + wk + '주차' + (w.date ? ' (' + w.date + ')' : '');
+  var dateNote = '';
+  if (res.mode === AI_MODE_ATTEND && res.detectedDate && w.date && res.detectedDate !== w.date){
+    dateNote = '<div class="aiwarn" style="color:#e7b06a">캡처의 날짜(' + esc(res.detectedDate) + ')와 지금 주차 날짜(' + esc(w.date) + ')가 다릅니다. 위에서 주차를 확인한 뒤 적용하세요.</div>';
+  }
+  var msTxt = res.ms ? (res.ms / 1000).toFixed(1) + '초' : '';
+  box.innerHTML = '<div class="aires">' +
+    '<div class="aires-h">✅ ' + items.length + '명 인식' +
+      '<span class="n">' + (res.mode === AI_MODE_VOTE ? '순위 ' + res.ranked + '명 · ' : '') + res.images + '장 · ' + msTxt + '</span></div>' +
+    '<div class="aires-list">' + (rows || '<div class="empty" style="padding:18px 10px">읽은 사람이 없습니다.</div>') + '</div>' +
+    dateNote +
+    (warns.length ? '<div class="aiwarn">⚠️ ' + esc(warns.join('\n')) + '</div>' : '') +
+    '<div style="padding:7px 11px 0;font-size:10.5px;color:var(--dim)">적용 대상: <b style="color:#b7c9be">' + esc(target) + '</b> · 지금 주차에 반영됩니다</div>' +
+    '<div class="aiapply"><button type="button" class="btn primary" id="aiApply"' + (plan.records.length ? '' : ' disabled') + '>✅ 이대로 적용하기' + (plan.records.length ? ' (' + plan.records.length + '명)' : '') + '</button></div>' +
+  '</div>';
+  var ap = $('#aiApply');
+  if (ap) ap.onclick = aiApplyResult;
+}
+
+function sportSum(items, key){
+  var n = 0;
+  (items || []).forEach(function(x){ n += Number(x[key]) || 0; });
+  return n;
+}
+function renderAiSportResult(box, res){
+  var items = res.items || [];
+  var plan = aiSportPlan(res);
+  var y = activeYear(), wk = ui.week, date = weekDateOf(wk, y);
+  var rows = items.slice().sort(function(a, b){ return String(a.name).localeCompare(String(b.name), 'ko'); }).map(function(it){
+    return '<div class="aiitem">' +
+      '<span class="rk">' + (it.matched ? '·' : '!') + '</span>' +
+      '<span class="nm"' + (it.matched ? '' : ' style="color:#e7b06a"') + '>' + esc(it.name) + '</span>' +
+      '<span class="st o">⚽ ' + it.goals + '</span>' +
+      '<span class="st s">🎯 ' + it.assists + '</span>' +
+      '<span class="st q">🛡 ' + it.walls + '</span>' +
+      '<span class="tm">공P ' + (it.goals + it.assists) + '</span>' +
+    '</div>';
+  }).join('');
+  var warns = [];
+  if (res.unknown.length) warns.push('명단에 없는 이름 ' + res.unknown.length + '명: ' + res.unknown.join(', ') + ' (별칭을 넣거나 신규 회원으로 추가하세요)');
+  if (plan.skipped.length) warns.push('기록이 모두 0이라 뺀 선수: ' + plan.skipped.join(', '));
+  if (res.ignored) warns.push('읽을 수 없어 건너뛴 줄 ' + res.ignored + '개');
+  var dateNote = '';
+  if (res.detectedDate && date && res.detectedDate !== date){
+    dateNote = '<div class="aiwarn" style="color:#e7b06a">캡처의 날짜(' + esc(res.detectedDate) + ')와 지금 주차 날짜(' + esc(date) + ')가 다릅니다. 위에서 주차를 확인한 뒤 적용하세요.</div>';
+  }
+  var msTxt = res.ms ? (res.ms / 1000).toFixed(1) + '초' : '';
+  box.innerHTML = '<div class="aires">' +
+    '<div class="aires-h">✅ ' + items.length + '명 인식' +
+      '<span class="n">⚽ ' + sportSum(items, 'goals') + ' · 🎯 ' + sportSum(items, 'assists') + ' · 🛡 ' + sportSum(items, 'walls') + ' · ' + res.images + '장 · ' + msTxt + '</span></div>' +
+    '<div class="aires-list">' + (rows || '<div class="empty" style="padding:18px 10px">읽은 선수가 없습니다.</div>') + '</div>' +
+    dateNote +
+    (warns.length ? '<div class="aiwarn">⚠️ ' + esc(warns.join('\n')) + '</div>' : '') +
+    '<div style="padding:7px 11px 0;font-size:10.5px;color:var(--dim)">적용 대상: <b style="color:#b7c9be">' + esc(y + '년 ' + wk + '주차' + (date ? ' (' + date + ')' : '')) + '</b> · 운동 기록에 반영</div>' +
+    '<div class="aiapply"><button type="button" class="btn primary" id="aiApply"' + (plan.records.length ? '' : ' disabled') + '>✅ 이대로 적용하기' + (plan.records.length ? ' (' + plan.records.length + '명)' : '') + '</button></div>' +
+  '</div>';
+  var ap = $('#aiApply');
+  if (ap) ap.onclick = aiApplyResult;
+}
+function aiApplyResult(){
+  var res = ai.result;
+  if (!res || ai.busy) return null;
+  var overwrite = !!($('#aiOverwrite') && $('#aiOverwrite').checked);
+  var addMembers = !!($('#aiAddMember') && $('#aiAddMember').checked);
+  var applyAtt = !!($('#aiApplyAtt') && $('#aiApplyAtt').checked);
+  if (res.mode === AI_MODE_SPORT){
+    var sp = aiSportPlan(res);
+    if (!sp.records.length){ aiMsg('⚠️ 적용할 운동 기록이 없습니다. 인식 결과를 확인해 주세요.', true); return null; }
+    if (overwrite && typeof confirm === 'function' && !confirm('이번 주 운동 기록을 지우고 인식 결과로 바꿉니다.\n계속할까요?')) return null;
+    var sr = applySportPlan(sp, {overwrite: overwrite, addMembers: addMembers});
+    if (!sr.ok){ aiMsg('⚠️ 운동 기록을 반영하지 못했습니다.', true); return sr; }
+    saveNow();
+    renderSport();
+    renderSportRank();
+    renderData();
+    renderSquad();
+    toast(sr.applied + '명 운동 기록 반영 완료');
+    closeSheet();
+    return sr;
+  }
+  var plan = aiBuildRecords(res, {applyAtt: applyAtt});
+  if (!plan.records.length){ aiMsg('⚠️ 적용할 기록이 없습니다. 인식 결과를 확인해 주세요.', true); return null; }
+  if (overwrite && typeof confirm === 'function' && !confirm('이번에 인식한 회원의 기존 출석·태그를 지우고 인식 결과로 바꿉니다.\n계속할까요?')) return null;
+  var r = applyBulkPayload(JSON.stringify({records: plan.records}), {overwrite: overwrite, addMembers: addMembers});
+  if (!r.ok){ aiMsg('⚠️ ' + (r.error || '반영하지 못했습니다.'), true); return r; }
+  saveNow();
+  renderToday();
+  renderSquad();
+  renderRank();
+  renderData();
+  renderSport();
+  renderSportRank();
+  toast(r.applied + '명 반영 완료');
+  closeSheet();
+  return r;
+}
+
+/* ---------- 실행 ---------- */
+function aiSetBusy(busy, msg){
+  var run = $('#aiRun');
+  if (run){
+    run.disabled = !!busy;
+    run.innerHTML = busy ? '<span class="aispin"></span>인식 중…' : '🔍 AI로 인식하기';
+  }
+  if (busy && msg) aiMsg(msg);
+}
+function aiRunRecognition(){
+  if (ai.busy) return Promise.resolve(null);
+  var key = aiGetKey();
+  if (!key){ aiMsg('⚠️ Gemini API 키가 없습니다. 위 칸에 키를 붙여넣고 [저장]을 눌러 주세요.', true); return Promise.resolve(null); }
+  if (ai.images.some(function(x){ return x.loading; })){ aiMsg('이미지를 준비하는 중입니다. 잠깐만 기다려 주세요…'); return Promise.resolve(null); }
+  var broken = ai.images.filter(function(x){ return !!x.error; });
+  if (broken.length){ aiMsg('⚠️ 읽지 못한 이미지 ' + broken.length + '장이 있습니다. 삭제하고 다시 골라 주세요.\n' + broken.map(function(x){ return '· ' + x.name + ' — ' + x.error; }).join('\n'), true); return Promise.resolve(null); }
+  var imgs = ai.images.filter(function(x){ return !!x.dataUrl; });
+  if (!imgs.length){ aiMsg('⚠️ 먼저 캡처 이미지를 선택해 주세요.', true); return Promise.resolve(null); }
+  var bytes = aiTotalBytes();
+  if (bytes > AI_MAX_TOTAL){ aiMsg('⚠️ 이미지가 너무 많습니다(약 ' + aiFmtSize(bytes) + '). 2~3장씩 나눠서 인식해 주세요.', true); return Promise.resolve(null); }
+  var mode = ai.mode, started = Date.now();
+  ai.busy = true;
+  aiSetBusy(true, '📤 이미지 ' + imgs.length + '장을 보내 인식 중… (보통 10~30초)');
+  return aiRequestGenerate(key, mode, imgs).then(function(r){
+    if (!r.ok) throw aiErrorFromResponse(r);
+    var json;
+    try { json = JSON.parse(r.text); }
+    catch (e){ throw new Error('AI 응답을 읽지 못했습니다. 다시 시도해 주세요.'); }
+    var text = aiExtractText(json);
+    var data = parseAiJson(text);
+    return aiFinishRecognition(data, mode, imgs.length, Date.now() - started);
+  }).catch(function(err){
+    ai.busy = false;
+    aiSetBusy(false);
+    var msg = (err && err.message) ? err.message : '인식에 실패했습니다.';
+    if (err && err.aiKind === 'no_fetch') msg = '이 브라우저에서는 네트워크 요청을 보낼 수 없습니다. Chrome 같은 인터넷 브라우저에서 열어 주세요.';
+    else if (err && !err.aiKind && err.name === 'AbortError'){
+      msg = '응답이 2분 안에 오지 않았습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+    }
+    else if (err && !err.aiKind && (err.name === 'TypeError' || /failed to fetch|networkerror|load failed|network request failed/i.test(errorTextOf(err)))){
+      msg = '인터넷에 연결하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.';
+    }
+    if (err && err.aiKind === 'json' && err.raw) msg += '\n\nAI가 보낸 내용: ' + String(err.raw).replace(/\s+/g, ' ').slice(0, 180);
+    aiMsg('⚠️ ' + msg, true);
+    return null;
+  });
+}
+function errorTextOf(err){
+  return String((err && err.message) || err || '');
+}
+function aiFinishRecognition(data, mode, imgCount, ms){
+  if (mode === AI_MODE_SPORT){
+    var sp = aiNormalizeSportEntries(data);
+    ai.result = {mode: mode, items: sp.items, unknown: sp.unknown, ignored: sp.ignored,
+                 detectedDate: sp.detectedDate, images: imgCount, ms: ms, at: new Date()};
+    ai.busy = false;
+    aiSetBusy(false);
+    renderAiResult();
+    if (!sp.items.length) aiMsg('⚠️ 이미지에서 선수 기록을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.', true);
+    else aiMsg('✅ ' + sp.items.length + '명의 골·어시·디월을 읽었습니다. 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
+    return ai.result;
+  }
+  var norm = aiNormalizeEntries(data, mode);
+  var ranked = 0;
+  if (mode === AI_MODE_VOTE){
+    var skip = !!($('#aiSkipAbsent') && $('#aiSkipAbsent').checked);
+    ranked = aiAssignRanks(norm.items, skip);
+  }
+  ai.result = {mode: mode, items: norm.items, unknown: norm.unknown, missingTime: norm.missingTime,
+               ignored: norm.ignored, detectedDate: norm.detectedDate, ranked: ranked,
+               images: imgCount, ms: ms, at: new Date()};
+  ai.busy = false;
+  aiSetBusy(false);
+  renderAiResult();
+  if (!norm.items.length) aiMsg('⚠️ 이미지에서 이름을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.', true);
+  else aiMsg('✅ ' + norm.items.length + '명을 읽었습니다. 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
+  return ai.result;
+}
+
+/* ---------- 탭2: 스쿼드 ---------- */
+function squadFiltered(){
+  var q = ui.squadSearch.trim();
+  return sortMembers(state.members).filter(function(m){
+    if (q && !matchName(m.name, q)) return false;
+    if (ui.squadFoot !== 'all'){
+      if (ui.squadFoot === 'none'){ if (m.foot) return false; }
+      else if (m.foot !== ui.squadFoot) return false;
+    }
+    if (ui.squadPos !== 'all'){
+      if (ui.squadPos === 'none'){ if (m.position) return false; }
+      else if (m.position !== ui.squadPos) return false;
+    }
+    return true;
+  });
+}
+
+function renderSquad(){
+  var cnt = $('#squadCount');
+  if (cnt) cnt.textContent = state.members.length + '명';
+  var list = squadFiltered();
+  var el = $('#squadList');
+  if (!el) return;
+  if (!list.length){
+    el.innerHTML = '<div class="empty">해당하는 회원이 없습니다.</div>';
+    return;
+  }
+  el.innerHTML = list.map(function(m){
+    var meta = [];
+    if (m.foot) meta.push('<span class="badge">' + esc(m.foot) + '</span>');
+    if (m.position) meta.push('<span class="badge ' + esc(m.position) + '">' + esc(m.position) + '</span>');
+    if (aliasList(m).length) meta.push('<span class="badge" style="color:#ffe6ab;border-color:rgba(242,193,78,.35)">별칭 ' + esc(aliasList(m).join(', ')) + '</span>');
+    if (!m.foot && !m.position) meta.push('<span style="color:var(--dim)">주발·포지션 미입력</span>');
+    return '<div class="scard" data-sid="' + m.id + '">' +
+      '<div class="num' + (m.number ? '' : ' empty') + '">' + (m.number ? esc(m.number) : '–') + '</div>' +
+      '<div class="mid"><div class="sname">' + esc(m.name) + '</div>' +
+        '<div class="smeta">' + meta.join('') + '</div>' +
+        (m.note ? '<div class="snote">' + esc(m.note) + '</div>' : '') +
+      '</div>' +
+      '<button type="button" class="ebtn" data-act="edit" data-id="' + m.id + '">편집</button>' +
+    '</div>';
+  }).join('');
+  var s = $('#squadSearch'); if (s && s.value !== ui.squadSearch) s.value = ui.squadSearch;
+}
+
+function openMemberEditor(id){
+  var m = null;
+  if (id){
+    for (var i = 0; i < state.members.length; i++) if (state.members[i].id === id) m = state.members[i];
+  }
+  var isNew = !m;
+  if (isNew) m = {id:'', name:'', alias:'', number:'', foot:'', position:'', note:''};
+  var foots = ['', '오른발', '왼발', '양발'];
+  var poss = ['', 'FW', 'MF', 'DF', 'GK'];
+  var body = '' +
+    '<input type="hidden" id="mm_id" value="' + esc(m.id) + '">' +
+    '<div class="field" style="margin-bottom:9px"><label>이름 *</label><input type="text" id="mm_name" value="' + esc(m.name) + '" placeholder="홍길동"></div>' +
+    '<div class="field" style="margin-bottom:9px"><label>별칭 (고알레 닉네임 등 · 쉼표로 구분)</label><input type="text" id="mm_alias" value="' + esc((m.alias || '')) + '" placeholder="예: 오영진"></div>' +
+    '<div class="wk">' +
+      '<div class="field"><label>등번호</label><input type="text" id="mm_num" inputmode="numeric" value="' + esc(m.number) + '" placeholder="예: 7"></div>' +
+      '<div class="field"><label>주발</label><select id="mm_foot">' + foots.map(function(f){
+        return '<option value="' + esc(f) + '"' + (m.foot === f ? ' selected' : '') + '>' + (f || '미입력') + '</option>';
+      }).join('') + '</select></div>' +
+      '<div class="field"><label>포지션</label><select id="mm_pos">' + poss.map(function(p){
+        return '<option value="' + esc(p) + '"' + (m.position === p ? ' selected' : '') + '>' + (p || '미입력') + '</option>';
+      }).join('') + '</select></div>' +
+    '</div>' +
+    '<div class="field" style="margin-top:9px"><label>메모</label><textarea id="mm_note" style="min-height:64px" placeholder="예: 왼쪽 윙 선호, 부상 이력">' + esc(m.note) + '</textarea></div>';
+  var foot = '<button type="button" class="btn primary" id="mm_save">저장</button>' +
+    '<button type="button" class="btn ghost" id="sheetCancel">취소</button>' +
+    (isNew ? '' : '<button type="button" class="btn dangerbtn" id="mm_del" style="flex:0 0 44px">삭제</button>');
+  openSheet(isNew ? '회원 추가' : '회원 편집', body, foot);
+
+  $('#mm_save').onclick = function(){
+    var name = $('#mm_name').value.trim();
+    if (!name){ alert('이름을 입력하세요.'); return; }
+    var target = null;
+    for (var i = 0; i < state.members.length; i++){
+      if (state.members[i].id === $('#mm_id').value) target = state.members[i];
+    }
+    if (!target){
+      target = {id: ''};
+      state.members.push(target);
+    }
+    if (!target.id) target.id = uid();
+    target.name = name;
+    target.alias = $('#mm_alias').value.trim();
+    target.number = $('#mm_num').value.trim();
+    target.foot = $('#mm_foot').value;
+    target.position = $('#mm_pos').value;
+    target.note = $('#mm_note').value.trim();
+    saveNow();
+    closeSheet();
+    renderSquad();
+    renderToday();
+    renderRank();
+    toast(isNew ? '회원을 추가했습니다' : '저장했습니다');
+  };
+  var del = $('#mm_del');
+  if (del) del.onclick = function(){
+    var mid = $('#mm_id').value;
+    var nm = $('#mm_name').value.trim();
+    if (!confirm('"' + nm + '" 회원을 명단에서 삭제할까요?\n이 회원의 주차별 출석·태그 기록도 함께 사라집니다.')) return;
+    state.members = state.members.filter(function(x){ return x.id !== mid; });
+    var ykeys = Object.keys(state.years || {});
+    for (var yi = 0; yi < ykeys.length; yi++){
+      var ws = ((state.years[ykeys[yi]] || {}).weeks) || {};
+      for (var k in ws){
+        var w = ws[k];
+        if (w.att) delete w.att[mid];
+        if (w.tags) delete w.tags[mid];
+      }
+    }
+    saveNow();
+    closeSheet();
+    renderSquad();
+    renderToday();
+    renderRank();
+    toast('삭제했습니다');
+  };
+}
+
+function rosterJsonText(){
+  return JSON.stringify(state.members.map(function(m){
+    return {이름: m.name, 별칭: m.alias || '', 등번호: m.number, 주발: m.foot, 포지션: m.position, 메모: m.note};
+  }), null, 2);
+}
+
+function applyRosterJson(){
+  var ta = $('#rosterJson');
+  var msg = $('#rosterMsg');
+  var txt = ta.value.trim();
+  if (!txt){ msg.textContent = 'JSON을 입력하세요.'; return; }
+  var data;
+  try {
+    data = JSON.parse(txt);
+  } catch (e){
+    msg.textContent = 'JSON 형식이 아닙니다: ' + e.message;
+    return;
+  }
+  if (!Array.isArray(data)) data = data.members || data.명단 || [];
+  if (!Array.isArray(data)){ msg.textContent = '배열 형식이 아닙니다.'; return; }
+  var updated = 0, added = 0, unknown = [];
+  data.forEach(function(row){
+    var name = String(row['이름'] || row.name || '').trim();
+    if (!name) return;
+    var m = null;
+    for (var i = 0; i < state.members.length; i++) if (state.members[i].name === name) m = state.members[i];
+    if (!m){ m = {id: uid(), name: name, alias:'', number:'', foot:'', position:'', note:''}; state.members.push(m); added++; }
+    else updated++;
+    var als = row['별칭'] !== undefined ? row['별칭'] : row.alias;
+    var num = row['등번호'] !== undefined ? row['등번호'] : row.number;
+    var ft = row['주발'] !== undefined ? row['주발'] : row.foot;
+    var pos = row['포지션'] !== undefined ? row['포지션'] : row.position;
+    var note = row['메모'] !== undefined ? row['메모'] : row.note;
+    if (als !== undefined) m.alias = String(als === null ? '' : als);
+    if (num !== undefined) m.number = String(num === null ? '' : num);
+    if (ft !== undefined) m.foot = String(ft || '');
+    if (pos !== undefined) m.position = String(pos || '');
+    if (note !== undefined) m.note = String(note || '');
+  });
+  saveNow();
+  renderSquad();
+  renderToday();
+  renderRank();
+  msg.textContent = '반영 완료 — 갱신 ' + updated + '명, 신규 ' + added + '명' + (unknown.length ? ', 미확인 ' + unknown.join(', ') : '');
+  toast('명단에 반영했습니다');
+}
+
+/* ---------- 탭3: 랭킹 ---------- */
+function renderRank(){
+  var y = activeYear();
+  var agg = buildAggregate(null, y);
+  var ranked = rankMembers(agg);
+  var q = ui.rankSearch.trim();
+  var shown = ranked.filter(function(r){ return !q || matchName(r.name, q); });
+
+  var rec = recordedWeeks(y).length;
+  var rs = $('#rankSub');
+  if (rs) rs.textContent = y + '년 · 기록 ' + rec + '주차 / ' + totalWeeks(y);
+  var rt = $('#rankTitle');
+  if (rt) rt.textContent = y + ' 시즌 랭킹';
+  var totalAll = ranked.reduce(function(s, r){ return s + r.total; }, 0);
+  var st = $('#rankStats');
+  if (st){
+    st.innerHTML = '<div class="stat acc"><b>' + state.members.length + '</b><span>회원</span></div>' +
+      '<div class="stat"><b>' + fmtNum(totalAll) + '</b><span>전체 누적</span></div>' +
+      '<div class="stat"><b>' + ranked.filter(function(r){ return r.rank > 0; }).length + '</b><span>순위 진입</span></div>';
+  }
+
+  var el = $('#rankList');
+  if (!el) return;
+  if (!shown.length){ el.innerHTML = '<div class="empty">해당하는 회원이 없습니다.</div>'; return; }
+  el.innerHTML = shown.map(function(r){
+    var g = gradeOf(r.rank);
+    var topCls = r.rank === 1 ? ' top1' : r.rank === 2 ? ' top2' : r.rank === 3 ? ' top3' : '';
+    var open = !!ui.rankOpen[r.id];
+    var detail = open ? rankDetailHtml(r) : '';
+    return '<div class="rrow' + topCls + '">' +
+      '<div class="rtop" data-act="rtoggle" data-id="' + r.id + '">' +
+        '<div class="rk">' + (r.rank ? r.rank : '–') + '</div>' +
+        '<div class="rmain"><div class="rname">' + esc(r.name) +
+          '<span class="grade ' + g.cls + '">' + g.name + '</span></div>' +
+          '<div class="rsub">출석 ' + r.attendance + '회 · 지각 ' + r.late + ' · 노쇼 ' + r.noshow + '</div></div>' +
+        '<div class="rpts' + (r.total === 0 ? ' zero' : '') + '">' + fmtNum(r.total) + '</div>' +
+      '</div>' + detail +
+    '</div>';
+  }).join('');
+}
+
+function rankDetailHtml(r){
+  var g = gradeOf(r.rank);
+  var lines = ['<div class="dline"><span>등급</span><b>' + g.full + '</b></div>'];
+  if (r.attendance) lines.push('<div class="dline"><span>출석 O/△/□</span><b>' + r.att.O + ' / ' + r.att.A + ' / ' + r.att.S + '</b></div>');
+  ITEMS.forEach(function(it){
+    var c = r.counts[it.key];
+    if (c) lines.push('<div class="dline"><span>' + esc(it.label) + ' ×' + c + '</span><b>' + fmtPts(it.pts * c) + '</b></div>');
+  });
+  lines.push('<div class="dline" style="border-top:1px dashed rgba(255,255,255,.1);margin-top:5px;padding-top:5px"><span>가점 / 감점</span><b>' + fmtPts(r.plus) + ' / ' + fmtPts(r.minus) + '</b></div>');
+  return '<div class="rdetail">' + lines.join('') + '</div>';
+}
+
+/* ---------- 탭4: 데이터 ---------- */
+function renderData(){
+  var y = activeYear();
+  var rec = recordedWeeks(y).length;
+  var dw = $('#dWeeks');
+  if (dw) dw.textContent = rec + ' / ' + totalWeeks(y);
+  var dsw = $('#dSportWeeks');
+  if (dsw) dsw.textContent = recordedSportWeeks(y).length + ' / ' + totalWeeks(y);
+  var dy = $('#dYear'); if (dy) dy.textContent = y + '년';
+  var dyh = $('#dYearHint'); if (dyh) dyh.textContent = y + '년';
+  var dm = $('#dMembers'); if (dm) dm.textContent = state.members.length + '명';
+  var agg = buildAggregate(null, y);
+  var totalAll = 0, attCnt = 0, tagCnt = 0;
+  for (var id in agg){
+    var r = agg[id];
+    totalAll += r.total;
+    attCnt += r.attendance;
+    for (var k in r.counts) tagCnt += r.counts[k];
+  }
+  var dt = $('#dTotalPts'); if (dt) dt.textContent = fmtPts(totalAll) + '점';
+  var da = $('#dAttCnt'); if (da) da.textContent = fmtNum(attCnt) + '건';
+  var dg = $('#dTagCnt'); if (dg) dg.textContent = fmtNum(tagCnt) + '건';
+  var ls = $('#dLastSave');
+  if (ls && state.updatedAt){
+    var d = new Date(state.updatedAt);
+    if (!isNaN(d.getTime())){
+      ls.textContent = d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+  }
+}
+
+function download(filename, text, mime){
+  var blob = new Blob(['\ufeff' + text], {type: mime || 'text/csv;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+}
+function downloadJson(filename, obj){
+  var blob = new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+}
+function stamp(){
+  var d = new Date();
+  return '' + d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate());
+}
+
+/* ---------- sheet ---------- */
+function openSheet(title, bodyHtml, footHtml){
+  var t = $('#sheetTitle'); if (t) t.textContent = title;
+  var b = $('#sheetBody'); if (b) b.innerHTML = bodyHtml;
+  var f = $('#sheetFoot'); if (f) f.innerHTML = footHtml || '';
+  $('#backdrop').classList.add('show');
+  $('#sheet').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(){
+  $('#backdrop').classList.remove('show');
+  $('#sheet').classList.remove('show');
+  document.body.style.overflow = '';
+  var b = $('#sheetBody'); if (b) b.innerHTML = '';
+  var f = $('#sheetFoot'); if (f) f.innerHTML = '';
+}
+
+function openCopySheet(){
+  var text = buildLogText(ui.week, activeYear());
+  var body = '<textarea class="copyarea" id="copyArea" readonly></textarea>' +
+    '<p class="hint">카톡방에 붙여넣으면 그대로 정리됩니다.</p>';
+  var foot = '<button class="btn primary" id="btnDoCopy">복사</button>' +
+    '<button class="btn" id="sheetCancel2">닫기</button>';
+  openSheet(activeYear() + '년 ' + ui.week + '주차 일지 · 카톡 복사', body, foot);
+  var ta = $('#copyArea');
+  ta.value = text;
+  $('#btnDoCopy').onclick = function(){ doCopy(text); };
+  $('#sheetCancel2').onclick = closeSheet;
+}
+
+function doCopy(text){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e){ ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '복사했습니다' : '복사 실패 — 길게 눌러 복사하세요');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('복사했습니다'); }, fallback);
+  } else {
+    fallback();
+  }
+}
+
+/* ---------- import ---------- */
+function importJsonFile(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var data;
+    try { data = JSON.parse(String(reader.result)); }
+    catch (e){ alert('JSON 파일을 읽지 못했습니다: ' + e.message); return; }
+    if (!data || !data.members || (!data.weeks && !data.years)){ alert('FC 라피아노 백업 파일이 아닙니다.'); return; }
+    var years = data.years ? Object.keys(data.years) : [String(data.season || YEAR_DEFAULT)];
+    var rec = 0, srec = 0;
+    if (data.years){
+      years.forEach(function(k){
+        rec += Object.keys((data.years[k] || {}).weeks || {}).length;
+        srec += Object.keys((data.years[k] || {}).sportsWeeks || {}).length;
+      });
+    } else rec = Object.keys(data.weeks || {}).length;
+    if (!confirm('현재 데이터를 덮어씁니다.\n회원 ' + data.members.length + '명 · ' + years.join('·') + '년 주차 기록 ' + rec + '개 · 운동 ' + srec + '주\n계속할까요?')) return;
+    state = normalize(data);
+    ui.week = currentWeekNo();
+    saveNow();
+    ui.expanded = {}; ui.rankOpen = {};
+    renderToday(); renderSquad(); renderRank(); renderData(); renderSport(); renderSportRank();
+    toast('백업을 불러왔습니다');
+  };
+  reader.onerror = function(){ alert('파일을 읽지 못했습니다.'); };
+  reader.readAsText(file, 'utf-8');
+}
+
+/* =========================================================
+   init
+   ========================================================= */
+function init(){
+  listEl = $('#memberList');
+  squadEl = $('#squadList');
+  rankEl = $('#rankList');
+
+  ui.week = currentWeekNo();
+  yearNode(activeYear());
+
+  /* tabs */
+  $('#tabs').addEventListener('click', function(e){
+    var b = e.target.closest('.tab');
+    if (b) showTab(b.dataset.tab);
+  });
+  var catTabs = $('#catTabs');
+  if (catTabs) catTabs.addEventListener('click', function(e){
+    var b = e.target.closest('.cat');
+    if (b) setCategory(b.getAttribute('data-cat'));
+  });
+  var sportTabsNav = $('#sportTabs');
+  if (sportTabsNav) sportTabsNav.addEventListener('click', function(e){
+    var b = e.target.closest('.tab');
+    if (b) showTab(b.dataset.tab);
+  });
+
+  /* 운동 탭 */
+  var swp = $('#sportWkPrev'); if (swp) swp.addEventListener('click', function(){ goSportWeek(ui.week - 1); });
+  var swn = $('#sportWkNext'); if (swn) swn.addEventListener('click', function(){ goSportWeek(ui.week + 1); });
+  var sws = $('#sportWeekSel');
+  if (sws) sws.addEventListener('change', function(){ ui.week = Number(this.value) || 1; renderSport(); });
+  var ss = $('#sportSearch');
+  if (ss) ss.addEventListener('input', function(){ ui.sportSearch = this.value; renderSport(); });
+  var ssc = $('#sportSearchClear');
+  if (ssc) ssc.addEventListener('click', function(){ ui.sportSearch = ''; $('#sportSearch').value = ''; renderSport(); });
+  var sf = $('#sportFilters');
+  if (sf) sf.addEventListener('click', function(e){
+    var b = e.target.closest('.fchip');
+    if (!b) return;
+    ui.sportFilter = b.getAttribute('data-f');
+    renderSport();
+  });
+  var spList = $('#sportList');
+  if (spList) spList.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act="sp"]');
+    if (!b) return;
+    var row = e.target.closest('.sprow');
+    if (!row) return;
+    bumpSportStat(row.getAttribute('data-mid'), b.getAttribute('data-k'), Number(b.getAttribute('data-d')));
+  });
+  var btnSportCap = $('#btnSportCaptureAI');
+  if (btnSportCap) btnSportCap.addEventListener('click', function(){ openCaptureSheet(AI_MODE_SPORT); });
+  var btnSportLog = $('#btnSportLog');
+  if (btnSportLog) btnSportLog.addEventListener('click', openSportLogSheet);
+  var srs = $('#sportRankSearch');
+  if (srs) srs.addEventListener('input', function(){ ui.sportRankSearch = this.value; renderSportRank(); });
+  var srt = $('#sportRankSort');
+  if (srt) srt.addEventListener('change', function(){ ui.sportSort = this.value || 'ap'; renderSportRank(); });
+
+  /* week controls */
+  $('#wkPrev').addEventListener('click', function(){ goWeek(ui.week - 1); });
+  $('#wkNext').addEventListener('click', function(){ goWeek(ui.week + 1); });
+  $('#weekSel').addEventListener('change', function(){
+    ui.week = Number(this.value) || 1;
+    renderToday();
+  });
+  var ys = $('#yearSel');
+  if (ys) ys.addEventListener('change', function(){ setYear(this.value, false); });
+  $('#weekDate').addEventListener('change', function(){
+    var w = getWeek(ui.week);
+    var sched = weekDatesOf()[ui.week - 1] || '';
+    w.date = (!this.value || this.value === sched) ? sched : this.value;
+    this.value = w.date;
+    renderToday();
+    save();
+  });
+  $('#weatherSel').addEventListener('change', function(){
+    getWeek(ui.week).weather = this.value;
+    save();
+  });
+  $('#authorInput').addEventListener('input', function(){
+    var v = this.value.trim();
+    var w = getWeek(ui.week);
+    w.author = v;
+    if (v) state.authorDefault = v;
+    save();
+  });
+
+  /* bulk paste */
+  var btnBulk = $('#btnBulkPaste');
+  if (btnBulk) btnBulk.addEventListener('click', openBulkSheet);
+
+  /* capture AI */
+  var btnCap = $('#btnCaptureAI');
+  if (btnCap) btnCap.addEventListener('click', openCaptureSheet);
+
+  /* search / filter */
+  $('#searchInput').addEventListener('input', function(){
+    ui.search = this.value;
+    renderMemberList();
+  });
+  $('#btnSearchClear').addEventListener('click', function(){
+    ui.search = '';
+    $('#searchInput').value = '';
+    renderMemberList();
+  });
+  $('#attFilters').addEventListener('click', function(e){
+    var b = e.target.closest('.fchip');
+    if (!b) return;
+    ui.filter = b.dataset.f;
+    $$('#attFilters .fchip').forEach(function(x){ x.classList.toggle('on', x === b); });
+    renderMemberList();
+  });
+
+  /* quick tag bar */
+  $('#quickBar').addEventListener('click', function(e){
+    var qa = e.target.closest('[data-act="qa"]');
+    if (qa){
+      var v = qa.getAttribute('data-v');
+      ui.quickAtt = (ui.quickAtt === v) ? null : v;
+      ui.quickTag = null;
+      renderQuickBar();
+      listEl.classList.toggle('quickmode', !!ui.quickAtt);
+      if (ui.quickAtt) toast(ATT[ui.quickAtt].label + ' ' + fmtPts(ATT[ui.quickAtt].pts) + ' 모드 — 이름을 누르세요');
+      return;
+    }
+    var b = e.target.closest('[data-act="quick"]');
+    if (!b) return;
+    var k = b.dataset.k;
+    ui.quickTag = (ui.quickTag === k) ? null : k;
+    ui.quickAtt = null;
+    renderQuickBar();
+    listEl.classList.toggle('quickmode', !!ui.quickTag);
+    $$('.qchip', this).forEach(function(x){ x.classList.toggle('on', x.dataset.k === ui.quickTag); });
+    if (ui.quickTag) toast(ITEM_MAP[ui.quickTag].label + ' 모드 — 이름을 누르세요');
+  });
+  $('#quickSel').addEventListener('change', function(){
+    var v = this.value || '';
+    if (v.indexOf('att:') === 0){
+      ui.quickAtt = v.slice(4);
+      ui.quickTag = null;
+    } else {
+      ui.quickTag = v || null;
+      ui.quickAtt = null;
+    }
+    renderQuickBar();
+    listEl.classList.toggle('quickmode', !!(ui.quickTag || ui.quickAtt));
+    if (ui.quickAtt) toast(ATT[ui.quickAtt].label + ' 모드 — 이름을 누르세요');
+    else if (ui.quickTag) toast(ITEM_MAP[ui.quickTag].label + ' 모드 — 이름을 누르세요');
+  });
+  $('#qbClose').addEventListener('click', function(){
+    ui.quickTag = null;
+    ui.quickAtt = null;
+    renderQuickBar();
+    listEl.classList.remove('quickmode');
+  });
+
+  /* member list (delegation) */
+  listEl.addEventListener('click', function(e){
+    var row = e.target.closest('.mrow');
+    if (!row) return;
+    var mid = row.dataset.mid;
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var act = btn.dataset.act;
+    if (act === 'att'){
+      setAtt(mid, btn.dataset.v);
+      return;
+    }
+    if (act === 'tag'){
+      toggleTag(mid, btn.dataset.k);
+      return;
+    }
+    if (act === 'row'){
+      if (ui.quickAtt) setAtt(mid, ui.quickAtt);
+      else if (ui.quickTag) toggleTag(mid, ui.quickTag);
+      else toggleExpand(row, mid);
+    }
+  });
+
+  /* bottom bar */
+  $('#btnCopyLog').addEventListener('click', function(){
+    if (ui.cat === 'sport') openSportLogSheet();
+    else openCopySheet();
+  });
+
+  /* squad */
+  $('#squadSearch').addEventListener('input', function(){ ui.squadSearch = this.value; renderSquad(); });
+  $('#footFilter').addEventListener('change', function(){ ui.squadFoot = this.value; renderSquad(); });
+  $('#posFilter').addEventListener('change', function(){ ui.squadPos = this.value; renderSquad(); });
+  $('#btnAddMember').addEventListener('click', function(){ openMemberEditor(null); });
+  squadEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act="edit"]');
+    if (b) openMemberEditor(b.dataset.id);
+  });
+  $('#btnFillRoster').addEventListener('click', function(){
+    $('#rosterJson').value = rosterJsonText();
+    $('#rosterMsg').textContent = '현재 명단 ' + state.members.length + '명을 불러왔습니다. 수정 후 [반영]을 누르세요.';
+  });
+  $('#btnApplyRoster').addEventListener('click', applyRosterJson);
+  $('#btnCopyRoster').addEventListener('click', function(){
+    var ta = $('#rosterJson');
+    if (!ta.value.trim()) ta.value = rosterJsonText();
+    doCopy(ta.value);
+  });
+
+  /* ranking */
+  $('#rankSearch').addEventListener('input', function(){ ui.rankSearch = this.value; renderRank(); });
+  rankEl.addEventListener('click', function(e){
+    var t = e.target.closest('[data-act="rtoggle"]');
+    if (!t) return;
+    var id = t.dataset.id;
+    if (ui.rankOpen[id]) delete ui.rankOpen[id]; else ui.rankOpen[id] = true;
+    renderRank();
+  });
+
+  /* data */
+  $('#btnCsvWeek').addEventListener('click', function(){
+    download('FC라피아노_' + activeYear() + '년_주차별경기일지_' + stamp() + '.csv', buildWeekCsv());
+    toast(activeYear() + '년 주차별 경기 일지 CSV 저장');
+  });
+  $('#btnCsvYear').addEventListener('click', function(){
+    download('FC라피아노_' + activeYear() + '년_연간요약_' + stamp() + '.csv', buildYearCsv());
+    toast(activeYear() + '년 연간 요약 CSV 저장');
+  });
+  var csvSport = $('#btnCsvSport');
+  if (csvSport) csvSport.addEventListener('click', function(){
+    download('FC라피아노_' + activeYear() + '년_운동기록_' + stamp() + '.csv', buildSportCsv());
+    toast(activeYear() + '년 운동 기록 CSV 저장');
+  });
+  $('#btnJsonSave').addEventListener('click', function(){
+    saveNow();
+    downloadJson('FC라피아노_백업_' + stamp() + '.json', state);
+    toast('백업 파일 저장');
+  });
+  $('#jsonFile').addEventListener('change', function(){
+    if (this.files && this.files[0]) importJsonFile(this.files[0]);
+    this.value = '';
+  });
+  $('#btnResetRecords').addEventListener('click', function(){
+    var y = activeYear();
+    if (!confirm(y + '년 주차 기록만 지웁니다. (명단과 다른 연도 기록은 유지)')) return;
+    if (!confirm(y + '년 출결·운동 기록을 정말 초기화할까요? 되돌릴 수 없습니다.')) return;
+    state.years[String(y)] = {weeks:{}, sportsWeeks:{}};
+    renderToday(); renderRank(); renderData(); renderSport(); renderSportRank();
+    saveNow();
+    toast(y + '년 주차 기록을 초기화했습니다');
+  });
+  $('#btnResetAll').addEventListener('click', function(){
+    if (!confirm('명단과 모든 연도의 기록을 지우고 처음 상태로 돌립니다.')) return;
+    if (!confirm('정말 전체 초기화할까요? 되돌릴 수 없습니다.')) return;
+    state = defaultState();
+    state.activeYear = Math.max(YEAR_START, guessYear());
+    yearNode(state.activeYear);
+    ui.week = currentWeekNo();
+    ui.expanded = {}; ui.rankOpen = {}; ui.search = ''; ui.filter = 'all'; ui.quickTag = null; ui.quickAtt = null;
+    renderToday(); renderSquad(); renderRank(); renderData(); renderSport(); renderSportRank();
+    saveNow();
+    toast('전체 초기화했습니다');
+  });
+
+  /* sheet */
+  $('#sheetClose').addEventListener('click', closeSheet);
+  $('#backdrop').addEventListener('click', closeSheet);
+  $('#sheetFoot').addEventListener('click', function(e){
+    if (e.target.id === 'sheetCancel') closeSheet();
+  });
+
+  renderToday();
+  renderSquad();
+  renderRank();
+  renderData();
+  var dl0 = $('#dLastSave');
+  if (dl0 && !state.updatedAt) dl0.textContent = '아직 저장 전';
+}
+
+if (HAS_DOM){
+  try {
+    init();
+  } catch (err){
+    var eb = document.getElementById('errbar');
+    if (eb){
+      eb.style.display = 'block';
+      eb.textContent = '앱 초기화 오류: ' + (err && err.message ? err.message : err);
+    }
+    if (typeof console !== 'undefined') console.error(err);
+  }
+}
+</script>
+</body>
+</html>
