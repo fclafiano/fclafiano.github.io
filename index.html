@@ -2074,7 +2074,8 @@ function currentWeekNo(year){
 /* ---------- 탭 ---------- */
 function showTab(name){
   ui.tab = name;
-  if (ui.cat === 'sport') ui.tabSport = name; else ui.tabAdmin = name;
+  if (ui.cat === 'sport') ui.tabSport = name;
+  else if (ui.cat === 'admin') ui.tabAdmin = name;
   $$('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === name); });
   ['vote', 'today', 'squad', 'rank', 'data', 'sport', 'sportrank'].forEach(function(t){
     var v = $('#view-' + t);
@@ -2113,7 +2114,9 @@ function setCategory(cat){
     showTab(ui.tabSport || 'sport');
   } else {
     renderToday();
-    showTab(ui.tabAdmin || 'today');
+    var last = ui.tabAdmin;
+    if (!last || last === 'vote' || last === 'sport' || last === 'sportrank') last = 'today';
+    showTab(last);
   }
 }
 
