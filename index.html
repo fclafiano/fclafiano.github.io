@@ -963,6 +963,9 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 .gname.on{color:#03150d;background:linear-gradient(180deg,#1bcf85,#0f9e63);border-color:#0b7c4d}
 .gname.on em{color:#083b26}
 .gempty{grid-column:1/-1;text-align:center;font-size:11.5px;color:var(--dim);padding:12px 0}
+.gnote{grid-column:1/-1;text-align:center;font-size:11.5px;line-height:1.55;color:#9fb8a9;padding:14px 6px;border:1px dashed rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.02);letter-spacing:-.2px}
+.gnote b{color:#dffbea;font-weight:900}
+.gname.ver{color:#03150d;background:linear-gradient(180deg,#8ef0bf,#3fd18d);border-color:#1fae70}
 .gate-code input{text-align:center;font-size:22px;font-weight:900;letter-spacing:9px;padding:11px 8px;
   font-variant-numeric:tabular-nums;background:#0a120d}
 .gate-code input::placeholder{font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--dim)}
@@ -1625,7 +1628,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     </button>
     <div class="gate-or"><span>또는 전화번호 뒷자리로 입장</span></div>
     <p class="gate-kmsg hide" id="gateKakaoMsg"></p>
-    <div class="gate-search"><input type="search" id="gateSearch" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off"></div>
+    <div class="gate-search"><input type="search" id="gateSearch" placeholder="이름(초성 가능) 또는 뒷자리 4자리" autocomplete="off" enterkeyhint="search"></div>
     <div class="gate-names" id="gateNames"></div>
     <div class="gate-code"><input type="tel" id="gateCode" inputmode="numeric" maxlength="4" placeholder="전화번호 뒷자리 4자리" autocomplete="one-time-code"></div>
     <button type="button" class="gate-go" id="gateGo">입장하기</button>
@@ -10016,14 +10019,15 @@ function kakaoBrowserExchange(code, cb){
                         ((me.properties || {}).nickname) || '').trim();
     } catch (eN){}
     var kId = String(me.id).replace(/\D/g, '');
-    /* 서버에 이미 연결된 카카오 회원이면 바로 이름을 받고, 아니면 닉네임으로 명단을 찾아 본다 */
+    /* 서버에 이미 연결된 카카오 회원만 이름을 받는다. 처음이면 닉네임과 같은 이름은 후보로만 넘긴다 */
     kakaoResolve(kId, nickname, function(err3, res3){
-      var name = (!err3 && res3 && res3.ok) ? String(res3.memberName || '') : '';
-      if (!name){
+      var linked = (!err3 && res3 && res3.ok && res3.auto !== true) ? String(res3.memberName || '') : '';
+      var sug = (!linked && res3) ? String(res3.suggest || '') : '';
+      if (!sug){
         var m = memberByName(nickname);
-        name = m ? m.name : '';
+        sug = m ? m.name : '';
       }
-      cb(null, { ok: true, kakaoId: kId, nickname: nickname, memberName: name });
+      cb(null, { ok: true, kakaoId: kId, nickname: nickname, memberName: linked, suggest: sug });
     });
   }).catch(function(e){ cb(e, null); });
 }
@@ -10039,21 +10043,28 @@ function kakaoGateMsg(html, isErr){
   msg.className = 'gate-kmsg' + (isErr ? ' err' : '');
   msg.innerHTML = html || '';
 }
-/* 이름 선택이 필요할 때는 전화번호 입력·입장 버튼을 숨긴다 */
+/* 카카오 첫 연결 화면 — 이름을 골라도 전화번호 뒷자리 4자리 확인은 반드시 거친다.
+   (이미 연결된 카카오는 kakaoHandleReturn 에서 1초 자동 입장이므로 이 화면을 보지 않는다) */
 function kakaoGateModePick(on){
   var lead = $('#gateLead');
-  if (lead) lead.textContent = on ? '팀원 이름 선택' : '팀원 본인확인';
+  if (lead) lead.textContent = on ? '카카오 본인확인' : '팀원 본인확인';
   var cw = $('.gate-code');
-  if (cw) cw.style.display = on ? 'none' : '';
+  if (cw) cw.style.display = '';
   var go = $('#gateGo');
-  if (go) go.style.display = on ? 'none' : '';
+  if (go){ go.style.display = ''; go.textContent = on ? '본인확인 후 카카오 연결' : '입장하기'; }
   var btn = $('#gateKakao');
   if (btn) btn.style.display = on ? 'none' : '';
-  /* 이름만 고르면 되므로 '전화번호 뒷자리 입장' 구분선·안내문은 숨긴다 */
+  /* 카카오 버튼을 숨기므로 '또는 전화번호 뒷자리로 입장' 구분선도 숨긴다 */
   var or = $('.gate-or');
   if (or) or.style.display = on ? 'none' : '';
   var hint = $('#gateMsg');
-  if (hint) hint.style.display = on ? 'none' : '';
+  if (hint){
+    hint.style.display = '';
+    hint.className = 'gate-msg';
+    hint.innerHTML = on
+      ? '처음 연결하는 카카오 계정은 본인 확인이 필요해요.<br>이름을 눌러 고른 뒤 전화번호 뒷자리 <b>4자리</b>를 입력해 주세요.'
+      : GATE_MSG_DEFAULT;
+  }
 }
 function kakaoEnterAs(name){
   var m = memberByName(name);
@@ -10070,27 +10081,34 @@ function kakaoEnterAs(name){
   toast(m.name + '님, 환영합니다! ⚽');
   return true;
 }
-function kakaoShowPick(kakaoId, nickname){
+/* 첫 연결 — 전체 명단은 보여 주지 않고, 카카오 닉네임과 같은 이름이 있으면 후보로만 안내한다 */
+function kakaoShowPick(kakaoId, nickname, suggest){
   openGate();
   kakaoPending = { kakaoId: String(kakaoId || ''), nickname: String(nickname || '') };
   gatePickName = '';
   kakaoGateModePick(true);
-  kakaoGateMsg('💬 카카오 로그인 완료! (닉네임: <b>' + esc(nickname || '카카오 회원') + '</b>)<br>팀원 명단에서 본인 이름을 한 번만 선택해 주세요', false);
-  var q = $('#gateSearch'); if (q) q.value = '';
-  renderGateNames('');
+  var sug = String(suggest || '');
+  if (sug && memberByName(sug)) sug = memberByName(sug).name;
+  kakaoGateMsg('💬 카카오 로그인 완료! (닉네임: <b>' + esc(nickname || '카카오 회원') + '</b>)<br>' +
+    (sug ? '명단에서 <b>' + esc(sug) + '</b>님을 찾았어요. 그 이름을 누르고 ' : '본인 이름을 찾아 누른 뒤 ') +
+    '전화번호 뒷자리 4자리를 입력해 주세요', false);
+  var q = $('#gateSearch'); if (q) q.value = sug;
+  renderGateNames(sug);
 }
-function kakaoPickName(name){
+/* 본인확인을 통과한 이름만 카카오에 연결한다 (호출 전 gateEnter 의 authVerify 를 거친다) */
+function kakaoLinkVerified(name){
   var p = kakaoPending;
   if (!p) return;
-  kakaoGateMsg('연결 중…', false);
-  kakaoLinkMember(p.kakaoId, p.nickname, name, function(err, res){
+  var nm = String(name || '');
+  kakaoGateMsg('본인 확인 완료 · 카카오 연결 중…', false);
+  kakaoLinkMember(p.kakaoId, p.nickname, nm, function(err, res){
     if (err || !res || res.ok === false){
-      kakaoGateMsg('이름 연결에 실패했어요. 다시 선택해 주세요' +
+      kakaoGateMsg('이름 연결에 실패했어요. 다시 시도해 주세요' +
         (res && res.error ? '<br><span style="opacity:.75">' + esc(res.error) + '</span>' : ''), true);
       return;
     }
-    if (!kakaoEnterAs(res.memberName || name)){
-      kakaoGateMsg('회원 정보를 찾지 못했어요. 다시 선택해 주세요', true);
+    if (!kakaoEnterAs(res.memberName || nm)){
+      kakaoGateMsg('회원 정보를 찾지 못했어요. 다시 시도해 주세요', true);
     }
   });
 }
@@ -10111,35 +10129,83 @@ function kakaoHandleReturn(){
         (why ? '<br><span style="opacity:.75">' + esc(why) + '</span>' : ''), true);
       return;
     }
-    if (res.memberName && memberByName(res.memberName)){ kakaoEnterAs(res.memberName); return; }
-    kakaoShowPick(res.kakaoId, res.nickname);
+    /* 이미 연결된 카카오만 1초 자동 입장. 처음이면(닉네임이 같아도) 본인확인을 받는다 */
+    var already = res.memberName && memberByName(res.memberName) && res.auto !== true && res.mapped !== false;
+    if (already){ kakaoEnterAs(res.memberName); return; }
+    kakaoShowPick(res.kakaoId, res.nickname, res.memberName || res.suggest);
   });
   return true;
 }
 
 /* ---------- 입장 화면 ---------- */
 var gatePickName = '';
+/* 처음에는 60명 전체 명단을 보여 주지 않고, 이름(초성)·전화번호 뒷자리 4자리로 찾게 한다 */
+var GATE_SEARCH_HINT = '이름(예: 홍길동 / ㅎㄱㄷ)이나 전화번호 뒷자리 4자리를 입력해 주세요';
+var GATE_MSG_DEFAULT = '한 번 입장하면 이 폰에 기억돼 다음부터 바로 열려요. 연락처가 등록되지 않은 회원은 팀 공통코드 <b>2026</b>으로 입장할 수 있어요.';
+/* 검색어 종류: empty(비어 있음) · name(이름·초성) · code(숫자 4자리) · digits(4자리 미만 숫자) */
+function gateQueryKind(q){
+  var s = String(q === undefined || q === null ? '' : q).replace(/\s+/g, '');
+  if (!s) return 'empty';
+  if (/^[0-9]+$/.test(s)) return s.length === 4 ? 'code' : 'digits';
+  return 'name';
+}
+/* 숫자 4자리 → 회원별 해시(MEMBER_AUTH)와 대조해 일치하는 회원 목록. 연락처 없는 회원은 팀 공통코드 */
+function gateCodeMatches(code){
+  var cd = String(code === undefined || code === null ? '' : code).replace(/\D/g, '');
+  if (cd.length !== 4) return [];
+  return sortMembers((state && state.members) || []).filter(function(m){
+    var h = MEMBER_AUTH[m.name];
+    if (h) return authHashOf(m.name, cd) === h;
+    return cd === AUTH_FALLBACK;
+  });
+}
+function gateSearchList(q){
+  var kind = gateQueryKind(q);
+  if (kind === 'code') return gateCodeMatches(q);
+  if (kind !== 'name') return [];
+  return sortMembers((state && state.members) || []).filter(function(m){ return matchName(m.name, q); });
+}
 function renderGateNames(q){
   var box = $('#gateNames');
   if (!box) return;
-  var list = sortMembers((state && state.members) || []).filter(function(m){ return matchName(m.name, q); });
+  var kind = gateQueryKind(q);
+  if (kind === 'empty'){
+    box.innerHTML = '<div class="gempty gnote">' + esc(GATE_SEARCH_HINT) + '</div>';
+    return;
+  }
+  if (kind === 'digits'){
+    box.innerHTML = '<div class="gempty gnote">전화번호 뒷자리 <b>4자리</b>를 입력해 주세요</div>';
+    return;
+  }
+  var list = gateSearchList(q);
   if (!list.length){
-    box.innerHTML = '<div class="gempty">해당하는 이름이 없어요</div>';
+    box.innerHTML = '<div class="gempty gnote">' +
+      (kind === 'code' ? '뒷자리 4자리에 맞는 회원이 없어요. 이름으로 다시 찾아보세요' : '해당하는 이름이 없어요') + '</div>';
     return;
   }
   box.innerHTML = list.map(function(m){
-    return '<button type="button" class="gname' + (m.name === gatePickName ? ' on' : '') + '" data-name="' + esc(m.name) + '">' +
+    return '<button type="button" class="gname' + (m.name === gatePickName ? ' on' : '') +
+      (kind === 'code' ? ' ver' : '') + '" data-name="' + esc(m.name) + '">' +
       esc(m.name) + (m.number ? '<em>#' + esc(m.number) + '</em>' : '') + '</button>';
   }).join('');
 }
 function gatePick(name){
-  /* 카카오 로그인으로 돌아와 이름을 고르는 중이면, 고른 이름을 바로 카카오에 연결하고 입장 */
-  if (kakaoPending){ kakaoPickName(String(name || '')); return; }
-  gatePickName = String(name || '');
-  var q = $('#gateSearch');
-  renderGateNames(q ? q.value : '');
-  var c = $('#gateCode');
-  if (c && c.focus){ try { c.focus(); } catch (e){} }
+  var nm = String(name || '');
+  var qEl = $('#gateSearch');
+  var qv = qEl ? String(qEl.value || '') : '';
+  gatePickName = nm;
+  var cEl = $('#gateCode');
+  /* 뒷자리 4자리로 찾은 칩이면 그 자리에서 본인확인이 끝난 것으로 보고 바로 입장(카카오는 연결) */
+  var hit = false;
+  if (gateQueryKind(qv) === 'code'){
+    var cd = String(qv).replace(/\D/g, '');
+    var h = MEMBER_AUTH[nm];
+    hit = h ? (authHashOf(nm, cd) === h) : (cd === AUTH_FALLBACK);
+    if (hit && cEl) cEl.value = cd;
+  }
+  renderGateNames(qv);
+  if (hit){ gateEnter(); return; }
+  if (cEl && cEl.focus){ try { cEl.focus(); } catch (e){} }
 }
 function openGate(){
   var g = $('#gate'); if (!g) return;
@@ -10148,13 +10214,14 @@ function openGate(){
   if (document.body && document.body.classList) document.body.classList.add('gateopen');
   document.body.style.overflow = 'hidden';
   kakaoPending = null;
+  gatePickName = '';
   kakaoGateModePick(false);
   var km = $('#gateKakaoMsg');
   if (km){ km.className = 'gate-kmsg hide'; km.innerHTML = ''; }
   var q = $('#gateSearch'); if (q) q.value = '';
   var c = $('#gateCode'); if (c) c.value = '';
   var msg = $('#gateMsg');
-  if (msg){ msg.className = 'gate-msg'; msg.innerHTML = '한 번 입장하면 이 폰에 기억돼 다음부터 바로 열려요. 연락처가 등록되지 않은 회원은 팀 공통코드 <b>2026</b>으로 입장할 수 있어요.'; }
+  if (msg){ msg.className = 'gate-msg'; msg.innerHTML = GATE_MSG_DEFAULT; }
   renderGateNames('');
 }
 function closeGate(){
@@ -10168,17 +10235,37 @@ function gateShake(){
   g.classList.add('shake');
   setTimeout(function(){ try { g.classList.remove('shake'); } catch (e){} }, 360);
 }
-/* 입장 처리 — 이름·뒷자리 검증 후 홈으로 */
+/* 입장 처리 — 이름·뒷자리 검증 후 홈으로. 카카오 첫 연결도 이 검증을 통과해야 서버에 저장한다 */
 function gateEnter(){
   var codeEl = $('#gateCode');
   var code = codeEl ? String(codeEl.value || '') : '';
   var msg = $('#gateMsg');
+  if (!gatePickName){
+    /* 이름 없이 뒷자리 4자리만 입력 → 일치하는 이름 칩을 찾아 준다 (동명이인·같은 뒷자리는 이름을 눌러 고른다) */
+    var hits = gateCodeMatches(code);
+    if (hits.length){
+      var q = $('#gateSearch'); if (q) q.value = String(code).replace(/\D/g, '');
+      renderGateNames(code);
+      if (msg){ msg.className = 'gate-msg'; msg.innerHTML = '일치하는 이름을 눌러 입장해 주세요'; }
+      return;
+    }
+    if (msg){
+      msg.textContent = code.length === 4
+        ? '뒷자리 4자리에 맞는 회원이 없어요. 이름으로 다시 찾아보세요'
+        : '이름(또는 초성)이나 전화번호 뒷자리 4자리로 먼저 본인을 찾아 주세요';
+      msg.className = 'gate-msg err';
+    }
+    gateShake();
+    return;
+  }
   var r = authVerify(gatePickName, code);
   if (!r.ok){
     if (msg){ msg.textContent = r.msg; msg.className = 'gate-msg err'; }
     gateShake();
     return;
   }
+  /* 카카오 첫 연결 — 본인확인을 통과한 이름만 서버에 연결한다 */
+  if (kakaoPending){ kakaoLinkVerified(r.name); return; }
   authSet(r.name);
   closeGate();
   applyAuthToForms();
