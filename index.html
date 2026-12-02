@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070c09">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FC 라피아노">
 <title>FC 라피아노 운동기록지</title>
 <style>
 :root{
@@ -47,6 +54,10 @@ h1,h2,h3,h4{margin:0;font-weight:700}
 .brand .save{margin-left:auto;font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px}
 .brand .save .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
 .brand .save.err .dot{background:var(--red)}
+.installbtn{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#8df3c1;background:rgba(25,195,125,.13);border:1px solid rgba(25,195,125,.4);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.25}
+.installbtn:active{transform:scale(.96)}
+.installbtn.hide{display:none}
+@media (max-width:380px){.installbtn .ib-txt{display:none}.installbtn{padding:3px 7px}}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:7px;padding-bottom:7px}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:7px;padding:3px;background:#0b130e;border:1px solid var(--line);border-radius:11px}
 .cat{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px;border-radius:8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:-.2px}
@@ -448,6 +459,20 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:#dffbea;color:#04170e;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+/* install guide modal */
+.imodal{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.68);opacity:0;pointer-events:none;transition:opacity .18s}
+.imodal.on{opacity:1;pointer-events:auto}
+.ibox{width:100%;max-width:360px;background:#101a14;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55);transform:translateY(8px);transition:transform .18s}
+.imodal.on .ibox{transform:none}
+.ibox h3{font-size:15px;margin-bottom:6px}
+.ilead{font-size:12px;color:var(--muted);margin:0 0 12px}
+.istep{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:9px;background:#0c140f;opacity:.55}
+.istep.cur{opacity:1;border-color:rgba(25,195,125,.5);background:rgba(25,195,125,.07)}
+.istep b{font-size:12.5px;color:#cfe6d8}
+.istep ol{margin:6px 0 0;padding-left:17px;font-size:12px;color:var(--muted);line-height:1.6}
+.istep ol b{color:#dff0e6}
+.ish{font-size:11px}
+.ibtn{width:100%;margin-top:2px;background:#16211a;border:1px solid var(--line);border-radius:11px;padding:11px;font-size:13px;font-weight:800;color:#cfe6d8}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* misc */
@@ -474,6 +499,7 @@ details.card[open] summary{margin-bottom:9px}
   <div class="appbar-in">
     <div class="brand">
       <b>⚽ FC 라피아노</b><select class="season" id="yearSel" aria-label="연도"></select>
+      <button type="button" class="installbtn" id="btnInstall" aria-label="앱 설치"><span class="ib-ico">📲</span><span class="ib-txt">앱 설치</span></button>
       <span class="save" id="saveState"><span class="dot"></span><span id="saveTxt">자동 저장</span></span>
     </div>
     <div class="cats" id="catTabs">
@@ -782,6 +808,30 @@ details.card[open] summary{margin-bottom:9px}
   </div>
 </div>
 <div class="toast" id="toast"></div>
+
+<div class="imodal" id="instModal" role="dialog" aria-modal="true" aria-labelledby="instTitle" aria-hidden="true">
+  <div class="ibox">
+    <h3 id="instTitle">📲 앱으로 설치하기</h3>
+    <p class="ilead">홈 화면에 아이콘을 추가하면 주소창 없이 앱처럼 열립니다.</p>
+    <div class="istep" id="instAndroid">
+      <b>안드로이드 · 크롬</b>
+      <ol>
+        <li>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>
+        <li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 고릅니다.</li>
+        <li><b>설치</b>를 누르면 끝입니다.</li>
+      </ol>
+    </div>
+    <div class="istep" id="instIos">
+      <b>아이폰 · 사파리</b>
+      <ol>
+        <li>아래쪽 <b>공유</b> 버튼(<span class="ish">□↑</span>)을 누릅니다.</li>
+        <li><b>홈 화면에 추가</b>를 고릅니다.</li>
+        <li>오른쪽 위 <b>추가</b>를 누르면 끝입니다.</li>
+      </ol>
+    </div>
+    <button type="button" class="ibtn" id="instClose">닫기</button>
+  </div>
+</div>
 
 <script>
 'use strict';
@@ -5446,6 +5496,116 @@ if (HAS_DOM){
     if (typeof console !== 'undefined') console.error(err);
   }
 }
+
+/* =========================================================
+   PWA · 앱 설치 버튼 / 안내 모달 / 서비스워커 등록
+   ========================================================= */
+(function () {
+  if (!HAS_DOM) return;
+
+  var btn = document.getElementById('btnInstall');
+  var modal = document.getElementById('instModal');
+  var closeBtn = document.getElementById('instClose');
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) return true;
+    } catch (e) {}
+    return window.navigator.standalone === true;
+  }
+
+  function syncInstallBtn() {
+    if (!btn) return;
+    if (isStandalone()) {
+      btn.classList.add('hide');
+      btn.setAttribute('aria-hidden', 'true');
+    } else {
+      btn.classList.remove('hide');
+      btn.removeAttribute('aria-hidden');
+    }
+  }
+
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
+
+  function openInstallModal() {
+    if (!modal) return;
+    var a = document.getElementById('instAndroid');
+    var i = document.getElementById('instIos');
+    var ios = isIOS();
+    if (a) a.classList.toggle('cur', !ios);
+    if (i) i.classList.toggle('cur', ios);
+    modal.classList.add('on');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeInstallModal() {
+    if (!modal) return;
+    modal.classList.remove('on');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  var deferredPrompt = null;
+
+  if (btn) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      deferredPrompt = e;
+      syncInstallBtn();
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredPrompt = null;
+      if (btn) { btn.classList.add('hide'); btn.setAttribute('aria-hidden', 'true'); }
+      closeInstallModal();
+      if (typeof toast === 'function') toast('앱이 설치되었습니다');
+    });
+
+    btn.addEventListener('click', function () {
+      if (isStandalone()) return;
+      if (deferredPrompt && typeof deferredPrompt.prompt === 'function') {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        if (p.userChoice && typeof p.userChoice.then === 'function') {
+          p.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') btn.classList.add('hide');
+          }).catch(function () {});
+        }
+        return;
+      }
+      openInstallModal();
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeInstallModal);
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeInstallModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeInstallModal(); });
+
+    try {
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(display-mode: standalone)');
+        if (mq && mq.addEventListener) mq.addEventListener('change', syncInstallBtn);
+      }
+    } catch (e) {}
+
+    syncInstallBtn();
+  }
+
+  /* 서비스워커: https 에서만 등록 (로컬/파일 열람 시에는 건너뜀) */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        if (reg && reg.update) reg.update();
+      }).catch(function (err) {
+        if (typeof console !== 'undefined') console.warn('서비스워커 등록 실패:', err);
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>
