@@ -504,7 +504,7 @@ body.votecat .cat.on{background:rgba(181,140,255,.16);color:#ecdcff;border-color
 .adminbtn{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#ffe6ab;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.4);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.25;flex:none}
 .adminbtn.on{color:#20160a;background:linear-gradient(180deg,#ffd979,#e8a92f);border-color:#b9831c}
 .adminbtn:active{transform:scale(.96)}
-@media (max-width:430px){.adminbtn{padding:3px 8px}.adminbtn .ab-txt{display:none}}
+@media (max-width:430px){.adminbtn{padding:3px 8px}.adminbtn .ab-txt{display:none}.brand .save .sv-txt{display:none}.brand .save{gap:0}}
 body:not(.isadmin) .admin-only{display:none!important}
 .lockhint{display:flex;align-items:center;gap:6px;background:rgba(242,193,78,.09);border:1px solid rgba(242,193,78,.28);color:#ffe6ab;border-radius:10px;padding:7px 10px;font-size:11px;line-height:1.45;margin:0 0 10px}
 .lockhint b{font-weight:800}
@@ -2479,7 +2479,7 @@ function rightHtml(w, mid){
   var cls = b.total > 0 ? 'p' : (b.total < 0 ? 'n' : '');
   return (n ? '<span class="tagbadge">' + n + '</span>' : '') +
     '<span class="pts ' + cls + '" data-pts>' + (b.total ? fmtPts(b.total) + '점' : '0점') + '</span>' +
-    '<span class="chev">▾</span>';
+    (isAdmin() ? '<span class="chev">▾</span>' : '');
 }
 
 function attBtnHtml(cur, v){
@@ -2487,6 +2487,14 @@ function attBtnHtml(cur, v){
   var cls = v === 'O' ? 'o' : (v === 'A' ? 'a' : 's');
   return '<button type="button" class="segbtn ' + cls + (cur === v ? ' on' : '') + '" data-act="att" data-v="' + v + '">' +
     '<b>' + x.mark + ' ' + x.label + '</b><em>' + attNeedPts(v) + '</em></button>';
+}
+
+/* 일반 회원(관전) 모드 — 체크된 태그 이름을 한 줄로 */
+function tagSummaryHtml(w, mid){
+  var t = (w.tags || {})[mid] || {}, names = [];
+  for (var k in t){ if (t[k] && ITEM_MAP[k]) names.push(ITEM_MAP[k].label); }
+  if (!names.length) return '';
+  return '<div class="rohint" style="padding:0 2px 3px">' + esc(names.join(' · ')) + '</div>';
 }
 
 /* 일반 회원(관전) 모드 — 출석 상태만 읽기 전용으로 보여 준다 */
@@ -2524,7 +2532,7 @@ function rowHtml(m){
         '<button type="button" class="segbtn x' + (a === '' ? ' on' : '') + '" data-act="att" data-v=""><b>✕ 미참</b><em>0점</em></button>' +
       '</div>' +
       '<div class="tagbox"' + (open ? '' : ' hidden') + '>' + (open ? chipsHtml(m.id) : '') + '</div>')
-      : attReadHtml(a)) +
+      : attReadHtml(a) + tagSummaryHtml(w, m.id)) +
   '</div>';
 }
 
@@ -5234,7 +5242,7 @@ function syncLoad(silent){
   syncRemote(c.url + '?action=load', function(err, res){
     if (err){ toast('불러오기 실패: ' + err.message); return; }
     if (!res || res.ok === false){ toast('불러오기 실패: ' + ((res && res.error) || '응답 오류')); return; }
-    c.rev = res.rev; c.at = syncStamp(); syncSet(c);
+    c.rev = res.rev; c.at = syncStamp(); c.lastSyncAt = new Date().toISOString(); syncSet(c);
     if (!res.state){ toast('시트에 저장된 기록이 아직 없습니다'); return; }
     state = normalize(res.state);
     ui.week = currentWeekNo();
@@ -5256,7 +5264,7 @@ function syncSave(){
     setTimeout(function(){
       syncRemote(c.url + '?action=load', function(e2, r2){
         if (e2 || !r2 || !r2.ok){ toast('저장 확인 실패 — 시트를 열어 확인해 주세요'); return; }
-        c.rev = r2.rev; c.at = syncStamp(); syncSet(c);
+        c.rev = r2.rev; c.at = syncStamp(); c.lastSyncAt = new Date().toISOString(); syncSet(c);
         toast('시트에 저장됨 · v' + r2.rev);
         renderData();
       });
@@ -5274,7 +5282,7 @@ function syncSave(){
       toast('저장 실패: ' + (res.error || '응답 오류'));
       return;
     }
-    c.rev = res.rev; c.at = syncStamp(); syncSet(c);
+    c.rev = res.rev; c.at = syncStamp(); c.lastSyncAt = new Date().toISOString(); syncSet(c);
     var m = res.mirrored || {};
     toast('시트에 저장됨 · v' + res.rev + (m.admin && m.admin.weeks ? ' · 주차 ' + m.admin.weeks + '개 반영' : ''));
     renderData();
@@ -5374,6 +5382,7 @@ function applyAdminUI(){
   renderSquad();
   renderSport();
   renderVote();
+  refreshBottomBar();
 }
 
 function openAdminSheet(){
@@ -5413,9 +5422,9 @@ function openAdminSheet(){
    🗳️ 투표 — 모든 회원 실시간 투표 (로그인 불필요)
    ========================================================= */
 var VOTE_STATUS = {
-  O: {label:'풀참',   long:'🟢 1~6쿼터 ○ (풀참)',   badge:'🟢 ○', cls:'o', mark:'○', pts:300},
-  A: {label:'풀참외', long:'🟡 1~5쿼터 ○ (풀참외)', badge:'🟡 △', cls:'a', mark:'△', pts:100},
-  X: {label:'불참',   long:'🔴 불참 ✕',             badge:'🔴 ✕', cls:'x', mark:'✕', pts:0}
+  O: {label:'풀참',   plain:'1~6쿼터 ○ (풀참)',   long:'🟢 1~6쿼터 ○ (풀참)',   badge:'🟢 ○', cls:'o', mark:'○', pts:300},
+  A: {label:'풀참외', plain:'1~5쿼터 ○ (풀참외)', long:'🟡 1~5쿼터 ○ (풀참외)', badge:'🟡 △', cls:'a', mark:'△', pts:100},
+  X: {label:'불참',   plain:'불참 ✕',             long:'🔴 불참 ✕',             badge:'🔴 ✕', cls:'x', mark:'✕', pts:0}
 };
 
 function voteMap(year, wk){
@@ -5583,7 +5592,7 @@ function renderVoteList(sm){
       var rows = sm.rows.filter(function(r){ return r.status === st; });
       var meta = VOTE_STATUS[st];
       html += '<div class="vgroup"><div class="vgroup-h"><span class="vpill ' + meta.cls + '">' + meta.badge + '</span>' +
-        esc(meta.long) + '<em>' + rows.length + '명</em></div>' +
+        esc(meta.plain) + '<em>' + rows.length + '명</em></div>' +
         (rows.length ? rows.map(voteListRowHtml).join('') : '<div class="vempty2">없음</div>') + '</div>';
     });
     el.innerHTML = html;
@@ -5591,6 +5600,12 @@ function renderVoteList(sm){
   }
   el.innerHTML = sm.rows.map(voteListRowHtml).join('');
 }
+/* 현재 보고 있는 화면에 맞춰 하단 요약바를 다시 채운다 */
+function refreshBottomBar(){
+  if (ui.tab === 'sport') updateSportSummary();
+  else if (ui.tab === 'today') updateSummary();
+}
+
 function renderVote(){
   if (!HAS_DOM) return;
   var y = activeYear(), wk = ui.week;
@@ -5816,17 +5831,27 @@ function autoSyncStart(){
   var c = syncCfg();
   if (!c.url) return;
   if (isAdmin()){
-    voteRefresh(true);
-    return;
+    /* 관리자는 이 기기에 저장 안 된 수정이 있을 수 있어, 마지막 시트 저장 이후 변경이 없을 때만 자동으로 당긴다 */
+    var lastSync = c.lastSyncAt ? Date.parse(c.lastSyncAt) : 0;
+    var localSaved = Date.parse(state.updatedAt || '');
+    if (!lastSync || isNaN(localSaved) || localSaved > lastSync){
+      voteRefresh(true);
+      return;
+    }
   }
   syncRemote(c.url + '?action=load', function(err, res){
-    if (err || !res || res.ok === false || !res.state) return;
+    if (err || !res || res.ok === false || !res.state){
+      voteSyncText('서버 연결 실패 · 이 기기에 저장된 현황 표시 중', true);
+      return;
+    }
     state = normalize(res.state);
     if (ui.week > totalWeeks()) ui.week = totalWeeks() || 1;
     saveNow();
     renderYearControls();
     renderToday(); renderSquad(); renderRank(); renderData();
     renderSport(); renderSportRank(); renderVote();
+    refreshBottomBar();
+    voteSyncText('최신 · ' + voteTimeText(res.updatedAt || new Date().toISOString()) + ' 기준');
     var cs = syncCfg();
     cs.rev = res.rev; cs.at = syncStamp(); syncSet(cs);
   });
@@ -6300,10 +6325,7 @@ function init(){
   /* 🔐 관리자 */
   var adm1 = $('#btnAdmin'); if (adm1) adm1.addEventListener('click', openAdminSheet);
   var adm2 = $('#btnAdminLogin'); if (adm2) adm2.addEventListener('click', openAdminSheet);
-  var adm3 = $('#btnAdminLogout'); if (adm3) adm3.addEventListener('click', function(){
-    if (typeof confirm === 'function' && !confirm('로그아웃할까요? 수정 기능이 다시 잠깁니다.')) return;
-    adminLogout();
-  });
+  var adm3 = $('#btnAdminLogout'); if (adm3) adm3.addEventListener('click', function(){ adminLogout(); });
   var syncRef = $('#btnSyncRefresh'); if (syncRef) syncRef.addEventListener('click', function(){
     if (isAdmin()) syncLoad(false);
     else { autoSyncStart(); toast('최신 기록을 불러오는 중…'); }
