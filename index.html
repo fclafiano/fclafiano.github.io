@@ -3887,7 +3887,7 @@ function syncSave(){
   var done = false;
   function verify(){
     setTimeout(function(){
-      syncJsonp(c.url + '?action=load', function(e2, r2){
+      syncRemote(c.url + '?action=load', function(e2, r2){
         if (e2 || !r2 || !r2.ok){ toast('저장 확인 실패 — 시트를 열어 확인해 주세요'); return; }
         c.rev = r2.rev; c.at = syncStamp(); syncSet(c);
         toast('시트에 저장됨 · v' + r2.rev);
@@ -3912,17 +3912,26 @@ function syncSave(){
     toast('시트에 저장됨 · v' + res.rev + (m.admin && m.admin.weeks ? ' · 주차 ' + m.admin.weeks + '개 반영' : ''));
     renderData();
   }
+  /* POST 응답이 늦거나 브라우저에서 가로채이면 12초 뒤 요청을 끊고
+     ?action=load 로 실제 저장 여부를 확인한다(시트에는 이미 반영됨). */
   if (typeof fetch === 'function'){
-    fetch(c.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow', credentials: 'omit' })
-      .then(function(r){ return r.text(); })
-      .then(function(t){ var j = null; try { j = JSON.parse(t); } catch (e){} finish(null, j); })
-      .catch(function(){ finish(new Error('network'), null); });
+    var ctrl = null, timer = null;
+    if (typeof AbortController === 'function'){
+      ctrl = new AbortController();
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch (e){} }, 12000);
+    }
+    fetch(c.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ if (timer) clearTimeout(timer); return r.text(); })
+      .then(function(t){ if (timer) clearTimeout(timer); var j = null; try { j = JSON.parse(t); } catch (e){} finish(null, j); })
+      .catch(function(){ if (timer) clearTimeout(timer); finish(new Error('network'), null); });
   } else {
     var xhr = new XMLHttpRequest();
     xhr.open('POST', c.url, true);
+    xhr.timeout = 12000;
     xhr.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
     xhr.onload = function(){ var j = null; try { j = JSON.parse(xhr.responseText); } catch (e){} finish(null, j); };
     xhr.onerror = function(){ finish(new Error('network'), null); };
+    xhr.ontimeout = function(){ finish(new Error('timeout'), null); };
     xhr.send(body);
   }
 }
