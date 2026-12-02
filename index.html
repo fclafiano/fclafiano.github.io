@@ -2059,6 +2059,10 @@ function save(){
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 160);
 }
+/* 서버에서 받은 내용을 이 기기에만 캐시한다 — '내가 수정한 것'으로 치지 않도록 updatedAt은 그대로 둔다 */
+function saveCache(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e){}
+}
 
 /* ---------- 주차 기본값 ---------- */
 function currentWeekNo(year){
@@ -5249,7 +5253,7 @@ function syncLoad(silent){
     if (!res.state){ toast('시트에 저장된 기록이 아직 없습니다'); return; }
     state = normalize(res.state);
     ui.week = currentWeekNo();
-    saveNow();
+    saveCache();
     renderToday(); renderSquad(); renderRank(); renderData(); renderSport(); renderSportRank(); renderVote();
     toast('시트에서 ' + state.members.length + '명 · v' + res.rev + ' 불러옴');
   });
@@ -5677,7 +5681,7 @@ function voteRefresh(silent){
     }
     if (y !== activeYear() || wk !== ui.week) return;
     setVoteMap(y, wk, res.votes || {});
-    saveNow();
+    saveCache();
     voteSyncText('최신 · ' + voteTimeText(res.updatedAt || new Date().toISOString()) + ' 기준');
     renderVote();
   });
@@ -5776,7 +5780,7 @@ function voteSave(){
       return;
     }
     setVoteMap(activeYear(), ui.week, res.votes || {});
-    saveNow();
+    saveCache();
     ui.voteStatus = st;
     var e = voteEntryOf(mid, ui.week);
     if (noteEl && e) noteEl.value = e.note || '';
@@ -5828,19 +5832,25 @@ function applyVotesToJournal(){
   toast(plan.length + '명 출석 반영 · 투표순위 태그 완료');
 }
 
+/* 이 기기 데이터를 서버 최신본으로 덮어써도 되는지 */
+function autoLoadAllowed(){
+  var c = syncCfg();
+  var lastSync = c.lastSyncAt ? Date.parse(c.lastSyncAt) : 0;
+  var localSaved = Date.parse(state.updatedAt || '');
+  if (localSaved && (!lastSync || localSaved > lastSync)) return false;
+  return true;
+}
+
 /* 앱을 열면 자동으로 최신 시트 기록을 당겨 온다 (일반 회원 포함) */
 function autoSyncStart(){
   if (!HAS_DOM) return;
   var c = syncCfg();
   if (!c.url) return;
-  if (isAdmin()){
-    /* 관리자는 이 기기에 저장 안 된 수정이 있을 수 있어, 마지막 시트 저장 이후 변경이 없을 때만 자동으로 당긴다 */
-    var lastSync = c.lastSyncAt ? Date.parse(c.lastSyncAt) : 0;
-    var localSaved = Date.parse(state.updatedAt || '');
-    if (!lastSync || isNaN(localSaved) || localSaved > lastSync){
-      voteRefresh(true);
-      return;
-    }
+  /* 이 기기에 마지막 동기화 이후 저장 안 된 수정이 있으면 자동으로 덮어쓰지 않는다
+     (관리자가 폰에서 고친 출결을 앱을 열었다는 이유로 잃지 않도록) */
+  if (!autoLoadAllowed()){
+    voteRefresh(true);
+    return;
   }
   syncRemote(c.url + '?action=load', function(err, res){
     if (err || !res || res.ok === false || !res.state){
@@ -5849,7 +5859,7 @@ function autoSyncStart(){
     }
     state = normalize(res.state);
     if (ui.week > totalWeeks()) ui.week = totalWeeks() || 1;
-    saveNow();
+    saveCache();
     renderYearControls();
     renderToday(); renderSquad(); renderRank(); renderData();
     renderSport(); renderSportRank(); renderVote();
