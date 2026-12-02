@@ -784,6 +784,134 @@ details.card[open] summary{margin-bottom:9px}
 .cvs{font-size:20px;font-weight:900;color:var(--muted)}
 .ccsum{border:1px dashed rgba(255,255,255,.1);border-radius:11px;padding:8px 10px;font-size:11.5px;color:#cfe6d8;line-height:1.6;margin-bottom:2px}
 
+
+/* ============ 🏠 하단 고정 네비게이션 (홈·투표·리워드·운동) ============ */
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+body.notoday{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:58;
+  background:rgba(8,14,10,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+.bottomnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.bnav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:5px 2px 4px;border-radius:12px;color:var(--muted);font-size:10.5px;font-weight:800;
+  letter-spacing:-.2px;line-height:1.15;border:1px solid transparent}
+.bnav i{font-style:normal;font-size:19px;line-height:1.15}
+.bnav.on{color:#dffbea;background:var(--green-t);border-color:rgba(25,195,125,.35)}
+.bnav.on i{filter:drop-shadow(0 0 7px rgba(25,195,125,.55))}
+body.votecat .bnav.on{color:#ecdcff;background:rgba(181,140,255,.16);border-color:rgba(181,140,255,.45)}
+body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(90,169,255,.42)}
+.bottombar{bottom:calc(67px + env(safe-area-inset-bottom))}
+
+/* 헤더 내 정보 칩 */
+.mebtn{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#cfe6d8;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:3px 8px;white-space:nowrap;line-height:1.25;flex:none}
+.mebtn.on{color:#dffbea;border-color:rgba(25,195,125,.45);background:rgba(25,195,125,.14)}
+.mebtn:active{transform:scale(.96)}
+@media (max-width:430px){
+  .mebtn{padding:3px 6px}
+  .mebtn .me-txt{max-width:44px;overflow:hidden;text-overflow:ellipsis}
+  .brand{gap:4px;min-width:0}
+}
+@media (max-width:400px){
+  .brand{gap:3px}
+  .sharebtn .ib-txt{display:none}
+  .sharebtn{padding:3px 7px}
+  .installbtn{padding:3px 7px}
+  .mebtn{padding:3px 6px;gap:3px}
+}
+@media (max-width:340px){
+  .mebtn .me-txt{display:none}
+  .brand b{font-size:13.5px}
+}
+.mecard{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:13px;background:#0e1712;margin-bottom:10px}
+.mecard .me-ava{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 25%,#1c2c22,#0e1712);border:1.5px solid rgba(25,195,125,.4)}
+.mecard .me-ava img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.mecard .me-ava i{font-style:normal;font-size:19px;font-weight:900;color:#8fb3a0}
+.mecard b{display:block;font-size:15px;letter-spacing:-.2px}
+.mecard span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ============ 🏠 홈 (소식·공지) ============ */
+#view-home{padding-top:12px}
+.home-hero{border:1px solid rgba(25,195,125,.32);border-radius:16px;
+  background:radial-gradient(120% 140% at 6% -30%,rgba(25,195,125,.20),rgba(25,195,125,.04) 55%,transparent),#0f1a13;
+  padding:12px 13px;margin-bottom:13px}
+.hh-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hh-wk{display:flex;align-items:baseline;gap:5px}
+.hh-wk em{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.5px;color:#8df3c1}
+.hh-wk b{font-size:19px;letter-spacing:-.5px}
+.hh-date{font-size:13px;font-weight:800;color:#dcece3;margin-left:auto;font-variant-numeric:tabular-nums}
+.hh-date em{font-style:normal;font-size:11px;color:var(--muted);font-weight:700}
+.hh-stats{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px;margin-top:10px}
+.hh-s{background:#0b130e;border:1px solid var(--line);border-radius:11px;padding:7px 8px;min-width:0}
+.hh-s b{display:block;font-size:16px;line-height:1.15;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hh-s span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hh-s.mom{border-color:rgba(242,193,78,.42);background:rgba(242,193,78,.08)}
+.hh-s.mom b{color:#ffe6ab}
+.hh-go{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.hh-go button{font-size:11.5px;font-weight:800;padding:9px 3px;border-radius:11px;border:1px solid var(--line);
+  background:#16211a;color:#dcece3;white-space:nowrap}
+.hh-go button:active{transform:scale(.98)}
+.hh-go button[data-go="vote"]{border-color:rgba(181,140,255,.45);color:#ecdcff;background:rgba(181,140,255,.14)}
+.hh-go button[data-go="mom"]{border-color:rgba(242,193,78,.45);color:#ffe6ab;background:rgba(242,193,78,.12)}
+.hh-go button[data-go="sport"]{border-color:rgba(90,169,255,.42);color:#dceeff;background:rgba(90,169,255,.12)}
+.sec-h{display:flex;align-items:center;gap:8px;margin:2px 2px 9px}
+.sec-h h3{font-size:15px;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
+.ntc-new{margin-left:auto;font-size:11.5px;font-weight:800;color:#8df3c1;background:rgba(25,195,125,.13);
+  border:1px solid rgba(25,195,125,.42);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.ntc-new:active{transform:scale(.97)}
+.ntc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.ntc.pinned{border-color:rgba(242,193,78,.42);background:linear-gradient(180deg,rgba(242,193,78,.07),transparent 42%),var(--card)}
+.ntc-h{display:flex;align-items:flex-start;gap:7px}
+.ntc-h h4{flex:1;min-width:0;font-size:14px;font-weight:800;letter-spacing:-.25px;line-height:1.35;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ntc-pin{flex:none;font-size:9.5px;font-weight:900;color:#20160a;background:linear-gradient(180deg,#ffd979,#e8a92f);
+  border-radius:999px;padding:2px 7px;letter-spacing:-.1px}
+.ntc-date{flex:none;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;padding-top:2px}
+.ntc-body{margin-top:7px;font-size:12.5px;line-height:1.62;color:#cfe0d6;white-space:pre-wrap;word-break:break-word}
+.ntc-f{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.07);flex-wrap:wrap}
+.ntc-by{font-size:10.5px;font-weight:700;color:var(--muted)}
+.ntc-acts{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
+.ntc-acts button{font-size:10.5px;font-weight:700;color:#cfe6d8;background:#16211a;border:1px solid var(--line);
+  border-radius:8px;padding:4px 8px;white-space:nowrap}
+.ntc-acts button.del{color:#ffb3b3;border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.1)}
+.ntc-check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;font-weight:700;color:#cfe6d8}
+.ntc-check input{width:auto;flex:none;accent-color:#19c37d}
+.home-foot{text-align:center;font-size:10.5px;color:var(--dim);padding:6px 0 2px}
+
+/* ============ 📱 팀원 간편 본인확인 입장 ============ */
+.gate{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
+  padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 90% at 50% -10%,rgba(25,195,125,.22),transparent 60%),rgba(5,9,7,.97);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gate.show{display:flex}
+.gate-box{width:100%;max-width:380px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;text-align:center}
+.gate-logo{font-size:34px;line-height:1}
+.gate-box h2{font-size:19px;letter-spacing:-.4px;margin-top:4px}
+.gate-lead{font-size:12px;color:var(--muted);margin:3px 0 13px;font-weight:700}
+.gate-search{margin-bottom:8px}
+.gate-search input{font-size:14px;text-align:center}
+.gate-names{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:168px;overflow:auto;
+  -webkit-overflow-scrolling:touch;padding:2px;margin-bottom:11px;text-align:left}
+.gname{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:800;
+  color:#cfe6d8;background:#0d1510;border:1px solid var(--line);border-radius:10px;padding:8px 4px;
+  white-space:nowrap;overflow:hidden}
+.gname em{font-style:normal;font-size:9.5px;color:var(--dim);font-weight:700}
+.gname.on{color:#03150d;background:linear-gradient(180deg,#1bcf85,#0f9e63);border-color:#0b7c4d}
+.gname.on em{color:#083b26}
+.gempty{grid-column:1/-1;text-align:center;font-size:11.5px;color:var(--dim);padding:12px 0}
+.gate-code input{text-align:center;font-size:22px;font-weight:900;letter-spacing:9px;padding:11px 8px;
+  font-variant-numeric:tabular-nums;background:#0a120d}
+.gate-code input::placeholder{font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--dim)}
+.gate-go{width:100%;margin-top:10px;padding:13px;border-radius:12px;font-size:14.5px;font-weight:900;
+  color:#03150d;background:linear-gradient(180deg,#1bcf85,#0f9e63);border:1px solid #0b7c4d}
+.gate-go:active{transform:scale(.99)}
+.gate-msg{font-size:10.5px;color:var(--dim);line-height:1.5;margin:9px 0 0}
+.gate-msg.err{color:#ffb3b3}
+.gate.shake .gate-box{animation:gshake .32s}
+@keyframes gshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
 </style>
 </head>
 <body>
@@ -796,12 +924,8 @@ details.card[open] summary{margin-bottom:9px}
       <button type="button" class="installbtn" id="btnInstall" aria-label="앱 설치"><span class="ib-ico">📲</span><span class="ib-txt">앱 설치</span><span class="ib-short">설치</span></button>
       <button type="button" class="sharebtn" id="btnShare" aria-label="앱 주소 공유"><span class="ib-ico">🔗</span><span class="ib-txt">공유</span></button>
       <button type="button" class="adminbtn" id="btnAdmin" aria-label="관리자 로그인"><span id="adminIco">🔐</span><span class="ab-txt" id="adminTxt">관리자</span></button>
+      <button type="button" class="mebtn" id="btnMe" aria-label="내 정보 · 회원 전환"><span id="meIco">👤</span><span class="me-txt" id="meTxt">입장</span></button>
       <span class="save" id="saveState"><span class="dot"></span><span class="sv-txt" id="saveTxt">자동 저장</span></span>
-    </div>
-    <div class="cats" id="catTabs">
-      <button type="button" class="cat" data-cat="vote">🗳️ 투표</button>
-      <button type="button" class="cat on" data-cat="admin">📋 리워드</button>
-      <button type="button" class="cat" data-cat="sport">⚽ 운동</button>
     </div>
     <div class="scopehint" id="weekScopeHint" style="display:none">🔒 이번 주 · 다음 주 일정만 공개 · 전체 기록은 관리자 전용</div>
     <nav class="tabs" id="tabs">
@@ -829,6 +953,17 @@ details.card[open] summary{margin-bottom:9px}
       <div class="kings-note" id="kingsNote">⚽ FC 라피아노</div>
     </div>
     <div class="kings-grid" id="kingsGrid"></div>
+  </section>
+
+  <!-- ================= 🏠 홈 (소식·공지) ================= -->
+  <section class="view on" id="view-home">
+    <div class="home-hero" id="homeHero"></div>
+    <div class="sec-h">
+      <h3>📢 소식·공지</h3>
+      <button type="button" class="ntc-new admin-only" id="btnNoticeNew">＋ 공지 작성</button>
+    </div>
+    <div id="noticeList"><div class="empty">불러오는 중…</div></div>
+    <p class="home-foot">FC 라피아노 · <span id="homeMe">팀원</span>으로 입장 중</p>
   </section>
 
   <!-- ================= VOTE ================= -->
@@ -898,7 +1033,7 @@ details.card[open] summary{margin-bottom:9px}
   </section>
 
   <!-- ================= TAB 1 ================= -->
-  <section class="view on" id="view-today">
+  <section class="view" id="view-today">
     <div class="errbar" id="storageWarn" style="display:none">⚠️ 이 브라우저에서는 자동 저장이 막혀 있습니다. 앱은 그대로 쓸 수 있지만 새로고침하면 입력한 내용이 사라집니다. 작업 후 <b>데이터 → JSON 백업</b>으로 파일을 받아 두세요.</div>
     <div class="card">
       <div class="wkbar">
@@ -1265,6 +1400,15 @@ details.card[open] summary{margin-bottom:9px}
   </section>
 </main>
 
+<nav class="bottomnav" id="bottomNav" aria-label="메인 메뉴">
+  <div class="bottomnav-in">
+    <button type="button" class="bnav on" data-cat="home" aria-label="홈"><i>🏠</i><span>홈</span></button>
+    <button type="button" class="bnav" data-cat="vote" aria-label="투표"><i>🗳️</i><span>투표</span></button>
+    <button type="button" class="bnav" data-cat="admin" aria-label="리워드"><i>📋</i><span>리워드</span></button>
+    <button type="button" class="bnav" data-cat="sport" aria-label="운동"><i>⚽</i><span>운동</span></button>
+  </div>
+</nav>
+
 <div class="bottombar" id="bottombar">
   <div class="bottombar-in">
     <div class="bbinfo">
@@ -1284,6 +1428,19 @@ details.card[open] summary{margin-bottom:9px}
   </div>
 </div>
 <div class="toast" id="toast"></div>
+
+<div class="gate" id="gate" aria-hidden="true">
+  <div class="gate-box">
+    <div class="gate-logo">⚽</div>
+    <h2>FC 라피아노</h2>
+    <p class="gate-lead">팀원 본인확인</p>
+    <div class="gate-search"><input type="search" id="gateSearch" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off"></div>
+    <div class="gate-names" id="gateNames"></div>
+    <div class="gate-code"><input type="tel" id="gateCode" inputmode="numeric" maxlength="4" placeholder="전화번호 뒷자리 4자리" autocomplete="one-time-code"></div>
+    <button type="button" class="gate-go" id="gateGo">입장하기</button>
+    <p class="gate-msg" id="gateMsg">한 번 입장하면 이 폰에 기억돼 다음부터 바로 열려요. 연락처가 등록되지 않은 회원은 팀 공통코드 <b>2026</b>으로 입장할 수 있어요.</p>
+  </div>
+</div>
 
 <div class="imodal" id="instModal" role="dialog" aria-modal="true" aria-labelledby="instTitle" aria-hidden="true">
   <div class="ibox">
@@ -1587,6 +1744,8 @@ function defaultState(){
     activeYear: YEAR_DEFAULT,
     years: {},
     lineups: {},
+    notices: [],
+    noticesUpd: '',
     createdAt: new Date().toISOString(),
     updatedAt: ''
   };
@@ -1816,6 +1975,8 @@ function normalize(s){
     activeYear: 0,
     years: {},
     lineups: normalizeLineups(s.lineups),
+    notices: normalizeNotices(s.notices),
+    noticesUpd: String(s.noticesUpd || ''),
     createdAt: s.createdAt || d.createdAt,
     updatedAt: s.updatedAt || ''
   };
@@ -3432,7 +3593,7 @@ function ccShare(){
 var HAS_DOM = (typeof document !== 'undefined');
 var ui = {
   tab: 'today',
-  cat: 'admin',
+  cat: 'home',
   tabAdmin: 'today',
   tabSport: 'sportrank',
   week: 1,
@@ -3587,7 +3748,7 @@ function showTab(name){
   if (ui.cat === 'sport') ui.tabSport = name;
   else if (ui.cat === 'admin') ui.tabAdmin = name;
   $$('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === name); });
-  ['vote', 'today', 'squad', 'rank', 'data', 'sport', 'sportrank', 'lineup'].forEach(function(t){
+  ['vote', 'today', 'squad', 'rank', 'data', 'sport', 'sportrank', 'lineup', 'home'].forEach(function(t){
     var v = $('#view-' + t);
     if (v) v.classList.toggle('on', t === name);
   });
@@ -3604,6 +3765,7 @@ function showTab(name){
   if (name === 'sport'){ renderSport(); try { momRefresh(true); } catch (e){} }
   if (name === 'sportrank') renderSportRank();
   if (name === 'lineup') renderLineup();
+  if (name === 'home') renderHome();
 }
 
 /* 👑 이달의 왕 — ⚽ 운동 카테고리 상단에서만 보여 준다 (투표·리워드에서는 숨김) */
@@ -3612,20 +3774,24 @@ function updateMonthlyKingsVisibility(){
   if (!sec) return;
   sec.style.display = (ui.cat === 'sport') ? '' : 'none';
 }
-/* 카테고리 전환: 🗳️ 투표 ↔ 📋 리워드(출결·포인트) ↔ ⚽ 운동(골·어시·디월) */
+/* 카테고리 전환: 🏠 홈 ↔ 🗳️ 투표 ↔ 📋 리워드(출결·포인트) ↔ ⚽ 운동(골·어시·디월)
+   하단 고정 네비게이션 바와 같은 이름을 쓴다. */
 function setCategory(cat){
-  ui.cat = (cat === 'vote' || cat === 'sport') ? cat : 'admin';
-  $$('#catTabs .cat').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-cat') === ui.cat); });
+  ui.cat = (cat === 'vote' || cat === 'sport' || cat === 'home') ? cat : 'admin';
+  $$('#bottomNav .bnav').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-cat') === ui.cat); });
   var adminTabs = $('#tabs'), sportTabs = $('#sportTabs');
   if (adminTabs) adminTabs.style.display = (ui.cat === 'admin') ? '' : 'none';
   if (sportTabs) sportTabs.style.display = (ui.cat === 'sport') ? '' : 'none';
   if (typeof document !== 'undefined' && document.body && document.body.classList){
     document.body.classList.toggle('sportcat', ui.cat === 'sport');
     document.body.classList.toggle('votecat', ui.cat === 'vote');
+    document.body.classList.toggle('homecat', ui.cat === 'home');
   }
   var bl = $('#btnCopyLog');
   if (bl) bl.textContent = ui.cat === 'sport' ? '📋 운동 일지' : '📋 카톡 복사';
-  if (ui.cat === 'vote'){
+  if (ui.cat === 'home'){
+    showTab('home');
+  } else if (ui.cat === 'vote'){
     showTab('vote');
   } else if (ui.cat === 'sport'){
     renderSport();
@@ -8878,6 +9044,491 @@ function importJsonFile(file){
 /* =========================================================
    init
    ========================================================= */
+
+/* =========================================================
+   📱 팀원 간편 본인확인 입장 — 이름 + 전화번호 뒷자리 4자리
+   · 공개 저장소(HTML)에 번호를 그대로 남기지 않도록
+     sha256('fclafiano2026:이름:뒷4자리') 앞 24자를 회원별로 미리 계산해 둔다.
+   · 연락처가 없는 회원은 팀 공통코드 2026으로 입장한다.
+   · 한 번 입장하면 이 폰(localStorage)에 기억되어 다음부터 바로 열린다.
+   ========================================================= */
+var AUTH_KEY = 'fcl_member_auth';
+var AUTH_SALT = 'fclafiano2026';
+var AUTH_FALLBACK = '2026';
+/* SHA-256 (동기) — 브라우저 crypto.subtle 없이도 검증할 수 있게 앱에 포함 */
+var SHA_K = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+];
+function sha256Hex(msg){
+  var s = String(msg), i, j;
+  var bytes = [];
+  for (i = 0; i < s.length; i++){
+    var c = s.charCodeAt(i);
+    if (c < 0x80) bytes.push(c);
+    else if (c < 0x800){ bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+    else if (c < 0xD800 || c >= 0xE000){ bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    else {
+      var cp = 0x10000 + (((c & 0x3FF) << 10) | (s.charCodeAt(++i) & 0x3FF));
+      bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    }
+  }
+  var bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  var hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+  bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  var w = new Array(64);
+  function rr(x, n){ return (x >>> n) | (x << (32 - n)); }
+  for (i = 0; i < bytes.length; i += 64){
+    for (j = 0; j < 16; j++){
+      w[j] = (bytes[i + j*4] << 24) | (bytes[i + j*4 + 1] << 16) | (bytes[i + j*4 + 2] << 8) | (bytes[i + j*4 + 3]);
+    }
+    for (j = 16; j < 64; j++){
+      var s0 = rr(w[j-15], 7) ^ rr(w[j-15], 18) ^ (w[j-15] >>> 3);
+      var s1 = rr(w[j-2], 17) ^ rr(w[j-2], 19) ^ (w[j-2] >>> 10);
+      w[j] = (w[j-16] + s0 + w[j-7] + s1) | 0;
+    }
+    var a = H[0], b = H[1], c2 = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (j = 0; j < 64; j++){
+      var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+      var ch = (e & f) ^ ((~e) & g);
+      var t1 = (h + S1 + ch + SHA_K[j] + w[j]) | 0;
+      var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+      var mj = (a & b) ^ (a & c2) ^ (b & c2);
+      var t2 = (S0 + mj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0;
+      d = c2; c2 = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c2) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  var out = '';
+  for (i = 0; i < 8; i++) out += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+  return out;
+}
+var MEMBER_AUTH = {"고동경": "d7870d8c7a92759d42d94d9d","공경도": "52674279d497ae491e765d22","권순영": "ad1acf17dd4547657bb8c556","김근석": "7e3592a33ab1cc70f710e24d","김낙유": "63f8400e0bca6d0302142753","김동현": "4bf99e3d601168c03ce117e8","김명수": "ce97c0d5933069865af379e5","김상진": "8c13513882c9511c46036caf","김새암": "001f0e99a647ce3487de3ec2","김성수": "493fe28b205bd0440f3094b0","김영훈": "a69f519727268d1107a25769","김용섭": "32d3a3a3fb0c0396f81444f2","김용욱": "c46c3ad2891d1fec9dab33cd","김중섭": "a54201b088a66fe75252b488","김태영": "13b490d8871a53ca34110a15","김태윤": "7d35b8e39fa8f0fbb22a3ee5","동용진": "ee0cea985b5a8f45da27bc53","박기태": "7a223933d7d6ea64f50fcd77","박동제": "0892d51d400bff3ffa7762f0","배한주": "e560d26f282a8b281ae6ef21","백성현": "258cd2925a546cb018c9f331","백종찬": "23b41e90dc3b96cd32e80208","선호철": "214800901fbb6cbab28e3524","안희준": "d84b864d17e21322ae61a36a","양범석": "5f930ad87cf3f5dcbf46c847","염두환": "06c5156ceb55cc3aac5662d1","오민후": "ede3773d4e768204837767e7","유명관": "0bd6946de2008658c067e4af","유승혁": "71f6855fdc8202cbcf3f0294","이갑선": "00e6c073d4e5cbf5dd3e3738","이단열": "65bab0fc4b0cf027775f4d15","이성균": "d5e217b86ec1ed93c37265ab","이성섭": "8ec79d9b6badeb9674e2def9","이승호": "62c44e5670d3dfa7c49cff74","이영재": "56eb979674417420fc5406f7","이종호": "94010a7cc06c6fd8e2f9b6ed","이중훈": "3dad22d7e08a9cbf712c43db","이찬종": "ae2efdd74b2315338e1d9b60","이한용": "325ca5acc01da10ac40b0a81","임정택": "20a58137ae4e12a808fecd1c","임종원": "490770fa484807ce9520f5fc","장창민": "7ac46c876ad30bb0ffc769b6","장희성": "2fd33872267f1a92e5e0b935","전승민": "0aea9d5e97565b6fce7edb67","정현철": "7e5ef6b3f8c50077c03b68a8","조배환": "7c62165628503add88e50add","조선희": "4da0b84308e2132940fed1e9","조성운": "7ff7d4c5d5be580468768994","주종철": "0ccd4b942cd5af82636b2d2b","진수범": "374771a42f8d7067858c10aa","진찬규": "5e0361378978b836ff8d9391","추병수": "93808c16fa509db82f2d944e","피승제": "7c7708540a975630b113327c","하옥찬": "d0e417e478ca3bf93bfcadfc","한제민": "f47e7db565b34270d7447492","허석재": "7766f00d5f33f1471995d08a","홍성일": "b239f7ac32972114f5018d5b"};
+
+function authHashOf(name, code){
+  return sha256Hex(AUTH_SALT + ':' + String(name || '').trim() + ':' + String(code || '').replace(/\D/g, '')).slice(0, 24);
+}
+function memberByName(name){
+  var want = String(name || '').replace(/\s+/g, '');
+  if (!want) return null;
+  var list = (state && state.members) || [];
+  for (var i = 0; i < list.length; i++){
+    if (String(list[i].name || '').replace(/\s+/g, '') === want) return list[i];
+  }
+  return null;
+}
+function authMember(){
+  try {
+    var o = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+    if (o && o.name && memberByName(o.name)) return o;
+  } catch (e){}
+  return null;
+}
+function authName(){ var a = authMember(); return a ? a.name : ''; }
+function authVerify(name, code){
+  var nm = String(name || '').trim();
+  var cd = String(code || '').replace(/\D/g, '');
+  if (!nm || !memberByName(nm)) return {ok: false, msg: '내 이름을 먼저 선택하세요'};
+  if (cd.length !== 4) return {ok: false, msg: '전화번호 뒷자리 4자리를 입력하세요'};
+  var h = MEMBER_AUTH[nm];
+  if (h){
+    if (authHashOf(nm, cd) === h) return {ok: true, name: nm};
+    return {ok: false, msg: '이름과 뒷자리 4자리가 맞지 않아요. 다시 확인해 주세요'};
+  }
+  if (cd === AUTH_FALLBACK) return {ok: true, name: nm, fallback: true};
+  return {ok: false, msg: '연락처가 등록되지 않은 회원이에요. 팀 공통코드 2026으로 입장하세요'};
+}
+function authSet(name){
+  var m = memberByName(name);
+  if (!m) return false;
+  try {
+    localStorage.setItem(AUTH_KEY, JSON.stringify({id: m.id, name: m.name, at: new Date().toISOString()}));
+  } catch (e){ return false; }
+  applyAuth();
+  return true;
+}
+function authClear(){
+  try { localStorage.removeItem(AUTH_KEY); } catch (e){}
+  try { localStorage.removeItem(VOTE_ME_KEY); } catch (e){}
+  try { localStorage.removeItem(MOM_ME_KEY); } catch (e){}
+  ui.voteMember = '';
+  applyAuth();
+}
+function gateBypass(){
+  try { return /(?:^|[?&])guest=1(?:&|$)/.test(String(location.search || '')); } catch (e){ return false; }
+}
+/* 헤더 칩 · 홈 하단에 지금 입장한 회원 표시 */
+function applyAuth(){
+  if (!HAS_DOM) return;
+  var m = memberByName(authName());
+  var b = $('#btnMe'), t = $('#meTxt'), ic = $('#meIco');
+  if (b) b.classList.toggle('on', !!m);
+  if (t) t.textContent = m ? m.name : '입장';
+  if (ic) ic.textContent = m ? '✅' : '👤';
+  var hm = $('#homeMe');
+  if (hm) hm.textContent = m ? (m.name + (m.number ? ' #' + m.number : '')) : '팀원';
+}
+/* 인증한 회원을 투표·MOM '내 이름' 기본값으로 연결 */
+function applyAuthToForms(){
+  var m = memberByName(authName());
+  if (!m) return;
+  try {
+    votePickMember(m.id);
+    renderVoteNameSelect();
+    var vsel = $('#voteNameSel');
+    if (vsel) vsel.value = m.id;
+  } catch (e){}
+  try {
+    momSetVoter(m.id);
+    var sel = $('#momVoterSel');
+    if (sel) sel.value = m.id;
+    if ($('#momChips')) renderMomForm();
+  } catch (e2){}
+}
+
+/* ---------- 입장 화면 ---------- */
+var gatePickName = '';
+function renderGateNames(q){
+  var box = $('#gateNames');
+  if (!box) return;
+  var list = sortMembers((state && state.members) || []).filter(function(m){ return matchName(m.name, q); });
+  if (!list.length){
+    box.innerHTML = '<div class="gempty">해당하는 이름이 없어요</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(m){
+    return '<button type="button" class="gname' + (m.name === gatePickName ? ' on' : '') + '" data-name="' + esc(m.name) + '">' +
+      esc(m.name) + (m.number ? '<em>#' + esc(m.number) + '</em>' : '') + '</button>';
+  }).join('');
+}
+function gatePick(name){
+  gatePickName = String(name || '');
+  var q = $('#gateSearch');
+  renderGateNames(q ? q.value : '');
+  var c = $('#gateCode');
+  if (c && c.focus){ try { c.focus(); } catch (e){} }
+}
+function openGate(){
+  var g = $('#gate'); if (!g) return;
+  g.classList.add('show');
+  g.setAttribute('aria-hidden', 'false');
+  if (document.body && document.body.classList) document.body.classList.add('gateopen');
+  document.body.style.overflow = 'hidden';
+  var q = $('#gateSearch'); if (q) q.value = '';
+  var c = $('#gateCode'); if (c) c.value = '';
+  var msg = $('#gateMsg');
+  if (msg){ msg.className = 'gate-msg'; msg.innerHTML = '한 번 입장하면 이 폰에 기억돼 다음부터 바로 열려요. 연락처가 등록되지 않은 회원은 팀 공통코드 <b>2026</b>으로 입장할 수 있어요.'; }
+  renderGateNames('');
+}
+function closeGate(){
+  var g = $('#gate'); if (!g) return;
+  g.classList.remove('show');
+  g.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+function gateShake(){
+  var g = $('#gate'); if (!g) return;
+  g.classList.add('shake');
+  setTimeout(function(){ try { g.classList.remove('shake'); } catch (e){} }, 360);
+}
+/* 입장 처리 — 이름·뒷자리 검증 후 홈으로 */
+function gateEnter(){
+  var codeEl = $('#gateCode');
+  var code = codeEl ? String(codeEl.value || '') : '';
+  var msg = $('#gateMsg');
+  var r = authVerify(gatePickName, code);
+  if (!r.ok){
+    if (msg){ msg.textContent = r.msg; msg.className = 'gate-msg err'; }
+    gateShake();
+    return;
+  }
+  authSet(r.name);
+  closeGate();
+  applyAuthToForms();
+  setCategory('home');
+  renderHome();
+  toast(r.name + '님, 환영합니다! ⚽');
+}
+/* 내 정보 · 회원 전환 */
+function openMeSheet(){
+  if (!HAS_DOM) return;
+  var m = memberByName(authName());
+  var body = '';
+  if (m){
+    body += '<div class="mecard"><span class="me-ava">' +
+      (m.avatar ? '<img src="' + esc(m.avatar) + '" alt="">' : '<i>' + esc(String(m.name).charAt(0)) + '</i>') +
+      '</span><div><b>' + esc(m.name) + '</b><span>' + (m.number ? '#' + esc(m.number) + ' · ' : '') + '팀원 인증됨</span></div></div>' +
+      '<p class="hint">이 폰에서는 <b>' + esc(m.name) + '</b>님으로 입장해 있어 🗳️ 투표와 🏆 MOM의 내 이름이 자동으로 선택됩니다.</p>';
+  } else {
+    body += '<p class="hint">아직 본인확인을 하지 않았습니다. 이름과 전화번호 뒷자리 4자리로 입장할 수 있어요.</p>';
+  }
+  body += '<div class="kv" style="margin-top:8px"><span>관리자</span><b>' + (isAdmin() ? esc(adminName()) : '일반 회원') + '</b></div>';
+  var foot = '<button class="btn primary" id="btnMeSwitch">' + (m ? '회원 전환' : '본인확인 하기') + '</button>' +
+             '<button class="btn" id="btnMeAdmin">' + (isAdmin() ? '🔓 관리자 로그아웃' : '🔐 관리자 로그인') + '</button>' +
+             '<button class="btn ghost" id="sheetCancel">닫기</button>';
+  openSheet('👤 내 정보', body, foot);
+  var sw = $('#btnMeSwitch');
+  if (sw) sw.onclick = function(){ authClear(); gatePickName = ''; closeSheet(); openGate(); };
+  var ad = $('#btnMeAdmin');
+  if (ad) ad.onclick = function(){
+    closeSheet();
+    if (isAdmin()) adminLogout(); else openAdminSheet();
+  };
+  var ca = $('#sheetCancel');
+  if (ca) ca.onclick = closeSheet;
+}
+
+/* =========================================================
+   🏠 홈 — 이번 주 요약 + 📢 소식·공지 게시판
+   state.notices = [{id, title, body, pinned, author, createdAt, updatedAt}]
+   ========================================================= */
+var NOTICE_WRITE_KEY = 'lafiano2026';   /* 공지 쓰기 확인용(앱에 이미 공개된 관리자 코드) */
+var noticeFetchedAt = 0;
+function normalizeNotices(raw){
+  var out = [];
+  var list = Array.isArray(raw) ? raw : ((raw && raw.notices) || []);
+  list.forEach(function(n, i){
+    if (!n || typeof n !== 'object') return;
+    var title = String(n.title || '').trim().slice(0, 80);
+    var body = String(n.body || '').replace(/\r\n/g, '\n').slice(0, 4000);
+    if (!title && !body) return;
+    out.push({
+      id: String(n.id || ('n' + i + Date.now().toString(36))),
+      title: title || '(제목 없음)',
+      body: body,
+      pinned: !!n.pinned,
+      author: String(n.author || ''),
+      createdAt: String(n.createdAt || n.at || ''),
+      updatedAt: String(n.updatedAt || n.createdAt || n.at || '')
+    });
+  });
+  return out;
+}
+function notices(){ if (!Array.isArray(state.notices)) state.notices = []; return state.notices; }
+function noticeById(id){
+  var a = notices();
+  for (var i = 0; i < a.length; i++){ if (String(a[i].id) === String(id)) return a[i]; }
+  return null;
+}
+function noticeSorted(){
+  return notices().slice().sort(function(a, b){
+    if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+    var ta = Date.parse(a.createdAt || '') || 0, tb = Date.parse(b.createdAt || '') || 0;
+    if (ta !== tb) return tb - ta;
+    return String(b.id).localeCompare(String(a.id));
+  });
+}
+function noticeDateText(iso){
+  var t = Date.parse(iso || '');
+  if (!t) return '';
+  var d = new Date(t);
+  return (d.getMonth() + 1) + '/' + d.getDate();
+}
+function noticeCardHtml(n){
+  var acts = '';
+  if (isAdmin()){
+    acts = '<div class="ntc-acts">' +
+      '<button type="button" data-ntc="edit" data-id="' + esc(n.id) + '">✏️ 수정</button>' +
+      '<button type="button" data-ntc="pin" data-id="' + esc(n.id) + '">' + (n.pinned ? '📌 고정 해제' : '📌 고정') + '</button>' +
+      '<button type="button" class="del" data-ntc="del" data-id="' + esc(n.id) + '">🗑 삭제</button></div>';
+  }
+  return '<article class="ntc' + (n.pinned ? ' pinned' : '') + '" data-id="' + esc(n.id) + '">' +
+    '<div class="ntc-h"><h4>' + (n.pinned ? '<span class="ntc-pin">📌 고정</span>' : '') + esc(n.title) + '</h4>' +
+      '<span class="ntc-date">' + esc(noticeDateText(n.createdAt)) + '</span></div>' +
+    '<div class="ntc-body">' + esc(n.body) + '</div>' +
+    '<div class="ntc-f"><span class="ntc-by">' + esc(n.author || '운영진') + '</span>' + acts + '</div>' +
+  '</article>';
+}
+function renderNotices(){
+  var box = $('#noticeList');
+  if (!box) return;
+  var list = noticeSorted();
+  if (!list.length){
+    box.innerHTML = '<div class="empty">아직 올라온 공지가 없습니다.<br>관리자가 소식을 올리면 여기에 보여요.</div>';
+    return;
+  }
+  box.innerHTML = list.map(noticeCardHtml).join('');
+}
+/* 이번 주(다음 경기 일요일) 요약 — 날짜·날씨·투표·MOM */
+function renderHomeHero(){
+  var box = $('#homeHero');
+  if (!box) return;
+  var g = currentGameWeek();
+  var iso = weekDateOf(g.week, g.year);
+  var day = wxDayOf(iso);
+  var wxt = wxBadgeText(day);
+  var wxCls = wxt ? 'wxbadge' : 'wxbadge dim';
+  var wxTxt = wxt ? ('🌡 ' + wxt) : (wxBusy[iso] ? '🌤 확인 중…' : '🌤 날씨 없음');
+  var map = {};
+  try { map = voteMap(g.year, g.week) || {}; } catch (e){ map = {}; }
+  var voted = Object.keys(map).length;
+  var total = ((state && state.members) || []).length;
+  var left = Math.max(0, total - voted);
+  var leader = null;
+  try { leader = momLeader(g.year, g.week); } catch (e2){ leader = null; }
+  var momHtml = leader
+    ? '<b>' + esc(leader.name) + '</b><span>MOM ' + leader.votes + '표</span>'
+    : '<b>–</b><span>MOM 아직</span>';
+  box.innerHTML =
+    '<div class="hh-top">' +
+      '<div class="hh-wk"><em>이번 주</em><b>' + g.week + '주차</b></div>' +
+      '<div class="hh-date">' + esc(mdOf(iso)) + ' <em>(' + weekdayKo(iso) + ')</em></div>' +
+      '<span class="' + wxCls + '" id="homeWx" title="' + esc(WX_NAME) + ' 기준">' + esc(wxTxt) + '</span>' +
+    '</div>' +
+    '<div class="hh-stats">' +
+      '<div class="hh-s"><b>' + voted + '</b><span>투표 참여</span></div>' +
+      '<div class="hh-s"><b>' + left + '</b><span>미투표</span></div>' +
+      '<div class="hh-s mom">' + momHtml + '</div>' +
+    '</div>' +
+    '<div class="hh-go">' +
+      '<button type="button" data-go="vote">🗳️ 투표하기</button>' +
+      '<button type="button" data-go="mom">🏆 MOM 투표</button>' +
+      '<button type="button" data-go="sport">⚽ 경기 기록</button>' +
+    '</div>';
+  if (iso && wxStale(day, iso)){
+    /* 받아 온 값이 있을 때만 다시 그린다 (연결이 없을 때 무한 반복 방지) */
+    wxFetch(iso, function(got){ if (got && ui.cat === 'home') renderHomeHero(); });
+  }
+}
+function homeGo(kind){
+  var g = currentGameWeek();
+  if (kind === 'vote'){
+    if (Number(state.activeYear) !== Number(g.year)){
+      try { setYear(g.year); } catch (e){}
+    }
+    ui.week = g.week;
+    setCategory('vote');
+    return;
+  }
+  if (kind === 'mom'){ momRibbonGo(); return; }
+  if (kind === 'sport'){ setCategory('sport'); showTab('sport'); return; }
+}
+function renderHome(){
+  if (!HAS_DOM) return;
+  renderHomeHero();
+  renderNotices();
+  applyAuth();
+  if (Date.now() - noticeFetchedAt > 60000) noticeRefresh(true);
+}
+
+/* ---------- 공지 서버 연동 ---------- */
+function noticePost(action, payload, cb){
+  var c = syncCfg();
+  if (!c.url){ cb(new Error('웹 앱 주소 없음'), null); return; }
+  var body = {action: action};
+  Object.keys(payload || {}).forEach(function(k){ body[k] = payload[k]; });
+  syncPostJson(body, cb);
+}
+function noticeRefresh(silent){
+  if (!HAS_DOM) return;
+  var c = syncCfg();
+  if (!c.url) return;
+  noticeFetchedAt = Date.now();
+  syncRemote(c.url + '?action=notices', function(err, res){
+    if (err || !res || res.ok === false){
+      noticeFetchedAt = 0;
+      if (!silent) toast('공지를 불러오지 못했습니다');
+      return;
+    }
+    state.notices = normalizeNotices(res.notices);
+    if (res.noticesUpd) state.noticesUpd = String(res.noticesUpd);
+    saveCache();
+    renderNotices();
+  });
+}
+function openNoticeSheet(id){
+  if (!HAS_DOM) return;
+  if (!requireAdmin()) return;
+  var n = id ? noticeById(id) : null;
+  var body = '<div class="field"><label>제목</label><input type="text" id="ntcTitle" maxlength="80" placeholder="예: 12월 6일 경기 안내" value="' + esc(n ? n.title : '') + '"></div>' +
+    '<div class="field" style="margin-top:9px"><label>본문</label><textarea id="ntcBody" maxlength="4000" placeholder="공지 내용을 적어 주세요. 줄바꿈도 그대로 보입니다.">' + esc(n ? n.body : '') + '</textarea></div>' +
+    '<label class="ntc-check"><input type="checkbox" id="ntcPin"' + (n && n.pinned ? ' checked' : '') + '> 📌 상단 고정</label>' +
+    '<p class="hint" id="ntcMsg">작성자: ' + esc((adminName() || authName() || '운영진')) + '</p>';
+  var foot = '<button class="btn primary" id="btnNtcSave">' + (n ? '수정 저장' : '공지 올리기') + '</button>' +
+             '<button class="btn ghost" id="sheetCancel">닫기</button>';
+  openSheet(n ? '✏️ 공지 수정' : '📢 공지 작성', body, foot);
+  var save = $('#btnNtcSave');
+  if (save) save.onclick = function(){ noticeSaveFromSheet(n ? n.id : ''); };
+  var ca = $('#sheetCancel');
+  if (ca) ca.onclick = closeSheet;
+}
+function noticeSaveFromSheet(id){
+  var tEl = $('#ntcTitle'), bEl = $('#ntcBody'), pEl = $('#ntcPin'), msg = $('#ntcMsg');
+  var title = tEl ? String(tEl.value || '').trim() : '';
+  var body = bEl ? String(bEl.value || '').replace(/\r\n/g, '\n') : '';
+  if (!title){
+    if (msg){ msg.textContent = '제목을 입력하세요'; msg.className = 'hint warn'; }
+    if (tEl && tEl.focus){ try { tEl.focus(); } catch (e){} }
+    return;
+  }
+  var btn = $('#btnNtcSave');
+  if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  noticePost('saveNotice', {
+    id: id || '', title: title, body: body, pinned: !!(pEl && pEl.checked),
+    author: (adminName() || authName() || '운영진'), key: NOTICE_WRITE_KEY
+  }, function(err, res){
+    if (btn){ btn.disabled = false; btn.textContent = '저장'; }
+    if (err || !res || res.ok === false){
+      var m2 = $('#ntcMsg') || msg;
+      if (m2){
+        m2.textContent = '저장하지 못했습니다 — ' + ((res && res.error) || (err && err.message) || '연결을 확인해 주세요');
+        m2.className = 'hint warn';
+      }
+      return;
+    }
+    state.notices = normalizeNotices(res.notices);
+    state.noticesUpd = String(res.noticesUpd || new Date().toISOString());
+    saveCache();
+    closeSheet();
+    renderNotices();
+    renderHomeHero();
+    toast(id ? '공지를 수정했습니다' : '공지를 올렸습니다');
+  });
+}
+function noticeTogglePin(id){
+  if (!requireAdmin()) return;
+  var n = noticeById(id);
+  if (!n) return;
+  noticePost('saveNotice', {
+    id: n.id, title: n.title, body: n.body, pinned: !n.pinned,
+    author: n.author || adminName() || '운영진', key: NOTICE_WRITE_KEY
+  }, function(err, res){
+    if (err || !res || res.ok === false){ toast('고정 변경 실패 — 연결을 확인해 주세요'); return; }
+    state.notices = normalizeNotices(res.notices);
+    state.noticesUpd = String(res.noticesUpd || new Date().toISOString());
+    saveCache();
+    renderNotices();
+    toast(n.pinned ? '📌 고정을 해제했습니다' : '📌 상단에 고정했습니다');
+  });
+}
+function noticeDelete(id){
+  if (!requireAdmin()) return;
+  var n = noticeById(id);
+  if (!n) return;
+  if (!confirm('이 공지를 삭제할까요?\n\n' + n.title)) return;
+  noticePost('deleteNotice', {id: n.id, key: NOTICE_WRITE_KEY}, function(err, res){
+    if (err || !res || res.ok === false){ toast('삭제 실패 — 연결을 확인해 주세요'); return; }
+    state.notices = normalizeNotices(res.notices);
+    state.noticesUpd = String(res.noticesUpd || new Date().toISOString());
+    saveCache();
+    renderNotices();
+    toast('공지를 삭제했습니다');
+  });
+}
+
+
 function init(){
   listEl = $('#memberList');
   squadEl = $('#squadList');
@@ -8892,11 +9543,47 @@ function init(){
     var b = e.target.closest('.tab');
     if (b) showTab(b.dataset.tab);
   });
-  var catTabs = $('#catTabs');
-  if (catTabs) catTabs.addEventListener('click', function(e){
-    var b = e.target.closest('.cat');
+  /* 🏠 하단 고정 네비게이션 (홈·투표·리워드·운동) */
+  var bottomNav = $('#bottomNav');
+  if (bottomNav) bottomNav.addEventListener('click', function(e){
+    var b = e.target.closest('.bnav');
     if (b) setCategory(b.getAttribute('data-cat'));
   });
+  /* 👤 내 정보 · 회원 전환 */
+  var btnMe = $('#btnMe');
+  if (btnMe) btnMe.addEventListener('click', openMeSheet);
+  /* 🏠 홈 — 요약 카드 바로가기 · 공지 */
+  var hero = $('#homeHero');
+  if (hero) hero.addEventListener('click', function(e){
+    var b = e.target.closest('[data-go]');
+    if (b) homeGo(b.getAttribute('data-go'));
+  });
+  var ntcNew = $('#btnNoticeNew');
+  if (ntcNew) ntcNew.addEventListener('click', function(){ openNoticeSheet(''); });
+  var ntcBox = $('#noticeList');
+  if (ntcBox) ntcBox.addEventListener('click', function(e){
+    var b = e.target.closest('[data-ntc]');
+    if (!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-ntc');
+    if (act === 'edit') openNoticeSheet(id);
+    else if (act === 'pin') noticeTogglePin(id);
+    else if (act === 'del') noticeDelete(id);
+  });
+  /* 📱 팀원 본인확인 입장 */
+  var gSearch = $('#gateSearch');
+  if (gSearch) gSearch.addEventListener('input', function(){ renderGateNames(this.value); });
+  var gNames = $('#gateNames');
+  if (gNames) gNames.addEventListener('click', function(e){
+    var b = e.target.closest('.gname');
+    if (b) gatePick(b.getAttribute('data-name'));
+  });
+  var gCode = $('#gateCode');
+  if (gCode){
+    gCode.addEventListener('input', function(){ this.value = String(this.value || '').replace(/\D/g, '').slice(0, 4); });
+    gCode.addEventListener('keydown', function(e){ if (e && e.key === 'Enter') gateEnter(); });
+  }
+  var gGo = $('#gateGo');
+  if (gGo) gGo.addEventListener('click', gateEnter);
   var sportTabsNav = $('#sportTabs');
   if (sportTabsNav) sportTabsNav.addEventListener('click', function(e){
     var b = e.target.closest('.tab');
@@ -9329,6 +10016,18 @@ function init(){
   renderVote();
   renderMonthlyKings();
   applyAdminUI();
+  /* 📱 본인확인 · 🏠 첫 화면은 홈 */
+  applyAuth();
+  if (!authMember() && !gateBypass()){
+    setCategory('home');
+    renderHome();
+    openGate();
+  } else {
+    applyAuthToForms();
+    setCategory(ui.cat);
+    renderHome();
+    closeGate();
+  }
   updateMonthlyKingsVisibility();
   autoSyncStart();
   var dl0 = $('#dLastSave');
