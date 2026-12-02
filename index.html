@@ -3856,7 +3856,7 @@ function syncRemote(url, cb){
     .catch(function(e1){
       syncJsonp(url, function(e2, res){
         if (!e2) return cb(null, res);
-        cb(new Error('fetch:' + ((e1 && e1.message) || 'x') + ' / jsonp:' + e2.message));
+        cb(new Error('연결 실패'));
       });
     });
 }
