@@ -5038,21 +5038,27 @@ function voiceNumAfter(s){
   var t = String(s || '');
   var m = t.match(/^\s*(\d+)\s*(?:개|번|점|회)?/);
   if (m) return Math.min(99, Number(m[1]));
-  var k = t.match(/^\s*(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(?:개|번|점|회)?/);
+  var k = t.match(/^\s*(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(?:개|번|점|회|골)?(?![가-힣])/);
   if (k) return VOICE_NUM_KO[k[1]] || null;
   return null;
 }
-/* 한 사람의 구간에서 스탯 키워드 + 횟수 추출 ("두 골 1어시" → 2/1) */
+/* 한 사람의 구간에서 스탯 키워드 + 횟수 추출 ("두 골 1어시" → 2/1)
+   "슛 골인"·"택배 어시"처럼 같은 동작을 두 낱말로 이어 말하면 한 번만 센다. */
 function voiceParseSegment(seg, info){
   var out = {goals:0, assists:0, walls:0}, cut = 0, m;
+  var lastKey = '', lastEnd = -9, lastDefault = false;
   var re = new RegExp(info.re.source, 'g');
   while ((m = re.exec(seg))){
     var key = info.map[m[0]];
     if (!key) continue;
     var n = voiceNumBefore(seg.slice(cut, m.index));
+    var explicit = (n !== null);
     if (n === null) n = voiceNumAfter(seg.slice(m.index + m[0].length));
     if (n === null) n = 1;
-    out[key] += n;
+    var gap = m.index - lastEnd;
+    var sameAction = !explicit && lastDefault && key === lastKey && gap >= 0 && gap <= 2;
+    if (!sameAction) out[key] += n;
+    lastKey = key; lastEnd = m.index + m[0].length; lastDefault = !explicit;
     cut = m.index + m[0].length;
   }
   return out;
