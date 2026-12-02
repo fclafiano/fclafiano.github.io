@@ -9438,7 +9438,8 @@ function noticeRefresh(silent){
   noticeFetchedAt = Date.now();
   syncRemote(c.url + '?action=notices', function(err, res){
     if (err || !res || res.ok === false){
-      noticeFetchedAt = 0;
+      /* 연결이 안 될 때 화면을 열 때마다 다시 요청하지 않게 30초 쉰다 */
+      noticeFetchedAt = Date.now() - 30000;
       if (!silent) toast('공지를 불러오지 못했습니다');
       return;
     }
