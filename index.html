@@ -157,6 +157,34 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .bulkhelp .taglist.alias code{color:#ffe6ab}
 .bulkbar + .bulkhint{font-size:10.5px;color:var(--dim);line-height:1.4;margin:0 2px 9px}
 .capbtn{border-color:rgba(90,169,255,.4);background:#121d26;color:#bcdcff}
+/* 👑 이달의 득점왕 · 도움왕 · 디월왕 (첫 화면) */
+.kings{margin:12px 0 0;border:1px solid rgba(242,193,78,.28);border-radius:14px;background:linear-gradient(180deg,#121a10,#0b130e 70%);padding:10px 10px 11px;box-shadow:0 6px 18px -14px rgba(242,193,78,.6)}
+.kings-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.kings-tabs{display:flex;gap:2px;background:#0a110c;border:1px solid var(--line);border-radius:999px;padding:2px}
+.ktab{border:0;background:transparent;color:var(--dim);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;line-height:1.2}
+.ktab.on{background:rgba(242,193,78,.16);color:#ffe1a3}
+.kings-note{font-size:9.5px;color:var(--dim);text-align:right;line-height:1.25}
+.kings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kcard{position:relative;border:1px solid var(--line);border-radius:12px;background:#0e1712;padding:14px 5px 8px;text-align:center;min-height:128px;display:flex;flex-direction:column;align-items:center}
+.kcard .klabel{font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#ffd98a;margin-bottom:1px;white-space:nowrap}
+.kcard .kava{position:relative;width:46px;height:46px;margin:9px 0 4px}
+.kcard .kav{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(242,193,78,.55);background:#121d16;display:block}
+.kcard .kav.ph{display:flex;align-items:center;justify-content:center;color:#5f7267;border:2px solid var(--line);background:#101a14}
+.kcard .kav.ph svg{width:23px;height:23px;display:block}
+.kcard .kcrown{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:15px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65))}
+.kcard .kname{font-size:11px;font-weight:800;color:#eef7f1;line-height:1.18;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.kcard.empty .kname{color:var(--dim);font-weight:600}
+.kcard .knum{font-size:9px;color:var(--dim);font-weight:600;margin-top:1px;white-space:nowrap}
+.kcard .kstat{margin-top:auto;padding-top:3px;font-size:10.5px;font-weight:800;color:#9df5cd;white-space:nowrap}
+.kcard .kstat.none{color:#51625a;font-weight:600}
+@media(max-width:352px){.kcard{padding-top:13px}.kcard .klabel{font-size:9.5px}.kcard .kname{font-size:10px}}
+/* ☁️ 경기 기록 서버 저장 바 (누구나) */
+.sportpub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 9px}
+.sportpub .st{font-size:10.5px;color:var(--dim);line-height:1.3;flex:1;min-width:108px}
+.sportpub .st.ok{color:#9df5cd}
+.sportpub .st.err{color:#e7b06a}
+.sportpub .btn{font-size:11px;padding:5px 9px;min-height:28px}
+.sportpub .btn[disabled]{opacity:.55}
 
 /* 운동 버튼 3종 (2+1 배치) · 음성 기록 */
 .bulkbar.sportbulk{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -620,6 +648,18 @@ details.card[open] summary{margin-bottom:9px}
 </header>
 
 <main class="app">
+  <!-- ================= 👑 이달의 왕 (첫 화면) ================= -->
+  <section class="kings" id="monthlyKings" aria-label="이달의 득점왕·도움왕·디월왕">
+    <div class="kings-head">
+      <div class="kings-tabs" id="kingsTabs" role="tablist" aria-label="이달의 / 지난달">
+        <button type="button" class="ktab on" id="kingsTab0" data-m="0" role="tab">12월의</button>
+        <button type="button" class="ktab" id="kingsTab1" data-m="-1" role="tab">11월의</button>
+      </div>
+      <div class="kings-note" id="kingsNote">⚽ FC 라피아노</div>
+    </div>
+    <div class="kings-grid" id="kingsGrid"></div>
+  </section>
+
   <!-- ================= VOTE ================= -->
   <section class="view" id="view-vote">
     <div class="card">
@@ -758,7 +798,7 @@ details.card[open] summary{margin-bottom:9px}
       </div>
     </div>
 
-    <p class="lockhint" id="roHint">🔒 <span><b>일반 회원 모드</b>입니다. 출결·점수는 조회만 되고, 위쪽 <b>🗳️ 투표</b>에서 투표할 수 있습니다. 수정하려면 <b>🔐 관리자</b>로 로그인하세요.</span></p>
+    <p class="lockhint" id="roHint">🔒 <span><b>일반 회원 모드</b>입니다. 출결·점수는 조회만 되고, 위쪽 <b>🗳️ 투표</b>에서 투표할 수 있습니다. <b>⚽ 운동 → 경기 기록</b>은 누구나 입력할 수 있습니다. 관리자 기능을 쓰려면 <b>🔐 관리자</b>로 로그인하세요.</span></p>
     <div class="mlist" id="memberList"></div>
     <div class="legend"><b>O 풀참</b> 6쿼터↑ +300 · <b>△ 풀참외</b> 1~5쿼터 +100 · <b>□ 번복참석</b> +50 · <b>✕ 미참</b> 0 &nbsp;|&nbsp; 가점·감점은 이름을 눌러 펼친 뒤 태그</div>
 
@@ -840,7 +880,7 @@ details.card[open] summary{margin-bottom:9px}
       <div class="kv"><span>현재 상태</span><b id="adminState">일반 회원 (관전·투표)</b></div>
       <button type="button" class="btn wide primary" id="btnAdminLogin">🔐 관리자 로그인</button>
       <button type="button" class="btn wide admin-only" id="btnAdminLogout">🔓 로그아웃</button>
-      <p class="hint">관리자로 로그인하면 출결·점수·스쿼드 편집, AI 캡처, 음성 기록, 일괄 붙여넣기, 시트 저장이 모두 열립니다. 로그인 상태는 이 기기에 유지됩니다.</p>
+      <p class="hint">관리자로 로그인하면 출결·점수·스쿼드 편집, 투표·출석 AI 캡처, 일괄 붙여넣기, 시트 저장이 모두 열립니다. ⚽ 경기 기록과 음성 기록은 로그인 없이 누구나 쓸 수 있습니다. 로그인 상태는 이 기기에 유지됩니다.</p>
     </div>
     <div class="card">
       <h3>💾 저장 상태</h3>
@@ -907,7 +947,8 @@ details.card[open] summary{margin-bottom:9px}
         <label>주차 · 경기일 <span id="sportWkYear" class="labelyear">2026년</span></label>
         <select id="sportWeekSel"></select>
       </div>
-      <p class="hint">리워드 탭과 같은 연도·주차입니다. 골·어시·디월을 <b>− / +</b>로 기록하면 바로 저장되고, 운동 랭킹과 운동 일지에 함께 반영됩니다.</p>
+      <p class="hint">리워드 탭과 같은 연도·주차입니다. 골·어시·디월을 <b>− / +</b>로 기록하면 바로 <b>서버에 자동 저장</b>되고, 운동 랭킹과 운동 일지에 함께 반영됩니다.</p>
+      <p class="hint">누구나 경기 기록(음성·버튼·캡처)을 입력할 수 있습니다. 입력한 기록은 모든 회원 화면에 반영됩니다.</p>
       <div class="sqbar" id="sportQuarterBar" role="tablist" aria-label="쿼터 선택">
         <button type="button" class="sqchip on" data-q="all">전체 합계</button>
         <button type="button" class="sqchip" data-q="1">1Q</button>
@@ -920,11 +961,16 @@ details.card[open] summary{margin-bottom:9px}
       <div class="sqhint" id="sportQuarterHint">전체 합계입니다. 쿼터를 누르면 그 쿼터 기록만 보고 +/−로 고칠 수 있습니다.</div>
     </div>
     <div class="bulkbar sportbulk">
-      <button type="button" class="btn bulkbtn micbtn admin-only" id="btnSportVoice">🎤 음성 기록</button>
+      <button type="button" class="btn bulkbtn micbtn" id="btnSportVoice">🎤 음성 기록</button>
       <button type="button" class="btn bulkbtn" id="btnSportLog">📋 운동 일지</button>
-      <button type="button" class="btn bulkbtn capbtn admin-only" id="btnSportCaptureAI">📷 운동 캡처 자동인식</button>
+      <button type="button" class="btn bulkbtn capbtn" id="btnSportCaptureAI">📷 운동 캡처 자동인식</button>
     </div>
     <div class="bulkhint">말로 기록하거나 고알레 캡처를 올리면 골·어시·디월을 쿼터별로 채웁니다 (Gemini 키 공유)</div>
+    <div class="sportpub">
+      <span class="st" id="sportSaveState">☁️ 입력하면 자동 저장</span>
+      <button type="button" class="btn" id="btnSportSaveNow">☁️ 경기 기록 저장</button>
+      <button type="button" class="btn" id="btnSportReload">🔄 새로고침</button>
+    </div>
     <div class="searchbar">
       <input type="search" id="sportSearch" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off">
       <button class="btn" id="sportSearchClear" title="지우기">✕</button>
@@ -1426,6 +1472,7 @@ function normalizeSportWeeks(raw, year){
     if (!w || typeof w !== 'object') return;
     var base = cleanStatNode(w);
     var node = base.node, any = base.any;
+    if (w.upd) node.upd = String(w.upd);   /* 서버가 찍은 마지막 수정시각 — 저장 충돌 병합에 쓴다 */
     if (w.quarters && typeof w.quarters === 'object'){
       var qout = {};
       Object.keys(w.quarters).forEach(function(qk){
@@ -2127,7 +2174,8 @@ var ui = {
   voteSearch: '',
   voteSort: 'time',
   voteStatus: '',
-  voteMember: ''
+  voteMember: '',
+  kingsMonth: 0
 };
 var listEl = null, squadEl = null, rankEl = null;
 var saveTimer = null, toastTimer = null;
@@ -2260,6 +2308,8 @@ function showTab(name){
   });
   var bb = $('#bottombar');
   if (bb) bb.style.display = (name === 'today' || name === 'sport') ? '' : 'none';
+  var kingsSec = $('#monthlyKings');
+  if (kingsSec) kingsSec.style.display = (name === 'today' || name === 'vote') ? '' : 'none';
   document.body.classList.toggle('notoday', name !== 'today' && name !== 'sport');
   if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
   if (name === 'vote') renderVote();
@@ -2391,10 +2441,6 @@ function sportStatCellHtml(mid, st){
   var w = sportWeekNode(ui.week, undefined, false);
   var v = sportViewedStat(w, mid, st.key);
   var head = '<span class="sp-l">' + st.icon + ' ' + st.label + '</span>';
-  if (!isAdmin()){
-    return '<div class="spstat' + (v ? ' has' : '') + '">' + head +
-      '<div class="sp-ctl" style="justify-content:center"><b class="sp-ro">' + v + '</b></div></div>';
-  }
   return '<div class="spstat' + (v ? ' has' : '') + '">' + head +
     '<div class="sp-ctl">' +
       '<button type="button" data-act="sp" data-k="' + st.key + '" data-d="-1" aria-label="' + st.label + ' 빼기">−</button>' +
@@ -2481,6 +2527,7 @@ function renderSport(){
     el.innerHTML = list.length ? list.map(sportRowHtml).join('') : '<div class="empty">해당하는 회원이 없습니다.<br>검색어나 필터를 바꿔 보세요.</div>';
   }
   updateSportSummary();
+  renderMonthlyKings();
 }
 function updateSportRow(mid){
   var el = $('#sportList');
@@ -2500,8 +2547,8 @@ function pruneSportWeek(n){
   if (!any) delete ws[String(n)];
 }
 function bumpSportStat(mid, key, delta){
-  if (!requireAdmin()) return;
   var w = sportWeekNode(ui.week, undefined, true);
+  var q = (ui.sportQuarter === 'all') ? 0 : ui.sportQuarter;
   if (ui.sportQuarter === 'all'){
     sportAdjustWeekStat(w, mid, key, delta);
   } else {
@@ -2511,7 +2558,11 @@ function bumpSportStat(mid, key, delta){
   pruneSportWeek(ui.week);
   updateSportRow(mid);
   updateSportSummary();
+  renderMonthlyKings();
   save();
+  /* 누구나 입력 · 서버 자동 저장 (잠시 모아서 한 번에 보냄) */
+  sportQueueDelta(mid, key, q, delta);
+  sportSyncSchedule();
 }
 function setSportStatValue(mid, key, val){
   var w = sportWeekNode(ui.week, undefined, true);
@@ -4197,7 +4248,9 @@ function voiceSheetBodyHtml(){
   L.push('<div id="voiceKeyBox" style="margin-top:8px">' + voiceKeyBoxHtml() + '</div>');
   L.push('<div class="aisec"><div class="aisec-t"><span class="n">✓</span>반영 방식</div>' +
     '<label class="chkrow" style="margin-top:0"><input type="checkbox" id="voiceOverwrite"> 이번 주차 덮어쓰기 <span>체크 안 하면 기존 기록에 더하기</span></label>' +
-    '<label class="chkrow"><input type="checkbox" id="voiceAddMember"> 명단에 없는 이름은 신규 회원으로 추가</label></div>');
+    (isAdmin()
+      ? '<label class="chkrow"><input type="checkbox" id="voiceAddMember"> 명단에 없는 이름은 신규 회원으로 추가</label>'
+      : '<p class="hint" style="margin:6px 2px 0">명단에 없는 이름은 기록에서 빠집니다. 새 회원 등록은 관리자만 할 수 있습니다.</p>') + '</div>');
   L.push('<div id="voicePreview"></div>');
   return L.join('');
 }
@@ -4589,10 +4642,13 @@ function voiceApply(){
   var picked = (voice.items || []).filter(function(x){ return x.enabled && (x.goals || x.assists || x.walls); });
   if (!picked.length){ voiceMsg('⚠️ 반영할 기록이 없습니다. 미리보기를 확인해 주세요.', true); return null; }
   var overwrite = !!($('#voiceOverwrite') && $('#voiceOverwrite').checked);
-  var addMembers = !!($('#voiceAddMember') && $('#voiceAddMember').checked);
+  var addMembers = isAdmin() && !!($('#voiceAddMember') && $('#voiceAddMember').checked);
   if (overwrite && typeof confirm === 'function' && !confirm('이번 주 운동 기록(쿼터 포함)을 지우고 이 내용으로 바꿉니다.\n계속할까요?')) return null;
+  var before = sportWeekSnapshot(sportWeekNode(ui.week, undefined, false));
   var r = voiceApplyItems(picked, {overwrite: overwrite, addMembers: addMembers});
   saveNow();
+  sportQueueDiff(activeYear(), ui.week, before, sportWeekNode(ui.week, undefined, false));
+  sportSyncSchedule();
   renderSport(); renderSportRank(); renderData(); renderSquad();
   toast(r.applied + '명 운동 기록 반영' + (r.added ? ' · 신규 ' + r.added + '명' : '') + (r.skipped.length ? ' · 제외 ' + r.skipped.length + '명' : ''));
   closeSheet();
@@ -4640,7 +4696,6 @@ function bindVoiceSheet(){
   var cc = $('#voiceCancel'); if (cc) cc.onclick = closeSheet;
 }
 function openVoiceSheet(){
-  if (!requireAdmin()) return;
   voiceCleanup();
   voice.text = '';
   voice.items = [];
@@ -4845,7 +4900,9 @@ function captureSheetBodyHtml(){
       '<p class="hint" style="margin:0 0 4px">읽은 <b>골·어시·디월(실점방어)</b> 횟수를 회원별로 채웁니다. 같은 회원이 여러 장에 겹치면 가장 큰 값을 씁니다.</p>' +
     '</div>' +
     '<label class="chkrow"><input type="checkbox" id="aiOverwrite"> 기존 기록에 덮어쓰기 <span id="aiOverwriteHint">체크 안 하면 합치기(권장)</span></label>' +
-    '<label class="chkrow"><input type="checkbox" id="aiAddMember"> 명단에 없는 이름은 신규 회원으로 추가</label>' +
+    (isAdmin()
+      ? '<label class="chkrow"><input type="checkbox" id="aiAddMember"> 명단에 없는 이름은 신규 회원으로 추가</label>'
+      : '<p class="hint" style="margin:6px 2px 0">명단에 없는 이름은 결과에서 빠집니다. 새 회원 등록은 관리자만 할 수 있습니다.</p>') +
   '</div>');
   L.push('<div class="hint" id="aiMsg" style="white-space:pre-line;margin-top:9px;min-height:14px"></div>');
   L.push('<div id="aiResult"></div>');
@@ -4947,9 +5004,11 @@ function aiFlushPending(){
   setTimeout(function(){ aiRunRecognition(); }, 30);
 }
 function openCaptureSheet(mode){
-  if (!requireAdmin()) return;
+  /* ⚽ 운동 캡처는 누구나, 투표·출석 캡처는 관리자만 */
+  var target = (mode === AI_MODE_SPORT || mode === AI_MODE_ATTEND) ? mode : AI_MODE_VOTE;
+  if (target !== AI_MODE_SPORT && !requireAdmin()) return;
   if (ai.busy) return;
-  ai.mode = (mode === AI_MODE_SPORT || mode === AI_MODE_ATTEND) ? mode : AI_MODE_VOTE;
+  ai.mode = target;
   ai.images = [];
   ai.result = null;
   ai.pending = false;
@@ -5081,14 +5140,17 @@ function aiApplyResult(){
   var res = ai.result;
   if (!res || ai.busy) return null;
   var overwrite = !!($('#aiOverwrite') && $('#aiOverwrite').checked);
-  var addMembers = !!($('#aiAddMember') && $('#aiAddMember').checked);
+  var addMembers = isAdmin() && !!($('#aiAddMember') && $('#aiAddMember').checked);
   if (res.mode === AI_MODE_SPORT){
     var sp = aiSportPlan(res);
     if (!sp.records.length){ aiMsg('⚠️ 적용할 운동 기록이 없습니다. 인식 결과를 확인해 주세요.', true); return null; }
     if (overwrite && typeof confirm === 'function' && !confirm('이번 주 운동 기록을 지우고 인식 결과로 바꿉니다.\n계속할까요?')) return null;
+    var beforeSp = sportWeekSnapshot(sportWeekNode(ui.week, undefined, false));
     var sr = applySportPlan(sp, {overwrite: overwrite, addMembers: addMembers});
     if (!sr.ok){ aiMsg('⚠️ 운동 기록을 반영하지 못했습니다.', true); return sr; }
     saveNow();
+    sportQueueDiff(activeYear(), ui.week, beforeSp, sportWeekNode(ui.week, undefined, false));
+    sportSyncSchedule();
     renderSport();
     renderSportRank();
     renderData();
@@ -5583,6 +5645,275 @@ function syncSave(){
 }
 
 /* =========================================================
+   👑 이달의 득점왕 · 도움왕 · 디월왕 (첫 화면 쇼케이스)
+   ========================================================= */
+var KING_SILHOUETTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.2 3.6-6.6 8-6.6s8 2.4 8 6.6z" fill="currentColor"/></svg>';
+var MONTHLY_KING_KINDS = [
+  {key:'goals',   label:'득점왕', unit:'골',   icon:'⚽'},
+  {key:'assists', label:'도움왕', unit:'어시', icon:'🎯'},
+  {key:'walls',   label:'디월왕', unit:'디월', icon:'🛡'}
+];
+/* offset 0 = 이달, -1 = 지난달 (연도 넘어감도 계산) */
+function kingsMonthOf(offset){
+  var d = new Date();
+  var y = activeYear();
+  var m = (d.getMonth() + 1) + Number(offset || 0);
+  while (m < 1){ m += 12; y -= 1; }
+  while (m > 12){ m -= 12; y += 1; }
+  return {year:y, month:m};
+}
+function kingsMonthRange(year, month){
+  var y = Number(year), m = Number(month);
+  if (!(m >= 1 && m <= 12)){ var d = new Date(); y = d.getFullYear(); m = d.getMonth() + 1; }
+  var last = new Date(y, m, 0).getDate();
+  return {year:y, month:m, start:y + '-' + pad2(m) + '-01', end:y + '-' + pad2(m) + '-' + pad2(last), days:last};
+}
+/* 그 달 일요일 경기일(weeks[wk].date)의 골·어시·디월을 회원별로 합산해 1위를 고른다 */
+function computeMonthlyKings(year, month){
+  var r = kingsMonthRange(year, month);
+  var sw = sportWeeksOf(r.year);
+  var sums = {goals:{}, assists:{}, walls:{}};
+  Object.keys(sw).forEach(function(wk){
+    var n = Number(wk);
+    if (!(n >= 1)) return;
+    var date = weekDateOf(n, r.year);
+    if (!date || date < r.start || date > r.end) return;
+    var w = sw[wk] || {};
+    ['goals','assists','walls'].forEach(function(k){
+      Object.keys(w[k] || {}).forEach(function(mid){
+        var v = Number(w[k][mid]) || 0;
+        if (v) sums[k][mid] = (sums[k][mid] || 0) + v;
+      });
+    });
+  });
+  function topOf(k){
+    var best = 0, ids = [];
+    Object.keys(sums[k]).forEach(function(mid){
+      var v = sums[k][mid];
+      if (v > best){ best = v; ids = [mid]; }
+      else if (v === best && v > 0) ids.push(mid);
+    });
+    var members = ids.map(function(mid){ return memberById(mid); }).filter(function(m){ return !!m; });
+    members.sort(function(a, b){ return String(a.name).localeCompare(String(b.name), 'ko'); });
+    var names = members.map(function(m){ return m.name; });
+    return { value:best, members:members, names:names,
+             label: names.length ? (names[0] + (names.length > 1 ? ' 외 ' + (names.length - 1) + '명' : '')) : '기록 없음' };
+  }
+  return { range:r, goals:topOf('goals'), assists:topOf('assists'), walls:topOf('walls') };
+}
+function kingCardHtml(meta, top){
+  var m = (top && top.members && top.members[0]) || null;
+  var many = !!(top && top.members && top.members.length > 1);
+  var name = m ? (m.name + (many ? ' 외 ' + (top.members.length - 1) + '명' : '')) : '기록 없음';
+  var avatar = m ? String(m.avatar || '') : '';
+  var initial = m ? (String(m.name).trim().charAt(0) || '?') : '';
+  var av;
+  if (m && avatar){
+    av = '<img class="kav" src="' + esc(avatar) + '" alt="' + esc(m.name) + '" loading="lazy" decoding="async"' +
+         ' onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+         '<span class="kav ph" style="display:none">' + esc(initial) + '</span>';
+  } else if (m){
+    av = '<span class="kav ph">' + esc(initial) + '</span>';
+  } else {
+    av = '<span class="kav ph">' + KING_SILHOUETTE + '</span>';
+  }
+  return '<div class="kcard' + (m ? '' : ' empty') + '">' +
+    '<div class="klabel">' + meta.icon + ' ' + meta.label + '</div>' +
+    '<div class="kava">' + (m ? '<span class="kcrown">👑</span>' : '') + av + '</div>' +
+    '<div class="kname">' + esc(name) + '</div>' +
+    '<div class="knum">' + (m && m.number ? '#' + esc(m.number) : '\u00a0') + '</div>' +
+    '<div class="kstat' + (m ? '' : ' none') + '">' + (m ? top.value + meta.unit : '—') + '</div>' +
+  '</div>';
+}
+function renderMonthlyKings(){
+  if (!HAS_DOM) return;
+  var grid = $('#kingsGrid');
+  if (!grid) return;
+  var offset = Number(ui.kingsMonth) === -1 ? -1 : 0;
+  var ym = kingsMonthOf(offset);
+  var cur = kingsMonthOf(0), prev = kingsMonthOf(-1);
+  var t0 = $('#kingsTab0'), t1 = $('#kingsTab1');
+  if (t0){ t0.textContent = cur.month + '월의'; t0.classList.toggle('on', offset === 0); t0.setAttribute('aria-selected', offset === 0 ? 'true' : 'false'); }
+  if (t1){ t1.textContent = prev.month + '월의'; t1.classList.toggle('on', offset === -1); t1.setAttribute('aria-selected', offset === -1 ? 'true' : 'false'); }
+  var data = computeMonthlyKings(ym.year, ym.month);
+  grid.innerHTML = MONTHLY_KING_KINDS.map(function(k){ return kingCardHtml(k, data[k.key]); }).join('');
+  var note = $('#kingsNote');
+  if (note) note.textContent = ym.year + '년 ' + ym.month + '월 · 골·어시·디월 합계';
+}
+
+/* =========================================================
+   ☁️ 경기 기록 서버 자동 저장 — 로그인 없이 누구나
+   ─ 버튼·음성·캡처로 바뀐 그 연도·주차의 골·어시·디월만
+     서버에 보내고, 남의 리워드나 다른 주차는 건드리지 않는다.
+   ========================================================= */
+var SPORT_SYNC = { ops: [], timer: null, busy: false, afterFlush: null, lastAt: '' };
+function sportSyncUrl(){ var c = syncCfg(); return (c && c.url) || ''; }
+function sportSaveStatus(txt, cls){
+  var el = $('#sportSaveState');
+  if (!el) return;
+  el.textContent = txt;
+  el.className = 'st' + (cls ? ' ' + cls : '');
+}
+function sportOpId(o){ return o.y + '|' + o.w + '|' + o.m + '|' + o.k + '|' + (o.q || 0) + '|' + (o.v === undefined ? 'd' : 's'); }
+/* 같은 회원·같은 항목의 변경은 하나로 합친다 (연달아 누른 +/− 가 그대로 쌓임) */
+function sportQueueOp(o){
+  if (!o || !o.y || !o.w || !o.m) return;
+  if (o.v === undefined && !Number(o.d)) return;
+  var id = sportOpId(o), hit = null;
+  for (var i = 0; i < SPORT_SYNC.ops.length; i++){
+    if (sportOpId(SPORT_SYNC.ops[i]) === id){ hit = SPORT_SYNC.ops[i]; break; }
+  }
+  if (!hit){ SPORT_SYNC.ops.push(o); return; }
+  if (o.v === undefined){
+    if (hit.v === undefined) hit.d = (Number(hit.d) || 0) + (Number(o.d) || 0);
+    else hit.v = (Number(hit.v) || 0) + (Number(o.d) || 0);
+  } else {
+    hit.v = Number(o.v) || 0;
+  }
+}
+function sportQueueDelta(mid, key, q, delta){
+  sportQueueOp({y:String(activeYear()), w:String(ui.week), m:String(mid), k:key,
+                q:(q === 'all' ? 0 : Number(q) || 0), d:Number(delta) || 0});
+}
+function sportStatAt(node, key, q, mid){
+  if (!node) return 0;
+  if (!q) return Number((node[key] || {})[mid]) || 0;
+  var qn = node.quarters && node.quarters[String(q)];
+  return Number(((qn && qn[key]) || {})[mid]) || 0;
+}
+function sportWeekSnapshot(node){
+  if (!node) return null;
+  try { return JSON.parse(JSON.stringify(node)); } catch (e){ return null; }
+}
+/* 음성·캡처처럼 한 번에 여러 값을 채운 뒤, 바뀐 값만 절대값(set)으로 보낸다 */
+function sportQueueDiff(year, week, before, after){
+  var mids = {}, keys = ['goals','assists','walls'], qs = [0,1,2,3,4,5,6];
+  function collect(n){
+    if (!n) return;
+    keys.forEach(function(k){
+      Object.keys(n[k] || {}).forEach(function(mid){ mids[mid] = 1; });
+      Object.keys(n.quarters || {}).forEach(function(qk){
+        var qn = n.quarters[qk] || {};
+        Object.keys(qn[k] || {}).forEach(function(mid){ mids[mid] = 1; });
+      });
+    });
+  }
+  collect(before); collect(after);
+  Object.keys(mids).forEach(function(mid){
+    keys.forEach(function(k){
+      qs.forEach(function(q){
+        var b = sportStatAt(before, k, q, mid), a = sportStatAt(after, k, q, mid);
+        if (a === b) return;
+        sportQueueOp({y:String(year), w:String(week), m:String(mid), k:k, q:q, v:a});
+      });
+    });
+  });
+}
+function sportSyncSchedule(){
+  clearTimeout(SPORT_SYNC.timer);
+  SPORT_SYNC.timer = setTimeout(function(){ sportSyncFlush(); }, 600);
+}
+function sportHHMM(){
+  var d = new Date();
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+/* 서버에 한 주차 묶음을 보낸다 */
+function sportPostWeek(y, w, list, done){
+  var url = sportSyncUrl();
+  var ops = list.map(function(o){
+    var out = {m:o.m, k:o.k, q:o.q};
+    if (o.v === undefined) out.d = Number(o.d) || 0; else out.v = Number(o.v) || 0;
+    return out;
+  });
+  var body = JSON.stringify({ action:'saveSport', year:Number(y), week:Number(w),
+                              author: state.authorDefault || '', ops: ops });
+  function finish(res, err){
+    if (err || !res || res.ok === false){
+      sportSaveStatus('☁️ 저장 실패 — 🔄 새로고침으로 확인', 'err');
+      done(false);
+      return;
+    }
+    /* 보낸 항목만 큐에서 빼고, 같은 주차에 남은 수정이 없으면 서버 값을 그대로 쓴다 */
+    var sent = list.slice();
+    SPORT_SYNC.ops = SPORT_SYNC.ops.filter(function(o){ return sent.indexOf(o) < 0; });
+    var rest = SPORT_SYNC.ops.some(function(o){ return String(o.y) === String(y) && String(o.w) === String(w); });
+    if (!rest){
+      var ws = sportWeeksOf(Number(y)), k = String(w);
+      if (res.sport) ws[k] = res.sport; else delete ws[k];
+      saveCache();
+      SPORT_SYNC.lastAt = sportHHMM();
+      renderSport(); renderSportRank(); renderData();
+    }
+    sportSaveStatus('☁️ 경기 기록 저장됨 ' + sportHHMM(), 'ok');
+    done(true);
+  }
+  if (typeof fetch !== 'function'){ finish(null, new Error('fetch 미지원')); return; }
+  fetch(url, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+               body: body, redirect:'follow', credentials:'omit' })
+    .then(function(r){ return r.text(); })
+    .then(function(t){ var j = null; try { j = JSON.parse(t); } catch (e){} finish(j, null); })
+    .catch(function(){ finish(null, new Error('network')); });
+}
+function sportSyncFlush(cb){
+  if (typeof cb === 'function') SPORT_SYNC.afterFlush = cb;
+  if (SPORT_SYNC.busy) return;
+  if (!sportSyncUrl()){
+    sportSaveStatus('☁️ 웹 앱 주소 없음 · 이 기기에만 저장', 'err');
+    var c0 = SPORT_SYNC.afterFlush; SPORT_SYNC.afterFlush = null; if (c0) c0(false);
+    return;
+  }
+  if (!SPORT_SYNC.ops.length){
+    var c1 = SPORT_SYNC.afterFlush; SPORT_SYNC.afterFlush = null; if (c1) c1(true);
+    return;
+  }
+  SPORT_SYNC.busy = true;
+  var groups = {}, order = [];
+  SPORT_SYNC.ops.forEach(function(o){
+    var k = String(o.y) + '|' + String(o.w);
+    if (!groups[k]){ groups[k] = []; order.push(k); }
+    groups[k].push(o);
+  });
+  sportSaveStatus('☁️ 저장 중…');
+  var i = 0;
+  function step(){
+    if (i >= order.length){
+      SPORT_SYNC.busy = false;
+      if (SPORT_SYNC.ops.length){ sportSyncSchedule(); return; }
+      var cc = SPORT_SYNC.afterFlush; SPORT_SYNC.afterFlush = null; if (cc) cc(true);
+      return;
+    }
+    var parts = order[i++].split('|');
+    var list = groups[parts[0] + '|' + parts[1]];
+    sportPostWeek(parts[0], parts[1], list, function(ok){
+      if (!ok){ SPORT_SYNC.busy = false; var c2 = SPORT_SYNC.afterFlush; SPORT_SYNC.afterFlush = null; if (c2) c2(false); return; }
+      step();
+    });
+  }
+  step();
+}
+/* 🔄 새로고침 — 이 주차만 서버에서 다시 읽는다 (로그인 불필요) */
+function sportReloadWeek(){
+  var url = sportSyncUrl();
+  if (!url){ toast('웹 앱 주소가 설정되어 있지 않습니다'); return; }
+  function doLoad(){
+    sportSaveStatus('🔄 불러오는 중…');
+    syncRemote(url + '?action=sport&year=' + activeYear() + '&week=' + ui.week + '&_=' + Date.now(), function(err, res){
+      if (err || !res || res.ok === false){
+        sportSaveStatus('🔄 불러오기 실패 — 잠시 후 다시', 'err');
+        return;
+      }
+      var ws = sportWeeksOf(Number(res.year)), k = String(res.week);
+      if (res.sport) ws[k] = res.sport; else delete ws[k];
+      saveCache();
+      renderSport(); renderSportRank(); renderData();
+      sportSaveStatus('🔄 ' + res.week + '주차 최신 기록', 'ok');
+    });
+  }
+  if (SPORT_SYNC.ops.length) sportSyncFlush(function(){ doLoad(); });
+  else doLoad();
+}
+
+/* =========================================================
    🔐 관리자 로그인 — 일반 회원은 관전 + 투표만
    ========================================================= */
 var ADMIN_KEY = 'fcRapianoAdmin_v1';
@@ -5645,8 +5976,8 @@ function applyAdminUI(){
   var ico = $('#adminIco'); if (ico) ico.textContent = on ? '🔓' : '🔐';
   var tx = $('#adminTxt'); if (tx) tx.textContent = on ? (adminName() || '관리자') : '관리자';
   var ab = $('#btnAdmin'); if (ab) ab.classList.toggle('on', on);
-  var ast = $('#adminState'); if (ast) ast.textContent = on ? (adminName() + ' 로그인됨 · 모든 수정 가능') : '일반 회원 (관전·투표)';
-  var asub = $('#adminSub'); if (asub) asub.textContent = on ? '수정 기능 사용 가능' : '일반 회원은 관전·투표만';
+  var ast = $('#adminState'); if (ast) ast.textContent = on ? (adminName() + ' 로그인됨 · 모든 수정 가능') : '일반 회원 (관전·투표·경기 기록)';
+  var asub = $('#adminSub'); if (asub) asub.textContent = on ? '수정 기능 사용 가능' : '일반 회원은 관전·투표·경기 기록';
   var rh = $('#roHint'); if (rh) rh.style.display = on ? 'none' : '';
   var bl = $('#btnAdminLogin'); if (bl) bl.style.display = on ? 'none' : '';
   applyWeekScope();
@@ -5950,6 +6281,7 @@ function refreshBottomBar(){
 
 function renderVote(){
   if (!HAS_DOM) return;
+  renderMonthlyKings();
   var y = activeYear();
   var range0 = clampWeekToRange(y);
   var wk = ui.week;
@@ -6404,6 +6736,17 @@ function init(){
   if (btnSportLog) btnSportLog.addEventListener('click', openSportLogSheet);
   var btnSportVoice = $('#btnSportVoice');
   if (btnSportVoice) btnSportVoice.addEventListener('click', openVoiceSheet);
+  var btnSportSaveNow = $('#btnSportSaveNow');
+  if (btnSportSaveNow) btnSportSaveNow.addEventListener('click', function(){ sportSyncFlush(); });
+  var btnSportReload = $('#btnSportReload');
+  if (btnSportReload) btnSportReload.addEventListener('click', sportReloadWeek);
+  var kingsTabs = $('#kingsTabs');
+  if (kingsTabs) kingsTabs.addEventListener('click', function(e){
+    var b = e.target.closest('.ktab');
+    if (!b) return;
+    ui.kingsMonth = Number(b.getAttribute('data-m')) === -1 ? -1 : 0;
+    renderMonthlyKings();
+  });
   var sportQB = $('#sportQuarterBar');
   if (sportQB) sportQB.addEventListener('click', function(e){
     var b = e.target.closest('.sqchip');
@@ -6697,6 +7040,7 @@ function init(){
   renderRank();
   renderData();
   renderVote();
+  renderMonthlyKings();
   applyAdminUI();
   autoSyncStart();
   var dl0 = $('#dLastSave');
