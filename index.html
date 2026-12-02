@@ -2798,7 +2798,7 @@ var AI_MODE_ATTEND = 'attend';
 var AI_MODE_SPORT = 'sport';
 var AI_VOTE_TAGS = ['vote15', 'vote610', 'vote1120'];
 
-var ai = {mode: AI_MODE_VOTE, images: [], busy: false, result: null, keyShown: false, seq: 0};
+var ai = {mode: AI_MODE_VOTE, images: [], busy: false, result: null, keyShown: false, seq: 0, pending: false};
 
 /* ---------- API 키 (state와 분리 저장 → 백업 JSON 미포함) ---------- */
 function aiGetKey(){
@@ -4456,7 +4456,6 @@ function bindCaptureSheet(){
 }
 /* 사진을 고른 직후 키가 있으면 '인식하기' 버튼 없이 자동으로 인식한다 */
 function aiAutoRunAfterPick(){
-  if (ai.busy) return;
   if (ai.images.some(function(x){ return !!x.loading; })) return;
   var ready = ai.images.filter(function(x){ return !!x.dataUrl; });
   if (!ready.length) return;
@@ -4464,13 +4463,21 @@ function aiAutoRunAfterPick(){
     aiMsg('🔑 Gemini API 키를 저장하면 사진을 고를 때마다 자동으로 인식합니다. 위 칸에 키를 넣고 [저장]을 눌러 주세요.', true);
     return;
   }
+  /* 인식 중에 사진을 더 골랐으면, 끝난 뒤 한 번 더 돌려 새 사진까지 반영한다 */
+  if (ai.busy){ ai.pending = true; return; }
   aiRunRecognition();
+}
+function aiFlushPending(){
+  if (!ai.pending) return;
+  ai.pending = false;
+  setTimeout(function(){ aiRunRecognition(); }, 30);
 }
 function openCaptureSheet(mode){
   if (ai.busy) return;
   ai.mode = (mode === AI_MODE_SPORT || mode === AI_MODE_ATTEND) ? mode : AI_MODE_VOTE;
   ai.images = [];
   ai.result = null;
+  ai.pending = false;
   ai.keyShown = false;
   openSheet('📷 캡처 자동인식', captureSheetBodyHtml(), captureSheetFootHtml());
   bindCaptureSheet();
@@ -4665,6 +4672,7 @@ function aiRunRecognition(){
     return aiFinishRecognition(data, mode, imgs.length, Date.now() - started);
   }).catch(function(err){
     ai.busy = false;
+    ai.pending = false;
     aiSetBusy(false);
     var msg = (err && err.message) ? err.message : '인식에 실패했습니다.';
     if (err && err.aiKind === 'no_fetch') msg = '이 브라우저에서는 네트워크 요청을 보낼 수 없습니다. Chrome 같은 인터넷 브라우저에서 열어 주세요.';
@@ -4692,6 +4700,7 @@ function aiFinishRecognition(data, mode, imgCount, ms){
     renderAiResult();
     if (!sp.items.length) aiMsg('⚠️ 이미지에서 선수 기록을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.', true);
     else aiMsg('✅ ' + sp.items.length + '명의 골·어시·디월을 읽었습니다. 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
+    aiFlushPending();
     return ai.result;
   }
   var norm = aiNormalizeEntries(data, mode);
@@ -4708,6 +4717,7 @@ function aiFinishRecognition(data, mode, imgCount, ms){
   renderAiResult();
   if (!norm.items.length) aiMsg('⚠️ 이미지에서 이름을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.', true);
   else aiMsg('✅ ' + norm.items.length + '명을 읽었습니다. 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
+  aiFlushPending();
   return ai.result;
 }
 
