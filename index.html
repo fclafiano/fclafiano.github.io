@@ -704,6 +704,68 @@ details.card[open] summary{margin-bottom:9px}
   .attcrit{gap:5px}.ac{padding:6px 6px 7px}.ac b{font-size:11px;padding-right:0}.ac em{position:static;display:block;font-size:11px;margin-top:2px}.ac span{font-size:8.5px}
   .tab{font-size:10px}
 }
+/* ---------- 🌤 경기일 날씨 자동 연동 ---------- */
+.wkwx{display:flex;align-items:center;gap:6px;margin:7px 2px 0;flex-wrap:wrap}
+.wxbadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:-.1px;
+  color:#c8f7de;background:rgba(25,195,125,.13);border:1px solid rgba(25,195,125,.34);border-radius:999px;
+  padding:2px 8px;line-height:1.5;white-space:nowrap}
+.wxbadge.dim{color:var(--dim);background:rgba(255,255,255,.05);border-color:var(--line)}
+.wxsrc{font-size:10px;color:var(--dim)}
+.wxline{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+
+/* ---------- 🏆 MOM 투표 ---------- */
+.momhero{position:relative;display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:14px;
+  background:radial-gradient(130% 140% at 8% -10%,rgba(242,193,78,.24),rgba(242,193,78,.05) 52%,transparent),#0e1712;
+  border:1px solid rgba(242,193,78,.38)}
+.momava{position:relative;width:68px;height:68px;flex:none;display:flex;align-items:center;justify-content:center}
+.momava img,.momava .ph{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:center 22%;
+  border:2.5px solid #f2c14e;background:radial-gradient(circle at 30% 25%,#1c2c22,#0e1712)}
+.momava .ph{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#f6e3b4}
+.momava .crown{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:20px;line-height:1;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+.mominfo{min-width:0;flex:1}
+.mominfo .lab{display:block;font-size:10px;font-weight:900;letter-spacing:.8px;color:#f2c14e;margin-bottom:1px}
+.mominfo b{display:block;font-size:20px;letter-spacing:-.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mominfo em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.momcount{flex:none;text-align:right;padding-left:4px}
+.momcount b{display:block;font-size:28px;line-height:1;color:#ffe6a8;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.momcount span{font-size:10px;color:var(--muted)}
+.momempty{padding:14px 12px;border-radius:13px;border:1px dashed rgba(242,193,78,.35);background:rgba(242,193,78,.05);
+  font-size:12.5px;font-weight:700;color:#f6e3b4;text-align:center;line-height:1.5}
+.momempty span{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:3px}
+.momempty.small{padding:10px;font-size:11.5px;font-weight:400}
+.momrank{margin-top:9px}
+.momrow{display:flex;align-items:center;gap:7px;padding:5px 2px;font-size:12px}
+.momrow .rk{width:18px;text-align:center;font-weight:900;color:var(--dim);font-size:11px;flex:none}
+.momrow.top .rk{color:#f2c14e}
+.momrow .nm{width:60px;flex:none;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.momrow .bar{flex:1;height:7px;border-radius:99px;background:#0b130e;border:1px solid var(--line);overflow:hidden;min-width:36px}
+.momrow .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f2c14e,#19c37d)}
+.momrow .vv{width:30px;flex:none;text-align:right;font-variant-numeric:tabular-nums;color:#cfe6d8;font-weight:700;font-size:11px}
+.momform{margin-top:11px;border-top:1px dashed rgba(255,255,255,.08);padding-top:10px}
+.momform .field{margin-bottom:7px}
+.momchips{display:flex;flex-wrap:wrap;gap:5px;max-height:176px;overflow:auto;-webkit-overflow-scrolling:touch;margin-top:7px;padding:2px}
+.momchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#cfe6d8;
+  background:#0e1712;border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 3px;line-height:1.3}
+.momchip img,.momchip .ini{width:21px;height:21px;border-radius:50%;flex:none;object-fit:cover;object-position:center 22%}
+.momchip .ini{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#8fb3a0;background:#16211a}
+.momchip em{font-style:normal;font-size:10px;font-weight:900;color:#ffe6a8}
+.momchip.on{border-color:rgba(242,193,78,.65);background:rgba(242,193,78,.15);color:#ffe6a8}
+
+/* ---------- 📸 결과 카드 ---------- */
+.ccwrap{border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#07110b;margin-bottom:10px}
+.ccwrap canvas{display:block;width:100%;height:auto}
+.cscore{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 8px}
+.cside{flex:1;text-align:center;border:1px solid var(--line);border-radius:12px;padding:7px 4px;background:#0e1712}
+.cside span{display:block;font-size:10.5px;font-weight:900;letter-spacing:1px;margin-bottom:3px}
+.cside.red span{color:#ff8f8f}
+.cside.blue span{color:#8cc4ff}
+.cstep{display:flex;align-items:center;justify-content:center;gap:6px}
+.cstep button{width:30px;height:30px;border-radius:9px;background:#16211a;border:1px solid var(--line);font-size:16px;font-weight:800;color:#dcece3;line-height:1}
+.cstep b{min-width:34px;font-size:22px;font-variant-numeric:tabular-nums}
+.cvs{font-size:20px;font-weight:900;color:var(--muted)}
+.ccsum{border:1px dashed rgba(255,255,255,.1);border-radius:11px;padding:8px 10px;font-size:11.5px;color:#cfe6d8;line-height:1.6;margin-bottom:2px}
+
 </style>
 </head>
 <body>
@@ -827,6 +889,7 @@ details.card[open] summary{margin-bottom:9px}
         <button type="button" class="wknav" id="wkNext" aria-label="다음 주차">›</button>
         <div class="wdate" id="wkDateTxt">2026-01-04 (일)</div>
       </div>
+      <div class="wkwx"><span class="wxbadge dim" id="wxBadge">🌤 날씨 불러오는 중…</span><span class="wxsrc">고양시 능곡중학교 · 자동</span></div>
       <div class="field">
         <label>주차 · 경기일 <span id="wkYearTxt" class="labelyear">2026년</span></label>
         <select id="weekSel"></select>
@@ -835,6 +898,7 @@ details.card[open] summary{margin-bottom:9px}
         <div class="field">
           <label>날씨</label>
           <select id="weatherSel"></select>
+          <div class="wxline"><span class="wxbadge dim" id="wxBadge2">🌤 자동</span><button type="button" class="btn" id="btnWxRefresh" style="font-size:13px;line-height:1;padding:4px 7px;min-height:0" title="날씨 다시 불러오기" aria-label="날씨 다시 불러오기">↻</button></div>
         </div>
         <div class="field">
           <label>작성자</label>
@@ -1034,6 +1098,7 @@ details.card[open] summary{margin-bottom:9px}
         <button type="button" class="wknav" id="sportWkNext" aria-label="다음 주차">›</button>
         <div class="wdate" id="sportWkDate">2026-01-04 (일)</div>
       </div>
+      <div class="wkwx"><span class="wxbadge dim" id="wxBadgeSport">🌤 날씨 불러오는 중…</span><span class="wxsrc">고양시 능곡중학교 · 자동</span></div>
       <div class="field">
         <label>주차 · 경기일 <span id="sportWkYear" class="labelyear">2026년</span></label>
         <select id="sportWeekSel"></select>
@@ -1054,6 +1119,8 @@ details.card[open] summary{margin-bottom:9px}
     <div class="bulkbar sportbulk">
       <button type="button" class="btn bulkbtn micbtn" id="btnSportVoice">🎤 음성 기록</button>
       <button type="button" class="btn bulkbtn" id="btnSportLog">📋 운동 일지</button>
+      <button type="button" class="btn bulkbtn mombtn" id="btnMomJump">🏆 MOM 투표</button>
+      <button type="button" class="btn bulkbtn" id="btnMakeCard">📸 결과 카드</button>
       <button type="button" class="btn bulkbtn capbtn" id="btnSportCaptureAI">📷 운동 캡처 자동인식</button>
     </div>
     <div class="bulkhint">말로 기록하거나 고알레 캡처를 올리면 골·어시·디월을 쿼터별로 채웁니다 (Gemini 키 공유)</div>
@@ -1073,6 +1140,22 @@ details.card[open] summary{margin-bottom:9px}
       <button type="button" class="fchip" data-f="stat">기록 있음</button>
     </div>
     <div class="stats" id="sportStats"></div>
+
+    <div class="card momcard" id="momCard" style="margin-top:11px">
+      <h3>🏆 오늘 경기 MOM 투표 <span class="sub" id="momSub"></span></h3>
+      <div id="momBody"></div>
+      <div class="momform">
+        <div class="field">
+          <label>내 이름 (투표자)</label>
+          <select id="momVoterSel"></select>
+        </div>
+        <input type="search" id="momSearch" placeholder="MOM 선수 검색 (초성 가능: ㅇㅁㅎ)" autocomplete="off">
+        <div class="momchips" id="momChips"></div>
+        <button type="button" class="btn wide primary" id="btnMomVote">🏆 이 선수에게 MOM 한 표</button>
+        <p class="hint" id="momHint">이 기기에서 한 표만 행사할 수 있고, 다시 투표하면 내 표만 바뀝니다.</p>
+      </div>
+    </div>
+
     <div class="mlist" id="sportList" style="margin-top:10px"></div>
     <div class="legend">⚽ 골 · 🎯 어시 · 🛡 디월(실점방어) &nbsp;|&nbsp; O/△/□ 배지는 리워드 탭 출석, 공격P = 골 + 어시</div>
   </section>
@@ -1727,19 +1810,20 @@ function normalize(s){
       out.years[String(y)] = {
         weeks: normalizeYearWeeks(node.weeks || node, y),
         sportsWeeks: normalizeSportWeeks(node.sportsWeeks, y),
-        votes: normalizeVotes(node.votes)
+        votes: normalizeVotes(node.votes),
+        mom: normalizeMom(node.mom)
       };
     });
   } else {
     var y0 = Number(s.season) || YEAR_DEFAULT;
     if (y0 < YEAR_START || y0 > 2200) y0 = YEAR_DEFAULT;
-    out.years[String(y0)] = {weeks: normalizeYearWeeks(s.weeks, y0, true), sportsWeeks: {}, votes: {}};
+    out.years[String(y0)] = {weeks: normalizeYearWeeks(s.weeks, y0, true), sportsWeeks: {}, votes: {}, mom: {}};
   }
 
   var ay = Number(s.activeYear);
   if (!out.years[String(ay)]) ay = Number(s.season) || 0;
   if (!out.years[String(ay)]) ay = guessYear();
-  if (!out.years[String(ay)]) out.years[String(ay)] = {weeks: {}, sportsWeeks: {}};
+  if (!out.years[String(ay)]) out.years[String(ay)] = {weeks: {}, sportsWeeks: {}, votes: {}, mom: {}};
   out.activeYear = ay;
   /* 예전 저장본·시트 데이터에도 이름으로 등번호·사진을 채운다 */
   migrateMemberProfiles(out);
@@ -1775,10 +1859,11 @@ function yearNode(year){
   var y = (year === undefined ? activeYear() : Number(year));
   if (!state.years || typeof state.years !== 'object') state.years = {};
   var k = String(y);
-  if (!state.years[k] || typeof state.years[k] !== 'object') state.years[k] = {weeks:{}, sportsWeeks:{}, votes:{}};
+  if (!state.years[k] || typeof state.years[k] !== 'object') state.years[k] = {weeks:{}, sportsWeeks:{}, votes:{}, mom:{}};
   if (!state.years[k].weeks || typeof state.years[k].weeks !== 'object') state.years[k].weeks = {};
   if (!state.years[k].sportsWeeks || typeof state.years[k].sportsWeeks !== 'object') state.years[k].sportsWeeks = {};
   if (!state.years[k].votes || typeof state.years[k].votes !== 'object') state.years[k].votes = {};
+  if (!state.years[k].mom || typeof state.years[k].mom !== 'object') state.years[k].mom = {};
   return state.years[k];
 }
 function weeksOf(year){ return yearNode(year).weeks; }
@@ -2349,6 +2434,962 @@ function buildSportCsv(year){
 }
 
 /* =========================================================
+   🌤 경기일 날씨·기온 자동 연동 (고양시 능곡중학교 · Open-Meteo, API 키 없음)
+   ========================================================= */
+var WX_KEY = 'fcRapianoWeather_v1';
+var WX_NAME = '고양시 능곡중학교';
+var WX_LAT = 37.625, WX_LON = 126.815;
+var WX_FRESH_MS = 3 * 60 * 60 * 1000;      /* 예보는 3시간마다 새로 받는다 */
+var wxCache = (function(){
+  try {
+    var o = JSON.parse(localStorage.getItem(WX_KEY) || '{}');
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  } catch (e){ return {}; }
+})();
+var wxBusy = {};
+var wxFailAt = {};          /* 연결 실패한 날짜 — 10분 동안은 다시 시도하지 않는다 */
+var WX_RETRY_MS = 10 * 60 * 1000;
+function wxPersist(){ try { localStorage.setItem(WX_KEY, JSON.stringify(wxCache)); } catch (e){} }
+function wxToday(){ return isoOf(new Date()); }
+function wxDayOf(iso){ return (iso && wxCache[iso]) ? wxCache[iso] : null; }
+/* WMO 날씨 코드 + 바람·기온 → 앱 드롭다운과 같은 낱말 (맑음·흐림·비·눈·바람·무더위) */
+function wxWeatherOf(day){
+  if (!day) return '';
+  var code = Number(day.code), tmax = Number(day.tmax), wind = Number(day.wind);
+  if (code === 71 || code === 73 || code === 75 || code === 77 || code === 85 || code === 86) return '눈';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) return '비';
+  if (isFinite(wind) && wind >= 30) return '바람';
+  if (isFinite(tmax) && tmax >= 33) return '무더위';
+  if (code === 0 || code === 1) return '맑음';
+  if (code === 2 || code === 3 || code === 45 || code === 48) return '흐림';
+  return '';
+}
+/* 배지 문구 — 예: "12°C · 강수 10%" */
+function wxBadgeText(day){
+  if (!day) return '';
+  var out = [];
+  if (isFinite(Number(day.tmax))) out.push(Math.round(Number(day.tmax)) + '°C');
+  if (isFinite(Number(day.pop)) && Number(day.pop) >= 0) out.push('강수 ' + Math.round(Number(day.pop)) + '%');
+  return out.join(' · ');
+}
+function wxDetailText(day){
+  if (!day) return '';
+  var bits = [];
+  if (isFinite(Number(day.tmax))) bits.push('최고 ' + Math.round(Number(day.tmax)) + '°');
+  if (isFinite(Number(day.tmin))) bits.push('최저 ' + Math.round(Number(day.tmin)) + '°');
+  if (isFinite(Number(day.pop))) bits.push('강수 ' + Math.round(Number(day.pop)) + '%');
+  if (isFinite(Number(day.wind))) bits.push('바람 ' + Math.round(Number(day.wind)) + 'km/h');
+  return bits.join(' · ');
+}
+function wxUrl(iso){
+  var gap = Math.round((Date.parse(iso) - Date.parse(wxToday())) / 86400000);
+  var q = 'latitude=' + WX_LAT + '&longitude=' + WX_LON + '&timezone=Asia%2FSeoul' +
+    '&start_date=' + iso + '&end_date=' + iso +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,precipitation_sum';
+  /* 80일 넘게 지난 날은 기록(archive) API, 그 밖은 예보 API */
+  return (gap < -80) ? ('https://archive-api.open-meteo.com/v1/archive?' + q)
+                     : ('https://api.open-meteo.com/v1/forecast?' + q);
+}
+function wxParse(json, iso){
+  var d = json && json.daily;
+  if (!d || !d.time || !d.time.length) return null;
+  var i = -1;
+  for (var k = 0; k < d.time.length; k++){ if (String(d.time[k]) === String(iso)){ i = k; break; } }
+  if (i < 0) i = 0;
+  function pick(key){
+    var a = d[key];
+    var v = (a && a.length > i) ? a[i] : null;
+    if (v === null || v === undefined || v === '') return NaN;   /* 기록 API는 강수확률을 null로 준다 */
+    return Number(v);
+  }
+  var code = pick('weather_code');
+  if (!isFinite(code)) return null;
+  return {
+    code: code,
+    tmax: pick('temperature_2m_max'),
+    tmin: pick('temperature_2m_min'),
+    pop: pick('precipitation_probability_max'),
+    wind: pick('wind_speed_10m_max'),
+    rain: pick('precipitation_sum'),
+    at: new Date().toISOString(),
+    final: String(iso) < wxToday()
+  };
+}
+/* 지난 날짜는 한 번 받으면 그대로, 오늘·앞날은 3시간마다 새로 */
+function wxStale(day, iso){
+  if (!day) return true;
+  if (String(iso) < wxToday()) return false;
+  var t = Date.parse(day.at || '') || 0;
+  return (Date.now() - t) > WX_FRESH_MS;
+}
+function wxFetch(iso, cb){
+  if (!iso) return;
+  if (wxBusy[iso]) return;
+  if (wxFailAt[iso] && (Date.now() - wxFailAt[iso]) < WX_RETRY_MS){ if (cb) cb(null); return; }
+  if (typeof fetch !== 'function'){ if (cb) cb(null); return; }
+  var done = false, timer = null;
+  function finish(day){
+    if (done) return;
+    done = true;
+    try { clearTimeout(timer); } catch (e){}
+    delete wxBusy[iso];
+    if (cb) cb(day || null);
+    wxRenderBadge();
+  }
+  wxBusy[iso] = true;
+  wxRenderBadge();
+  timer = setTimeout(function(){ finish(null); }, 9000);
+  try {
+    fetch(wxUrl(iso), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })
+      .then(function(r){ return r && r.ok ? r.json() : null; })
+      .then(function(j){
+        var day = wxParse(j, iso);
+        if (day){ wxCache[iso] = day; wxPersist(); delete wxFailAt[iso]; }
+        else { wxFailAt[iso] = Date.now(); }
+        finish(day);
+      })
+      .catch(function(){ wxFailAt[iso] = Date.now(); finish(null); });
+  } catch (e){ wxFailAt[iso] = Date.now(); finish(null); }
+}
+/* 이미 받아 둔 예보로 그 주차 날씨 값을 채운다 (비어 있을 때만). 채운 값이나 기존 값을 돌려준다. */
+function wxFillWeek(y, wk){
+  var iso = weekDateOf(wk, y);
+  if (!iso) return '';
+  var w = getWeek(wk);
+  if (w.weather) return w.weather;
+  var day = wxDayOf(iso);
+  if (!day) return '';
+  var v = wxWeatherOf(day);
+  if (v) w.weather = v;
+  return v || '';
+}
+/* 지금 주차의 날씨 값이 비어 있으면 예보를 받아 앱 날씨 값으로 채운다.
+   관리자가 직접 고른 값은 절대 덮어쓰지 않는다. */
+function wxEnsure(force){
+  if (!HAS_DOM) return;
+  var y = activeYear(), wk = ui.week, iso = weekDateOf(wk, y);
+  if (!iso) return;
+  var hadWeather = getWeek(wk).weather;
+  wxFillWeek(y, wk);
+  if (!hadWeather && getWeek(wk).weather) saveNow();
+  var day = wxDayOf(iso);
+  wxRenderBadge();
+  if (!force && day && !wxStale(day, iso)) return;
+  if (wxBusy[iso]) return;
+  wxFetch(iso, function(got){
+    if (!got) return;
+    if (weekDateOf(ui.week, activeYear()) !== iso) return;   /* 그새 주차를 옮겼으면 그대로 둔다 */
+    var cur = getWeek(ui.week), filled = false;
+    if (!cur.weather){
+      cur.weather = wxWeatherOf(got) || '';
+      filled = !!cur.weather;
+    }
+    if (filled){
+      saveNow();
+      renderWeekControls();
+      if (ui.tab === 'today') updateSummary();
+    }
+    wxRenderBadge();
+  });
+}
+/* 작은 기온 배지 — 리워드 일지·운동 탭·날씨 칸에 함께 표시 */
+function wxRenderBadge(){
+  if (!HAS_DOM) return;
+  var iso = weekDateOf(ui.week, activeYear());
+  var day = wxDayOf(iso);
+  var txt = wxBadgeText(day);
+  var label = '🌤 날씨 정보 없음', cls = 'wxbadge dim';
+  if (txt){ label = '🌡 ' + txt; cls = 'wxbadge'; }
+  else if (iso && wxBusy[iso]){ label = '🌤 날씨 확인 중…'; cls = 'wxbadge dim'; }
+  var title = day ? (WX_NAME + ' 기준 · ' + wxDetailText(day)) : (WX_NAME + ' 기준 예보');
+  ['wxBadge', 'wxBadge2', 'wxBadgeSport'].forEach(function(id){
+    var el = null;
+    try { el = document.getElementById(id); } catch (e){ el = null; }
+    if (!el) return;
+    el.className = cls;
+    el.textContent = label;
+    el.title = title;
+  });
+}
+
+/* =========================================================
+   🏆 오늘 경기 MOM(Man of the Match) 투표 — 로그인 없이 누구나 1표
+   state.years[연도].mom = { "49": { 투표자ID: {pick, name, ts, upd} } }
+   ========================================================= */
+var MOM_ME_KEY = 'fcRapianoMomMe_v1';
+var momImgCache = {};
+/* 서버·저장본 정리 — 그 주차 투표자별 1표(pick)만 남긴다 */
+function normalizeMom(raw){
+  var out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(function(wk){
+    var n = Number(wk);
+    if (!isFinite(n) || n < 1 || Math.floor(n) !== n) return;
+    var map = raw[wk];
+    if (!map || typeof map !== 'object') return;
+    var clean = {};
+    Object.keys(map).forEach(function(vid){
+      var e = map[vid] || {};
+      var pick = String(e.pick || '');
+      if (!pick) return;
+      clean[String(vid)] = {
+        pick: pick,
+        name: String(e.name || ''),
+        ts: String(e.ts || ''),
+        upd: String(e.upd || e.ts || '')
+      };
+    });
+    if (Object.keys(clean).length) out[String(n)] = clean;
+  });
+  return out;
+}
+function momMap(y, w, create){
+  var node = yearNode(y);
+  if (!node.mom || typeof node.mom !== 'object'){
+    if (!create) return {};
+    node.mom = {};
+  }
+  var k = String(w);
+  if (!node.mom[k] && create) node.mom[k] = {};
+  return node.mom[k] || {};
+}
+function momSetMap(y, w, map){
+  var node = yearNode(y);
+  if (!node.mom || typeof node.mom !== 'object') node.mom = {};
+  if (map && Object.keys(map).length) node.mom[String(w)] = map;
+  else delete node.mom[String(w)];
+}
+function momPickName(y, w, mid){
+  var map = momMap(y, w, false), out = '';
+  Object.keys(map).forEach(function(vid){
+    var e = map[vid] || {};
+    if (!out && String(e.pick) === String(mid)) out = String(e.name || '');
+  });
+  return out;
+}
+/* 득표 집계 — 표 많은 순, 같으면 먼저 표를 받은 순. 같은 표 수는 같은 순위 */
+function momTally(y, w){
+  var map = momMap(y, w, false), by = {}, rows = [];
+  Object.keys(map).forEach(function(vid){
+    var e = map[vid] || {}, mid = String(e.pick || '');
+    if (!mid) return;
+    if (!by[mid]) by[mid] = {mid: mid, votes: 0, first: ''};
+    by[mid].votes++;
+    var t = String(e.ts || '');
+    if (t && (!by[mid].first || (Date.parse(t) || 0) < (Date.parse(by[mid].first) || 0))) by[mid].first = t;
+  });
+  Object.keys(by).forEach(function(mid){
+    var row = by[mid];
+    var m = null;
+    try { m = memberById(mid); } catch (e){ m = null; }
+    var name = (m && m.name) || momPickName(y, w, mid) || '?';
+    var p = profileOf(name) || {};
+    row.name = name;
+    row.avatar = (m && m.avatar) || p.avatar || '';
+    row.number = String((m && m.number) || p.number || '');
+    rows.push(row);
+  });
+  rows.sort(function(a, b){
+    if (b.votes !== a.votes) return b.votes - a.votes;
+    var ta = Date.parse(a.first) || 0, tb = Date.parse(b.first) || 0;
+    if (ta !== tb) return ta - tb;
+    return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+  });
+  var rank = 0, prev = -1;
+  rows.forEach(function(r, i){
+    if (r.votes !== prev){ rank = i + 1; prev = r.votes; }
+    r.rank = rank;
+  });
+  return rows;
+}
+function momLeader(y, w){ var t = momTally(y, w); return t.length ? t[0] : null; }
+function momCount(y, w){ return Object.keys(momMap(y, w, false)).length; }
+function momVoter(){
+  try { return String(localStorage.getItem(MOM_ME_KEY) || ''); } catch (e){ return ''; }
+}
+function momSetVoter(mid){
+  try { if (mid) localStorage.setItem(MOM_ME_KEY, String(mid)); else localStorage.removeItem(MOM_ME_KEY); } catch (e){}
+}
+function momMyPick(y, w){
+  var me = momVoter();
+  if (!me) return '';
+  var map = momMap(y, w, false);
+  return (map[me] && map[me].pick) || '';
+}
+function momAvatarHtml(name, avatar){
+  var initial = String(name || '?').trim().charAt(0) || '?';
+  if (avatar){
+    return '<img src="' + esc(avatar) + '" alt="' + esc(name) + '" loading="lazy" decoding="async"' +
+      " onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex'\">" +
+      '<span class="ph" style="display:none">' + esc(initial) + '</span>';
+  }
+  return '<span class="ph">' + esc(initial) + '</span>';
+}
+function renderMomBody(){
+  var box = $('#momBody');
+  if (!box) return;
+  var y = activeYear(), w = ui.week;
+  var tally = momTally(y, w), total = momCount(y, w), leader = tally.length ? tally[0] : null;
+  var sub = $('#momSub');
+  if (sub) sub.textContent = total ? (total + '명 참여 · ' + w + '주차') : (w + '주차 · 로그인 없이 1표');
+  var html = '';
+  if (leader){
+    html += '<div class="momhero">' +
+      '<div class="momava"><span class="crown">👑</span>' + momAvatarHtml(leader.name, leader.avatar) + '</div>' +
+      '<div class="mominfo"><span class="lab">오늘의 MOM</span><b>' + esc(leader.name) + '</b>' +
+        '<em>' + (leader.number ? '#' + esc(leader.number) + ' · ' : '') + leader.votes + '표</em></div>' +
+      '<div class="momcount"><b>' + leader.votes + '</b><span>표</span></div>' +
+      '</div>';
+  } else {
+    html += '<div class="momempty">🏆 아직 표가 없어요.<br><span>오늘 제일 잘한 선수에게 첫 한 표를 던져 주세요!</span></div>';
+  }
+  if (tally.length > 1){
+    var max = tally[0].votes || 1;
+    html += '<div class="momrank">';
+    tally.slice(0, 5).forEach(function(r){
+      html += '<div class="momrow' + (r.rank === 1 ? ' top' : '') + '">' +
+        '<span class="rk">' + r.rank + '</span>' +
+        '<span class="nm">' + esc(r.name) + '</span>' +
+        '<span class="bar"><i style="width:' + Math.max(8, Math.round(r.votes / max * 100)) + '%"></i></span>' +
+        '<span class="vv">' + r.votes + '표</span></div>';
+    });
+    html += '</div>';
+  }
+  box.innerHTML = html;
+}
+function momCandidates(){
+  var w = getWeek(ui.week);
+  var list = sortMembers(state.members || []);
+  var att = [], rest = [];
+  list.forEach(function(m){ (w.att && w.att[m.id] ? att : rest).push(m); });
+  return att.concat(rest);
+}
+function renderMomChips(){
+  var box = $('#momChips');
+  if (!box) return;
+  var tally = momTally(activeYear(), ui.week), votes = {};
+  tally.forEach(function(r){ votes[r.mid] = r.votes; });
+  var q = String(ui.momSearch || '').trim();
+  var list = momCandidates().filter(function(m){ return !q || matchName(m.name, q); }).slice(0, 80);
+  if (!list.length){ box.innerHTML = '<div class="momempty small">해당하는 선수가 없습니다.</div>'; return; }
+  box.innerHTML = list.map(function(m){
+    var p = profileOf(m.name) || {};
+    var av = m.avatar || p.avatar || '';
+    var on = String(ui.momPick) === String(m.id);
+    return '<button type="button" class="momchip' + (on ? ' on' : '') + '" data-mom-pick="' + esc(m.id) + '">' +
+      (av ? '<img src="' + esc(av) + '" alt="">' : '<span class="ini">' + esc(String(m.name).charAt(0)) + '</span>') +
+      '<span>' + esc(m.name) + '</span>' +
+      (votes[m.id] ? '<em>' + votes[m.id] + '표</em>' : '') +
+      '</button>';
+  }).join('');
+}
+function renderMomForm(){
+  var sel = $('#momVoterSel');
+  if (sel){
+    var keep = sel.value || momVoter() || '';
+    sel.innerHTML = '<option value="">내 이름 선택</option>' + sortMembers(state.members || []).map(function(m){
+      return '<option value="' + esc(m.id) + '">' + esc(m.name) + (m.number ? ' #' + esc(m.number) : '') + '</option>';
+    }).join('');
+    if (keep && memberById(keep)) sel.value = keep;
+  }
+  var hint = $('#momHint');
+  if (hint){
+    var my = momMyPick(activeYear(), ui.week);
+    var m = my ? memberById(my) : null;
+    var me = momVoter() ? memberById(momVoter()) : null;
+    hint.textContent = my
+      ? ((me ? me.name + '님은 ' : '이 기기는 ') + (m ? m.name : '?') + '에게 한 표를 줬어요. 다른 선수를 눌러 다시 투표하면 내 표만 바뀝니다.')
+      : '이 기기에서 한 표만 행사할 수 있고, 다시 투표하면 내 표만 바뀝니다.';
+  }
+  renderMomChips();
+}
+function renderMom(){
+  if (!HAS_DOM) return;
+  if (!$('#momBody')) return;
+  renderMomBody();
+  renderMomForm();
+}
+function momPickMember(mid){
+  ui.momPick = String(mid || '');
+  renderMomChips();
+  var el = $('#momChips');
+  if (el && ui.momPick){
+    var chip = null;
+    try { chip = el.querySelector('[data-mom-pick="' + ui.momPick + '"]'); } catch (e){ chip = null; }
+    if (chip && chip.scrollIntoView) { try { chip.scrollIntoView({block: 'nearest'}); } catch (e){} }
+  }
+}
+function momVote(){
+  var sel = $('#momVoterSel');
+  var voter = sel ? String(sel.value || '') : '';
+  var pick = String(ui.momPick || '');
+  if (!voter){ toast('내 이름을 먼저 선택하세요'); if (sel && sel.focus) sel.focus(); return; }
+  if (!pick){ toast('MOM 선수를 선택하세요'); return; }
+  var vm = memberById(voter), pm = memberById(pick);
+  var y = activeYear(), w = ui.week;
+  var btn = $('#btnMomVote'), label = btn ? btn.textContent : '';
+  if (btn){ btn.disabled = true; btn.textContent = '투표 저장 중…'; }
+  momSetVoter(voter);
+  function finish(ok, res){
+    if (btn){ btn.disabled = false; btn.textContent = label || '🏆 이 선수에게 MOM 한 표'; }
+    if (!ok){
+      toast('MOM 투표 저장 실패 — 연결을 확인해 주세요');
+      var h0 = $('#momHint');
+      if (h0) h0.textContent = '서버에 저장하지 못했습니다. 잠시 후 다시 눌러 주세요.';
+      return;
+    }
+    momSetMap(y, w, res.mom || {});
+    saveNow();
+    if (y === activeYear() && w === ui.week){ renderMom(); }
+    toast((pm ? pm.name : '선수') + ' MOM 투표 완료!');
+    var h = $('#momHint');
+    if (h) h.textContent = (pm ? pm.name : '') + '에게 한 표를 줬어요. 다시 투표하면 내 표만 바뀝니다.';
+  }
+  var body = { action: 'saveMom', year: y, week: w, voterId: voter, voterName: vm ? vm.name : '',
+               pickId: pick, pickName: pm ? pm.name : '' };
+  if (typeof syncPostJson === 'function'){
+    syncPostJson(body, function(err, res){
+      if (err || !res || res.ok === false){ finish(false, res); return; }
+      finish(true, res);
+    });
+  } else {
+    finish(false, null);
+  }
+}
+/* 운동 탭을 열 때 그 주차 MOM 표만 가볍게 새로 읽는다 */
+function momRefresh(silent){
+  if (!HAS_DOM) return;
+  var c = syncCfg();
+  if (!c.url || typeof syncRemote !== 'function') return;
+  var y = activeYear(), w = ui.week;
+  syncRemote(c.url + '?action=mom&year=' + y + '&week=' + w, function(err, res){
+    if (err || !res || res.ok === false) return;
+    if (y !== activeYear() || w !== ui.week) return;
+    momSetMap(y, w, res.mom || {});
+    try { saveNow(); } catch (e){}
+    if (ui.tab === 'sport') renderMom();
+  });
+}
+
+/* =========================================================
+   📸 카톡 자랑용 경기 결과 & MOM 카드 (Canvas 1080×1350)
+   ========================================================= */
+var CARD_W = 1080, CARD_H = 1350;
+var CARD_FONT = '"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif';
+var ccScore = null;                       /* 모달에서 고친 스코어 {red, blue} */
+function ccRound(ctx, x, y, w, h, r){
+  var rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.closePath();
+}
+/* 라인업의 RED·BLUE 명단으로 골을 나눠 기본 스코어를 만든다 (라인업이 없으면 0:0) */
+function ccDefaultScore(y, w){
+  var out = {red: 0, blue: 0};
+  var node = null;
+  try { node = luOfficial(y, w); } catch (e){ node = null; }
+  if (!node) return out;
+  var goals = {};
+  sportWeekRows(w, y).forEach(function(r){ goals[r.name] = r.goals; });
+  ['red', 'blue'].forEach(function(team){
+    var seen = {};
+    Object.keys(node[team] || {}).forEach(function(q){
+      (node[team][q] || []).forEach(function(mid){
+        if (!mid || seen[mid]) return;
+        seen[mid] = 1;
+        var m = null;
+        try { m = memberById(mid); } catch (e){ m = null; }
+        if (m) out[team] += Number(goals[m.name] || 0);
+      });
+    });
+  });
+  return out;
+}
+/* 오늘 기록에서 득점·도움 명단 (많은 순) */
+function ccScorers(y, w, limit){
+  var rows = sportWeekRows(w, y).filter(function(r){ return r.goals > 0; })
+    .sort(function(a, b){ return b.goals - a.goals || b.ap - a.ap || (a.name < b.name ? -1 : 1); });
+  return rows.slice(0, limit || 5).map(function(r){ return {name: r.name, value: r.goals}; });
+}
+function ccAssists(y, w, limit){
+  var rows = sportWeekRows(w, y).filter(function(r){ return r.assists > 0; })
+    .sort(function(a, b){ return b.assists - a.assists || b.ap - a.ap || (a.name < b.name ? -1 : 1); });
+  return rows.slice(0, limit || 5).map(function(r){ return {name: r.name, value: r.assists}; });
+}
+/* 카드에 그릴 값 묶음 — 화면·테스트 모두 이 함수로 만든다 */
+function ccBuildOpt(y, w, score){
+  var wk = w === undefined ? ui.week : w;
+  var yy = y === undefined ? activeYear() : y;
+  var date = weekDateOf(wk, yy);
+  var node = getWeek(wk);
+  var day = wxDayOf(date);
+  var wxTxt = (WEMOJI[node.weather] || '') + ' ' + (node.weather || '');
+  if (day && wxBadgeText(day)) wxTxt += ' · ' + wxBadgeText(day);
+  var leader = null;
+  try { leader = momLeader(yy, wk); } catch (e){ leader = null; }
+  return {
+    club: 'FC 라피아노',
+    season: yy + ' 시즌',
+    dateText: date ? ((date.replace(/-/g, '.') + ' (' + weekdayKo(date) + ')')) : '',
+    weekText: wk + '주차',
+    weather: String(wxTxt || '').trim(),
+    field: WX_NAME,
+    score: score || ccDefaultScore(yy, wk),
+    scorers: ccScorers(yy, wk, 5),
+    assists: ccAssists(yy, wk, 5),
+    mom: leader ? {name: leader.name, number: leader.number, votes: leader.votes, avatar: leader.avatar} : null,
+    momTotal: (function(){ try { return momCount(yy, wk); } catch (e){ return 0; } })(),
+    stats: (function(){
+      var totals = {goals: 0, assists: 0, walls: 0, players: 0};
+      try { totals = sportWeekTotals(wk, yy); } catch (e){}
+      var att = 0;
+      try { var wi = getWeek(wk); (state.members || []).forEach(function(mm){ if (wi.att && wi.att[mm.id]) att++; }); } catch (e){}
+      return {attend: att, goals: totals.goals || 0, assists: totals.assists || 0, walls: totals.walls || 0, players: totals.players || 0};
+    })()
+  };
+}
+function ccText(ctx, txt, x, y){
+  if (typeof ctx.fillText === 'function') ctx.fillText(String(txt === undefined || txt === null ? '' : txt), x, y);
+}
+/* 1080×1350 포스터를 그린다. DOM 없이도 돌아가도록 CanvasRenderingContext2D 규약만 쓴다. */
+function momCardDraw(ctx, o){
+  if (!ctx) return;
+  o = o || {};
+  var W = CARD_W, H = CARD_H, pad = 76;
+  var score = o.score || {red: 0, blue: 0};
+  /* 배경 */
+  var bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#08170f');
+  bg.addColorStop(0.55, '#0a2116');
+  bg.addColorStop(1, '#04100a');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  var glow = ctx.createRadialGradient(W / 2, -60, 40, W / 2, -60, 780);
+  glow.addColorStop(0, 'rgba(25,195,125,0.40)');
+  glow.addColorStop(1, 'rgba(25,195,125,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, 760);
+  /* 잔디 결 */
+  ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+  ctx.lineWidth = 2;
+  for (var i = 0; i < 10; i++){
+    ctx.beginPath();
+    ctx.moveTo(0, 250 + i * 122);
+    ctx.lineTo(W, 218 + i * 122);
+    ctx.stroke();
+  }
+  /* 위쪽 얇은 그린 라인 */
+  ctx.fillStyle = 'rgba(25,195,125,0.85)';
+  ctx.fillRect(0, 0, W, 8);
+
+  /* 로고 */
+  var lx = pad, ly = 66, ls = 120;
+  var drewLogo = false;
+  if (o.logo){
+    try { ccRound(ctx, lx, ly, ls, ls, 28); ctx.save(); ctx.clip(); ctx.drawImage(o.logo, lx, ly, ls, ls); ctx.restore(); drewLogo = true; } catch (e){ drewLogo = false; }
+  }
+  if (!drewLogo){
+    ccRound(ctx, lx, ly, ls, ls, 28);
+    ctx.fillStyle = 'rgba(25,195,125,0.16)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(25,195,125,0.55)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = '#8df3c1';
+    ctx.font = '900 54px ' + CARD_FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ccText(ctx, 'FCL', lx + ls / 2, ly + ls / 2 + 2);
+  }
+  /* 클럽 이름 */
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#f2fff8';
+  ctx.font = '900 62px ' + CARD_FONT;
+  ccText(ctx, o.club || 'FC 라피아노', lx + ls + 30, ly + 60);
+  ctx.fillStyle = 'rgba(157,213,184,0.92)';
+  ctx.font = '800 27px ' + CARD_FONT;
+  ccText(ctx, 'MATCH RESULT' + (o.season ? ' · ' + o.season : ''), lx + ls + 32, ly + 102);
+
+  /* 날짜 · 주차 */
+  ctx.fillStyle = '#e9f2ec';
+  ctx.font = '800 40px ' + CARD_FONT;
+  ccText(ctx, (o.dateText || '') + (o.weekText ? ' · ' + o.weekText : ''), pad, 262);
+  /* 날씨 배지 */
+  if (o.weather){
+    ctx.font = '700 26px ' + CARD_FONT;
+    var wTxt = o.weather;
+    var wW = 0;
+    try { wW = ctx.measureText(wTxt).width; } catch (e){ wW = wTxt.length * 15; }
+    var bw = wW + 44, bx = W - pad - bw, by = 224;
+    ccRound(ctx, bx, by, bw, 48, 24);
+    ctx.fillStyle = 'rgba(25,195,125,0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(25,195,125,0.45)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#c8f7de';
+    ctx.textAlign = 'left';
+    ccText(ctx, wTxt, bx + 22, by + 33);
+  }
+  /* 구분선 */
+  ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(pad, 306);
+  ctx.lineTo(W - pad, 306);
+  ctx.stroke();
+
+  /* 스코어 */
+  var cxL = W * 0.25, cxR = W * 0.75, cy = 486;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255,107,107,0.95)';
+  ctx.font = '900 42px ' + CARD_FONT;
+  ccText(ctx, 'RED', cxL, cy - 116);
+  ctx.fillStyle = 'rgba(90,169,255,0.95)';
+  ccText(ctx, 'BLUE', cxR, cy - 116);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 160px ' + CARD_FONT;
+  ccText(ctx, String(Number(score.red) || 0), cxL, cy + 34);
+  ccText(ctx, String(Number(score.blue) || 0), cxR, cy + 34);
+  ctx.fillStyle = 'rgba(233,242,236,0.42)';
+  ctx.font = '900 84px ' + CARD_FONT;
+  ccText(ctx, ':', W / 2, cy + 12);
+  /* 팀 색 밑줄 */
+  ctx.fillStyle = 'rgba(255,107,107,0.75)';
+  ctx.fillRect(cxL - 60, cy + 70, 120, 6);
+  ctx.fillStyle = 'rgba(90,169,255,0.75)';
+  ctx.fillRect(cxR - 60, cy + 70, 120, 6);
+
+  /* 이번 주 요약 (참석·골·어시·디월) */
+  var stats = o.stats || null;
+  var stY = 604;
+  if (stats){
+    var pills = [
+      {lab: '참석', val: (Number(stats.attend) || 0) + '명'},
+      {lab: '골', val: String(Number(stats.goals) || 0)},
+      {lab: '어시', val: String(Number(stats.assists) || 0)},
+      {lab: '디월', val: String(Number(stats.walls) || 0)}
+    ];
+    var pW = (W - pad * 2 - 3 * 14) / 4;
+    pills.forEach(function(p, i){
+      var px = pad + i * (pW + 14);
+      ccRound(ctx, px, stY, pW, 76, 18);
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#eafff3';
+      ctx.font = '900 32px ' + CARD_FONT;
+      ccText(ctx, p.val, px + pW / 2, stY + 36);
+      ctx.fillStyle = 'rgba(157,213,184,0.85)';
+      ctx.font = '700 21px ' + CARD_FONT;
+      ccText(ctx, p.lab, px + pW / 2, stY + 64);
+    });
+  }
+
+  /* 득점 · 도움 */
+  var sy = (stats ? 748 : 640);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#19c37d';
+  ctx.font = '800 30px ' + CARD_FONT;
+  ccText(ctx, '⚽ 득점', pad, sy);
+  ctx.fillStyle = '#5aa9ff';
+  ccText(ctx, '🎯 도움', W / 2 + 12, sy);
+  function drawList(list, x, color, empty){
+    ctx.font = '700 28px ' + CARD_FONT;
+    if (!list || !list.length){
+      ctx.fillStyle = 'rgba(139,163,150,0.7)';
+      ccText(ctx, empty, x, sy + 48);
+      return;
+    }
+    list.slice(0, 4).forEach(function(it, i){
+      var y = sy + 48 + i * 44;
+      ctx.fillStyle = 'rgba(233,242,236,0.95)';
+      ctx.font = '700 28px ' + CARD_FONT;
+      ccText(ctx, it.name, x, y);
+      var nm = String(it.name), nw = 0;
+      try { nw = ctx.measureText(nm).width; } catch (e){ nw = nm.length * 26; }
+      ctx.fillStyle = color;
+      ctx.font = '900 26px ' + CARD_FONT;
+      ccText(ctx, String(it.value), x + nw + 12, y);
+    });
+  }
+  drawList(o.scorers, pad, '#8df3c1', '득점 기록 없음');
+  drawList(o.assists, W / 2 + 12, '#9fd0ff', '도움 기록 없음');
+
+  /* MOM 카드 */
+  var boxX = pad, boxY = (stats ? 940 : 860), boxW = W - pad * 2, boxH = 300;
+  ccRound(ctx, boxX, boxY, boxW, boxH, 32);
+  var mg = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+  mg.addColorStop(0, 'rgba(242,193,78,0.17)');
+  mg.addColorStop(0.6, 'rgba(25,195,125,0.09)');
+  mg.addColorStop(1, 'rgba(255,255,255,0.02)');
+  ctx.fillStyle = mg;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(242,193,78,0.45)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  var mx = boxX + 168, my = boxY + boxH / 2 + 6, mr = 96;
+  /* 사진 */
+  var drewAva = false;
+  var avaImg = (o.avatar && typeof o.avatar === 'object') ? o.avatar : ((o.mom && typeof o.mom.avatar === 'object') ? o.mom.avatar : null);
+  if (avaImg && o.mom){
+    try {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(mx, my, mr, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(avaImg, mx - mr, my - mr, mr * 2, mr * 2);
+      drewAva = true;
+      ctx.restore();
+    } catch (e){ drewAva = false; }
+  }
+  if (!drewAva){
+    ctx.beginPath();
+    ctx.arc(mx, my, mr, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.fillStyle = 'rgba(157,213,184,0.8)';
+    ctx.font = '900 70px ' + CARD_FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ccText(ctx, o.mom && o.mom.name ? String(o.mom.name).charAt(0) : '?', mx, my + 4);
+    ctx.textBaseline = 'alphabetic';
+  }
+  ctx.beginPath();
+  ctx.arc(mx, my, mr, 0, Math.PI * 2);
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#f2c14e';
+  ctx.stroke();
+  /* 왕관 (벡터 — 이모지 없이도 보이게) */
+  var ky = my - mr - 26;
+  ctx.beginPath();
+  ctx.moveTo(mx - 38, ky + 27);
+  ctx.lineTo(mx - 42, ky - 5);
+  ctx.lineTo(mx - 16, ky + 11);
+  ctx.lineTo(mx, ky - 16);
+  ctx.lineTo(mx + 16, ky + 11);
+  ctx.lineTo(mx + 42, ky - 5);
+  ctx.lineTo(mx + 38, ky + 27);
+  ctx.closePath();
+  ctx.fillStyle = '#f2c14e';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  /* MOM 글자 */
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#f2c14e';
+  ctx.font = '900 26px ' + CARD_FONT;
+  ccText(ctx, "TODAY'S MOM", boxX + 306, boxY + 86);
+  var momName = (o.mom && o.mom.name) ? o.mom.name : 'MOM 투표 없음';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 58px ' + CARD_FONT;
+  ccText(ctx, momName, boxX + 306, boxY + 156);
+  ctx.fillStyle = 'rgba(233,242,236,0.82)';
+  ctx.font = '700 30px ' + CARD_FONT;
+  var momSub = o.mom
+    ? ((o.mom.number ? '#' + o.mom.number + ' · ' : '') + o.mom.votes + '표' + (o.momTotal ? ' / ' + o.momTotal + '명 참여' : ''))
+    : '경기 후 MOM 투표를 열어 주세요';
+  ccText(ctx, momSub, boxX + 306, boxY + 206);
+  if (o.mom){
+    ctx.fillStyle = 'rgba(242,193,78,0.92)';
+    ctx.font = '800 25px ' + CARD_FONT;
+    ccText(ctx, '오늘 가장 빛난 선수', boxX + 306, boxY + 254);
+  }
+
+  /* 바닥 */
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(157,213,184,0.82)';
+  ctx.font = '700 26px ' + CARD_FONT;
+  ccText(ctx, (o.field || WX_NAME) + '  ·  FC 라피아노', W / 2, H - 48);
+  ctx.fillStyle = 'rgba(25,195,125,0.35)';
+  ctx.fillRect(W / 2 - 120, H - 88, 240, 3);
+}
+
+function ccImage(src, cb){
+  if (!src){ cb(null); return; }
+  if (momImgCache[src]){ cb(momImgCache[src]); return; }
+  if (typeof Image !== 'function'){ cb(null); return; }
+  var img = new Image();
+  var done = false;
+  function finish(ok){
+    if (done) return;
+    done = true;
+    if (ok){ momImgCache[src] = img; cb(img); } else cb(null);
+  }
+  img.onload = function(){ finish(true); };
+  img.onerror = function(){ finish(false); };
+  try { img.src = src; } catch (e){ finish(false); return; }
+  setTimeout(function(){ finish(false); }, 7000);
+}
+function ccLogo(){ return 'icon-192.png'; }
+/* 모달 미리보기 — 스코어·기록·MOM·날씨를 모아 캔버스에 그린다 */
+function ccRender(){
+  var cv = null;
+  try { cv = document.getElementById('ccCanvas'); } catch (e){ cv = null; }
+  if (!cv || !cv.getContext) return;
+  var ctx = null;
+  try { ctx = cv.getContext('2d'); } catch (e){ ctx = null; }
+  if (!ctx) return;
+  var y = activeYear(), w = ui.week;
+  var opt = ccBuildOpt(y, w, ccScore || ccDefaultScore(y, w));
+  ccImage(ccLogo(), function(logo){
+    ccImage(opt.mom && opt.mom.avatar ? opt.mom.avatar : '', function(ava){
+      opt.logo = logo;
+      opt.avatar = ava;
+      try {
+        momCardDraw(ctx, opt);
+      } catch (e){
+        var h = document.getElementById('ccHint');
+        if (h) h.textContent = '카드를 그리지 못했습니다: ' + (e && e.message ? e.message : e);
+      }
+    });
+  });
+}
+function ccStep(key, delta){
+  if (!ccScore){
+    var y = activeYear(), w = ui.week;
+    ccScore = ccDefaultScore(y, w);
+  }
+  ccScore[key] = Math.max(0, Math.min(99, (Number(ccScore[key]) || 0) + delta));
+  var el = document.getElementById(key === 'red' ? 'ccRed' : 'ccBlue');
+  if (el) el.textContent = String(ccScore[key]);
+  ccRender();
+}
+function openMomCardSheet(){
+  var y = activeYear(), w = ui.week;
+  ccScore = ccDefaultScore(y, w);
+  var opt = ccBuildOpt(y, w, ccScore);
+  var lines = [];
+  lines.push('<div class="ccwrap"><canvas id="ccCanvas" width="' + CARD_W + '" height="' + CARD_H + '"></canvas></div>');
+  lines.push('<div class="cscore">' +
+    '<div class="cside red"><span>RED</span><div class="cstep">' +
+      '<button type="button" data-cc-step="red" data-cc-d="-1" aria-label="RED 점수 줄이기">−</button>' +
+      '<b id="ccRed">' + (opt.score.red || 0) + '</b>' +
+      '<button type="button" data-cc-step="red" data-cc-d="1" aria-label="RED 점수 늘리기">+</button>' +
+    '</div></div>' +
+    '<div class="cvs">:</div>' +
+    '<div class="cside blue"><span>BLUE</span><div class="cstep">' +
+      '<button type="button" data-cc-step="blue" data-cc-d="-1" aria-label="BLUE 점수 줄이기">−</button>' +
+      '<b id="ccBlue">' + (opt.score.blue || 0) + '</b>' +
+      '<button type="button" data-cc-step="blue" data-cc-d="1" aria-label="BLUE 점수 늘리기">+</button>' +
+    '</div></div>' +
+  '</div>');
+  var sum = [];
+  sum.push('⚽ 득점 ' + (opt.scorers.length ? opt.scorers.map(function(s){ return s.name + ' ' + s.value; }).join(', ') : '없음'));
+  sum.push('🎯 도움 ' + (opt.assists.length ? opt.assists.map(function(s){ return s.name + ' ' + s.value; }).join(', ') : '없음'));
+  sum.push('👑 MOM ' + (opt.mom ? (opt.mom.name + (opt.mom.number ? ' #' + opt.mom.number : '') + ' · ' + opt.mom.votes + '표') : '아직 없음'));
+  lines.push('<div class="ccsum">' + sum.map(function(s){ return '<div>' + esc(s) + '</div>'; }).join('') + '</div>');
+  lines.push('<p class="hint" id="ccHint">스코어는 라인업의 RED·BLUE 골 합계로 먼저 채웠어요. − / + 로 고친 뒤 저장하거나 공유하세요. 기록·MOM·날씨는 지금 화면 기준으로 자동으로 들어갑니다.</p>');
+  var foot = '<button class="btn primary" id="btnCcSave">💾 이미지 저장 (PNG)</button>' +
+             '<button class="btn" id="btnCcShare">📤 카톡/공유</button>';
+  openSheet('📸 카톡 자랑용 결과 카드', lines.join(''), foot);
+  var body = document.getElementById('sheetBody');
+  if (body){
+    body.onclick = function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-cc-step]') : null;
+      if (!b) return;
+      ccStep(b.getAttribute('data-cc-step'), Number(b.getAttribute('data-cc-d')) || 0);
+    };
+  }
+  var sBtn = document.getElementById('btnCcSave');
+  if (sBtn) sBtn.onclick = ccSavePng;
+  var shBtn = document.getElementById('btnCcShare');
+  if (shBtn) shBtn.onclick = ccShare;
+  ccRender();
+}
+function ccFileName(){
+  var y = activeYear(), w = ui.week;
+  var date = (weekDateOf(w, y) || '').replace(/-/g, '');
+  return 'FC라피아노_' + (date || y) + '_' + w + '주차_결과카드.png';
+}
+function ccSavePng(){
+  var cv = document.getElementById('ccCanvas');
+  if (!cv) return;
+  function done(ok){
+    toast(ok ? '이미지를 저장했어요! 카톡에 붙여넣기 하세요.' : '이미지 저장에 실패했습니다');
+  }
+  try {
+    if (typeof cv.toBlob === 'function'){
+      cv.toBlob(function(blob){
+        if (!blob){ done(false); return; }
+        var url = null;
+        try { url = URL.createObjectURL(blob); } catch (e){ url = null; }
+        if (!url){ done(false); return; }
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = ccFileName();
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ try { document.body.removeChild(a); } catch (e){} URL.revokeObjectURL(url); }, 1200);
+        done(true);
+      }, 'image/png');
+      return;
+    }
+    var data = cv.toDataURL('image/png');
+    var a2 = document.createElement('a');
+    a2.href = data;
+    a2.download = ccFileName();
+    a2.style.display = 'none';
+    document.body.appendChild(a2);
+    a2.click();
+    setTimeout(function(){ try { document.body.removeChild(a2); } catch (e){} }, 1200);
+    done(true);
+  } catch (e){ done(false); }
+}
+function ccShare(){
+  var cv = document.getElementById('ccCanvas');
+  if (!cv) return;
+  var opt = ccBuildOpt(activeYear(), ui.week, ccScore || ccDefaultScore(activeYear(), ui.week));
+  var score = opt.score || {red: 0, blue: 0};
+  var text = '⚽ FC 라피아노 ' + (opt.dateText || '') + ' · ' + (opt.weekText || '') +
+    '\nRED ' + (score.red || 0) + ' : ' + (score.blue || 0) + ' BLUE' +
+    (opt.weather ? '\n🌤 ' + opt.weather : '') +
+    (opt.mom ? '\n👑 오늘의 MOM ' + opt.mom.name + (opt.mom.number ? ' #' + opt.mom.number : '') + ' (' + opt.mom.votes + '표)' : '');
+  var nav = (typeof navigator !== 'undefined') ? navigator : null;
+  function fallback(){
+    if (nav && typeof nav.share === 'function'){
+      try { nav.share({title: 'FC 라피아노 경기 결과', text: text}).catch(function(){}); return; } catch (e){}
+    }
+    ccSavePng();
+  }
+  if (!nav || typeof nav.share !== 'function' || typeof cv.toBlob !== 'function'){ fallback(); return; }
+  try {
+    cv.toBlob(function(blob){
+      if (!blob){ fallback(); return; }
+      var file = null;
+      try { file = new File([blob], ccFileName(), {type: 'image/png'}); } catch (e){ file = null; }
+      if (file && typeof nav.canShare === 'function'){
+        var can = false;
+        try { can = nav.canShare({files: [file]}); } catch (e){ can = false; }
+        if (can){
+          try { nav.share({files: [file], title: 'FC 라피아노 경기 결과', text: text}).catch(function(){}); return; } catch (e){}
+        }
+      }
+      fallback();
+    }, 'image/png');
+  } catch (e){ fallback(); }
+}
+
+/* =========================================================
    DOM / UI
    ========================================================= */
 var HAS_DOM = (typeof document !== 'undefined');
@@ -2380,6 +3421,8 @@ var ui = {
   voteSort: 'time',
   voteStatus: '',
   voteMember: '',
+  momSearch: '',
+  momPick: '',
   kingsMonth: 0
 };
 var listEl = null, squadEl = null, rankEl = null;
@@ -2521,7 +3564,7 @@ function showTab(name){
   if (name === 'squad') renderSquad();
   if (name === 'rank') renderRank();
   if (name === 'data') renderData();
-  if (name === 'sport') renderSport();
+  if (name === 'sport'){ renderSport(); try { momRefresh(true); } catch (e){} }
   if (name === 'sportrank') renderSportRank();
   if (name === 'lineup') renderLineup();
 }
@@ -2585,6 +3628,7 @@ function goSportWeek(n){
   }
   ui.week = n;
   renderSport();
+  try { momRefresh(true); } catch (e){}
 }
 
 /* 연도 바꾸기 — 그 해 첫 일요일 기준 주차로 이동 */
@@ -2740,6 +3784,8 @@ function renderSport(){
   }
   updateSportSummary();
   renderMonthlyKings();
+  try { renderMom(); } catch (e){}
+  try { wxEnsure(); } catch (e){}
 }
 function updateSportRow(mid){
   var el = $('#sportList');
@@ -3917,6 +4963,7 @@ function renderToday(){
   renderQuickBar();
   renderMemberList();
   updateSummary();
+  try { wxEnsure(); } catch (e){}
 }
 
 /* ---------- 탭1-1: 일지 일괄 붙여넣기 ---------- */
@@ -7818,6 +8865,37 @@ function init(){
   if (btnSportSaveNow) btnSportSaveNow.addEventListener('click', function(){ sportSyncFlush(); });
   var btnSportReload = $('#btnSportReload');
   if (btnSportReload) btnSportReload.addEventListener('click', sportReloadWeek);
+
+  /* 🏆 MOM 투표 */
+  var momChipsEl = $('#momChips');
+  if (momChipsEl) momChipsEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-mom-pick]');
+    if (b) momPickMember(b.getAttribute('data-mom-pick'));
+  });
+  var momSearchEl = $('#momSearch');
+  if (momSearchEl) momSearchEl.addEventListener('input', function(){
+    ui.momSearch = this.value;
+    renderMomChips();
+  });
+  var momVoterEl = $('#momVoterSel');
+  if (momVoterEl) momVoterEl.addEventListener('change', function(){
+    momSetVoter(this.value);
+    renderMomForm();
+  });
+  var btnMomVote = $('#btnMomVote');
+  if (btnMomVote) btnMomVote.addEventListener('click', momVote);
+  var btnMomJump = $('#btnMomJump');
+  if (btnMomJump) btnMomJump.addEventListener('click', function(){
+    var card = $('#momCard');
+    if (card && card.scrollIntoView){ try { card.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e){} }
+    var h = $('#momHint');
+    if (h) h.textContent = '내 이름을 고르고, 오늘 제일 잘한 선수를 눌러 한 표를 주세요.';
+  });
+  /* 📸 결과 카드 */
+  var btnMakeCard = $('#btnMakeCard');
+  if (btnMakeCard) btnMakeCard.addEventListener('click', openMomCardSheet);
+  var btnWx = $('#btnWxRefresh');
+  if (btnWx) btnWx.addEventListener('click', function(){ wxEnsure(true); });
   var kingsTabs = $('#kingsTabs');
   if (kingsTabs) kingsTabs.addEventListener('click', function(e){
     var b = e.target.closest('.ktab');
@@ -8160,6 +9238,12 @@ function init(){
   try {
     var me = localStorage.getItem(VOTE_ME_KEY);
     if (me && memberById(me)) votePickMember(me);
+  } catch (e){}
+  try {
+    var mv = momVoter();
+    if (mv && memberById(mv)){ var msel = $('#momVoterSel'); if (msel) msel.value = mv; }
+    var mp = momMyPick(activeYear(), ui.week);
+    if (mp && memberById(mp)) ui.momPick = mp;
   } catch (e){}
 
   renderToday();
