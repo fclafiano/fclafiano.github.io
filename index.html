@@ -2570,8 +2570,12 @@ function wxEnsure(force){
   var y = activeYear(), wk = ui.week, iso = weekDateOf(wk, y);
   if (!iso) return;
   var hadWeather = getWeek(wk).weather;
-  wxFillWeek(y, wk);
-  if (!hadWeather && getWeek(wk).weather) saveNow();
+  var gotWeather = wxFillWeek(y, wk);
+  if (!hadWeather && gotWeather){
+    saveNow();
+    renderWeekControls();          /* 드롭다운에도 바로 보이게 */
+    if (ui.tab === 'today') updateSummary();
+  }
   var day = wxDayOf(iso);
   wxRenderBadge();
   if (!force && day && !wxStale(day, iso)) return;
