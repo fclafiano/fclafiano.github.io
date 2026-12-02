@@ -2564,6 +2564,10 @@ function buildAiPrompt(mode){
     L.push('- 쿼터 범위의 끝이 6 이상이면 풀참이다: status="참석", att="O". (1~6쿼터, 1~7쿼터, 6쿼터 … +300점)');
     L.push('- 쿼터 범위의 끝이 5 이하면 풀참외다: status="참석", att="A". (1~5쿼터, 1~4쿼터, 1~3쿼터 … +100점)');
     L.push('- “1~4경기”처럼 쿼터 대신 경기로 적혀 있어도 같은 기준으로 본다. (5 이하 → △, 6 이상 → O)');
+    L.push('- “풀참 ○”처럼 쿼터 숫자 없이 “풀참” + ○ 만 적힌 줄은 1~6쿼터 풀참과 같다: status="참석", att="O", quarters="1~6".');
+    L.push('- “1~6쿼터 풀참 ○”도 같다: status="참석", att="O", quarters="1~6".');
+    L.push('- “풀참외 ○”처럼 풀참외로 적혀 있으면 1~5쿼터 풀참외다: status="참석", att="A", quarters="1~5".');
+    L.push('- “풀참 ✕”·“불참 ✕”처럼 뒤에 ✕(또는 X)가 붙은 줄은 “풀참” 글자가 있어도 불참이다: status="불참", att="", quarters="".');
     L.push('- "불참 ✕" 이면 status="불참", att="", quarters="" 로 적는다.');
     L.push('- 화면 가운데의 날짜 구분선 "2026.11.29 (일)" 은 그 아래 줄들의 투표 날짜다. 다음 날짜 구분선이 나오면 그 아래부터 새 날짜를 적용한다.');
     L.push('- 시각은 24시간제 HH:MM 로 적는다. (예: 16:20, 05:36)');
@@ -2886,6 +2890,27 @@ function aiAttByQuarters(q){
   if (!q) return '';
   return q.max >= 6 ? 'O' : 'A';
 }
+/* 화면 상태에 ✕/X 또는 불참이 적혀 있으면 '풀참' 글자보다 불참이 우선한다.
+   예: "풀참 ✕", "불참 ✕", "풀참 X" → 불참 */
+function aiStatusAbsent(status){
+  var s = String(status === undefined || status === null ? '' : status).trim();
+  if (!s) return false;
+  if (/불참|미참|미출석|absent/i.test(s)) return true;
+  if (/[\u2715\u2716\u2717\u00d7]/.test(s)) return true;   /* ✕ ✖ ✗ × */
+  return /(?:^|[^A-Za-z0-9])[xX](?:[^A-Za-z0-9]|$)/.test(s);  /* 단독 X */
+}
+/* 상태 칸만 보고 출석값을 정한다: 풀참 ○ → O, 풀참외 → A, 번복 → S, ✕ → ''
+   쿼터 숫자가 없어도 '풀참'이면 O 풀참으로 본다. 모르면 undefined. */
+function aiAttFromStatus(status){
+  var s = String(status === undefined || status === null ? '' : status).trim();
+  if (!s) return undefined;
+  if (aiStatusAbsent(s)) return '';
+  if (/풀참외|부분참|partial|[\u25b3\u25b2]/.test(s)) return 'A';   /* △ ▲ */
+  if (/번복|revert|[\u25a1\u25a0]/.test(s)) return 'S';             /* □ ■ */
+  if (/풀참|참석|출석|참가|쿼터|경기|attend|[\u25cb\u25cf]/i.test(s)) return 'O';  /* ○ ● */
+  if (/^[oO]$/.test(s)) return 'O';
+  return undefined;
+}
 function aiNormalizeEntries(data, mode){
   var arr = data.entries;
   if (!Array.isArray(arr)) arr = data.members;
@@ -2899,17 +2924,16 @@ function aiNormalizeEntries(data, mode){
     var key = member ? member.id : ('raw:' + normName(raw));
     var status = String(r.status !== undefined ? r.status : (r.참석 !== undefined ? r.참석 : '')).trim();
     var q = aiQuarterOf(r.quarters !== undefined ? r.quarters : (r.쿼터 !== undefined ? r.쿼터 : ''), status);
-    var attendLike = /참석|출석|attend|쿼터|^o$|○/i.test(status) && !/불참|미참|미출석|absent/i.test(status);
+    /* 상태에 ✕/X·불참이 적혀 있으면 '풀참' 글자가 있어도 불참이 우선한다 */
+    var sAtt = aiAttFromStatus(status);
+    var attendLike = sAtt !== undefined && sAtt !== '';
     var att;
     if (r.att !== undefined && r.att !== null){ att = normalizeAttText(r.att); }
+    if (sAtt === '') att = '';
+    else if (att === undefined && sAtt !== undefined) att = sAtt;
+    else if (att === '' && attendLike) att = sAtt || (q ? aiAttByQuarters(q) : 'O');
     /* 화면에 쿼터가 적혀 있으면 그 기준이 우선: 6쿼터 이상 → O, 1~5쿼터 → △ */
-    if (q && attendLike && (att === undefined || att === 'O' || att === 'A')) att = aiAttByQuarters(q);
-    if (att === undefined){
-      if (/불참|미참|absent/i.test(status)) att = '';
-      else if (/참석|출석|attend|쿼터|^o$/i.test(status)) att = q && q.max < 6 ? 'A' : 'O';
-    } else if (att === '' && attendLike){
-      att = q ? aiAttByQuarters(q) : 'O';
-    }
+    if (q && attendLike && (att === 'O' || att === 'A')) att = aiAttByQuarters(q);
     var tags = [], unknownTags = [];
     var rawTags = Array.isArray(r.tags) ? r.tags : (typeof r.tags === 'string' ? r.tags.split(/[\s,]+/) : []);
     rawTags.forEach(function(x){
@@ -2990,10 +3014,16 @@ function aiBuildRecords(res, opts){
         if (k){ if (tags.indexOf(k) < 0) tags.push(k); has = true; }
       }
       if (applyAtt){
-        var av = (it.att === 'O' || it.att === 'A' || it.att === 'S') ? it.att : '';
+        /* 상태에 ✕/X·불참이 있으면 풀참 글자가 있어도 출석은 불참으로 둔다 */
+        var absent = aiStatusAbsent(it.status) || it.att === '';
+        var av = (!absent && (it.att === 'O' || it.att === 'A' || it.att === 'S')) ? it.att : '';
         /* 쿼터가 읽혔으면 6쿼터 이상만 O, 1~5쿼터는 △ */
-        if (!av && it.quarterMax) av = aiAttByQuarters({max: it.quarterMax});
-        else if (!av && /참석|출석|쿼터/.test(it.status)) av = 'O';
+        if (!av && !absent && it.quarterMax) av = aiAttByQuarters({max: it.quarterMax});
+        else if (!av && !absent){
+          /* 쿼터 없이 '풀참'만 적힌 줄도 출석으로 잡는다 (풀참외는 △) */
+          var sv = aiAttFromStatus(it.status);
+          if (sv === 'O' || sv === 'A' || sv === 'S') av = sv;
+        }
         if (av){ rec.att = av; has = true; }
       }
     } else {
@@ -3249,7 +3279,7 @@ function captureSheetBodyHtml(){
   '</div>');
   L.push('<div class="aisec"><div class="aisec-t"><span class="n">3</span>옵션</div>' +
     '<div id="aiVoteOpts">' +
-      '<label class="chkrow"><input type="checkbox" id="aiApplyAtt"> 참석(○) 투표는 출석도 반영 (6쿼터↑ O · 1~5쿼터 △)</label>' +
+      '<label class="chkrow"><input type="checkbox" id="aiApplyAtt" checked> 참석(○) 투표는 출석도 반영 (6쿼터↑ O · 1~5쿼터 △)</label>' +
       '<p class="hint" style="margin:2px 0 6px 2px">1~5쿼터 ○는 △ 풀참외(+100), 6쿼터 이상 ○만 O 풀참(+300)으로 들어갑니다.</p>' +
       '<label class="chkrow"><input type="checkbox" id="aiSkipAbsent"> 불참(✕) 투표는 순위에서 빼기</label>' +
     '</div>' +
@@ -3338,6 +3368,8 @@ function bindCaptureSheet(){
   if (clr) clr.onclick = aiClearImages;
   var skip = $('#aiSkipAbsent');
   if (skip && skip.addEventListener) skip.addEventListener('change', aiRecalcRanks);
+  var applyAtt = $('#aiApplyAtt');
+  if (applyAtt && applyAtt.addEventListener) applyAtt.addEventListener('change', renderAiResult);
 }
 function openCaptureSheet(mode){
   if (ai.busy) return;
