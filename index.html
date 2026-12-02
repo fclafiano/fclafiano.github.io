@@ -970,6 +970,8 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 
 /* ---------- 🧭 하단 5탭 (360px·320px 대응) ---------- */
 @media (max-width:400px){
+  /* 상단 로고·이름·내 정보 칩이 360px에서 2px 넘치지 않게 간격을 줄인다 */
+  .brand{gap:4px}
   .bottomnav{padding:5px 5px calc(5px + env(safe-area-inset-bottom))}
   .bottomnav-in{gap:1px}
   .bnav{font-size:10px;letter-spacing:-.4px;padding:5px 0 4px}
