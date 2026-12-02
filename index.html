@@ -419,8 +419,10 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 
 /* squad */
 .scard{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.scard .num{flex:0 0 34px;height:34px;border-radius:10px;background:#0e1712;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#a9c4b4}
-.scard .num.empty{color:#405248}
+.scard .sava{position:relative;flex:0 0 44px;width:44px;height:44px}
+.scard .savatar{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 22%;background:#0e1712;border:1.5px solid #24352b}
+.scard .savatar.ph{display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#8fb3a0;background:radial-gradient(circle at 30% 25%,#1c2c22,#0e1712);border-color:var(--line)}
+.scard .snum{position:absolute;right:-4px;bottom:-3px;min-width:20px;height:19px;padding:0 4px;border-radius:10px;background:#0e1712;border:2px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#f2c14e;line-height:1;letter-spacing:-.2px}
 .scard .mid{flex:1;min-width:0}
 .scard .sname{font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px}
 .scard .smeta{font-size:11px;color:var(--muted);margin-top:2px;display:flex;gap:5px;flex-wrap:wrap}
@@ -649,7 +651,7 @@ details.card[open] summary{margin-bottom:9px}
         <input type="text" id="voteNote" maxlength="60" placeholder="예: 3쿼터까지만 참석">
       </div>
       <button type="button" class="btn wide primary" id="btnVoteSave">✅ 투표 저장 / 변경</button>
-      <p class="hint" id="voteSaveHint">이름과 상태를 고른 뒤 저장을 누르세요. 다시 저장하면 투표가 바뀝니다.</p>
+      <p class="hint" id="voteSaveHint">이름과 상태를 고른 뒤 저장을 누르세요. 저장하면 이번 주 행정 일지(출석·투표순위)에 바로 반영되고, 다시 저장하면 투표가 바뀝니다.</p>
     </div>
 
     <div class="card">
@@ -665,13 +667,13 @@ details.card[open] summary{margin-bottom:9px}
         <div class="vchips" id="voteMissList"></div>
         <button type="button" class="btn wide" id="btnVoteCopyMiss">📋 미투표자 복사</button>
       </details>
-      <p class="votehelp">⏱ 투표 시간순 1~5등에게 순위 배지가 붙습니다. 관리자는 이 결과를 행정 일지에 그대로 반영할 수 있습니다.</p>
+      <p class="votehelp">⏱ 투표 시간순으로 1~5등에게 순위 배지가 붙습니다. 투표는 저장되는 즉시 행정 일지(출석 O·△ + 투표순위 태그)에 자동 반영됩니다.</p>
     </div>
 
     <div class="card admin-only" id="voteAdminCard">
       <h3>🔐 관리자 전용</h3>
-      <button type="button" class="btn wide primary" id="btnVoteApply">📋 이 투표 결과를 행정 일지에 반영</button>
-      <p class="hint">1~6쿼터 ○ → <b>O 풀참(+300)</b>, 1~5쿼터 ○ → <b>△ 풀참외(+100)</b>로 이번 주차 출석을 채우고, 투표 시간순 1~5위·6~10위·11~20위 태그를 붙입니다. 불참(✕)은 출석을 건드리지 않습니다.</p>
+      <button type="button" class="btn wide primary" id="btnVoteApply">📋 투표 결과 수동 재정리 (자동 반영됨)</button>
+      <p class="hint"><b>투표는 저장될 때 자동 반영됩니다.</b> 이 버튼은 화면 기준으로 출석·투표순위 태그를 한 번 더 정리할 때만 쓰세요. 1~6쿼터 ○ → <b>O 풀참(+300)</b>, 1~5쿼터 ○ → <b>△ 풀참외(+100)</b>, 투표 시간순 1~5위·6~10위·11~20위 태그를 붙이고, 불참(✕)은 이전 출석이 O·△일 때만 비웁니다. 다른 리워드·감점 태그는 그대로 둡니다.</p>
     </div>
   </section>
 
@@ -1019,6 +1021,60 @@ var NAME_ALIASES = {'오영진':'오민후'};
 /* 기본 명단에서 미리 채워 둘 별칭 */
 var DEFAULT_ALIASES = {'오민후':'오영진'};
 
+/* 팀원 등번호·프로필 사진 (2026-12-02 인수인계 자료 'FC 라피아노 [팀원사진]' 기준) */
+var MEMBER_PROFILES = {
+  '공경도': {number:'11', avatar:'avatars/공경도.jpg'},
+  '곽상도': {number:'55', avatar:'avatars/곽상도.jpg'},
+  '권순영': {number:'92', avatar:'avatars/권순영.jpg'},
+  '김기백': {number:'39', avatar:'avatars/김기백.jpg'},
+  '김동현': {number:'',  avatar:'avatars/김동현.jpg'},
+  '김명수': {number:'82', avatar:'avatars/김명수.jpg'},
+  '김상진': {number:'40', avatar:'avatars/김상진.jpg'},
+  '김새암': {number:'90', avatar:'avatars/김새암.jpg'},
+  '김준태': {number:'45', avatar:'avatars/김준태.jpg'},
+  '박기태': {number:'29', avatar:'avatars/박기태.jpg'},
+  '박동제': {number:'7', avatar:'avatars/박동제.jpg'},
+  '배한주': {number:'50', avatar:'avatars/배한주.jpg'},
+  '백종찬': {number:'93', avatar:'avatars/백종찬.jpg'},
+  '안건수': {number:'12', avatar:'avatars/안건수.jpg'},
+  '양범석': {number:'86', avatar:'avatars/양범석.jpg'},
+  '염두환': {number:'85', avatar:'avatars/염두환.jpg'},
+  '오민후': {number:'79', avatar:'avatars/오민후.jpg'},
+  '유승혁': {number:'55', avatar:'avatars/유승혁.jpg'},
+  '이단열': {number:'96', avatar:'avatars/이단열.jpg'},
+  '이성균': {number:'12', avatar:'avatars/이성균.jpg'},
+  '이영재': {number:'8', avatar:'avatars/이영재.jpg'},
+  '이종호': {number:'31', avatar:'avatars/이종호.jpg'},
+  '임호경': {number:'4', avatar:'avatars/임호경.jpg'},
+  '장희성': {number:'100', avatar:'avatars/장희성.jpg'},
+  '정현철': {number:'15', avatar:'avatars/정현철.jpg'},
+  '진수범': {number:'47', avatar:'avatars/진수범.jpg'},
+  '추병수': {number:'36', avatar:'avatars/추병수.jpg'},
+  '피승제': {number:'5', avatar:'avatars/피승제.jpg'},
+  '허석재': {number:'10', avatar:'avatars/허석재.jpg'},
+  '홍성일': {number:'33', avatar:'avatars/홍성일.jpg'}
+};
+function profileOf(name){
+  var n = String(name === undefined || name === null ? '' : name).trim();
+  return Object.prototype.hasOwnProperty.call(MEMBER_PROFILES, n) ? MEMBER_PROFILES[n] : null;
+}
+/* 한 회원 객체의 빈 등번호·사진을 이름 기준 기본값으로 채운다 (직접 넣은 값은 그대로 둔다) */
+function applyProfile(m){
+  if (!m) return m;
+  var p = profileOf(m.name);
+  if (!p) return m;
+  if (p.number && !String(m.number === undefined || m.number === null ? '' : m.number).trim()) m.number = p.number;
+  if (p.avatar && !m.avatar) m.avatar = p.avatar;
+  return m;
+}
+/* 이미 저장된 state(이 기기 localStorage · 구글 시트)에 등번호·사진을 소급 적용 */
+function migrateMemberProfiles(st){
+  if (!st || !st.members || !st.members.length) return st;
+  st.members.forEach(applyProfile);
+  return st;
+}
+
+
 /* ---------- 구글 시트(Apps Script 웹 앱) 연동 ---------- */
 var SYNC_URL = 'https://script.google.com/macros/s/AKfycbxFRMxn9fIrpD2YShGB_P5im2ckR6lukvXL_SEVj05v_knwQ1Opzu_FoYkFyodIatqtVQ/exec';
 /* 2026 시즌 운동 기록 시드 — [주차, [[이름, 골, 어시], ...]] (라피 2026 스코어기록 RECORD) */
@@ -1177,7 +1233,8 @@ function matchName(name, q){
 /* ---------------- state ---------------- */
 function defaultState(){
   var members = ROSTER.map(function(name, i){
-    return {id:'m' + (i + 1), name:name, alias:DEFAULT_ALIASES[name] || '', number:'', foot:'', position:'', note:''};
+    var p = profileOf(name);
+    return {id:'m' + (i + 1), name:name, alias:DEFAULT_ALIASES[name] || '', number:(p && p.number) || '', foot:'', position:'', note:'', avatar:(p && p.avatar) || ''};
   });
   var st = {
     version: 2,
@@ -1218,15 +1275,20 @@ function normalizeMemberList(src, fallback){
   return list.map(function(m, i){
     var nm = String(m.name || '').trim();
     var hasAliasField = !(m.alias === undefined || m.alias === null);
+    var prof = profileOf(nm);
+    var num = m.number === undefined || m.number === null ? '' : String(m.number).trim();
+    if (!num && prof && prof.number) num = prof.number;
     return {
       id: m.id || ('m' + (i + 1) + Math.random().toString(36).slice(2,5)),
       name: nm,
       /* 별칭 칸이 아예 없는 예전 백업은 기본 별칭으로 채우고, 사용자가 지운 ''는 그대로 둔다 */
       alias: hasAliasField ? String(m.alias).trim() : (DEFAULT_ALIASES[nm] || ''),
-      number: m.number === undefined || m.number === null ? '' : String(m.number),
+      number: num,
       foot: m.foot || '',
       position: m.position || '',
-      note: m.note || ''
+      note: m.note || '',
+      /* 프로필 사진 경로 (avatars/이름.jpg) — 없으면 기본값 */
+      avatar: m.avatar || (prof ? (prof.avatar || '') : '')
     };
   }).filter(function(m){ return m.name; });
 }
@@ -1387,6 +1449,8 @@ function normalize(s){
   if (!out.years[String(ay)]) ay = guessYear();
   if (!out.years[String(ay)]) out.years[String(ay)] = {weeks: {}, sportsWeeks: {}};
   out.activeYear = ay;
+  /* 예전 저장본·시트 데이터에도 이름으로 등번호·사진을 채운다 */
+  migrateMemberProfiles(out);
   return out;
 }
 
@@ -2924,7 +2988,7 @@ function applyBulkPayload(text, opts){
       var exists = findMemberByName(b.name);
       if (exists) b.member = exists;
       else {
-        b.member = {id: uid(), name: b.name, alias:'', number:'', foot:'', position:'', note:''};
+        b.member = applyProfile({id: uid(), name: b.name, alias:'', number:'', foot:'', position:'', note:'', avatar:''});
         state.members.push(b.member);
         res.added++;
       }
@@ -3621,7 +3685,7 @@ function applySportPlan(plan, opts){
   (plan.records || []).forEach(function(rec){
     var m = findMemberByName(rec.name);
     if (!m && addMembers){
-      m = {id: uid(), name: rec.name, alias:'', number:'', foot:'', position:'', note:''};
+      m = applyProfile({id: uid(), name: rec.name, alias:'', number:'', foot:'', position:'', note:'', avatar:''});
       state.members.push(m);
       added++;
     }
@@ -3893,7 +3957,7 @@ function voiceApplyItems(items, opts){
     if (!(it.goals || it.assists || it.walls)) return;
     var m = it.member || findMemberByName(it.name);
     if (!m && addMembers){
-      m = {id: uid(), name: it.name, alias:'', number:'', foot:'', position:'', note:''};
+      m = applyProfile({id: uid(), name: it.name, alias:'', number:'', foot:'', position:'', note:'', avatar:''});
       state.members.push(m);
       added++;
     }
@@ -4981,6 +5045,21 @@ function squadFiltered(){
   });
 }
 
+/* 스쿼드 카드 왼쪽의 동그란 프로필 사진 — 사진이 없으면 이름 첫 글자, 등번호는 오른쪽 아래 배지 */
+function memberAvatarHtml(m){
+  var initial = String(m.name || '?').trim().charAt(0) || '?';
+  var img = '', ph;
+  if (m.avatar){
+    img = '<img class="savatar" src="' + esc(m.avatar) + '" alt="' + esc(m.name) + '" loading="lazy" decoding="async"' +
+      ' onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">';
+    ph = '<span class="savatar ph" style="display:none">' + esc(initial) + '</span>';
+  } else {
+    ph = '<span class="savatar ph">' + esc(initial) + '</span>';
+  }
+  return '<div class="sava">' + img + ph +
+    (m.number ? '<span class="snum">' + esc(m.number) + '</span>' : '') + '</div>';
+}
+
 function renderSquad(){
   var cnt = $('#squadCount');
   if (cnt) cnt.textContent = state.members.length + '명';
@@ -4998,7 +5077,7 @@ function renderSquad(){
     if (aliasList(m).length) meta.push('<span class="badge" style="color:#ffe6ab;border-color:rgba(242,193,78,.35)">별칭 ' + esc(aliasList(m).join(', ')) + '</span>');
     if (!m.foot && !m.position) meta.push('<span style="color:var(--dim)">주발·포지션 미입력</span>');
     return '<div class="scard" data-sid="' + m.id + '">' +
-      '<div class="num' + (m.number ? '' : ' empty') + '">' + (m.number ? esc(m.number) : '–') + '</div>' +
+      memberAvatarHtml(m) +
       '<div class="mid"><div class="sname">' + esc(m.name) + '</div>' +
         '<div class="smeta">' + meta.join('') + '</div>' +
         (m.note ? '<div class="snote">' + esc(m.note) + '</div>' : '') +
@@ -5016,13 +5095,18 @@ function openMemberEditor(id){
     for (var i = 0; i < state.members.length; i++) if (state.members[i].id === id) m = state.members[i];
   }
   var isNew = !m;
-  if (isNew) m = {id:'', name:'', alias:'', number:'', foot:'', position:'', note:''};
+  if (isNew) m = {id:'', name:'', alias:'', number:'', foot:'', position:'', note:'', avatar:''};
   var foots = ['', '오른발', '왼발', '양발'];
   var poss = ['', 'FW', 'MF', 'DF', 'GK'];
   var body = '' +
     '<input type="hidden" id="mm_id" value="' + esc(m.id) + '">' +
     '<div class="field" style="margin-bottom:9px"><label>이름 *</label><input type="text" id="mm_name" value="' + esc(m.name) + '" placeholder="홍길동"></div>' +
     '<div class="field" style="margin-bottom:9px"><label>별칭 (고알레 닉네임 등 · 쉼표로 구분)</label><input type="text" id="mm_alias" value="' + esc((m.alias || '')) + '" placeholder="예: 오영진"></div>' +
+    '<div class="field" style="margin-bottom:9px"><label>프로필 사진 경로</label>' +
+      '<div style="display:flex;align-items:center;gap:10px">' +
+        '<img id="mm_av_prev" alt="" src="' + esc(m.avatar || '') + '" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 22%;background:#0e1712;border:1px solid var(--line);flex:0 0 44px' + (m.avatar ? '' : ';visibility:hidden') + '">' +
+        '<input type="text" id="mm_avatar" value="' + esc(m.avatar || '') + '" placeholder="avatars/이름.jpg" style="flex:1;min-width:0">' +
+      '</div></div>' +
     '<div class="wk">' +
       '<div class="field"><label>등번호</label><input type="text" id="mm_num" inputmode="numeric" value="' + esc(m.number) + '" placeholder="예: 7"></div>' +
       '<div class="field"><label>주발</label><select id="mm_foot">' + foots.map(function(f){
@@ -5038,6 +5122,12 @@ function openMemberEditor(id){
     (isNew ? '' : '<button type="button" class="btn dangerbtn" id="mm_del" style="flex:0 0 44px">삭제</button>');
   openSheet(isNew ? '회원 추가' : '회원 편집', body, foot);
 
+  var avInput = $('#mm_avatar'), avPrev = $('#mm_av_prev');
+  if (avInput && avPrev) avInput.oninput = function(){
+    var v = avInput.value.trim();
+    avPrev.style.visibility = v ? 'visible' : 'hidden';
+    if (v) avPrev.src = v;
+  };
   $('#mm_save').onclick = function(){
     var name = $('#mm_name').value.trim();
     if (!name){ alert('이름을 입력하세요.'); return; }
@@ -5056,6 +5146,8 @@ function openMemberEditor(id){
     target.foot = $('#mm_foot').value;
     target.position = $('#mm_pos').value;
     target.note = $('#mm_note').value.trim();
+    target.avatar = $('#mm_avatar').value.trim();
+    applyProfile(target);
     saveNow();
     closeSheet();
     renderSquad();
@@ -5089,7 +5181,7 @@ function openMemberEditor(id){
 
 function rosterJsonText(){
   return JSON.stringify(state.members.map(function(m){
-    return {이름: m.name, 별칭: m.alias || '', 등번호: m.number, 주발: m.foot, 포지션: m.position, 메모: m.note};
+    return {이름: m.name, 별칭: m.alias || '', 등번호: m.number, 주발: m.foot, 포지션: m.position, 메모: m.note, 사진: m.avatar || ''};
   }), null, 2);
 }
 
@@ -5121,12 +5213,15 @@ function applyRosterJson(){
     var ft = row['주발'] !== undefined ? row['주발'] : row.foot;
     var pos = row['포지션'] !== undefined ? row['포지션'] : row.position;
     var note = row['메모'] !== undefined ? row['메모'] : row.note;
+    var av = row['사진'] !== undefined ? row['사진'] : (row['아바타'] !== undefined ? row['아바타'] : row.avatar);
     if (als !== undefined) m.alias = String(als === null ? '' : als);
     if (num !== undefined) m.number = String(num === null ? '' : num);
     if (ft !== undefined) m.foot = String(ft || '');
     if (pos !== undefined) m.position = String(pos || '');
     if (note !== undefined) m.note = String(note || '');
+    if (av !== undefined) m.avatar = String(av || '');
   });
+  migrateMemberProfiles(state);
   saveNow();
   renderSquad();
   renderToday();
@@ -5530,6 +5625,70 @@ function voteReflectPlan(wk){
   });
 }
 
+/* 투표 결과를 그 주차 행정 일지에 반영한다 (서버 saveVote의 자동 반영과 같은 규칙).
+   · O/A 투표자: 출석 O/△ + 투표 시간순 순위 태그(1~5위 vote15 · 6~10위 vote610 · 11~20위 vote1120)
+   · X로 바뀐 사람: 이전 출석이 O/A였을 때만 비운다 ('S' 번복참석 등 다른 코드는 보존)
+   · 수동으로 넣은 다른 리워드·감점 태그는 그대로 둔다 (투표순위 태그만 교체) */
+function voteApplyAdmin(wk){
+  var week = String(wk === undefined ? ui.week : wk);
+  var w = getWeek(week);
+  if (!w.att) w.att = {};
+  if (!w.tags) w.tags = {};
+  var voters = voteList(week);
+  var plan = [];
+  /* 이번 주 투표자들의 지난 투표순위 태그부터 지운다 */
+  voters.forEach(function(r){
+    var t = w.tags[r.mid];
+    if (!t) return;
+    delete t.vote15; delete t.vote610; delete t.vote1120;
+    if (!Object.keys(t).length) delete w.tags[r.mid];
+  });
+  voters.forEach(function(r){
+    if (r.status === 'O' || r.status === 'A'){
+      w.att[r.mid] = r.status;
+      var tag = voteRankTag(r.rank);
+      if (tag){
+        if (!w.tags[r.mid]) w.tags[r.mid] = {};
+        w.tags[r.mid][tag] = true;
+      }
+      plan.push({mid: r.mid, name: r.name, att: r.status, rank: r.rank, tag: tag});
+    } else if (r.status === 'X'){
+      var cur = w.att[r.mid];
+      if (cur === 'O' || cur === 'A') delete w.att[r.mid];
+    }
+  });
+  return plan;
+}
+
+/* 서버가 돌려준 weekAdmin(그 주차 행정 데이터)을 이번 주 투표자들에 대해서만 로컬 state에 옮긴다.
+   투표와 무관한 회원의 출석·태그는 이 기기의 수정 내용을 그대로 둔다. */
+function applyServerWeekAdmin(wk, adm){
+  if (!adm || typeof adm !== 'object') return false;
+  var week = String(wk === undefined ? ui.week : wk);
+  var map = voteMap(activeYear(), week);
+  var w = getWeek(week);
+  if (!w.att) w.att = {};
+  if (!w.tags) w.tags = {};
+  var admAtt = (adm.att && typeof adm.att === 'object') ? adm.att : {};
+  var admTags = (adm.tags && typeof adm.tags === 'object') ? adm.tags : {};
+  Object.keys(map).forEach(function(mid){
+    var a = admAtt[mid];
+    if (a) w.att[mid] = String(a); else delete w.att[mid];
+    var cur = w.tags[mid];
+    if (cur){
+      delete cur.vote15; delete cur.vote610; delete cur.vote1120;
+      if (!Object.keys(cur).length) delete w.tags[mid];
+    }
+    var t = admTags[mid];
+    if (t){
+      if (!w.tags[mid]) w.tags[mid] = {};
+      ['vote15', 'vote610', 'vote1120'].forEach(function(k){ if (t[k]) w.tags[mid][k] = true; });
+      if (!Object.keys(w.tags[mid]).length) delete w.tags[mid];
+    }
+  });
+  return true;
+}
+
 function voteFilteredMembers(){
   var q = String(ui.voteSearch || '').trim();
   var list = sortMembers(state.members);
@@ -5786,14 +5945,20 @@ function voteSave(){
       return;
     }
     setVoteMap(activeYear(), ui.week, res.votes || {});
+    /* 투표는 저장되는 즉시 그 주차 행정 일지(출석·투표순위)에 자동 반영한다.
+       서버가 계산해 돌려준 weekAdmin을 우선 쓰고, 없으면 같은 규칙으로 이 기기에서 계산한다. */
+    voteApplyAdmin(ui.week);
+    if (res && res.weekAdmin) applyServerWeekAdmin(ui.week, res.weekAdmin);
     saveCache();
     ui.voteStatus = st;
     var e = voteEntryOf(mid, ui.week);
     if (noteEl && e) noteEl.value = e.note || '';
     renderVote();
+    renderToday();
+    renderRank();
     voteSyncText('최신 · ' + voteTimeText((e && e.ts) || new Date().toISOString()) + ' 기준');
     toast((m ? m.name : '') + ' · ' + VOTE_STATUS[st].long + ' 저장 완료');
-    if (hint) hint.textContent = '저장 완료! 다시 저장하면 투표가 바뀝니다.';
+    if (hint) hint.textContent = '저장 완료! 이번 주 행정 일지(출석·투표순위)에도 반영됐습니다. 다시 저장하면 투표가 바뀝니다.';
   });
 }
 
@@ -5812,28 +5977,13 @@ function applyVotesToJournal(){
   var msg = activeYear() + '년 ' + ui.week + '주차 행정 일지에 투표 결과를 반영합니다.\n\n' +
     '출석: O 풀참 ' + o + '명 · △ 풀참외 ' + a + '명\n' +
     '투표순위: 1~5위 ' + t1 + '명 · 6~10위 ' + t2 + '명 · 11~20위 ' + t3 + '명\n' +
-    '불참(✕) 투표자는 출석을 건드리지 않습니다.\n\n계속할까요?';
+    '불참(✕) 투표자는 이전 출석이 O·△였다면 비웁니다.\n\n※ 투표는 저장될 때 자동 반영됩니다. 이 버튼은 화면 기준으로 한 번 더 정리할 때만 쓰세요.\n\n계속할까요?';
   if (typeof confirm === 'function' && !confirm(msg)) return;
-  var w = getWeek(ui.week);
-  if (!w.att) w.att = {};
-  if (!w.tags) w.tags = {};
-  /* 이번 주 투표자들의 지난 투표순위 태그는 지우고 새로 붙인다 */
-  voteList(ui.week).forEach(function(r){
-    if (!w.tags[r.mid]) return;
-    delete w.tags[r.mid].vote15;
-    delete w.tags[r.mid].vote610;
-    delete w.tags[r.mid].vote1120;
-    if (!Object.keys(w.tags[r.mid]).length) delete w.tags[r.mid];
-  });
-  plan.forEach(function(p){
-    w.att[p.mid] = p.att;
-    if (p.tag){
-      if (!w.tags[p.mid]) w.tags[p.mid] = {};
-      w.tags[p.mid][p.tag] = true;
-    }
-  });
+  /* 투표 저장 때와 같은 규칙으로 다시 정리한다 (수동 재동기화용) */
+  voteApplyAdmin(ui.week);
   saveNow();
   renderToday();
+  renderRank();
   renderVote();
   toast(plan.length + '명 출석 반영 · 투표순위 태그 완료');
 }
