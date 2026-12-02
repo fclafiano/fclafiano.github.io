@@ -90,7 +90,7 @@ h1,h2,h3,h4{margin:0;font-weight:700}
 body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(90,169,255,.42)}
 .tabs.two{grid-template-columns:repeat(2,1fr)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:11px;font-size:11px;color:var(--muted);border:1px solid transparent;line-height:1.15}
-.scopehint{margin:6px 2px 0;font-size:10.5px;color:var(--dim);line-height:1.35;letter-spacing:-.1px}
+.scopehint{margin:6px 2px 0;padding-bottom:4px;font-size:10.5px;color:var(--dim);line-height:1.45;letter-spacing:-.1px}
 .tab i{font-style:normal;font-size:16px;line-height:1}
 .tab.on{color:#dffbea;background:var(--green-t);border-color:rgba(25,195,125,.35)}
 .tab.on i{filter:drop-shadow(0 0 6px rgba(25,195,125,.6))}
@@ -583,6 +583,12 @@ body:not(.isadmin) .admin-only{display:none!important}
 .qrange .qf{display:flex;align-items:center;gap:3px;font-size:10px;color:var(--dim)}
 .qrange select{width:auto;min-width:58px;height:30px;font-size:11px;padding:5px 22px 5px 7px;background-position:calc(100% - 14px) 12px,calc(100% - 9px) 12px}
 .qrange .btn{padding:5px 9px;font-size:10.5px;min-height:30px;border-radius:9px}
+@media (max-width:360px){
+  .qrange{gap:4px}
+  .qrange .qf{font-size:9.5px}
+  .qrange select{min-width:50px;font-size:10.5px;padding:5px 20px 5px 6px}
+  .qrange .btn{padding:5px 7px;font-size:10px}
+}
 
 /* 투표 현황 */
 .vsum{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:4px}
