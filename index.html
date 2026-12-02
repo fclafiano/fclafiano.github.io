@@ -3853,7 +3853,12 @@ function syncFetch(url){
 }
 function syncRemote(url, cb){
   syncFetch(url).then(function(res){ cb(null, res); })
-    .catch(function(){ syncJsonp(url, cb); });
+    .catch(function(e1){
+      syncJsonp(url, function(e2, res){
+        if (!e2) return cb(null, res);
+        cb(new Error('fetch:' + ((e1 && e1.message) || 'x') + ' / jsonp:' + e2.message));
+      });
+    });
 }
 function syncLoad(silent){
   var c = syncCfg();
