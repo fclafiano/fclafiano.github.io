@@ -3092,8 +3092,9 @@ function momCardDraw(ctx, o){
   var stats = o.stats || null;
   var stY = 604;
   if (stats){
+    var attN = Number(stats.attend) || 0;
     var pills = [
-      {lab: '참석', val: (Number(stats.attend) || 0) + '명'},
+      attN ? {lab: '참석', val: attN + '명'} : {lab: '기록 인원', val: (Number(stats.players) || 0) + '명'},
       {lab: '골', val: String(Number(stats.goals) || 0)},
       {lab: '어시', val: String(Number(stats.assists) || 0)},
       {lab: '디월', val: String(Number(stats.walls) || 0)}
@@ -3118,7 +3119,7 @@ function momCardDraw(ctx, o){
   }
 
   /* 득점 · 도움 */
-  var sy = (stats ? 748 : 640);
+  var sy = (stats ? 726 : 640);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#19c37d';
   ctx.font = '800 30px ' + CARD_FONT;
@@ -3133,7 +3134,7 @@ function momCardDraw(ctx, o){
       return;
     }
     list.slice(0, 4).forEach(function(it, i){
-      var y = sy + 48 + i * 44;
+      var y = sy + 46 + i * 42;
       ctx.fillStyle = 'rgba(233,242,236,0.95)';
       ctx.font = '700 28px ' + CARD_FONT;
       ccText(ctx, it.name, x, y);
@@ -3148,7 +3149,7 @@ function momCardDraw(ctx, o){
   drawList(o.assists, W / 2 + 12, '#9fd0ff', '도움 기록 없음');
 
   /* MOM 카드 */
-  var boxX = pad, boxY = (stats ? 940 : 860), boxW = W - pad * 2, boxH = 300;
+  var boxX = pad, boxY = (stats ? 942 : 860), boxW = W - pad * 2, boxH = 296;
   ccRound(ctx, boxX, boxY, boxW, boxH, 32);
   var mg = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
   mg.addColorStop(0, 'rgba(242,193,78,0.17)');
