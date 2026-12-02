@@ -856,6 +856,28 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 .hh-go button[data-go="vote"]{border-color:rgba(181,140,255,.45);color:#ecdcff;background:rgba(181,140,255,.14)}
 .hh-go button[data-go="mom"]{border-color:rgba(242,193,78,.45);color:#ffe6ab;background:rgba(242,193,78,.12)}
 .hh-go button[data-go="sport"]{border-color:rgba(90,169,255,.42);color:#dceeff;background:rgba(90,169,255,.12)}
+/* 📍 능곡중학교 구장 배지 · 구장 안내 모달 */
+.hh-stad{display:inline-flex;align-items:center;gap:4px;margin:9px 0 0;padding:5px 9px;
+  border-radius:999px;border:1px solid rgba(25,195,125,.42);background:rgba(25,195,125,.13);
+  color:#a9f5cf;font-size:11px;font-weight:900;letter-spacing:-.2px;line-height:1.15;
+  font-family:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;max-width:100%}
+.hh-stad:active{transform:scale(.98)}
+.hh-stad .ar{opacity:.65;font-weight:700;margin-left:1px}
+.stad-photo{width:100%;display:block;border-radius:12px;background:#0b130e;object-fit:cover;aspect-ratio:4/3}
+.stad-cap{font-size:11px;color:var(--dim);font-weight:700;margin:7px 0 11px;line-height:1.4}
+.stad-addr{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:10px;
+  border-radius:11px;background:#0b130e;border:1px solid var(--line)}
+.stad-addr b{flex:1;font-size:12px;font-weight:800;line-height:1.35;letter-spacing:-.2px;min-width:0}
+.stad-addr button{flex:none;font-family:inherit;font-size:11px;font-weight:900;padding:7px 10px;min-height:0;
+  border-radius:9px;border:1px solid rgba(25,195,125,.45);background:rgba(25,195,125,.14);color:#8df3c1;line-height:1.1}
+.stad-addr button:active{transform:scale(.97)}
+.stad-map{width:100%;height:186px;border:0;border-radius:12px;display:block;background:#0b130e}
+.stad-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stad-nav a{display:flex;align-items:center;justify-content:center;gap:5px;padding:12px 6px;border-radius:11px;
+  font-size:12.5px;font-weight:900;text-decoration:none;line-height:1.1;letter-spacing:-.3px}
+.stad-nav a.k{background:#FEE500;color:#191919}
+.stad-nav a.n{background:#03C55A;color:#fff}
+.stad-nav a:active{transform:scale(.98)}
 .sec-h{display:flex;align-items:center;gap:8px;margin:2px 2px 9px}
 .sec-h h3{font-size:15px;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
 .ntc-new{margin-left:auto;font-size:11.5px;font-weight:800;color:#8df3c1;background:rgba(25,195,125,.13);
@@ -890,6 +912,21 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 .gate-logo{font-size:34px;line-height:1}
 .gate-box h2{font-size:19px;letter-spacing:-.4px;margin-top:4px}
 .gate-lead{font-size:12px;color:var(--muted);margin:3px 0 13px;font-weight:700}
+/* 💬 카카오로 1초 로그인 (카카오 공식 노란 버튼) */
+.gate-kakao{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:#FEE500;color:#191919;border:0;border-radius:12px;padding:13px 12px;margin:0;
+  font-size:14.5px;font-weight:900;letter-spacing:-.3px;line-height:1;cursor:pointer;
+  font-family:inherit;-webkit-appearance:none;appearance:none;box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.gate-kakao:active{transform:scale(.99);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.gate-kakao svg{width:18px;height:18px;flex:none;display:block}
+.gate-or{display:flex;align-items:center;gap:8px;margin:13px 0 10px;
+  color:var(--dim);font-size:11px;font-weight:700;letter-spacing:-.2px}
+.gate-or:before,.gate-or:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.13)}
+.gate-or span{flex:none}
+.gate-kmsg{font-size:11.5px;font-weight:800;line-height:1.5;margin:0 0 10px;padding:9px 10px;
+  border-radius:10px;background:rgba(254,229,0,.10);border:1px solid rgba(254,229,0,.38);color:#ffe86a}
+.gate-kmsg.hide{display:none}
+.gate-kmsg.err{background:rgba(255,80,80,.10);border-color:rgba(255,120,120,.45);color:#ffb3b3}
 .gate-search{margin-bottom:8px}
 .gate-search input{font-size:14px;text-align:center}
 .gate-names{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:168px;overflow:auto;
@@ -1433,7 +1470,13 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   <div class="gate-box">
     <div class="gate-logo">⚽</div>
     <h2>FC 라피아노</h2>
-    <p class="gate-lead">팀원 본인확인</p>
+    <p class="gate-lead" id="gateLead">팀원 본인확인</p>
+    <button type="button" class="gate-kakao" id="gateKakao" aria-label="카카오로 1초 로그인">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.48 2 10.8c0 2.77 1.86 5.2 4.66 6.57-.2.72-.73 2.62-.84 3.03-.13.5.19.49.4.36.17-.1 2.6-1.74 3.64-2.44.7.1 1.42.15 2.14.15 5.52 0 10-3.48 10-7.8S17.52 3 12 3z"/></svg>
+      <span>카카오로 1초 로그인</span>
+    </button>
+    <div class="gate-or"><span>또는 전화번호 뒷자리로 입장</span></div>
+    <p class="gate-kmsg hide" id="gateKakaoMsg"></p>
     <div class="gate-search"><input type="search" id="gateSearch" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off"></div>
     <div class="gate-names" id="gateNames"></div>
     <div class="gate-code"><input type="tel" id="gateCode" inputmode="numeric" maxlength="4" placeholder="전화번호 뒷자리 4자리" autocomplete="one-time-code"></div>
@@ -9198,6 +9241,267 @@ function applyAuthToForms(){
   } catch (e2){}
 }
 
+/* =========================================================
+   💬 카카오로 1초 로그인 (Kakao OAuth)
+   · 버튼 → Kakao JS SDK authorize (없으면 공식 authorize 주소로 바로 이동)
+   · 카카오가 https://fclafiano.github.io/?code=... 로 돌려보내면 코드를 서버(action=kakaoExchange)로 보내
+     토큰 교환·회원 매핑을 거처 바로 입장한다. 다음부터는 서버 kakaoMap 덕분에 한 번에 열린다.
+   ========================================================= */
+var KAKAO_JS_KEY = 'b694905d4314e712f7d5578ca93f39fc';
+var KAKAO_SDK_URL = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+var KAKAO_REDIRECT_URI = 'https://fclafiano.github.io/';
+var kakaoSdkState = 0;      /* 0 없음 · 1 불러오는 중 · 2 준비됨 · -1 실패 */
+var KAKAO_SRV_KEY = 'fcl_kakao_srv';   /* '' 모름 · 'ok' 서버 교환 가능 · 'off' 브라우저 교환 */
+function kakaoSrvMode(){ try { return String(localStorage.getItem(KAKAO_SRV_KEY) || ''); } catch (e){ return ''; } }
+function kakaoSrvSet(v){ try { localStorage.setItem(KAKAO_SRV_KEY, String(v)); } catch (e){} }
+var kakaoPending = null;    /* {kakaoId, nickname} — 닉네임이 명단과 달라 이름을 골라야 할 때 */
+
+/* 카카오 개발자센터에 등록한 리다이렉트 주소. 로컬 테스트만 현재 주소를 쓴다. */
+function kakaoRedirectUri(){
+  try {
+    var host = String((location && location.hostname) || '');
+    if (host && host !== 'fclafiano.github.io' && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host)){
+      return String(location.protocol || 'https:') + '//' + host + (location.port ? ':' + location.port : '') + '/';
+    }
+  } catch (e){}
+  return KAKAO_REDIRECT_URI;
+}
+function kakaoAuthorizeUrl(){
+  return 'https://kauth.kakao.com/oauth/authorize?client_id=' + encodeURIComponent(KAKAO_JS_KEY) +
+    '&redirect_uri=' + encodeURIComponent(kakaoRedirectUri()) + '&response_type=code';
+}
+function kakaoSdkReady(){
+  try {
+    return !!(window && window.Kakao && window.Kakao.Auth && typeof window.Kakao.Auth.authorize === 'function');
+  } catch (e){ return false; }
+}
+function kakaoSdkLoad(cb){
+  if (kakaoSdkReady()){ kakaoSdkState = 2; if (cb) cb(true); return; }
+  if (kakaoSdkState === 1){ if (cb) setTimeout(function(){ cb(kakaoSdkReady()); }, 700); return; }
+  if (kakaoSdkState === -1){ if (cb) cb(false); return; }
+  kakaoSdkState = 1;
+  try {
+    var s = document.createElement('script');
+    s.src = KAKAO_SDK_URL;
+    s.async = true;
+    s.onload = function(){
+      var ready = kakaoSdkReady();
+      if (ready){ try { window.Kakao.init(KAKAO_JS_KEY); } catch (eInit){} }
+      kakaoSdkState = ready ? 2 : -1;
+      if (cb) cb(ready);
+    };
+    s.onerror = function(){ kakaoSdkState = -1; if (cb) cb(false); };
+    (document.head || document.body).appendChild(s);
+  } catch (e){ kakaoSdkState = -1; if (cb) cb(false); }
+}
+function kakaoGo(){
+  var redirect = kakaoRedirectUri();
+  if (kakaoSdkReady()){
+    try {
+      window.Kakao.init(KAKAO_JS_KEY);
+      window.Kakao.Auth.authorize({ redirectUri: redirect });
+      return;
+    } catch (eSdk){}
+  }
+  try { location.href = kakaoAuthorizeUrl(); } catch (e){}
+}
+function kakaoLoginClick(){
+  kakaoGateMsg('💬 카카오 로그인 화면으로 이동합니다…', false);
+  if (kakaoSdkReady()){ kakaoGo(); return; }
+  var moved = false;
+  var go = function(){ if (moved) return; moved = true; kakaoGo(); };
+  kakaoSdkLoad(go);
+  /* SDK가 늦게 오면 기다리지 않고 공식 인가 주소로 바로 보낸다 (카톡 인앱브라우저 호환) */
+  setTimeout(go, 900);
+}
+function kakaoQuery(name){
+  var q = '';
+  try { q = String((location && location.search) || ''); } catch (e){ return ''; }
+  var parts = q.replace(/^\?/, '').split('&');
+  for (var i = 0; i < parts.length; i++){
+    if (!parts[i]) continue;
+    var kv = parts[i].split('=');
+    var k = '';
+    try { k = decodeURIComponent(kv[0] || ''); } catch (e2){ k = kv[0] || ''; }
+    if (k === name){
+      var v = kv.slice(1).join('=');
+      try { return decodeURIComponent(String(v).replace(/\+/g, ' ')); } catch (e3){ return String(v); }
+    }
+  }
+  return '';
+}
+/* 주소에 남은 code·error 를 지운다 (공유·재접속 때 코드가 따라다니지 않게) */
+function kakaoStripUrl(){
+  try {
+    var u = new URL(location.href);
+    ['code', 'state', 'error', 'error_description', 'error_code', 'scope'].forEach(function(k){
+      u.searchParams.delete(k);
+    });
+    var qs = u.searchParams.toString();
+    history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + (u.hash || ''));
+    return true;
+  } catch (e){
+    try { history.replaceState(null, '', String(location.pathname || '/')); } catch (e2){}
+    return false;
+  }
+}
+function kakaoServerUrl(action, params){
+  var base = '';
+  try { base = (syncCfg() || {}).url || SYNC_URL; } catch (e){ base = SYNC_URL; }
+  var qs = ['action=' + encodeURIComponent(action)];
+  Object.keys(params || {}).forEach(function(k){
+    qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+  });
+  return base + (base.indexOf('?') >= 0 ? '&' : '?') + qs.join('&');
+}
+function kakaoExchangeCode(code, cb){
+  /* 서버(Apps Script)가 카카오에 직접 요청해 토큰을 교환한다. 그 권한이 없거나 응답이 없으면
+     카카오가 CORS 를 열어 둔 token·user/me 엔드포인트를 브라우저에서 직접 쓴다. */
+  var mode = kakaoSrvMode();
+  if (mode === 'off'){ kakaoBrowserExchange(code, cb); return; }
+  syncRemote(kakaoServerUrl('kakaoExchange', { code: code, redirectUri: kakaoRedirectUri() }), function(err, res){
+    if (!err && res && res.ok){ kakaoSrvSet('ok'); cb(null, res); return; }
+    var why = String((res && res.error) || (err && err.message) || '');
+    if (mode !== 'ok' && /permission|UrlFetchApp|권한|외부/i.test(why)){
+      kakaoBrowserExchange(code, cb);
+      return;
+    }
+    cb(err, res);
+  });
+}
+/* 브라우저에서 직접 교환 (카카오 token·kapi 모두 Access-Control-Allow-Origin: *) */
+function kakaoBrowserExchange(code, cb){
+  if (typeof fetch !== 'function'){ cb(new Error('브라우저가 fetch를 지원하지 않습니다'), null); return; }
+  var body = 'grant_type=authorization_code' +
+    '&client_id=' + encodeURIComponent(KAKAO_JS_KEY) +
+    '&redirect_uri=' + encodeURIComponent(kakaoRedirectUri()) +
+    '&code=' + encodeURIComponent(code);
+  fetch('https://kauth.kakao.com/oauth/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8' },
+    body: body, credentials: 'omit', cache: 'no-store', redirect: 'follow'
+  }).then(function(r){ return r.text(); }).then(function(t){
+    var tok = null;
+    try { tok = JSON.parse(t); } catch (eTok){ tok = null; }
+    if (!tok || !tok.access_token){
+      var why = (tok && (tok.error_description || tok.error_code || tok.error)) || '응답 오류';
+      throw new Error('카카오 토큰 오류: ' + why);
+    }
+    return fetch('https://kapi.kakao.com/v2/user/me', {
+      headers: { Authorization: 'Bearer ' + tok.access_token },
+      credentials: 'omit', cache: 'no-store'
+    }).then(function(r2){ return r2.text(); });
+  }).then(function(t2){
+    var me = null;
+    try { me = JSON.parse(t2); } catch (eMe){ me = null; }
+    if (!me || me.id === undefined || me.id === null) throw new Error('카카오 회원정보를 받지 못했어요');
+    var nickname = '';
+    try {
+      nickname = String((((me.kakao_account || {}).profile) || {}).nickname ||
+                        ((me.properties || {}).nickname) || '').trim();
+    } catch (eN){}
+    var kId = String(me.id).replace(/\D/g, '');
+    /* 서버에 이미 연결된 카카오 회원이면 바로 이름을 받고, 아니면 닉네임으로 명단을 찾아 본다 */
+    kakaoResolve(kId, nickname, function(err3, res3){
+      var name = (!err3 && res3 && res3.ok) ? String(res3.memberName || '') : '';
+      if (!name){
+        var m = memberByName(nickname);
+        name = m ? m.name : '';
+      }
+      cb(null, { ok: true, kakaoId: kId, nickname: nickname, memberName: name });
+    });
+  }).catch(function(e){ cb(e, null); });
+}
+function kakaoResolve(kakaoId, nickname, cb){
+  syncRemote(kakaoServerUrl('kakaoResolve', { kakaoId: kakaoId, nickname: nickname }), cb);
+}
+function kakaoLinkMember(kakaoId, nickname, memberName, cb){
+  syncRemote(kakaoServerUrl('linkKakao', { kakaoId: kakaoId, nickname: nickname, memberName: memberName }), cb);
+}
+function kakaoGateMsg(html, isErr){
+  var msg = $('#gateKakaoMsg');
+  if (!msg) return;
+  msg.className = 'gate-kmsg' + (isErr ? ' err' : '');
+  msg.innerHTML = html || '';
+}
+/* 이름 선택이 필요할 때는 전화번호 입력·입장 버튼을 숨긴다 */
+function kakaoGateModePick(on){
+  var lead = $('#gateLead');
+  if (lead) lead.textContent = on ? '팀원 이름 선택' : '팀원 본인확인';
+  var cw = $('.gate-code');
+  if (cw) cw.style.display = on ? 'none' : '';
+  var go = $('#gateGo');
+  if (go) go.style.display = on ? 'none' : '';
+  var btn = $('#gateKakao');
+  if (btn) btn.style.display = on ? 'none' : '';
+  /* 이름만 고르면 되므로 '전화번호 뒷자리 입장' 구분선·안내문은 숨긴다 */
+  var or = $('.gate-or');
+  if (or) or.style.display = on ? 'none' : '';
+  var hint = $('#gateMsg');
+  if (hint) hint.style.display = on ? 'none' : '';
+}
+function kakaoEnterAs(name){
+  var m = memberByName(name);
+  if (!m) return false;
+  authSet(m.name);
+  kakaoPending = null;
+  kakaoGateModePick(false);
+  var msg = $('#gateKakaoMsg');
+  if (msg){ msg.className = 'gate-kmsg hide'; msg.innerHTML = ''; }
+  closeGate();
+  applyAuthToForms();
+  setCategory('home');
+  renderHome();
+  toast(m.name + '님, 환영합니다! ⚽');
+  return true;
+}
+function kakaoShowPick(kakaoId, nickname){
+  openGate();
+  kakaoPending = { kakaoId: String(kakaoId || ''), nickname: String(nickname || '') };
+  gatePickName = '';
+  kakaoGateModePick(true);
+  kakaoGateMsg('💬 카카오 로그인 완료! (닉네임: <b>' + esc(nickname || '카카오 회원') + '</b>)<br>팀원 명단에서 본인 이름을 한 번만 선택해 주세요', false);
+  var q = $('#gateSearch'); if (q) q.value = '';
+  renderGateNames('');
+}
+function kakaoPickName(name){
+  var p = kakaoPending;
+  if (!p) return;
+  kakaoGateMsg('연결 중…', false);
+  kakaoLinkMember(p.kakaoId, p.nickname, name, function(err, res){
+    if (err || !res || res.ok === false){
+      kakaoGateMsg('이름 연결에 실패했어요. 다시 선택해 주세요' +
+        (res && res.error ? '<br><span style="opacity:.75">' + esc(res.error) + '</span>' : ''), true);
+      return;
+    }
+    if (!kakaoEnterAs(res.memberName || name)){
+      kakaoGateMsg('회원 정보를 찾지 못했어요. 다시 선택해 주세요', true);
+    }
+  });
+}
+/* 카카오에서 돌아온 ?code= 처리. 처리했으면 true */
+function kakaoHandleReturn(){
+  var code = kakaoQuery('code');
+  var err = kakaoQuery('error');
+  if (!code && !err) return false;
+  kakaoStripUrl();
+  openGate();
+  kakaoGateModePick(false);
+  if (err){ kakaoGateMsg('카카오 로그인이 취소되었어요. 다시 시도해 주세요', true); return true; }
+  kakaoGateMsg('💬 카카오 로그인 확인 중…', false);
+  kakaoExchangeCode(code, function(e, res){
+    if (e || !res || res.ok === false){
+      var why = (res && res.error) || (e && e.message) || '';
+      kakaoGateMsg('카카오 로그인 확인에 실패했어요. 다시 시도해 주세요' +
+        (why ? '<br><span style="opacity:.75">' + esc(why) + '</span>' : ''), true);
+      return;
+    }
+    if (res.memberName && memberByName(res.memberName)){ kakaoEnterAs(res.memberName); return; }
+    kakaoShowPick(res.kakaoId, res.nickname);
+  });
+  return true;
+}
+
 /* ---------- 입장 화면 ---------- */
 var gatePickName = '';
 function renderGateNames(q){
@@ -9214,6 +9518,8 @@ function renderGateNames(q){
   }).join('');
 }
 function gatePick(name){
+  /* 카카오 로그인으로 돌아와 이름을 고르는 중이면, 고른 이름을 바로 카카오에 연결하고 입장 */
+  if (kakaoPending){ kakaoPickName(String(name || '')); return; }
   gatePickName = String(name || '');
   var q = $('#gateSearch');
   renderGateNames(q ? q.value : '');
@@ -9226,6 +9532,10 @@ function openGate(){
   g.setAttribute('aria-hidden', 'false');
   if (document.body && document.body.classList) document.body.classList.add('gateopen');
   document.body.style.overflow = 'hidden';
+  kakaoPending = null;
+  kakaoGateModePick(false);
+  var km = $('#gateKakaoMsg');
+  if (km){ km.className = 'gate-kmsg hide'; km.innerHTML = ''; }
   var q = $('#gateSearch'); if (q) q.value = '';
   var c = $('#gateCode'); if (c) c.value = '';
   var msg = $('#gateMsg');
@@ -9387,6 +9697,7 @@ function renderHomeHero(){
       '<div class="hh-date">' + esc(mdOf(iso)) + ' <em>(' + weekdayKo(iso) + ')</em></div>' +
       '<span class="' + wxCls + '" id="homeWx" title="' + esc(WX_NAME) + ' 기준">' + esc(wxTxt) + '</span>' +
     '</div>' +
+    '<button type="button" class="hh-stad" data-stadium="1" title="구장 오는길 · 잔디 구장 사진">📍 능곡중학교 <span class="ar">›</span></button>' +
     '<div class="hh-stats">' +
       '<div class="hh-s"><b>' + voted + '</b><span>투표 참여</span></div>' +
       '<div class="hh-s"><b>' + left + '</b><span>미투표</span></div>' +
@@ -9401,6 +9712,34 @@ function renderHomeHero(){
     /* 받아 온 값이 있을 때만 다시 그린다 (연결이 없을 때 무한 반복 방지) */
     wxFetch(iso, function(got){ if (got && ui.cat === 'home') renderHomeHero(); });
   }
+}
+/* 📍 능곡중학교 구장 안내 — 홈 상단 배지를 누르면 잔디 구장 사진·주소·지도·길찾기 */
+var STAD_NAME = '능곡중학교';
+var STAD_ADDR = '경기 고양시 덕양구 행당로11번길 48';
+var STAD_PHOTO = './neunggok_field.jpg';
+var STAD_MAP_SRC = 'https://maps.google.com/maps?q=37.62294,126.82668&z=16&output=embed';
+var STAD_KAKAO_DIR = 'https://map.kakao.com/link/to/능곡중학교,37.6229405483279,126.826683869625';
+var STAD_NAVER_DIR = 'https://map.naver.com/p/search/능곡중학교%20경기%20고양시%20덕양구%20행당로11번길%2048';
+function openStadiumModal(){
+  if (!HAS_DOM) return;
+  var body =
+    '<img class="stad-photo" src="' + STAD_PHOTO + '" alt="능곡중학교 인조잔디 축구장" loading="lazy" decoding="async">' +
+    '<p class="stad-cap">고양시 덕양구 능곡중학교 인조잔디 구장</p>' +
+    '<div class="stad-addr">' +
+      '<b>' + esc(STAD_ADDR) + '</b>' +
+      '<button type="button" id="stadCopy">📋 주소 복사</button>' +
+    '</div>' +
+    '<iframe class="stad-map" src="' + STAD_MAP_SRC + '" title="능곡중학교 오는길 지도" ' +
+      'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' +
+    '<div class="stad-nav">' +
+      '<a class="k" href="' + STAD_KAKAO_DIR + '" target="_blank" rel="noopener">🗺️ 카카오맵 길찾기</a>' +
+      '<a class="n" href="' + STAD_NAVER_DIR + '" target="_blank" rel="noopener">🧭 네이버지도 길찾기</a>' +
+    '</div>';
+  openSheet('📍 능곡중학교', body, '<button class="btn ghost" id="sheetCancel">닫기</button>');
+  var cp = $('#stadCopy');
+  if (cp) cp.onclick = function(){ doCopy(STAD_ADDR); };
+  var ca = $('#sheetCancel');
+  if (ca) ca.onclick = closeSheet;
 }
 function homeGo(kind){
   var g = currentGameWeek();
@@ -9557,7 +9896,8 @@ function init(){
   var hero = $('#homeHero');
   if (hero) hero.addEventListener('click', function(e){
     var b = e.target.closest('[data-go]');
-    if (b) homeGo(b.getAttribute('data-go'));
+    if (b){ homeGo(b.getAttribute('data-go')); return; }
+    if (e.target.closest('[data-stadium]')) openStadiumModal();
   });
   var ntcNew = $('#btnNoticeNew');
   if (ntcNew) ntcNew.addEventListener('click', function(){ openNoticeSheet(''); });
@@ -9585,6 +9925,8 @@ function init(){
   }
   var gGo = $('#gateGo');
   if (gGo) gGo.addEventListener('click', gateEnter);
+  var gKakao = $('#gateKakao');
+  if (gKakao) gKakao.addEventListener('click', kakaoLoginClick);
   var sportTabsNav = $('#sportTabs');
   if (sportTabsNav) sportTabsNav.addEventListener('click', function(e){
     var b = e.target.closest('.tab');
@@ -10023,11 +10365,15 @@ function init(){
     setCategory('home');
     renderHome();
     openGate();
+    /* 💬 카카오에서 돌아온 ?code= 면 바로 토큰 교환·입장 */
+    kakaoHandleReturn();
   } else {
     applyAuthToForms();
     setCategory(ui.cat);
     renderHome();
     closeGate();
+    /* 이미 입장한 폰에 남은 카카오 코드는 소리 없이 정리 */
+    if (kakaoQuery('code') || kakaoQuery('error')) kakaoStripUrl();
   }
   updateMonthlyKingsVisibility();
   autoSyncStart();
