@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070c09">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="dns-prefetch" href="https://api.open-meteo.com">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2447,8 +2449,9 @@ var wxCache = (function(){
   } catch (e){ return {}; }
 })();
 var wxBusy = {};
-var wxFailAt = {};          /* 연결 실패한 날짜 — 10분 동안은 다시 시도하지 않는다 */
-var WX_RETRY_MS = 10 * 60 * 1000;
+var wxFailAt = {};          /* 연결 실패한 날짜 — 잠시 뒤 다시 시도한다 */
+var WX_RETRY_MS = 2 * 60 * 1000;
+var WX_TIMEOUT_MS = 20000;  /* 첫 연결(DNS·TLS)이 느린 곳도 기다린다 */
 function wxPersist(){ try { localStorage.setItem(WX_KEY, JSON.stringify(wxCache)); } catch (e){} }
 function wxToday(){ return isoOf(new Date()); }
 function wxDayOf(iso){ return (iso && wxCache[iso]) ? wxCache[iso] : null; }
@@ -2527,10 +2530,10 @@ function wxFetch(iso, cb){
   if (wxBusy[iso]) return;
   if (wxFailAt[iso] && (Date.now() - wxFailAt[iso]) < WX_RETRY_MS){ if (cb) cb(null); return; }
   if (typeof fetch !== 'function'){ if (cb) cb(null); return; }
-  var done = false, timer = null;
+  var settled = false, timer = null;
   function finish(day){
-    if (done) return;
-    done = true;
+    if (settled) return;
+    settled = true;
     try { clearTimeout(timer); } catch (e){}
     delete wxBusy[iso];
     if (cb) cb(day || null);
@@ -2538,18 +2541,41 @@ function wxFetch(iso, cb){
   }
   wxBusy[iso] = true;
   wxRenderBadge();
-  timer = setTimeout(function(){ finish(null); }, 9000);
+  timer = setTimeout(function(){
+    /* 20초가 지나도 응답이 없으면 일단 실패로 두되, 늦게 도착한 값은 버리지 않는다 */
+    wxFailAt[iso] = Date.now();
+    finish(null);
+  }, WX_TIMEOUT_MS);
   try {
     fetch(wxUrl(iso), { credentials: 'omit', cache: 'no-store', redirect: 'follow' })
       .then(function(r){ return r && r.ok ? r.json() : null; })
       .then(function(j){
         var day = wxParse(j, iso);
-        if (day){ wxCache[iso] = day; wxPersist(); delete wxFailAt[iso]; }
-        else { wxFailAt[iso] = Date.now(); }
-        finish(day);
+        if (!day){ wxFailAt[iso] = Date.now(); finish(null); return; }
+        wxCache[iso] = day;
+        wxPersist();
+        delete wxFailAt[iso];
+        if (!settled){
+          finish(day);
+        } else {
+          /* 이미 시간 초과로 접었던 응답 — 받은 값은 살려서 화면에 반영한다 */
+          wxApplyDay(iso);
+        }
       })
       .catch(function(){ wxFailAt[iso] = Date.now(); finish(null); });
   } catch (e){ wxFailAt[iso] = Date.now(); finish(null); }
+}
+/* 그 날짜가 지금 보고 있는 주차면 날씨 값을 채우고 화면을 갱신한다 */
+function wxApplyDay(iso){
+  if (!HAS_DOM) return;
+  if (!iso || weekDateOf(ui.week, activeYear()) !== iso) { wxRenderBadge(); return; }
+  var had = getWeek(ui.week).weather;
+  if (!had && wxFillWeek(activeYear(), ui.week)){
+    saveNow();
+    renderWeekControls();
+    if (ui.tab === 'today') updateSummary();
+  }
+  wxRenderBadge();
 }
 /* 이미 받아 둔 예보로 그 주차 날씨 값을 채운다 (비어 있을 때만). 채운 값이나 기존 값을 돌려준다. */
 function wxFillWeek(y, wk){
@@ -2582,18 +2608,7 @@ function wxEnsure(force){
   if (wxBusy[iso]) return;
   wxFetch(iso, function(got){
     if (!got) return;
-    if (weekDateOf(ui.week, activeYear()) !== iso) return;   /* 그새 주차를 옮겼으면 그대로 둔다 */
-    var cur = getWeek(ui.week), filled = false;
-    if (!cur.weather){
-      cur.weather = wxWeatherOf(got) || '';
-      filled = !!cur.weather;
-    }
-    if (filled){
-      saveNow();
-      renderWeekControls();
-      if (ui.tab === 'today') updateSummary();
-    }
-    wxRenderBadge();
+    wxApplyDay(iso);
   });
 }
 /* 작은 기온 배지 — 리워드 일지·운동 탭·날씨 칸에 함께 표시 */
