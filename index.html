@@ -9251,9 +9251,21 @@ var KAKAO_JS_KEY = 'b694905d4314e712f7d5578ca93f39fc';
 var KAKAO_SDK_URL = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
 var KAKAO_REDIRECT_URI = 'https://fclafiano.github.io/';
 var kakaoSdkState = 0;      /* 0 없음 · 1 불러오는 중 · 2 준비됨 · -1 실패 */
-var KAKAO_SRV_KEY = 'fcl_kakao_srv';   /* '' 모름 · 'ok' 서버 교환 가능 · 'off' 브라우저 교환 */
-function kakaoSrvMode(){ try { return String(localStorage.getItem(KAKAO_SRV_KEY) || ''); } catch (e){ return ''; } }
-function kakaoSrvSet(v){ try { localStorage.setItem(KAKAO_SRV_KEY, String(v)); } catch (e){} }
+var KAKAO_SRV_KEY = 'fcl_kakao_srv';   /* '' 모름 · 'ok' 서버 교환 가능 · 'off:시각' 하루 동안 브라우저 교환 */
+function kakaoSrvMode(){
+  try {
+    var raw = String(localStorage.getItem(KAKAO_SRV_KEY) || '');
+    if (raw === 'ok') return 'ok';
+    if (raw.indexOf('off:') === 0){
+      var t = Number(raw.slice(4)) || 0;
+      if (Date.now() - t < 86400000) return 'off';
+    }
+  } catch (e){}
+  return '';
+}
+function kakaoSrvSet(v){
+  try { localStorage.setItem(KAKAO_SRV_KEY, v === 'off' ? 'off:' + Date.now() : String(v)); } catch (e){}
+}
 var kakaoPending = null;    /* {kakaoId, nickname} — 닉네임이 명단과 달라 이름을 골라야 할 때 */
 
 /* 카카오 개발자센터에 등록한 리다이렉트 주소. 로컬 테스트만 현재 주소를 쓴다. */
@@ -9363,7 +9375,11 @@ function kakaoExchangeCode(code, cb){
     if (!err && res && res.ok){ kakaoSrvSet('ok'); cb(null, res); return; }
     var why = String((res && res.error) || (err && err.message) || '');
     if (mode !== 'ok' && /permission|UrlFetchApp|권한|외부/i.test(why)){
-      kakaoBrowserExchange(code, cb);
+      /* 하루 동안은 서버 교환을 건너뛰고 바로 브라우저 교환으로 간다 */
+      kakaoBrowserExchange(code, function(e2, r2){
+        if (!e2 && r2 && r2.ok) kakaoSrvSet('off');
+        cb(e2, r2);
+      });
       return;
     }
     cb(err, res);
