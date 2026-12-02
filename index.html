@@ -609,6 +609,92 @@ details.card summary::after{content:"▾";float:right;color:var(--dim);font-size
 details.card[open] summary::after{content:"▴"}
 details.card[open] summary{margin-bottom:9px}
 .errbar{background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.45);color:#ffc9c9;font-size:12px;padding:10px 12px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-all}
+
+/* ============ 📋 라인업 (고알레 스타일 피치) ============ */
+.tabs.three{grid-template-columns:repeat(3,1fr)}
+.lu-tabs3 .tab{font-size:10.5px}
+.lu-match{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0b130e;border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-top:9px;flex-wrap:wrap}
+.lu-match .vs{font-size:13px;font-weight:900;color:#cfe6d8;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.lu-match .vs .r{color:#ff7a7a}
+.lu-match .vs .b{color:#7db8ff}
+.lu-match .vs em{font-style:normal;font-size:10px;font-weight:800;color:#20180a;background:var(--yellow);border-radius:5px;padding:1px 5px;letter-spacing:-.2px}
+.lu-votes{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lu-votes span{display:flex;align-items:center;gap:3px}
+.lu-votes b{font-size:13px;color:#dcece3}
+.lu-votes .o b{color:#8df3c1}
+.lu-votes .a b{color:#ffdf9a}
+.lu-votes .x b{color:#ff9a9a}
+.lu-team{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0b130e;border:1px solid var(--line);border-radius:999px;padding:3px;margin:10px auto 0;max-width:260px}
+.lu-team button{font-size:13px;font-weight:900;padding:7px 0;border-radius:999px;color:var(--muted);letter-spacing:.4px;transition:background .15s,color .15s}
+.lu-team button.on[data-team="red"]{background:linear-gradient(180deg,#ff5d5d,#c92a3c);color:#fff;box-shadow:0 2px 10px rgba(255,60,80,.32)}
+.lu-team button.on[data-team="blue"]{background:linear-gradient(180deg,#4f9dff,#1f5fd0);color:#fff;box-shadow:0 2px 10px rgba(60,130,255,.32)}
+.lu-qbar{display:flex;gap:5px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.lu-qbar::-webkit-scrollbar{display:none}
+.lu-q{flex:0 0 auto;font-size:12px;font-weight:800;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:#0d1510;color:var(--muted);letter-spacing:-.2px}
+.lu-q.on{color:#dffbea;background:var(--green-t);border-color:rgba(25,195,125,.45)}
+.lu-q.has:not(.on)::after{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--green);margin-left:3px;vertical-align:middle}
+.lu-tools{display:flex;gap:6px;align-items:center;margin-top:10px}
+.lu-tools select{font-size:12px;padding:7px 28px 7px 9px;height:auto;width:auto;min-width:92px;flex:0 0 auto}
+.lu-auto{flex:1;background:linear-gradient(180deg,#1bcf85,#0f9e63);color:#04170e;font-weight:900;font-size:12.5px;border-radius:10px;padding:10px 8px;border:1px solid #0b7c4d;white-space:nowrap;letter-spacing:-.2px}
+.lu-auto:active{transform:scale(.985)}
+.lu-summary{margin-top:9px;font-size:11px;color:#b7c9be;line-height:1.6;background:#0b130e;border:1px solid var(--line);border-radius:9px;padding:8px 10px;display:none;letter-spacing:-.1px}
+.lu-summary.show{display:block}
+.lu-summary b{color:#dffbea}
+.lu-summary .vsmini{color:var(--dim);font-size:10px;font-weight:700}
+.lu-supp{display:none;align-items:center;gap:6px;margin-top:7px;font-size:11px;color:var(--muted)}
+.lu-supp.show{display:flex}
+.lu-supp input{width:15px;height:15px;flex:0 0 auto;accent-color:#19c37d}
+.lu-pitchwrap{margin-top:10px;padding:0 1px}
+.pitch{position:relative;width:100%;aspect-ratio:30/43;border-radius:13px;overflow:hidden;background:#0a3d24;box-shadow:inset 0 0 55px rgba(0,0,0,.5),0 3px 16px rgba(0,0,0,.35)}
+.lu-art{position:absolute;inset:0}
+.lu-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lu-slots{position:absolute;inset:0}
+.lu-slot{position:absolute;transform:translate(-50%,-50%);width:46px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0;border:0;background:none}
+.lu-ava{position:relative;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:#12211a;display:block;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.lu-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 22%;display:block}
+.lu-ava .ph{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#cfe6d8;background:radial-gradient(circle at 30% 25%,#2c4436,#12211a)}
+.lu-slot.red .lu-ava{border-color:#ff5d5d;box-shadow:0 0 0 2px rgba(255,60,80,.28),0 2px 6px rgba(0,0,0,.45)}
+.lu-slot.blue .lu-ava{border-color:#5aa9ff;box-shadow:0 0 0 2px rgba(60,140,255,.28),0 2px 6px rgba(0,0,0,.45)}
+.lu-slot.empty .lu-ava{border-style:dashed;border-color:rgba(255,255,255,.42);background:rgba(2,20,12,.35);box-shadow:none}
+.lu-slot.empty .lu-ava .ph{background:none;color:rgba(255,255,255,.62);font-size:14px;font-weight:700}
+.lu-nm{max-width:50px;font-size:9.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;letter-spacing:-.3px}
+.lu-nm.lu-role{color:rgba(255,255,255,.72);font-size:8.5px;font-weight:700;letter-spacing:.4px}
+.lu-no{font-size:8.5px;font-weight:800;color:#f2c14e;text-shadow:0 1px 3px rgba(0,0,0,.95);line-height:1;letter-spacing:-.2px;min-height:9px}
+.lu-badge{position:absolute;right:1px;top:-1px;width:13px;height:13px;border-radius:50%;font-style:normal;font-size:8px;font-weight:900;line-height:13px;text-align:center;color:#fff;letter-spacing:0}
+.lu-slot.red .lu-badge{background:#e23b4e}
+.lu-slot.blue .lu-badge{background:#2f7bdc}
+.lu-empty-note{position:absolute;left:0;right:0;top:55%;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.85);font-size:12px;font-weight:800;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.8);pointer-events:none;line-height:1.5}
+.lu-empty-note span{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.62)}
+.lu-foot{display:flex;gap:6px;margin-top:10px}
+.lu-foot .btn{flex:1;font-size:11.5px;padding:9px 6px;white-space:nowrap}
+.lu-mode{margin-top:8px;font-size:11px;line-height:1.55;border-radius:9px;padding:7px 10px;background:#0b130e;border:1px solid var(--line);color:var(--muted);letter-spacing:-.1px}
+.lu-mode b{color:#dcece3}
+.lu-mode.draft{border-color:rgba(242,193,78,.4);background:rgba(242,193,78,.07);color:#e8d9a8}
+.lu-mode.admin{border-color:rgba(25,195,125,.4);background:rgba(25,195,125,.07);color:#a9e6c6}
+.lu-legend{font-size:10.5px;color:var(--dim);margin:8px 2px 0;line-height:1.65}
+.lu-legend b{color:#b7c9be;font-weight:700}
+.lu-picks{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:5px;padding-right:2px}
+.lu-pick{display:flex;align-items:center;gap:8px;background:#0e1712;border:1px solid var(--line);border-radius:10px;padding:7px 9px;text-align:left;width:100%}
+.lu-pick .lu-ava{width:30px;height:30px;flex:0 0 30px}
+.lu-pick-n{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lu-pick-n em{font-style:normal;font-size:10.5px;color:#f2c14e;font-weight:800}
+.lu-pick-s{font-size:10.5px;color:var(--dim);flex:0 0 auto;font-variant-numeric:tabular-nums}
+.lu-tag{font-size:9.5px;font-weight:800;border-radius:5px;padding:1px 5px;flex:0 0 auto;background:#0e1712;border:1px solid var(--line);color:#8ba396}
+.lu-tag.att{color:#8df3c1;border-color:rgba(25,195,125,.4);background:rgba(25,195,125,.1)}
+.lu-qpick{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.lu-qpick .lu-q{padding:8px 13px;font-size:12.5px}
+.lu-qpick .lu-q.on{color:#dffbea;background:var(--green-t);border-color:rgba(25,195,125,.5)}
+.lu-check{display:flex;align-items:center;gap:7px;font-size:12px;color:#b7c9be;margin-top:4px}
+.lu-check input{width:16px;height:16px;accent-color:#19c37d}
+.lu-saveinfo{font-size:10.5px;color:var(--dim);margin-top:6px;text-align:right}
+@media (max-width:360px){
+  .lu-slot{width:42px}
+  .lu-ava{width:31px;height:31px}
+  .lu-nm{max-width:46px;font-size:9px}
+  .lu-badge{width:12px;height:12px;line-height:12px;font-size:7.5px}
+  .lu-tools select{min-width:84px;font-size:11.5px}
+  .lu-auto{font-size:12px;padding:9px 6px}
+}
 @media (max-width:360px){
   .segbtn{font-size:11.5px;padding:4px 1px}.segbtn b{font-size:11.5px}.segbtn em{font-size:8.5px}
   .attcrit{gap:5px}.ac{padding:6px 6px 7px}.ac b{font-size:11px;padding-right:0}.ac em{position:static;display:block;font-size:11px;margin-top:2px}.ac span{font-size:8.5px}
@@ -640,9 +726,10 @@ details.card[open] summary{margin-bottom:9px}
       <button class="tab" data-tab="rank"><i>🏆</i><span>랭킹</span></button>
       <button class="tab" data-tab="data"><i>💾</i><span>데이터</span></button>
     </nav>
-    <nav class="tabs two" id="sportTabs" style="display:none">
+    <nav class="tabs three lu-tabs3" id="sportTabs" style="display:none">
       <button class="tab on" data-tab="sportrank"><i>🏅</i><span>운동 랭킹</span></button>
       <button class="tab" data-tab="sport"><i>⚽</i><span>경기 기록</span></button>
+      <button class="tab" data-tab="lineup"><i>📋</i><span>라인업</span></button>
     </nav>
   </div>
 </header>
@@ -652,8 +739,8 @@ details.card[open] summary{margin-bottom:9px}
   <section class="kings" id="monthlyKings" aria-label="이달의 득점왕·도움왕·디월왕">
     <div class="kings-head">
       <div class="kings-tabs" id="kingsTabs" role="tablist" aria-label="이달의 / 지난달">
-        <button type="button" class="ktab on" id="kingsTab0" data-m="0" role="tab">12월의</button>
-        <button type="button" class="ktab" id="kingsTab1" data-m="-1" role="tab">11월의</button>
+        <button type="button" class="ktab on" id="kingsTab0" data-m="0" role="tab">12월</button>
+        <button type="button" class="ktab" id="kingsTab1" data-m="-1" role="tab">11월</button>
       </div>
       <div class="kings-note" id="kingsNote">⚽ FC 라피아노</div>
     </div>
@@ -1008,6 +1095,68 @@ details.card[open] summary{margin-bottom:9px}
     <div class="shead"><div class="c1">순위</div><div class="cav"></div><div class="c2">회원</div><div>골</div><div>어시</div><div>공격P</div><div>디월</div></div>
     <div id="sportRankList"></div>
   </section>
+
+  <!-- ================= SPORT 3 : 📋 라인업 ================= -->
+  <section class="view" id="view-lineup">
+    <div class="card">
+      <div class="wkbar">
+        <button type="button" class="wknav" id="lineupWkPrev" aria-label="이전 주차">‹</button>
+        <div class="wtitle" id="lineupWkTitle">1주차</div>
+        <button type="button" class="wknav" id="lineupWkNext" aria-label="다음 주차">›</button>
+        <div class="wdate" id="lineupWkDate">2026-01-04 (일)</div>
+      </div>
+      <div class="field">
+        <label>주차 · 경기일 <span id="lineupWkYear" class="labelyear">2026년</span></label>
+        <select id="lineupWeekSel"></select>
+      </div>
+      <div class="lu-match">
+        <div class="vs"><em>자체전</em> <span class="r">RED</span> <span style="color:var(--dim);font-size:11px">vs</span> <span class="b">BLUE</span></div>
+        <div class="lu-votes" aria-label="투표 현황">
+          <span class="o">○ <b id="luVoteO">0</b></span>
+          <span class="a">△ <b id="luVoteA">0</b></span>
+          <span class="x">✕ <b id="luVoteX">0</b></span>
+        </div>
+      </div>
+      <div class="lu-team" id="luTeamToggle" role="tablist" aria-label="팀 선택">
+        <button type="button" data-team="red" class="on" role="tab">RED</button>
+        <button type="button" data-team="blue" role="tab">BLUE</button>
+      </div>
+      <div class="lu-qbar" id="luQBar" role="tablist" aria-label="쿼터 선택">
+        <button type="button" class="lu-q on" data-q="1">1Q</button>
+        <button type="button" class="lu-q" data-q="2">2Q</button>
+        <button type="button" class="lu-q" data-q="3">3Q</button>
+        <button type="button" class="lu-q" data-q="4">4Q</button>
+        <button type="button" class="lu-q" data-q="5">5Q</button>
+        <button type="button" class="lu-q" data-q="6">6Q</button>
+      </div>
+      <div class="lu-tools">
+        <select id="luFormation" aria-label="포메이션">
+          <option value="4-3-3">4-3-3</option>
+          <option value="4-4-2">4-4-2</option>
+          <option value="3-5-2">3-5-2</option>
+          <option value="4-2-3-1">4-2-3-1</option>
+        </select>
+        <button type="button" class="lu-auto" id="btnLuAuto">⚡ 2026 기록 기반 자동 스쿼드</button>
+      </div>
+      <label class="lu-supp" id="luSuppWrap"><input type="checkbox" id="luSupplement" checked> 참석 투표가 적으면 2026 출석 상위 회원으로 보충</label>
+    </div>
+
+    <div class="lu-pitchwrap">
+      <div class="pitch" id="luPitch">
+        <div class="lu-art" id="luPitchArt" aria-hidden="true"></div>
+        <div class="lu-slots" id="luSlots"></div>
+        <div class="lu-empty-note" id="luEmptyNote" style="display:none">⚽ 정해진 라인업이 없어요<span>⚡ 자동 스쿼드로 채우거나 빈 자리를 눌러 보세요</span></div>
+      </div>
+    </div>
+    <div class="lu-foot">
+      <button type="button" class="btn" id="btnLuCopyQ">📋 다른 쿼터로 복사</button>
+      <button type="button" class="btn admin-only" id="btnLuShare">☁️ 팀에 저장</button>
+    </div>
+    <div class="lu-saveinfo" id="luSaveInfo"></div>
+    <div class="lu-summary" id="luSummary"></div>
+    <div class="lu-mode" id="luModeNote"></div>
+    <p class="lu-legend">빈 자리나 선수를 <b>누르면</b> 그 자리에 넣을 회원을 고를 수 있습니다. ⚡ 자동 스쿼드는 <b>투표 ○·△</b> 참석자(없으면 2026 출석 상위)를 <b>공격P·디월·출석</b>으로 평가해 RED·BLUE를 스네이크 드래프트로 나누고, △(1~5쿼터) 참석자는 6쿼터에 넣지 않습니다. 포지션을 입력한 회원은 그 자리에 우선 배치하고, 미입력자는 기록으로 추정합니다.</p>
+  </section>
 </main>
 
 <div class="bottombar" id="bottombar">
@@ -1331,6 +1480,7 @@ function defaultState(){
     members: members,
     activeYear: YEAR_DEFAULT,
     years: {},
+    lineups: {},
     createdAt: new Date().toISOString(),
     updatedAt: ''
   };
@@ -1413,6 +1563,53 @@ function normalizeVotes(raw){
       };
     });
     if (Object.keys(clean).length) out[String(n)] = clean;
+  });
+  return out;
+}
+
+/* 📋 라인업 저장본 정리 — {연도: {주차: {formation, red:{1~6:[mid…]}, blue:{…}, auto, summary, savedAt, savedBy}}} */
+function normalizeLineups(raw){
+  var out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  function cleanArr(arr){
+    var a = [];
+    for (var i = 0; i < 11; i++){
+      var v = arr && arr[i];
+      a.push(typeof v === 'string' ? v : '');
+    }
+    return a;
+  }
+  Object.keys(raw).forEach(function(yk){
+    var y = Number(yk);
+    if (!isFinite(y) || y < 2000 || y > 2200) return;
+    var node = raw[yk];
+    if (!node || typeof node !== 'object') return;
+    var weeks = {};
+    Object.keys(node).forEach(function(wk){
+      var w = Number(wk);
+      if (!isFinite(w) || w < 1 || w > 60 || Math.floor(w) !== w) return;
+      var l = node[wk];
+      if (!l || typeof l !== 'object') return;
+      var clean = {
+        formation: (/^[0-9]-[0-9]-[0-9](-[0-9])?$/.test(String(l.formation || '')) ? String(l.formation) : '4-3-3'),
+        red: {}, blue: {},
+        auto: !!l.auto,
+        summary: String(l.summary || '').slice(0, 600),
+        savedAt: String(l.savedAt || ''),
+        savedBy: String(l.savedBy || '').slice(0, 40)
+      };
+      ['red','blue'].forEach(function(t){
+        var src = l[t];
+        if (!src || typeof src !== 'object') return;
+        Object.keys(src).forEach(function(qk){
+          var q = Number(qk);
+          if (!(q >= 1 && q <= 6)) return;
+          clean[t][String(q)] = cleanArr(src[qk]);
+        });
+      });
+      if (Object.keys(clean.red).length || Object.keys(clean.blue).length) weeks[String(w)] = clean;
+    });
+    if (Object.keys(weeks).length) out[String(y)] = weeks;
   });
   return out;
 }
@@ -1512,6 +1709,7 @@ function normalize(s){
     members: normalizeMemberList(s.members, d.members),
     activeYear: 0,
     years: {},
+    lineups: normalizeLineups(s.lineups),
     createdAt: s.createdAt || d.createdAt,
     updatedAt: s.updatedAt || ''
   };
@@ -2171,6 +2369,9 @@ var ui = {
   sportQuarter: 'all',
   sportRankSearch: '',
   sportSort: 'ap',
+  luTeam: 'red',
+  luQuarter: '1',
+  luFormation: '4-3-3',
   voteSearch: '',
   voteSort: 'time',
   voteStatus: '',
@@ -2302,14 +2503,13 @@ function showTab(name){
   if (ui.cat === 'sport') ui.tabSport = name;
   else if (ui.cat === 'admin') ui.tabAdmin = name;
   $$('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === name); });
-  ['vote', 'today', 'squad', 'rank', 'data', 'sport', 'sportrank'].forEach(function(t){
+  ['vote', 'today', 'squad', 'rank', 'data', 'sport', 'sportrank', 'lineup'].forEach(function(t){
     var v = $('#view-' + t);
     if (v) v.classList.toggle('on', t === name);
   });
   var bb = $('#bottombar');
   if (bb) bb.style.display = (name === 'today' || name === 'sport') ? '' : 'none';
-  var kingsSec = $('#monthlyKings');
-  if (kingsSec) kingsSec.style.display = (name === 'today' || name === 'vote') ? '' : 'none';
+  updateMonthlyKingsVisibility();
   document.body.classList.toggle('notoday', name !== 'today' && name !== 'sport');
   if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
   if (name === 'vote') renderVote();
@@ -2319,8 +2519,15 @@ function showTab(name){
   if (name === 'data') renderData();
   if (name === 'sport') renderSport();
   if (name === 'sportrank') renderSportRank();
+  if (name === 'lineup') renderLineup();
 }
 
+/* 👑 이달의 왕 — ⚽ 운동 카테고리 상단에서만 보여 준다 (투표·리워드에서는 숨김) */
+function updateMonthlyKingsVisibility(){
+  var sec = $('#monthlyKings');
+  if (!sec) return;
+  sec.style.display = (ui.cat === 'sport') ? '' : 'none';
+}
 /* 카테고리 전환: 🗳️ 투표 ↔ 📋 리워드(출결·포인트) ↔ ⚽ 운동(골·어시·디월) */
 function setCategory(cat){
   ui.cat = (cat === 'vote' || cat === 'sport') ? cat : 'admin';
@@ -2397,6 +2604,7 @@ function setYear(y, keepWeek){
   renderData();
   renderSport();
   renderSportRank();
+  renderLineup();
   renderVote();
 }
 
@@ -2635,6 +2843,697 @@ function renderSportRank(){
   var rows = q ? ranked.filter(function(r){ return matchName(r.name, q); }) : ranked;
   var el = $('#sportRankList');
   if (el) el.innerHTML = rows.length ? rows.map(sportRankRowHtml).join('') : '<div class="empty">해당하는 회원이 없습니다.</div>';
+}
+
+/* =========================================================
+   📋 라인업 — 고알레 스타일 축구장 피치 + 2026 기록 기반 자동 스쿼드
+   ========================================================= */
+var LU_TEAMS = ['red', 'blue'];
+var LU_TEAM_NAME = {red:'RED', blue:'BLUE'};
+var LU_DRAFT_KEY = 'fcRapianoLuDraft_v1';
+/* 포메이션별 줄: GK 1 + 필드 10. y는 피치 위(0)~아래(1), n은 그 줄 인원 */
+var LU_FORMS = {
+  '4-3-3':  [{role:'GK', n:1, y:0.06},  {role:'DF', n:4, y:0.225}, {role:'MF', n:3, y:0.45},  {role:'FW', n:3, y:0.715}],
+  '4-4-2':  [{role:'GK', n:1, y:0.06},  {role:'DF', n:4, y:0.225}, {role:'MF', n:4, y:0.45},  {role:'FW', n:2, y:0.715}],
+  '3-5-2':  [{role:'GK', n:1, y:0.06},  {role:'DF', n:3, y:0.225}, {role:'MF', n:5, y:0.45},  {role:'FW', n:2, y:0.715}],
+  '4-2-3-1':[{role:'GK', n:1, y:0.06},  {role:'DF', n:4, y:0.21},  {role:'MF', n:2, y:0.375}, {role:'MF', n:3, y:0.545}, {role:'FW', n:1, y:0.74}]
+};
+var LU_X = {1:[0.5], 2:[0.35,0.65], 3:[0.22,0.5,0.78], 4:[0.15,0.38,0.62,0.85], 5:[0.09,0.295,0.5,0.705,0.91]};
+function luFormation(f){ return Object.prototype.hasOwnProperty.call(LU_FORMS, String(f)) ? String(f) : '4-3-3'; }
+function luSlotTemplate(f){
+  var form = luFormation(f), out = [];
+  LU_FORMS[form].forEach(function(line){
+    var xs = LU_X[line.n] || LU_X[1];
+    for (var i = 0; i < line.n; i++) out.push({role:line.role, x:xs[i], y:line.y});
+  });
+  return out;
+}
+function luSlotCounts(f){
+  var c = {GK:0, DF:0, MF:0, FW:0};
+  luSlotTemplate(f).forEach(function(s){ c[s.role]++; });
+  return c;
+}
+
+/* ---------- 저장본 ---------- */
+function luStore(){ if (!state.lineups || typeof state.lineups !== 'object') state.lineups = {}; return state.lineups; }
+function luOfficial(y, w){
+  var bucket = luStore()[String(y)];
+  if (!bucket) return null;
+  return bucket[String(w)] || null;
+}
+function luSetOfficial(y, w, node){
+  var st = luStore();
+  if (!st[String(y)]) st[String(y)] = {};
+  st[String(y)][String(w)] = node;
+  node.savedAt = '';
+}
+function luCloneNode(node){
+  if (!node) return null;
+  var out = {formation:luFormation(node.formation), red:{}, blue:{}, auto:!!node.auto, summary:String(node.summary || ''), savedAt:String(node.savedAt || ''), savedBy:String(node.savedBy || '')};
+  LU_TEAMS.forEach(function(t){
+    Object.keys(node[t] || {}).forEach(function(q){ out[t][q] = (node[t][q] || []).slice(0, 11); });
+  });
+  return out;
+}
+function luDraftFor(y, w){
+  if (luDraft && Number(luDraft.y) === Number(y) && Number(luDraft.w) === Number(w)) return luDraft;
+  return null;
+}
+var luDraft = null;
+function luLoadDraft(){
+  try {
+    var raw = localStorage.getItem(LU_DRAFT_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && o.y && o.w && o.formation){ luDraft = luCloneNode(o) || null; if (luDraft){ luDraft.y = Number(o.y); luDraft.w = Number(o.w); } }
+  } catch (e){}
+}
+function luSaveDraft(){
+  try {
+    if (luDraft) localStorage.setItem(LU_DRAFT_KEY, JSON.stringify(luDraft));
+    else localStorage.removeItem(LU_DRAFT_KEY);
+  } catch (e){}
+}
+function luClearDraft(){ luDraft = null; luSaveDraft(); }
+/* 지금 화면이 보여 줄 라인업 — 일반 회원이 시뮬레이션(미리보기)을 만들었으면 그것 */
+function luActive(){
+  if (!isAdmin()){
+    var d = luDraftFor(activeYear(), ui.week);
+    if (d) return {node:d, draft:true};
+  }
+  return {node:luOfficial(activeYear(), ui.week), draft:false};
+}
+/* 수정용 노드 — 관리자는 공식 저장본, 일반 회원은 이 기기 미리보기 */
+function luNodeForEdit(){
+  var y = activeYear(), w = ui.week;
+  if (!isAdmin()){
+    var d = luDraftFor(y, w);
+    if (!d){
+      d = luCloneNode(luOfficial(y, w)) || {formation:luFormation(ui.luFormation), red:{}, blue:{}, auto:false, summary:'', savedAt:'', savedBy:''};
+      d.y = y; d.w = w;
+      luDraft = d;
+    }
+    return d;
+  }
+  var node = luOfficial(y, w);
+  if (!node){
+    node = {formation:luFormation(ui.luFormation), red:{}, blue:{}, auto:false, summary:'', savedAt:'', savedBy:''};
+  }
+  return node;
+}
+function luPersist(node){
+  if (isAdmin()){
+    luSetOfficial(activeYear(), ui.week, node);
+    saveNow();
+  } else {
+    node.y = activeYear(); node.w = ui.week;
+    luDraft = node;
+    luSaveDraft();
+  }
+  renderLineup();
+}
+function luSlotArray(node, team, q){
+  var arr = (node && node[team] && node[team][String(q)]) || [];
+  var out = arr.slice(0, 11);
+  while (out.length < 11) out.push('');
+  return out;
+}
+/* 이전 포메이션의 선수들을 새 포메이션 자리로 옮긴다 (같은 역할 → 먼저, 남으면 옆 줄로) */
+function luRemap(arr, fromF, toF){
+  var old = luSlotTemplate(fromF), buckets = {GK:[], DF:[], MF:[], FW:[]};
+  old.forEach(function(s, i){ buckets[s.role].push((arr && arr[i]) || ''); });
+  var taken = {};
+  function draw(role){
+    var prefs = role === 'GK' ? ['GK'] : role === 'DF' ? ['DF','MF','FW'] : role === 'MF' ? ['MF','FW','DF'] : ['FW','MF','DF'];
+    for (var i = 0; i < prefs.length; i++){
+      var b = buckets[prefs[i]];
+      for (var j = 0; j < b.length; j++){
+        if (b[j] && !taken[b[j]]){ taken[b[j]] = 1; return b[j]; }
+      }
+    }
+    return '';
+  }
+  var out = [];
+  luSlotTemplate(toF).forEach(function(s){ out.push(draw(s.role)); });
+  return out;
+}
+
+/* ---------- 피치 그림 ---------- */
+function luPitchSvg(){
+  var W = 300, H = 430, topW = 150, botW = 300;
+  function wAt(t){ return topW + (botW - topW) * t; }
+  function lAt(t){ return (W - wAt(t)) / 2; }
+  function yAt(t){ return H * t; }
+  var line = 'stroke="rgba(226,255,240,.4)" stroke-width="2" fill="none"';
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+  var bands = 10;
+  for (var i = 0; i < bands; i++){
+    var t0 = i / bands, t1 = (i + 1) / bands;
+    svg += '<polygon points="' + lAt(t0).toFixed(1) + ',' + yAt(t0).toFixed(1) + ' ' + (W - lAt(t0)).toFixed(1) + ',' + yAt(t0).toFixed(1) +
+      ' ' + (W - lAt(t1)).toFixed(1) + ',' + yAt(t1).toFixed(1) + ' ' + lAt(t1).toFixed(1) + ',' + yAt(t1).toFixed(1) + '" fill="' + (i % 2 ? '#0f5a34' : '#0c4c2c') + '"/>';
+  }
+  /* 외곽 */
+  svg += '<polygon points="' + lAt(0).toFixed(1) + ',0 ' + (W - lAt(0)).toFixed(1) + ',0 ' + W + ',' + H + ' 0,' + H + '" ' + line + '/>';
+  /* 하프라인 */
+  svg += '<line x1="' + lAt(0.5).toFixed(1) + '" y1="' + yAt(0.5).toFixed(1) + '" x2="' + (W - lAt(0.5)).toFixed(1) + '" y2="' + yAt(0.5).toFixed(1) + '" ' + line + '/>';
+  /* 센터서클 */
+  svg += '<ellipse cx="150" cy="' + yAt(0.5).toFixed(1) + '" rx="34" ry="25" ' + line + '/>';
+  svg += '<ellipse cx="150" cy="' + yAt(0.5).toFixed(1) + '" rx="2.4" ry="2" fill="rgba(226,255,240,.55)"/>';
+  function box(t0, t1, ratio){
+    var h0 = wAt(t0) * ratio / 2, h1 = wAt(t1) * ratio / 2;
+    return '<polygon points="' + (150 - h0).toFixed(1) + ',' + yAt(t0).toFixed(1) + ' ' + (150 + h0).toFixed(1) + ',' + yAt(t0).toFixed(1) +
+      ' ' + (150 + h1).toFixed(1) + ',' + yAt(t1).toFixed(1) + ' ' + (150 - h1).toFixed(1) + ',' + yAt(t1).toFixed(1) + '" ' + line + '/>';
+  }
+  /* 먼 쪽(위) 페널티박스·골박스 */
+  svg += box(0, 0.135, 0.62) + box(0, 0.055, 0.32);
+  /* 가까운 쪽(아래) 페널티박스·골박스 */
+  svg += box(0.865, 1, 0.72) + box(0.945, 1, 0.38);
+  svg += '</svg>';
+  return svg;
+}
+function luSlotPos(s){
+  var wf = (150 + 150 * s.y) / 300;
+  var left = 50 + (s.x - 0.5) * wf * 100;
+  return 'left:' + left.toFixed(3) + '%;top:' + (s.y * 100).toFixed(2) + '%';
+}
+function luAvatarHtml(m, name){
+  var p = profileOf(name) || {};
+  var avatar = (m && m.avatar) || p.avatar || '';
+  var initial = String(name || '?').trim().charAt(0) || '?';
+  var inner;
+  if (avatar){
+    inner = '<img src="' + esc(avatar) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+      '<span class="ph" style="display:none">' + esc(initial) + '</span>';
+  } else {
+    inner = '<span class="ph">' + esc(initial) + '</span>';
+  }
+  return '<span class="lu-ava">' + inner + '</span>';
+}
+function luSlotHtml(slot, idx, mid, team){
+  var m = mid ? memberById(mid) : null;
+  if (!m) mid = '';
+  var p = m ? (profileOf(m.name) || {}) : {};
+  var num = m ? String(m.number || p.number || '').trim() : '';
+  var head = m ? luAvatarHtml(m, m.name) : '<span class="lu-ava"><span class="ph">+</span></span>';
+  var body = m
+    ? '<span class="lu-nm">' + esc(m.name) + '</span><span class="lu-no">' + (num ? '#' + esc(num) : '&nbsp;') + '</span><em class="lu-badge">' + (team === 'red' ? 'R' : 'B') + '</em>'
+    : '<span class="lu-nm lu-role">' + slot.role + '</span><span class="lu-no">&nbsp;</span>';
+  return '<button type="button" class="lu-slot ' + (m ? team : 'empty') + '" data-lu-slot="' + idx + '" data-lu-team="' + team + '" data-lu-q="' + ui.luQuarter + '" style="' + luSlotPos(slot) + '" aria-label="' + (m ? esc(m.name) + ' ' + slot.role : slot.role + ' 빈 자리') + '">' + head + body + '</button>';
+}
+
+/* ---------- 참석자·전력 ---------- */
+/* 투표 ○(1~6Q)·△(1~5Q) 참석자. 투표가 없으면 그 주차 출석으로 대신한다. */
+function luAttendees(y, w){
+  var map = voteMap(y, String(w));
+  var wk = weeksOf(y)[String(w)] || {};
+  var out = [];
+  state.members.forEach(function(m){
+    var e = map[m.id], st = e ? String(e.status || '').toUpperCase() : '';
+    var qmax = 0, src = '';
+    if (st === 'O'){ qmax = 6; src = 'vote'; }
+    else if (st === 'A'){ qmax = 5; src = 'vote'; }
+    else if (st === 'X'){ qmax = 0; src = 'vote'; }
+    else {
+      var a = String((wk.att && wk.att[m.id]) || '').toUpperCase();
+      if (a === 'O' || a === 'S'){ qmax = 6; src = 'att'; }
+      else if (a === 'A'){ qmax = 5; src = 'att'; }
+      else if (a === 'X' || a === 'N'){ qmax = 0; src = 'att'; }
+    }
+    if (qmax > 0) out.push({id:m.id, name:m.name, qmax:qmax, status:st || (src === 'att' ? 'ATT' : ''), src:src});
+  });
+  return out;
+}
+function luStatMap(y){
+  var sa = buildSportAggregate(null, y);
+  var aa = buildAggregate(null, y);
+  var res = {};
+  state.members.forEach(function(m){
+    var s = sa[m.id] || {goals:0, assists:0, walls:0, ap:0};
+    var a = aa[m.id] || {attendance:0};
+    var pos = String(m.position || '').toUpperCase();
+    if (pos !== 'GK' && pos !== 'DF' && pos !== 'MF' && pos !== 'FW') pos = '';
+    var power = s.ap * 1.0 + s.walls * 0.8 + a.attendance * 0.35 + (pos === 'FW' ? 1.2 : pos === 'MF' ? 0.6 : pos === 'DF' ? 0.2 : 0);
+    res[m.id] = {id:m.id, name:m.name, goals:s.goals, assists:s.assists, walls:s.walls, ap:s.ap, att:a.attendance, pos:pos, power:power};
+  });
+  return res;
+}
+function luByPower(a, b){
+  if (b.power !== a.power) return b.power - a.power;
+  if (b.ap !== a.ap) return b.ap - a.ap;
+  return String(a.name).localeCompare(String(b.name), 'ko');
+}
+/* 스네이크 드래프트: 전력 순으로 R,B,B,R,R,B … */
+function luSnake(players){
+  var red = [], blue = [];
+  players.forEach(function(p, i){
+    var pair = Math.floor(i / 2), second = (i % 2 === 1);
+    var toRed = (pair % 2 === 0) ? !second : second;
+    (toRed ? red : blue).push(p);
+  });
+  return {red:red, blue:blue};
+}
+/* 한 팀에 GK가 몰리지 않게 맞바꿈 */
+function luBalanceGK(teams){
+  function gks(t){ return t.filter(function(p){ return p.pos === 'GK'; }); }
+  function lowNon(t){ return t.filter(function(p){ return p.pos !== 'GK'; }).sort(luByPower).pop(); }
+  var r = gks(teams.red), b = gks(teams.blue);
+  if (r.length > 1 && !b.length){
+    var give = r.sort(luByPower).pop(), take = lowNon(teams.blue);
+    if (give && take){
+      teams.red.splice(teams.red.indexOf(give), 1); teams.blue.splice(teams.blue.indexOf(take), 1);
+      teams.red.push(take); teams.blue.push(give);
+    }
+  } else if (b.length > 1 && !r.length){
+    var give2 = b.sort(luByPower).pop(), take2 = lowNon(teams.red);
+    if (give2 && take2){
+      teams.blue.splice(teams.blue.indexOf(give2), 1); teams.red.splice(teams.red.indexOf(take2), 1);
+      teams.blue.push(take2); teams.red.push(give2);
+    }
+  }
+}
+/* GK 고르기: 포지션 GK → 디월 → 공격P가 낮은 선수 */
+function luPickGK(list){
+  if (!list || !list.length) return '';
+  var ex = list.filter(function(p){ return p.pos === 'GK'; }).sort(luByPower);
+  if (ex.length) return ex[0].id;
+  var w = list.slice().sort(function(a, b){ return (b.walls || 0) - (a.walls || 0) || (a.ap || 0) - (b.ap || 0); });
+  return w[0].id;
+}
+/* 선택된 선수를 포메이션 자리에 배치: GK → 명시 포지션 → 남은 선수는 공격수 줄부터 (강한 선수가 앞) */
+function luAssign(sel, tpl, gkId){
+  var arr = [];
+  for (var i = 0; i < tpl.length; i++) arr.push('');
+  if (!sel.length) return arr;
+  var sorted = sel.slice().sort(luByPower);
+  var byId = {};
+  sorted.forEach(function(p){ byId[p.id] = p; });
+  var gk = (gkId && byId[gkId]) ? byId[gkId] : null;
+  if (!gk){ var gid = luPickGK(sorted); gk = byId[gid] || null; }
+  if (!gk) return arr;
+  var used = {};
+  used[gk.id] = 1;
+  for (var i2 = 0; i2 < tpl.length; i2++){ if (tpl[i2].role === 'GK'){ arr[i2] = gk.id; break; } }
+  var rest = sorted.filter(function(p){ return !used[p.id]; });
+  ['DF','MF','FW'].forEach(function(role){
+    var slots = [];
+    for (var i3 = 0; i3 < tpl.length; i3++) if (tpl[i3].role === role) slots.push(i3);
+    var ex = rest.filter(function(p){ return p.pos === role && !used[p.id]; });
+    for (var k = 0; k < slots.length && k < ex.length; k++){ arr[slots[k]] = ex[k].id; used[ex[k].id] = 1; }
+  });
+  var left = rest.filter(function(p){ return !used[p.id]; });
+  var order = [];
+  ['FW','MF','DF'].forEach(function(role){
+    for (var i4 = 0; i4 < tpl.length; i4++) if (tpl[i4].role === role && !arr[i4]) order.push(i4);
+  });
+  for (var i5 = 0; i5 < order.length && i5 < left.length; i5++) arr[order[i5]] = left[i5].id;
+  return arr;
+}
+/* 한 팀의 1~6쿼터 라인업 — 쿼터마다 출전 시간이 적은 선수부터 돌린다 */
+function luBuildTeamLines(team, form, gkId){
+  var tpl = luSlotTemplate(form);
+  var played = {}, lines = {};
+  for (var q = 1; q <= 6; q++){
+    var avail = team.filter(function(p){ return p.qmax >= q; });
+    avail.sort(function(a, b){
+      var pa = played[a.id] || 0, pb = played[b.id] || 0;
+      if (pa !== pb) return pa - pb;
+      return luByPower(a, b);
+    });
+    var sel = avail.slice(0, 11);
+    /* GK는 매 쿼터 출전 — 나머지 10명만 돌린다 */
+    if (gkId){
+      for (var gi = 0; gi < avail.length; gi++){
+        if (avail[gi].id === gkId && sel.indexOf(avail[gi]) < 0){
+          if (sel.length >= 11) sel.pop();
+          sel.push(avail[gi]);
+          break;
+        }
+      }
+    }
+    sel.forEach(function(p){ played[p.id] = (played[p.id] || 0) + 1; });
+    lines[String(q)] = luAssign(sel, tpl, gkId);
+  }
+  return lines;
+}
+function luTeamStat(node, team, q, stats){
+  var arr = (node && node[team] && node[team][String(q)]) || [];
+  var sum = 0, cnt = 0, goals = 0, walls = 0;
+  arr.forEach(function(mid){
+    if (!mid) return;
+    var s = stats[mid];
+    if (!s) return;
+    sum += s.ap; goals += s.goals || 0; walls += s.walls || 0; cnt++;
+  });
+  return {sum:sum, cnt:cnt, avg: cnt ? sum / cnt : 0, goals:goals, walls:walls};
+}
+
+/* ---------- 자동 스쿼드 ---------- */
+function luAutoSquad(opt){
+  opt = opt || {};
+  var y = activeYear(), w = ui.week;
+  var form = luFormation(opt.formation || ui.luFormation);
+  var stats = luStatMap(y);
+  var att = luAttendees(y, w);
+  var supplement = 0;
+  if (att.length < 6 && opt.supplement !== false){
+    var have = {};
+    att.forEach(function(a){ have[a.id] = 1; });
+    var pool = Object.keys(stats).filter(function(mid){ return !have[mid]; }).map(function(mid){ return stats[mid]; });
+    pool.sort(function(a, b){
+      if (b.att !== a.att) return b.att - a.att;
+      return luByPower(a, b);
+    });
+    while (att.length < 12 && pool.length){
+      var p = pool.shift();
+      att.push({id:p.id, name:p.name, qmax:6, status:'ADD', src:'supp'});
+      supplement++;
+    }
+  }
+  if (att.length < 2) return {ok:false, error:'참석 투표가 너무 적습니다. 먼저 투표를 받아 주세요.'};
+  var players = att.map(function(a){
+    var s = stats[a.id] || {};
+    return {id:a.id, name:a.name, qmax:a.qmax, pos:s.pos || '', power:s.power || 0, ap:s.ap || 0, walls:s.walls || 0, att:s.att || 0};
+  });
+  players.sort(luByPower);
+  var teams = luSnake(players);
+  luBalanceGK(teams);
+  var node = {formation:form, red:{}, blue:{}, auto:true, summary:'', savedAt:'', savedBy:''};
+  var gkRed = luPickGK(teams.red), gkBlue = luPickGK(teams.blue);
+  node.red = luBuildTeamLines(teams.red, form, gkRed);
+  node.blue = luBuildTeamLines(teams.blue, form, gkBlue);
+  var full = true, minCount = 99, maxCount = 0, qmin = [];
+  for (var qq = 1; qq <= 6; qq++){
+    var low = 99;
+    LU_TEAMS.forEach(function(t){
+      var n = (node[t][String(qq)] || []).filter(Boolean).length;
+      if (n < 11) full = false;
+      if (n < minCount) minCount = n;
+      if (n > maxCount) maxCount = n;
+      if (n < low) low = n;
+    });
+    qmin.push(low);
+  }
+  var r1 = luTeamStat(node, 'red', 1, stats), b1 = luTeamStat(node, 'blue', 1, stats);
+  var redNm = memberById(gkRed) ? memberById(gkRed).name : '', blueNm = memberById(gkBlue) ? memberById(gkBlue).name : '';
+  var txt = '<b style="color:#ff8a8a">RED</b> 평균 공격P ' + r1.avg.toFixed(1) + ' <span class="vsmini">vs</span> <b style="color:#8ec4ff">BLUE</b> ' + b1.avg.toFixed(1);
+  if (full){
+    txt += ' · 1~6쿼터 각 11명 배치 완료';
+  } else if (qmin[5] < 11 && qmin.slice(0, 5).every(function(c){ return c === 11; })){
+    txt += ' · 1~5쿼터 각 11명 · 6쿼터 ' + qmin[5] + '명 (△ 1~5쿼터 참석자 제외)';
+  } else {
+    txt += ' · 쿼터당 ' + minCount + '~' + maxCount + '명 배치 (참석 ' + att.length + '명)';
+  }
+  txt += ' · 대상 ' + att.length + '명 · 팀당 ' + teams.red.length + '/' + teams.blue.length + '명';
+  if (supplement) txt += '<br>🙋 참석 투표가 적어 <b>2026 출석 상위 ' + supplement + '명</b>을 보충했습니다.';
+  if (redNm || blueNm) txt += '<br>🧤 GK 추정 · RED ' + esc(redNm || '-') + ' / BLUE ' + esc(blueNm || '-');
+  node.summary = txt;
+  return {ok:true, node:node, count:att.length, supplement:supplement, full:full};
+}
+function luRunAuto(){
+  var supp = !($('#luSupplement') && !$('#luSupplement').checked);
+  var r = luAutoSquad({formation:ui.luFormation, supplement:supp});
+  if (!r.ok){ toast('⚠️ ' + r.error); return null; }
+  if (isAdmin()){
+    luSetOfficial(activeYear(), ui.week, r.node);
+    saveNow();
+    renderLineup();
+    toast('⚡ 자동 스쿼드 완성 · ☁️ 팀에 저장을 누르면 공유됩니다');
+  } else {
+    r.node.y = activeYear(); r.node.w = ui.week;
+    luDraft = r.node;
+    luSaveDraft();
+    renderLineup();
+    toast('⚡ 자동 스쿼드 완성 · 내 미리보기입니다');
+  }
+  return r;
+}
+
+/* ---------- 화면 ---------- */
+function goLineupWeek(n){
+  var total = totalWeeks();
+  var r = allowedWeekRange(activeYear());
+  if (r.all){
+    if (n < 1) n = total;
+    if (n > total) n = 1;
+  } else {
+    if (n < r.min) n = r.min;
+    if (n > r.max) n = (r.max >= r.min ? r.max : r.min);
+  }
+  ui.week = n;
+  renderLineup();
+}
+function renderLineupWeekControls(){
+  var y = activeYear(), dates = weekDatesOf(y), ws = weeksOf(y), range = clampWeekToRange(y);
+  var sel = $('#lineupWeekSel');
+  if (sel){
+    sel.innerHTML = dates.map(function(d, i){
+      var n = i + 1;
+      if (!weekInRange(n, range)) return '';
+      var ww = ws[String(n)];
+      var dd = (ww && ww.date) || d;
+      return '<option value="' + n + '"' + (n === ui.week ? ' selected' : '') + '>' + weekLabel(n, dd) + '</option>';
+    }).join('');
+    sel.value = String(ui.week);
+  }
+  var pv = $('#lineupWkPrev'), nx = $('#lineupWkNext');
+  if (pv) pv.disabled = !range.all && ui.week <= range.min;
+  if (nx) nx.disabled = !range.all && ui.week >= range.max;
+  var t = $('#lineupWkTitle'); if (t) t.textContent = ui.week + '주차';
+  var d0 = weekDateOf(ui.week, y);
+  var dt = $('#lineupWkDate'); if (dt) dt.textContent = d0 + ' (' + weekdayKo(d0) + ')';
+  var yd = $('#lineupWkYear'); if (yd) yd.textContent = y + '년';
+}
+function renderLineup(){
+  if (!HAS_DOM) return;
+  var y = activeYear(), w = ui.week;
+  renderLineupWeekControls();
+  var sm = voteSummary(w);
+  var o = $('#luVoteO'); if (o) o.textContent = sm.o;
+  var a = $('#luVoteA'); if (a) a.textContent = sm.a;
+  var x = $('#luVoteX'); if (x) x.textContent = sm.x;
+
+  var act = luActive();
+  var node = act.node;
+  var form = luFormation((node && node.formation) || ui.luFormation);
+  ui.luFormation = form;
+  var att = luAttendees(y, w);
+  var attCount = att.length;
+
+  $$('#luTeamToggle button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-team') === ui.luTeam); });
+  $$('#luQBar .lu-q').forEach(function(b){
+    var q = b.getAttribute('data-q');
+    b.classList.toggle('on', q === String(ui.luQuarter));
+    var has = false;
+    LU_TEAMS.forEach(function(t){ if ((node && node[t] && (node[t][q] || []).filter(Boolean).length)) has = true; });
+    b.classList.toggle('has', has);
+  });
+  var fs = $('#luFormation'); if (fs && fs.value !== form) fs.value = form;
+  var sw = $('#luSuppWrap'); if (sw) sw.classList.toggle('show', attCount < 6);
+
+  var art = $('#luPitchArt');
+  if (art) art.innerHTML = luPitchSvg();
+  var tpl = luSlotTemplate(form);
+  var arr = luSlotArray(node, ui.luTeam, ui.luQuarter);
+  var slotsEl = $('#luSlots');
+  var filled = 0;
+  if (slotsEl){
+    slotsEl.innerHTML = tpl.map(function(s, i){
+      if (arr[i]) filled++;
+      return luSlotHtml(s, i, arr[i], ui.luTeam);
+    }).join('');
+  }
+  var note = $('#luEmptyNote');
+  if (note) note.style.display = (node && filled) ? 'none' : 'flex';
+
+  var sum = $('#luSummary');
+  if (sum){
+    var txt = (node && node.summary) ? node.summary : '';
+    if (!txt && node && node.red){
+      var stats0 = luStatMap(y);
+      var r1 = luTeamStat(node, 'red', 1, stats0), b1 = luTeamStat(node, 'blue', 1, stats0);
+      txt = 'RED ' + r1.cnt + '명 vs BLUE ' + b1.cnt + '명 배치됨';
+    }
+    sum.innerHTML = txt;
+    sum.classList.toggle('show', !!txt);
+  }
+  var mode = $('#luModeNote');
+  if (mode){
+    mode.className = 'lu-mode';
+    if (isAdmin()){
+      mode.classList.add('admin');
+      mode.innerHTML = '🔓 <b>관리자</b> — 자동 스쿼드·선수 교체가 이 기기에 저장되고, <b>☁️ 팀에 저장</b>을 누르면 모든 회원에게 공유됩니다.';
+    } else if (act.draft){
+      mode.classList.add('draft');
+      mode.innerHTML = '🙋 <b>내 미리보기</b> — 이 기기에만 보입니다. 관리자 로그인 시 팀에 저장·공유됩니다.';
+    } else {
+      mode.innerHTML = '👀 <b>팀 라인업 조회 중</b> — ⚡ 자동 스쿼드로 내 미리보기를 만들어 볼 수 있습니다.';
+    }
+  }
+  var info = $('#luSaveInfo');
+  if (info){
+    if (node && node.savedAt){
+      info.textContent = '팀 공유 ' + voteTimeText(node.savedAt) + (node.savedBy ? ' · ' + node.savedBy : '');
+    } else if (isAdmin() && node){
+      info.textContent = '아직 팀에 공유되지 않았습니다 · ☁️ 팀에 저장을 눌러 주세요';
+    } else {
+      info.textContent = '';
+    }
+  }
+}
+
+/* ---------- 선수 교체 ---------- */
+function luSetSlot(team, q, idx, mid){
+  var node = luNodeForEdit();
+  var arr = luSlotArray(node, team, q);
+  if (mid){
+    var dup = -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i] === mid) dup = i;
+    if (dup >= 0 && dup !== idx){ arr[dup] = arr[idx] || ''; }
+    arr[idx] = mid;
+  } else {
+    arr[idx] = '';
+  }
+  node[team][String(q)] = arr;
+  node.auto = false;
+  node.summary = '';
+  luPersist(node);
+}
+function luOpenSlotSheet(team, q, idx){
+  var node = luActive().node;
+  var arr = luSlotArray(node, team, q);
+  var cur = arr[idx] || '';
+  var y = activeYear(), w = ui.week;
+  var att = luAttendees(y, w), attIds = {};
+  att.forEach(function(a){ attIds[a.id] = a.qmax; });
+  var stats = luStatMap(y);
+  var tpl = luSlotTemplate((node && node.formation) || ui.luFormation);
+  var role = tpl[idx] ? tpl[idx].role : '';
+  var list = sortMembers(state.members).slice().sort(function(a, b){
+    var aa = attIds[a.id] ? 1 : 0, bb = attIds[b.id] ? 1 : 0;
+    if (aa !== bb) return bb - aa;
+    return String(a.name).localeCompare(String(b.name), 'ko');
+  });
+  var rows = list.map(function(m){
+    var s = stats[m.id] || {};
+    var num = String(m.number || '').trim();
+    return '<button type="button" class="lu-pick" data-lu-pick="' + m.id + '" data-name="' + esc(m.name) + '">' +
+      luAvatarHtml(m, m.name) +
+      '<span class="lu-pick-n">' + esc(m.name) + (num ? ' <em>#' + esc(num) + '</em>' : '') + '</span>' +
+      (attIds[m.id] ? '<span class="lu-tag att">참석 ' + (attIds[m.id] >= 6 ? '○' : '△') + '</span>' : '') +
+      '<span class="lu-pick-s">공격P ' + (s.ap || 0) + '</span></button>';
+  }).join('');
+  var body = '<div class="searchbar" style="margin-bottom:8px"><input type="search" id="luPickSearch" placeholder="이름 검색 (초성 가능)" autocomplete="off"></div>' +
+    '<div class="lu-picks" id="luPicks">' + rows + '</div>' +
+    '<p class="hint">탭하면 이 자리에 넣습니다. 같은 팀·쿼터에 이미 있으면 자리를 맞바꿉니다.</p>';
+  var foot = '<button class="btn" id="luPickClear">자리 비우기</button><button class="btn ghost" id="luPickCancel">닫기</button>';
+  openSheet(LU_TEAM_NAME[team] + ' · ' + q + '쿼터 · ' + role + ' 자리', body, foot);
+  var search = $('#luPickSearch');
+  if (search) search.oninput = function(){
+    var qq = this.value.trim();
+    $$('#luPicks .lu-pick').forEach(function(b){ b.style.display = matchName(b.getAttribute('data-name'), qq) ? '' : 'none'; });
+  };
+  var box = $('#luPicks');
+  if (box) box.onclick = function(e){
+    var b = e.target.closest('[data-lu-pick]');
+    if (!b) return;
+    var mid = b.getAttribute('data-lu-pick');
+    closeSheet();
+    luSetSlot(team, q, idx, mid);
+    var picked = memberById(mid);
+    toast((picked ? picked.name : '선수') + ' 배치');
+  };
+  var clr = $('#luPickClear');
+  if (clr) clr.onclick = function(){ closeSheet(); luSetSlot(team, q, idx, ''); };
+  var ca = $('#luPickCancel');
+  if (ca) ca.onclick = closeSheet;
+}
+/* ---------- 다른 쿼터로 복사 ---------- */
+function luOpenCopySheet(){
+  var team = ui.luTeam, from = String(ui.luQuarter);
+  var node = luActive().node;
+  var arr = luSlotArray(node, team, from);
+  if (!arr.filter(Boolean).length){ toast('먼저 ' + from + '쿼터 라인업을 채워 주세요'); return; }
+  var body = '<p class="hint">' + LU_TEAM_NAME[team] + ' ' + from + 'Q 라인업을 복사할 쿼터를 고르세요.</p>' +
+    '<div class="lu-qpick" id="luCopyTargets">' + [1,2,3,4,5,6].filter(function(q){ return String(q) !== from; }).map(function(q){
+      return '<button type="button" class="lu-q" data-copy="' + q + '">' + q + 'Q</button>';
+    }).join('') + '</div>' +
+    '<label class="lu-check"><input type="checkbox" id="luCopyBoth" checked> RED·BLUE 둘 다 복사</label>';
+  var foot = '<button class="btn primary" id="luCopyApply">복사</button><button class="btn ghost" id="luCopyCancel">취소</button>';
+  openSheet('📋 다른 쿼터로 복사', body, foot);
+  var box = $('#luCopyTargets');
+  if (box) box.onclick = function(e){
+    var b = e.target.closest('[data-copy]');
+    if (b) b.classList.toggle('on');
+  };
+  var ca = $('#luCopyCancel'); if (ca) ca.onclick = closeSheet;
+  var ap = $('#luCopyApply');
+  if (ap) ap.onclick = function(){
+    var targets = $$('#luCopyTargets .lu-q.on').map(function(b){ return b.getAttribute('data-copy'); });
+    if (!targets.length){ toast('복사할 쿼터를 골라 주세요'); return; }
+    var both = !!($('#luCopyBoth') && $('#luCopyBoth').checked);
+    var edit = luNodeForEdit();
+    var teams = both ? LU_TEAMS : [team];
+    teams.forEach(function(t){
+      var src = luSlotArray(edit, t, from);
+      targets.forEach(function(q){ edit[t][String(q)] = src.slice(); });
+    });
+    edit.summary = '';
+    closeSheet();
+    luPersist(edit);
+    toast(targets.join('·') + 'Q에 라인업을 복사했습니다');
+  };
+}
+/* ---------- 팀에 저장(서버 공유) ---------- */
+function luShare(){
+  if (!isAdmin()){ toast('🔐 관리자 로그인 시 팀에 저장됩니다'); return; }
+  var c = syncCfg();
+  if (!c.url){ toast('웹 앱 주소가 설정되지 않았습니다'); return; }
+  var node = luActive().node;
+  if (!node){ toast('먼저 ⚡ 자동 스쿼드로 라인업을 만들어 주세요'); return; }
+  if (!confirm('라인업을 팀에 공유합니다. 구글 시트에 저장하고 모든 회원에게 보이게 할까요?')) return;
+  if (typeof fetch !== 'function'){ toast('이 브라우저에서는 팀 저장을 쓸 수 없습니다'); return; }
+  var y = activeYear(), w = ui.week;
+  node.savedAt = new Date().toISOString();
+  node.savedBy = adminName() || '관리자';
+  renderLineup();
+  toast('라인업을 팀에 저장하는 중…');
+  /* 서버 최신본에 라인업만 얹어 저장 — 다른 기기의 투표·기록을 덮어쓰지 않는다 */
+  syncRemote(c.url + '?action=load', function(err, res){
+    if (err || !res || res.ok === false || !res.state){
+      node.savedAt = ''; node.savedBy = '';
+      renderLineup();
+      toast('서버 연결 실패 — 이 기기에만 저장했습니다');
+      return;
+    }
+    var remote = normalize(res.state);
+    if (!remote.lineups || typeof remote.lineups !== 'object') remote.lineups = {};
+    if (!remote.lineups[String(y)]) remote.lineups[String(y)] = {};
+    remote.lineups[String(y)][String(w)] = node;
+    var body = JSON.stringify({ action:'save', rev:Number(res.rev || 0), author:adminName() || state.authorDefault || '', state:remote });
+    fetch(c.url, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:body, redirect:'follow', credentials:'omit' })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var j = null;
+        try { j = JSON.parse(t); } catch (e){}
+        if (!j || j.ok === false){
+          node.savedAt = ''; node.savedBy = '';
+          renderLineup();
+          toast('팀 저장 실패 — ' + ((j && j.error) || '응답 오류'));
+          return;
+        }
+        var cc = syncCfg();
+        cc.rev = j.rev; cc.at = syncStamp(); cc.lastSyncAt = new Date().toISOString(); syncSet(cc);
+        state = remote;
+        saveCache();
+        renderLineup();
+        toast('팀에 저장했습니다 · v' + j.rev + ' · 이제 모두에게 보입니다');
+      })
+      .catch(function(){
+        node.savedAt = ''; node.savedBy = '';
+        renderLineup();
+        toast('팀 저장 확인 실패 — 잠시 후 데이터 탭에서 확인해 주세요');
+      });
+  });
 }
 
 /* ---------- 운동 일지 카톡 복사 ---------- */
@@ -5580,15 +6479,17 @@ function syncLoad(silent){
     ui.week = currentWeekNo();
     applyWeekScope();
     saveCache();
-    renderToday(); renderSquad(); renderRank(); renderData(); renderSport(); renderSportRank(); renderVote();
+    renderToday(); renderSquad(); renderRank(); renderData(); renderSport(); renderSportRank(); renderLineup(); renderVote();
     toast('시트에서 ' + state.members.length + '명 · v' + res.rev + ' 불러옴');
   });
 }
-function syncSave(){
-  if (!requireAdmin()) return;
+function syncSave(opt){
+  var msg = (typeof opt === 'string') ? opt : ((opt && opt.msg) || '');
+  var onDone = (opt && typeof opt === 'object' && typeof opt.onDone === 'function') ? opt.onDone : null;
+  if (!requireAdmin()){ if (onDone) onDone(false, null); return; }
   var c = syncCfg();
-  if (!c.url){ toast('웹 앱 주소를 먼저 설정하세요'); return; }
-  if (!confirm('지금 기록을 구글 시트에 저장합니다. 계속할까요?')) return;
+  if (!c.url){ toast('웹 앱 주소를 먼저 설정하세요'); if (onDone) onDone(false, null); return; }
+  if (!confirm(msg || '지금 기록을 구글 시트에 저장합니다. 계속할까요?')){ if (onDone) onDone(false, null); return; }
   saveNow();
   var body = JSON.stringify({ action: 'save', rev: c.rev || 0, author: state.authorDefault || '', state: state });
   toast('시트에 저장하는 중…');
@@ -5596,10 +6497,11 @@ function syncSave(){
   function verify(){
     setTimeout(function(){
       syncRemote(c.url + '?action=load', function(e2, r2){
-        if (e2 || !r2 || !r2.ok){ toast('저장 확인 실패 — 시트를 열어 확인해 주세요'); return; }
+        if (e2 || !r2 || !r2.ok){ toast('저장 확인 실패 — 시트를 열어 확인해 주세요'); if (onDone) onDone(false, null); return; }
         c.rev = r2.rev; c.at = syncStamp(); c.lastSyncAt = new Date().toISOString(); syncSet(c);
         toast('시트에 저장됨 · v' + r2.rev);
         renderData();
+        if (onDone) onDone(true, r2);
       });
     }, 1200);
   }
@@ -5610,15 +6512,18 @@ function syncSave(){
     if (res.ok === false){
       if (res.conflict){
         if (confirm('다른 기기에서 먼저 저장했습니다.\n시트 최신본을 불러올까요?')) syncLoad(true);
+        if (onDone) onDone(false, res);
         return;
       }
       toast('저장 실패: ' + (res.error || '응답 오류'));
+      if (onDone) onDone(false, res);
       return;
     }
     c.rev = res.rev; c.at = syncStamp(); c.lastSyncAt = new Date().toISOString(); syncSet(c);
     var m = res.mirrored || {};
     toast('시트에 저장됨 · v' + res.rev + (m.admin && m.admin.weeks ? ' · 주차 ' + m.admin.weeks + '개 반영' : ''));
     renderData();
+    if (onDone) onDone(true, res);
   }
   /* POST 응답이 늦거나 브라우저에서 가로채이면 12초 뒤 요청을 끊고
      ?action=load 로 실제 저장 여부를 확인한다(시트에는 이미 반영됨). */
@@ -5733,8 +6638,8 @@ function renderMonthlyKings(){
   var ym = kingsMonthOf(offset);
   var cur = kingsMonthOf(0), prev = kingsMonthOf(-1);
   var t0 = $('#kingsTab0'), t1 = $('#kingsTab1');
-  if (t0){ t0.textContent = cur.month + '월의'; t0.classList.toggle('on', offset === 0); t0.setAttribute('aria-selected', offset === 0 ? 'true' : 'false'); }
-  if (t1){ t1.textContent = prev.month + '월의'; t1.classList.toggle('on', offset === -1); t1.setAttribute('aria-selected', offset === -1 ? 'true' : 'false'); }
+  if (t0){ t0.textContent = cur.month + '월'; t0.classList.toggle('on', offset === 0); t0.setAttribute('aria-selected', offset === 0 ? 'true' : 'false'); }
+  if (t1){ t1.textContent = prev.month + '월'; t1.classList.toggle('on', offset === -1); t1.setAttribute('aria-selected', offset === -1 ? 'true' : 'false'); }
   var data = computeMonthlyKings(ym.year, ym.month);
   grid.innerHTML = MONTHLY_KING_KINDS.map(function(k){ return kingCardHtml(k, data[k.key]); }).join('');
   var note = $('#kingsNote');
@@ -5984,6 +6889,7 @@ function applyAdminUI(){
   renderToday();
   renderSquad();
   renderSport();
+  renderLineup();
   renderVote();
   refreshBottomBar();
 }
@@ -6535,7 +7441,7 @@ function autoSyncStart(){
     saveCache();
     renderYearControls();
     renderToday(); renderSquad(); renderRank(); renderData();
-    renderSport(); renderSportRank(); renderVote();
+    renderSport(); renderSportRank(); renderLineup(); renderVote();
     refreshBottomBar();
     voteSyncText('최신 · ' + voteTimeText(res.updatedAt || new Date().toISOString()) + ' 기준');
     var cs = syncCfg();
@@ -6758,6 +7664,55 @@ function init(){
   if (srs) srs.addEventListener('input', function(){ ui.sportRankSearch = this.value; renderSportRank(); });
   var srt = $('#sportRankSort');
   if (srt) srt.addEventListener('change', function(){ ui.sportSort = this.value || 'ap'; renderSportRank(); });
+
+  /* 📋 라인업 */
+  luLoadDraft();
+  var luPrev = $('#lineupWkPrev'); if (luPrev) luPrev.addEventListener('click', function(){ goLineupWeek(ui.week - 1); });
+  var luNext = $('#lineupWkNext'); if (luNext) luNext.addEventListener('click', function(){ goLineupWeek(ui.week + 1); });
+  var luSel = $('#lineupWeekSel');
+  if (luSel) luSel.addEventListener('change', function(){ ui.week = Number(this.value) || 1; renderLineup(); });
+  var luTeam = $('#luTeamToggle');
+  if (luTeam) luTeam.addEventListener('click', function(e){
+    var b = e.target.closest('[data-team]');
+    if (!b) return;
+    ui.luTeam = b.getAttribute('data-team') === 'blue' ? 'blue' : 'red';
+    renderLineup();
+  });
+  var luQ = $('#luQBar');
+  if (luQ) luQ.addEventListener('click', function(e){
+    var b = e.target.closest('[data-q]');
+    if (!b) return;
+    ui.luQuarter = b.getAttribute('data-q') || '1';
+    renderLineup();
+  });
+  var luForm = $('#luFormation');
+  if (luForm) luForm.addEventListener('change', function(){
+    var f = luFormation(this.value);
+    var cur = luActive().node;
+    ui.luFormation = f;
+    if (!cur || !cur.red || (!Object.keys(cur.red).length && !Object.keys(cur.blue).length)){ renderLineup(); return; }
+    var from = luFormation(cur.formation || '4-3-3');
+    if (from === f){ renderLineup(); return; }
+    var edit = luNodeForEdit();
+    LU_TEAMS.forEach(function(t){
+      for (var q = 1; q <= 6; q++){
+        var arr = luSlotArray(edit, t, q);
+        edit[t][String(q)] = luRemap(arr, from, f);
+      }
+    });
+    edit.formation = f;
+    edit.summary = '';
+    luPersist(edit);
+  });
+  var luAuto = $('#btnLuAuto'); if (luAuto) luAuto.addEventListener('click', luRunAuto);
+  var luSlots = $('#luSlots');
+  if (luSlots) luSlots.addEventListener('click', function(e){
+    var b = e.target.closest('[data-lu-slot]');
+    if (!b) return;
+    luOpenSlotSheet(b.getAttribute('data-lu-team'), b.getAttribute('data-lu-q'), Number(b.getAttribute('data-lu-slot')));
+  });
+  var luCopy = $('#btnLuCopyQ'); if (luCopy) luCopy.addEventListener('click', luOpenCopySheet);
+  var luShareBtn = $('#btnLuShare'); if (luShareBtn) luShareBtn.addEventListener('click', luShare);
 
   /* week controls */
   $('#wkPrev').addEventListener('click', function(){ goWeek(ui.week - 1); });
@@ -7042,6 +7997,7 @@ function init(){
   renderVote();
   renderMonthlyKings();
   applyAdminUI();
+  updateMonthlyKingsVisibility();
   autoSyncStart();
   var dl0 = $('#dLastSave');
   if (dl0 && !state.updatedAt) dl0.textContent = '아직 저장 전';
