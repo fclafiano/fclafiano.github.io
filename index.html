@@ -5552,6 +5552,12 @@ function renderVoteNameSelect(){
     if (m.id === cur) found = true;
     return '<option value="' + m.id + '"' + (m.id === cur ? ' selected' : '') + '>' + esc(m.name) + '</option>';
   }).join('');
+  /* 검색어 때문에 목록에서 빠져도, 이미 고른 내 이름은 그대로 보여 준다 (엉뚱한 사람으로 저장되지 않도록) */
+  if (cur && !found){
+    var cm = memberById(cur);
+    html += '<option value="' + cur + '" selected>' + esc(cm ? cm.name : cur) + '</option>';
+    found = true;
+  }
   sel.innerHTML = html;
   sel.value = found ? cur : '';
 }
