@@ -3288,7 +3288,8 @@ function aiAssignRanks(items, skipAbsent){
 }
 function aiBuildRecords(res, opts){
   opts = opts || {};
-  var applyAtt = !!opts.applyAtt;
+  /* 투표 화면은 옵션 없이 항상 출석(풀참 +300 / 풀참외 +100)까지 반영한다 */
+  var applyAtt = opts.applyAtt === undefined ? (res.mode === AI_MODE_VOTE) : !!opts.applyAtt;
   var out = {records: [], skipped: []};
   (res.items || []).forEach(function(it){
     var tags = it.tags.slice(), rec = {name: it.matched ? it.name : it.rawName}, has = false;
@@ -4343,16 +4344,16 @@ function aiAttLabel(att){
 }
 function captureSheetBodyHtml(){
   var L = [];
-  L.push('<p class="hint" style="margin:0 0 10px">고알레 화면 캡처를 올리면 AI가 이름·시간·출석·골·어시·디월을 읽어 자동으로 채워 줍니다. 투표 화면은 <b>1~6쿼터 ○ → O 풀참(+300)</b>, <b>1~5쿼터 ○ → △ 풀참외(+100)</b>로 구분합니다. 사진은 구글 Gemini로 전송되며, 키를 넣지 않아도 나머지 기능은 그대로 쓸 수 있습니다.</p>');
+  L.push('<p class="hint" style="margin:0 0 10px"><b>사진을 고르면 AI가 바로 인식합니다.</b> 이름·시간·출석·골·어시·디월을 읽어 자동으로 채워 주고, 투표 화면은 <b>1~6쿼터 ○ → O 풀참(+300)</b>, <b>1~5쿼터 ○ → △ 풀참외(+100)</b>로 구분합니다. 사진은 구글 Gemini로 전송되며, 키를 넣지 않아도 나머지 기능은 그대로 쓸 수 있습니다.</p>');
   L.push('<div class="aikey" id="aiKeyBox">' + aiKeyAreaHtml() + '</div>');
   L.push('<div class="aisec"><div class="aisec-t"><span class="n">1</span>인식 유형</div>' +
     '<div class="aimodes" id="aiModes">' +
-      '<button type="button" class="aimode on" data-mode="vote"><b>고알레 투표 화면</b><em>6쿼터↑ O · 1~5쿼터 △</em></button>' +
+      '<button type="button" class="aimode on" data-mode="vote"><b>고알레 투표 화면</b><em>사진만 올리면 자동 · 풀참 O(+300)</em></button>' +
       '<button type="button" class="aimode" data-mode="attend"><b>출석·기타 명단</b><em>O △ □ 지각 등</em></button>' +
       '<button type="button" class="aimode" data-mode="sport"><b>⚽ 운동 기록·스탯</b><em>골 · 어시 · 디월을 읽어 운동 일지에 반영</em></button>' +
     '</div></div>');
   L.push('<div class="aisec"><div class="aisec-t"><span class="n">2</span>캡처 이미지 <span class="sub" id="aiImgCount">0장</span></div>' +
-    '<label class="aipick" for="aiFileInput">🖼 이미지 선택 (여러 장 한 번에)</label>' +
+    '<label class="aipick" for="aiFileInput">🖼 사진 선택하면 바로 인식 (여러 장 한 번에)</label>' +
     '<input type="file" id="aiFileInput" accept="image/*" multiple style="display:none">' +
     '<div class="aithumbs" id="aiThumbs"></div>' +
     '<div class="aiavail" id="aiAvail"></div>' +
@@ -4360,8 +4361,7 @@ function captureSheetBodyHtml(){
   '</div>');
   L.push('<div class="aisec"><div class="aisec-t"><span class="n">3</span>옵션</div>' +
     '<div id="aiVoteOpts">' +
-      '<label class="chkrow"><input type="checkbox" id="aiApplyAtt" checked> 참석(○) 투표는 출석도 반영 (6쿼터↑ O · 1~5쿼터 △)</label>' +
-      '<p class="hint" style="margin:2px 0 6px 2px">1~5쿼터 ○는 △ 풀참외(+100), 6쿼터 이상 ○만 O 풀참(+300)으로 들어갑니다.</p>' +
+      '<p class="hint" style="margin:0 0 6px 2px">1~6쿼터 ○ · 풀참 ○ → O 풀참(+300점) / 1~5쿼터 ○ → △ 풀참외(+100점)이 자동 반영됩니다.</p>' +
       '<label class="chkrow"><input type="checkbox" id="aiSkipAbsent"> 불참(✕) 투표는 순위에서 빼기</label>' +
     '</div>' +
     '<div id="aiAttOpts" style="display:none">' +
@@ -4409,7 +4409,8 @@ function aiKeyAction(id){
     if (!String(v).trim()){ aiMsg('⚠️ API 키를 입력해 주세요.', true); return; }
     if (!aiSaveKey(v)){ aiMsg('⚠️ 이 브라우저에서는 키를 저장할 수 없습니다.', true); return; }
     renderAiKeyBox();
-    aiMsg('🔑 키를 저장했습니다. 이제 이미지를 고르고 [AI로 인식하기]를 누르세요.');
+    aiMsg('🔑 키를 저장했습니다. 이제 사진을 고르면 바로 인식합니다.');
+    aiAutoRunAfterPick();
     return;
   }
   if (id === 'aiKeyClear'){
@@ -4437,8 +4438,11 @@ function bindCaptureSheet(){
   });
   var fi = $('#aiFileInput');
   if (fi && fi.addEventListener) fi.addEventListener('change', function(){
-    aiAddFiles(this.files || []);
+    var picked = Array.prototype.slice.call(this.files || []);
     this.value = '';
+    if (!picked.length) return;
+    /* 사진을 고르는 즉시 자동 인식 (버튼을 누를 필요 없음) */
+    aiAddFiles(picked).then(function(){ aiAutoRunAfterPick(); });
   });
   var thumbs = $('#aiThumbs');
   if (thumbs && thumbs.addEventListener) thumbs.addEventListener('click', function(e){
@@ -4449,8 +4453,18 @@ function bindCaptureSheet(){
   if (clr) clr.onclick = aiClearImages;
   var skip = $('#aiSkipAbsent');
   if (skip && skip.addEventListener) skip.addEventListener('change', aiRecalcRanks);
-  var applyAtt = $('#aiApplyAtt');
-  if (applyAtt && applyAtt.addEventListener) applyAtt.addEventListener('change', renderAiResult);
+}
+/* 사진을 고른 직후 키가 있으면 '인식하기' 버튼 없이 자동으로 인식한다 */
+function aiAutoRunAfterPick(){
+  if (ai.busy) return;
+  if (ai.images.some(function(x){ return !!x.loading; })) return;
+  var ready = ai.images.filter(function(x){ return !!x.dataUrl; });
+  if (!ready.length) return;
+  if (!aiGetKey()){
+    aiMsg('🔑 Gemini API 키를 저장하면 사진을 고를 때마다 자동으로 인식합니다. 위 칸에 키를 넣고 [저장]을 눌러 주세요.', true);
+    return;
+  }
+  aiRunRecognition();
 }
 function openCaptureSheet(mode){
   if (ai.busy) return;
@@ -4478,8 +4492,7 @@ function renderAiResult(){
   if (!res){ box.innerHTML = ''; return; }
   if (res.mode === AI_MODE_SPORT){ renderAiSportResult(box, res); return; }
   var items = res.items || [];
-  var applyAtt = !!($('#aiApplyAtt') && $('#aiApplyAtt').checked);
-  var plan = aiBuildRecords(res, {applyAtt: applyAtt});
+  var plan = aiBuildRecords(res);
   var shown = items.slice().sort(function(a, b){
     if (res.mode === AI_MODE_VOTE){
       if (!!b.rank !== !!a.rank) return b.rank ? 1 : -1;
@@ -4587,7 +4600,6 @@ function aiApplyResult(){
   if (!res || ai.busy) return null;
   var overwrite = !!($('#aiOverwrite') && $('#aiOverwrite').checked);
   var addMembers = !!($('#aiAddMember') && $('#aiAddMember').checked);
-  var applyAtt = !!($('#aiApplyAtt') && $('#aiApplyAtt').checked);
   if (res.mode === AI_MODE_SPORT){
     var sp = aiSportPlan(res);
     if (!sp.records.length){ aiMsg('⚠️ 적용할 운동 기록이 없습니다. 인식 결과를 확인해 주세요.', true); return null; }
@@ -4603,7 +4615,7 @@ function aiApplyResult(){
     closeSheet();
     return sr;
   }
-  var plan = aiBuildRecords(res, {applyAtt: applyAtt});
+  var plan = aiBuildRecords(res);
   if (!plan.records.length){ aiMsg('⚠️ 적용할 기록이 없습니다. 인식 결과를 확인해 주세요.', true); return null; }
   if (overwrite && typeof confirm === 'function' && !confirm('이번에 인식한 회원의 기존 출석·태그를 지우고 인식 결과로 바꿉니다.\n계속할까요?')) return null;
   var r = applyBulkPayload(JSON.stringify({records: plan.records}), {overwrite: overwrite, addMembers: addMembers});
