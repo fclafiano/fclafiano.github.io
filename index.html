@@ -54,10 +54,31 @@ h1,h2,h3,h4{margin:0;font-weight:700}
 .brand .save{margin-left:auto;font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px}
 .brand .save .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
 .brand .save.err .dot{background:var(--red)}
-.installbtn{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#8df3c1;background:rgba(25,195,125,.13);border:1px solid rgba(25,195,125,.4);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.25}
+.installbtn{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#8df3c1;background:rgba(25,195,125,.13);border:1px solid rgba(25,195,125,.4);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.25;flex:none}
 .installbtn:active{transform:scale(.96)}
 .installbtn.hide{display:none}
-@media (max-width:340px){.installbtn .ib-txt{display:none}.installbtn{padding:3px 7px}}
+.ib-short{display:none}
+.sharebtn{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#cfe6d8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.25;flex:none;margin:0}
+.sharebtn:active{transform:scale(.96)}
+.brand b{flex:none}
+.brand .save{flex:none;white-space:nowrap}
+@media (max-width:430px){
+  .brand{gap:5px}
+  .brand b{font-size:15px}
+  .brand .save{font-size:10px}
+  .installbtn .ib-txt{display:none}.installbtn .ib-short{display:inline}
+  .installbtn,.sharebtn{padding:3px 8px}
+}
+@media (max-width:365px){
+  .brand{gap:4px}
+  .brand b{font-size:14px;letter-spacing:-.3px}
+  .brand .save{font-size:10px;gap:4px}
+}
+@media (max-width:340px){
+  .installbtn .ib-short{display:none}.installbtn{padding:3px 7px}
+  .sharebtn .ib-txt{display:none}.sharebtn{padding:3px 7px}
+  .brand .save .sv-txt{display:none}
+}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:7px;padding-bottom:7px}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:7px;padding:3px;background:#0b130e;border:1px solid var(--line);border-radius:11px}
 .cat{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px;border-radius:8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:-.2px}
@@ -499,8 +520,9 @@ details.card[open] summary{margin-bottom:9px}
   <div class="appbar-in">
     <div class="brand">
       <b>⚽ FC 라피아노</b><select class="season" id="yearSel" aria-label="연도"></select>
-      <button type="button" class="installbtn" id="btnInstall" aria-label="앱 설치"><span class="ib-ico">📲</span><span class="ib-txt">앱 설치</span></button>
-      <span class="save" id="saveState"><span class="dot"></span><span id="saveTxt">자동 저장</span></span>
+      <button type="button" class="installbtn" id="btnInstall" aria-label="앱 설치"><span class="ib-ico">📲</span><span class="ib-txt">앱 설치</span><span class="ib-short">설치</span></button>
+      <button type="button" class="sharebtn" id="btnShare" aria-label="앱 주소 공유"><span class="ib-ico">🔗</span><span class="ib-txt">공유</span></button>
+      <span class="save" id="saveState"><span class="dot"></span><span class="sv-txt" id="saveTxt">자동 저장</span></span>
     </div>
     <div class="cats" id="catTabs">
       <button type="button" class="cat on" data-cat="admin">📋 행정</button>
@@ -5518,6 +5540,71 @@ if (HAS_DOM){
     if (typeof console !== 'undefined') console.error(err);
   }
 }
+
+/* =========================================================
+   공유 · 헤더 🔗 공유 버튼 (navigator.share → 주소 복사 폴백)
+   ========================================================= */
+var SHARE_URL = 'https://fclafiano.github.io/';
+
+function shareAppUrl(){
+  var data = {
+    title: 'FC 라피아노',
+    text: 'FC 라피아노 출석·운동 기록 앱이에요! 열어서 위쪽 "앱 설치" 누르면 바로 깔려요.',
+    url: SHARE_URL
+  };
+
+  function copyFallback(){
+    function done(ok){
+      toast(ok ? '앱 주소를 복사했어요! 카톡에 붙여넣기 하세요.' : '주소 복사 실패 — 주소창의 주소를 길게 눌러 복사하세요');
+    }
+    function legacyCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.focus();
+        ta.select();
+        if (ta.setSelectionRange) ta.setSelectionRange(0, SHARE_URL.length);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(SHARE_URL).then(function(){ done(true); }, legacyCopy);
+        return;
+      }
+    } catch (e) {}
+    legacyCopy();
+  }
+
+  if (navigator.share){
+    try {
+      navigator.share(data).catch(function(err){
+        /* 사용자가 공유 창을 그냥 닫은 경우(AbortError)는 에러로 띄우지 않는다 */
+        if (err && (err.name === 'AbortError' || err.code === 20)) return;
+        copyFallback();
+      });
+    } catch (e) {
+      copyFallback();
+    }
+    return;
+  }
+  copyFallback();
+}
+
+(function () {
+  if (!HAS_DOM) return;
+  var btn = document.getElementById('btnShare');
+  if (!btn) return;
+  btn.addEventListener('click', function () { shareAppUrl(); });
+})();
 
 /* =========================================================
    PWA · 앱 설치 버튼 / 안내 모달 / 서비스워커 등록
