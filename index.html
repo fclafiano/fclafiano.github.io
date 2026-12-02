@@ -221,6 +221,10 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .vchk input{appearance:auto;-webkit-appearance:auto;width:17px;height:17px;flex:0 0 17px;accent-color:var(--green);margin:0;padding:0;border:0;background:none}
 .vq{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#ffe6ab;border:1px solid rgba(242,193,78,.4);border-radius:5px;padding:1px 4px;background:var(--yellow-t)}
 .vname{font-size:12.5px;font-weight:700;color:#e9f2ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vnum{font-style:normal;font-size:10.5px;font-weight:600;color:#8fd6b0}
+.vsum{margin-top:10px;padding:9px 11px;border:1px solid rgba(25,195,125,.45);border-radius:12px;background:linear-gradient(180deg,rgba(25,195,125,.16),rgba(25,195,125,.07));font-size:12px;line-height:1.55;color:#d8ffe9}
+.vsum b{color:#fff;font-weight:800}
+.vsum .dot{color:#6fbf95;margin:0 2px}
 .vwarn{font-style:normal;font-size:9.5px;color:#e7b06a;border:1px solid rgba(242,193,78,.35);border-radius:5px;padding:1px 4px;margin-left:2px;white-space:nowrap}
 .vres{margin-left:auto;font-size:10px;color:#8df3c1;white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
 .vstats{display:flex;gap:5px;margin-top:5px;padding-left:23px;flex-wrap:wrap}
@@ -4214,7 +4218,12 @@ var AI_FALLBACK_STATUSES = [404, 500, 503];
 var AI_FALLBACK_DELAY_MS = 400;
 var GEMINI_ENDPOINT = GEMINI_API_BASE + '/models/' + GEMINI_MODEL + ':generateContent';
 var aiPreferredModel = '';
-var AI_MAX_DIM = 1600;
+/* 폰 캡처(수 MB)를 1000px·JPEG 0.82 로 줄여 전송량을 100~200KB 수준으로 낮춘다.
+   그래도 220KB 를 넘으면 품질·크기를 한 단계 더 낮춰 타임아웃·503 을 원천 방지한다. */
+var AI_MAX_DIM = 1000;
+var AI_TARGET_BYTES = 200 * 1024;
+var AI_HARD_BYTES = 260 * 1024;
+var AI_JPEG_QUALITY = 0.82;
 var AI_MAX_TOTAL = 14 * 1024 * 1024;
 var AI_MODE_VOTE = 'vote';
 var AI_MODE_ATTEND = 'attend';
@@ -4823,9 +4832,9 @@ function applySportPlan(plan, opts){
    🎤 음성 기록 — 말한 내용을 골·어시·디월(쿼터별)로 정리
    ========================================================= */
 var VOICE_STAT_WORDS = {
-  goals:   ['결승골', '득점', '고올', '골', '꼴', '콜', '넣'],
-  assists: ['어시스트', '어시스', '어시', '워시', '어씨', '도움', '패스', '줬'],
-  walls:   ['실점방어', '디펜스월', '클린시트', '디월', '디워', '뒤월', '클린', '선방', '수비', '방어', '막']
+  goals:   ['결승골', '해트트릭', '멀티골', '골인', '득점', '고올', '네트', '슛', '골', '꼴', '콜', '득', '넣'],
+  assists: ['어시스트', '어시스', '어시', '워시', '어씨', '도움', '패스', '택배', '도왔', '줬'],
+  walls:   ['실점방어', '디펜스월', '디펜스', '클린시트', '디월', '디워', '뒤월', '클린', '선방', '수비', '방어', '막았', '막음', '막', '걷어', '세이브']
 };
 var VOICE_NUM_KO = {'한':1, '두':2, '세':3, '네':4, '다섯':5, '여섯':6, '일곱':7, '여덟':8, '아홉':9, '열':10};
 var VOICE_Q_KO = {'일':1, '한':1, '이':2, '두':2, '삼':3, '세':3, '사':4, '네':4, '오':5, '다섯':5, '육':6, '여섯':6, '칠':7, '팔':8};
@@ -4858,7 +4867,7 @@ var VOICE_JONG_GROUPS = [['ㄱ','ㄲ','ㅋ'],['ㄷ','ㅌ'],['ㅂ','ㅍ'],['ㅅ',
 var VOICE_FUZZY_MIN = 0.72;   /* 이보다 낮으면 다른 이름으로 본다 */
 var VOICE_FUZZY_GAP = 0.10;   /* 2등과 이만큼 차이가 나야 확정한다 */
 var VOICE_STT_TAIL_RE = /^(.{2,}?)(이랑|랑|부터|까지|에게|에서|으로|로|가|이|은|는|을|를|에|와|과|도|요)$/;
-var VOICE_STT_GLUED_RE = /^(.{2,3}?)(쿼터|어시스트|어시스|어시|어씨|워시|디펜스월|디월|디워|뒤월|실점방어|클린시트|클린|선방|수비|방어|득점|결승골|고올|골|꼴|콜|막|넣|줬|패스|도움)$/;
+var VOICE_STT_GLUED_RE = /^(.{2,3}?)(쿼터|쿼|어시스트|어시스|어시|어씨|워시|디펜스월|디펜스|디월|디워|뒤월|실점방어|클린시트|클린|선방|수비|방어|막았|막음|걷어|세이브|득점|결승골|골인|고올|골|꼴|콜|네트|슛|막|넣|줬|패스|도움|택배|도왔)$/;
 function voiceJamoGroups(groups, a, b){
   if (a === b) return 1;
   for (var i = 0; i < groups.length; i++){
@@ -4889,20 +4898,48 @@ function voiceNameSimilarity(x, y){
   return sum / a.length;
 }
 function findMemberByVoiceName(name){
+  return findMemberFuzzy(name);
+}
+/* 음절 단위 가중 편집거리 — 자모가 비슷하면 바꿔도 비용을 적게 준다.
+   "오민후" ↔ "오미누" 처럼 한 글자가 달라도 발음이 가까우면 살린다. */
+function voiceSyllableDistance(x, y){
+  var a = voiceSyllables(x), b = voiceSyllables(y);
+  if (!a.length || !b.length) return -1;
+  var m = a.length, n = b.length, prev = [], i, j;
+  for (j = 0; j <= n; j++) prev[j] = j;
+  for (i = 1; i <= m; i++){
+    var cur = [i];
+    for (j = 1; j <= n; j++){
+      var sub = 1 - voiceSyllableScore(a[i - 1], b[j - 1]);
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + sub);
+    }
+    prev = cur;
+  }
+  return 1 - prev[n] / Math.max(m, n);
+}
+/* 60명 전체를 상대로 발음이 가장 가까운 한 명을 찾는다.
+   정확 일치 → 별칭 → 같은 길이 자모 유사도 → 음절 편집거리 순으로 보고,
+   임계값과 2등과의 차이를 모두 넘을 때만 확정한다(애매하면 매칭하지 않음). */
+function findMemberFuzzy(name){
   var hit = findMemberByName(name);
   if (hit) return hit;
   var n = String(name === undefined || name === null ? '' : name).replace(/\s+/g, '');
-  if (voiceSyllables(n).length < 3) return null;   /* 3음절 이름만 발음 비교한다 */
-  var best = null, bestScore = -1, second = -1;
+  if (voiceSyllables(n).length < 3) return null;   /* 3음절 이상만 발음 비교 */
+  var scored = [];
   (state.members || []).forEach(function(m){
-    var s = voiceNameSimilarity(n, m && m.name);
-    if (s < 0) return;
-    if (s > bestScore){ second = bestScore; bestScore = s; best = m; }
-    else if (s > second) second = s;
+    var mn = String((m && m.name) || '').replace(/\s+/g, '');
+    if (!mn) return;
+    var s = voiceNameSimilarity(n, mn);
+    var lv = voiceSyllableDistance(n, mn);
+    if (lv > s) s = lv;
+    if (s > 0) scored.push({m: m, s: s});
   });
-  if (!best || bestScore < VOICE_FUZZY_MIN) return null;
-  if (second >= 0 && bestScore - second < VOICE_FUZZY_GAP) return null;
-  return best;
+  scored.sort(function(a, b){ return b.s - a.s; });
+  if (!scored.length) return null;
+  var best = scored[0], second = scored.length > 1 ? scored[1].s : -1;
+  if (best.s < VOICE_FUZZY_MIN) return null;
+  if (second >= 0 && best.s - second < VOICE_FUZZY_GAP) return null;
+  return best.m;
 }
 /* 받아쓴 문장에서 이름처럼 생긴 토큰만 골라 명단 이름으로 바꾼다 (오민우→오민후, 우미누→오민후) */
 function voiceSkipSttToken(tok){
@@ -4928,18 +4965,18 @@ function voiceNormalizeSttNames(text){
 /* 쿼터 표기: 1쿼터 · 1Q · 일쿼터 · 첫쿼터 … */
 function voiceQuarterOf(tok){
   var t = String(tok || '').replace(/\s+/g, '');
-  var m = t.match(/^([1-8])(?:쿼터|Q|q)$/);
+  var m = t.match(/^([1-8])(?:쿼터|쿼|Q|q)$/);
   if (m) return Number(m[1]);
-  m = t.match(/^(일|한|이|두|삼|세|사|네|오|다섯|육|여섯|칠|팔)(?:쿼터|Q|q)$/);
+  m = t.match(/^(일|한|이|두|삼|세|사|네|오|다섯|육|여섯|칠|팔)(?:쿼터|쿼|Q|q)$/);
   if (m) return VOICE_Q_KO[m[1]] || 0;
   return 0;
 }
 function voiceQuarterRegex(){
-  return /([1-8])\s*(?:쿼터|Q|q)|(일|한|이|두|삼|세|사|네|오|다섯|육|여섯|칠|팔)\s*(?:쿼터|Q|q)/g;
+  return /([1-8])\s*(?:쿼터|쿼|Q|q)|(일|한|이|두|삼|세|사|네|오|다섯|육|여섯|칠|팔)\s*(?:쿼터|쿼|Q|q)/g;
 }
 /* "1쿼터부터 6쿼터까지" 같은 범위 표현은 쿼터 지정이 아니므로 지운다 */
 function voiceStripRanges(text){
-  return String(text || '').replace(/([1-8]|[일한이두삼세사네오다섯육여섯칠팔])\s*(?:쿼터|Q|q)\s*(?:부터|에서|~|-|–|—)\s*([1-8]|[일한이두삼세사네오다섯육여섯칠팔])\s*(?:쿼터|Q|q)\s*(?:까지)?/g, ' ');
+  return String(text || '').replace(/([1-8]|[일한이두삼세사네오다섯육여섯칠팔])\s*(?:쿼터|쿼|Q|q)\s*(?:부터|에서|~|-|–|—)\s*([1-8]|[일한이두삼세사네오다섯육여섯칠팔])\s*(?:쿼터|쿼|Q|q)\s*(?:까지)?/g, ' ');
 }
 function voiceFindQuarter(text, from){
   var re = voiceQuarterRegex(), sub = text.slice(from), m;
@@ -5020,9 +5057,20 @@ function voiceParseSegment(seg, info){
   }
   return out;
 }
+/* 축구장 구어체·발음 오타를 표준 표기로 먼저 바꿔 둔다.
+   "멀티골"→"두 골", "해트트릭"→"세 골", "1점"→"1 골" */
+function voiceNormalizeSpeech(text){
+  var s = String(text === undefined || text === null ? '' : text);
+  s = s.replace(/해트\s*트릭|해트트릭/g, '세 골');
+  s = s.replace(/멀티\s*골/g, '두 골');
+  s = s.replace(/([1-9])\s*점(?![차짜])/g, '$1 골');
+  s = s.replace(/골인/g, '골');
+  s = s.replace(/\s+/g, ' ');
+  return s;
+}
 /* 문장 → [{member, name, q, goals, assists, walls}] (API 키 없이 동작) */
 function voiceParseText(text, defaultQ){
-  var src = voiceNormalizeSttNames(voiceStripRanges(String(text === undefined || text === null ? '' : text)));
+  var src = voiceNormalizeSttNames(voiceStripRanges(voiceNormalizeSpeech(text)));
   var info = voiceStatInfo();
   var cands = voiceNameCandidates();
   var dq = String(defaultQ === undefined || defaultQ === null ? voice.quarter : defaultQ);
@@ -5183,6 +5231,18 @@ function voiceUpdateApplyBtn(){
   b.disabled = (!n || voice.busy);
   b.textContent = '✅ 운동 일지에 반영' + (n ? ' (' + n + '명)' : '');
 }
+/* 말한 내용을 한 줄로 바로 확인: "오민후 (79번) ⚽ 1골 · 고동경 (38번) 🎯 1어시" */
+function voicePreviewSummary(items){
+  var bits = (items || []).filter(function(it){ return it.enabled && (it.goals || it.assists || it.walls); }).map(function(it){
+    var nm = it.name + (it.member && it.member.number ? ' (' + it.member.number + '번)' : '');
+    var ps = [];
+    if (it.goals) ps.push('⚽ ' + it.goals + '골');
+    if (it.assists) ps.push('🎯 ' + it.assists + '어시');
+    if (it.walls) ps.push('🛡 ' + it.walls + '디월');
+    return '<b>' + esc(nm) + '</b> ' + ps.join(' · ');
+  });
+  return bits.join(' <span class="dot">·</span> ');
+}
 function voiceRenderPreview(){
   var box = $('#voicePreview');
   if (!box) return;
@@ -5197,6 +5257,9 @@ function voiceRenderPreview(){
   var w = sportWeekNode(ui.week, undefined, false);
   var sum = {goals:0, assists:0, walls:0};
   items.forEach(function(it){ if (it.enabled){ sum.goals += it.goals; sum.assists += it.assists; sum.walls += it.walls; } });
+  /* 말한 내용을 한 줄로 바로 확인 */
+  var summ = voicePreviewSummary(items);
+  var sumLine = summ ? '<div class="vsum" id="voiceSum">' + summ + '</div>' : '';
   var rows = items.map(function(it, i){
     var mid = it.member ? it.member.id : '';
     var after = {};
@@ -5215,12 +5278,12 @@ function voiceRenderPreview(){
     return '<div class="vrow' + (it.enabled ? '' : ' off') + '" data-i="' + i + '">' +
       '<div class="vtop"><label class="vchk"><input type="checkbox" data-act="vtoggle" data-i="' + i + '"' + (it.enabled ? ' checked' : '') + '>' +
         '<span class="vq">' + (it.q === 'all' ? '전체' : it.q + 'Q') + '</span>' +
-        '<span class="vname">' + esc(it.name) + '</span>' +
+        '<span class="vname">' + esc(it.name) + (it.member && it.member.number ? ' <i class="vnum">(' + esc(it.member.number) + '번)</i>' : '') + '</span>' +
         (it.member ? '' : '<em class="vwarn">명단에 없음</em>') +
       '</label><span class="vres">→ ⚽ ' + after.goals + ' · 🎯 ' + after.assists + ' · 🛡 ' + after.walls + '</span></div>' +
       '<div class="vstats">' + chips + '</div></div>';
   }).join('');
-  box.innerHTML = '<div class="vlist"><div class="vlist-h">🎤 정리 결과 <span class="n">' + items.length + '명 · ⚽ ' + sum.goals + ' · 🎯 ' + sum.assists + ' · 🛡 ' + sum.walls + '</span></div>' +
+  box.innerHTML = sumLine + '<div class="vlist"><div class="vlist-h">🎤 정리 결과 <span class="n">' + items.length + '명 · ⚽ ' + sum.goals + ' · 🎯 ' + sum.assists + ' · 🛡 ' + sum.walls + '</span></div>' +
     '<div>' + rows + '</div></div>' +
     '<p class="hint" style="margin:7px 2px 0">체크를 풀면 빼고, −/+로 수량을 고친 뒤 <b>✅ 운동 일지에 반영</b>을 누르세요. “→”는 반영 후 값입니다.</p>';
   voiceUpdateApplyBtn();
@@ -5648,15 +5711,42 @@ function aiResizeDataUrl(dataUrl, mime){
         var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
         if (!w || !h) return finish(fallback);
         var scale = Math.min(1, AI_MAX_DIM / Math.max(w, h));
-        if (scale >= 0.999) return finish({dataUrl: dataUrl, width: w, height: h, resized: false});
+        /* 작은 이미지도 JPEG 로 다시 인코딩해 전송량을 확실히 줄인다 */
         var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
         var cv = document.createElement('canvas');
         cv.width = cw; cv.height = ch;
         var cx = cv.getContext && cv.getContext('2d');
         if (!cx) return finish(fallback);
+        /* 투명 PNG 캡처가 검게 나오지 않게 흰 배경을 깔아 준다 */
+        if (cx.fillStyle !== undefined){
+          cx.fillStyle = '#ffffff';
+          if (typeof cx.fillRect === 'function') cx.fillRect(0, 0, cw, ch);
+        }
         cx.drawImage(im, 0, 0, cw, ch);
-        var outMime = /png/i.test(mime) ? 'image/png' : 'image/jpeg';
-        finish({dataUrl: cv.toDataURL(outMime, 0.9), width: cw, height: ch, resized: true});
+        var out = cv.toDataURL('image/jpeg', AI_JPEG_QUALITY);
+        var bytes = Math.round(String(out).length * 0.75);
+        /* 목표 용량을 넘으면 품질 → 크기 순으로 한 번 더 줄인다 */
+        if (bytes > AI_TARGET_BYTES && typeof cv.toDataURL === 'function'){
+          var out2 = cv.toDataURL('image/jpeg', 0.68);
+          if (Math.round(String(out2).length * 0.75) < bytes){ out = out2; bytes = Math.round(String(out2).length * 0.75); }
+        }
+        if (bytes > AI_HARD_BYTES){
+          var s2 = Math.min(1, 820 / Math.max(cw, ch));
+          var cw2 = Math.max(1, Math.round(cw * s2)), ch2 = Math.max(1, Math.round(ch * s2));
+          var cv2 = document.createElement('canvas');
+          cv2.width = cw2; cv2.height = ch2;
+          var cx2 = cv2.getContext && cv2.getContext('2d');
+          if (cx2){
+            if (cx2.fillStyle !== undefined){
+              cx2.fillStyle = '#ffffff';
+              if (typeof cx2.fillRect === 'function') cx2.fillRect(0, 0, cw2, ch2);
+            }
+            cx2.drawImage(cv, 0, 0, cw2, ch2);
+            var out3 = cv2.toDataURL('image/jpeg', 0.75);
+            if (Math.round(String(out3).length * 0.75) < bytes){ out = out3; bytes = Math.round(String(out3).length * 0.75); cw = cw2; ch = ch2; }
+          }
+        }
+        finish({dataUrl: out, width: cw, height: ch, resized: true, bytes: bytes});
       } catch (e){ finish(fallback); }
     };
     im.onerror = function(){ finish(fallback); };
@@ -5890,7 +5980,7 @@ function aiAutoRunAfterPick(){
   var ready = ai.images.filter(function(x){ return !!x.dataUrl; });
   if (!ready.length) return;
   if (!aiGetKey()){
-    aiMsg('🔑 Gemini API 키를 저장하면 사진을 고를 때마다 자동으로 인식합니다. 위 칸에 키를 넣고 [저장]을 눌러 주세요.', true);
+    aiMsg('🔑 Gemini API 키를 저장하면 사진을 고를 때마다 자동으로 인식합니다. 위 칸에 키를 넣고 [저장]을 눌러 주세요.\n\n' + AI_HELP_TIP, true);
     return;
   }
   /* 인식 중에 사진을 더 골랐으면, 끝난 뒤 한 번 더 돌려 새 사진까지 반영한다 */
@@ -6087,7 +6177,7 @@ function aiSetBusy(busy, msg){
 function aiRunRecognition(){
   if (ai.busy) return Promise.resolve(null);
   var key = aiGetKey();
-  if (!key){ aiMsg('⚠️ Gemini API 키가 없습니다. 위 칸에 키를 붙여넣고 [저장]을 눌러 주세요.', true); return Promise.resolve(null); }
+  if (!aiGetKey()){ aiMsg('⚠️ Gemini API 키가 없습니다. 위 칸에 키를 붙여넣고 [저장]을 누르면 바로 인식합니다.\n\n' + AI_HELP_TIP, true); return Promise.resolve(null); }
   if (ai.images.some(function(x){ return x.loading; })){ aiMsg('이미지를 준비하는 중입니다. 잠깐만 기다려 주세요…'); return Promise.resolve(null); }
   var broken = ai.images.filter(function(x){ return !!x.error; });
   if (broken.length){ aiMsg('⚠️ 읽지 못한 이미지 ' + broken.length + '장이 있습니다. 삭제하고 다시 골라 주세요.\n' + broken.map(function(x){ return '· ' + x.name + ' — ' + x.error; }).join('\n'), true); return Promise.resolve(null); }
@@ -6097,31 +6187,92 @@ function aiRunRecognition(){
   if (bytes > AI_MAX_TOTAL){ aiMsg('⚠️ 이미지가 너무 많습니다(약 ' + aiFmtSize(bytes) + '). 2~3장씩 나눠서 인식해 주세요.', true); return Promise.resolve(null); }
   var mode = ai.mode, started = Date.now();
   ai.busy = true;
-  aiSetBusy(true, '📤 이미지 ' + imgs.length + '장을 보내 인식 중… (보통 10~30초)');
-  return aiRequestGenerate(key, mode, imgs).then(function(r){
-    if (!r.ok) throw aiErrorFromResponse(r);
-    var json;
-    try { json = JSON.parse(r.text); }
-    catch (e){ throw new Error('AI 응답을 읽지 못했습니다. 다시 시도해 주세요.'); }
-    var text = aiExtractText(json);
-    var data = parseAiJson(text);
-    return aiFinishRecognition(data, mode, imgs.length, Date.now() - started);
-  }).catch(function(err){
-    ai.busy = false;
-    ai.pending = false;
-    aiSetBusy(false);
-    var msg = (err && err.message) ? err.message : '인식에 실패했습니다.';
-    if (err && err.aiKind === 'no_fetch') msg = '이 브라우저에서는 네트워크 요청을 보낼 수 없습니다. Chrome 같은 인터넷 브라우저에서 열어 주세요.';
-    else if (err && !err.aiKind && err.name === 'AbortError'){
-      msg = '응답이 2분 안에 오지 않았습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
-    }
-    else if (err && !err.aiKind && (err.name === 'TypeError' || /failed to fetch|networkerror|load failed|network request failed/i.test(errorTextOf(err)))){
-      msg = '인터넷에 연결하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.';
-    }
-    if (err && err.aiKind === 'json' && err.raw) msg += '\n\nAI가 보낸 내용: ' + String(err.raw).replace(/\s+/g, ' ').slice(0, 180);
-    aiMsg('⚠️ ' + msg, true);
-    return null;
+  ai.imageFailures = 0;
+  if (imgs.length === 1){
+    aiSetBusy(true, '📤 이미지를 보내 인식 중… (보통 10~30초)');
+    return aiRequestGenerate(key, mode, imgs).then(function(r){
+      if (!r.ok) throw aiErrorFromResponse(r);
+      var json;
+      try { json = JSON.parse(r.text); }
+      catch (e){ throw new Error('AI 응답을 읽지 못했습니다. 다시 시도해 주세요.'); }
+      var text = aiExtractText(json);
+      var data = parseAiJson(text);
+      return aiFinishRecognition(data, mode, imgs.length, Date.now() - started);
+    }).catch(function(err){
+      return aiRecognitionFailed(err);
+    });
+  }
+  /* 여러 장은 한 번에 보내지 않고 1장씩 순차 인식해 합산한다.
+     큰 이미지 여러 장을 한 요청에 넣을 때 나던 503·타임아웃을 줄이고,
+     한 장이 실패해도 나머지 결과를 살린다. */
+  return aiRunSequential(key, mode, imgs, started).catch(function(err){
+    return aiRecognitionFailed(err);
   });
+}
+/* 순차 인식을 끝까지 돌리고 결과(entries)를 하나로 합친다 */
+function aiRunSequential(key, mode, imgs, started){
+  var datas = [], errors = [];
+  function step(i){
+    if (i >= imgs.length){
+      if (!datas.length){
+        var e = errors[0] || new Error('인식에 실패했습니다.');
+        throw e;
+      }
+      var merged = {type: mode, entries: [], detectedDate: ''};
+      datas.forEach(function(d){
+        if (!d || typeof d !== 'object') return;
+        if (!merged.detectedDate && d.detectedDate) merged.detectedDate = d.detectedDate;
+        var arr = Array.isArray(d) ? d : (d.entries || d.members || d.players || d.stats || d.items || []);
+        if (Array.isArray(arr)) merged.entries = merged.entries.concat(arr);
+      });
+      ai.imageFailures = errors.length;
+      return aiFinishRecognition(merged, mode, imgs.length, Date.now() - started);
+    }
+    aiSetBusy(true, '📤 이미지 ' + (i + 1) + '/' + imgs.length + '장 인식 중… (한 장씩 순서대로)');
+    return aiRequestGenerate(key, mode, [imgs[i]]).then(function(r){
+      return r;
+    }, function(err){
+      return {__netError: err || new Error('인식에 실패했습니다.')};
+    }).then(function(r){
+      if (r && r.__netError){
+        errors.push(r.__netError);
+        return step(i + 1);
+      }
+      try {
+        if (!r.ok) throw aiErrorFromResponse(r);
+        var json = JSON.parse(r.text);
+        datas.push(parseAiJson(aiExtractText(json)));
+      } catch (e){
+        errors.push(e || new Error('인식에 실패했습니다.'));
+      }
+      return step(i + 1);
+    });
+  }
+  ai.imageFailures = 0;
+  return step(0);
+}
+/* 실패 안내 — 영문 기술 오류 대신 무엇을 하면 되는지 보여 준다 */
+var AI_HELP_TIP = '💡 채팅방에 사진을 올려주시면 비서가 1초 만에 대신 채워드립니다.';
+function aiRecognitionFailed(err){
+  ai.busy = false;
+  ai.pending = false;
+  aiSetBusy(false);
+  var msg = (err && err.message) ? err.message : '인식에 실패했습니다.';
+  if (err && err.aiKind === 'no_fetch') msg = '이 브라우저에서는 네트워크 요청을 보낼 수 없습니다. Chrome 같은 인터넷 브라우저에서 열어 주세요.';
+  else if (err && !err.aiKind && err.name === 'AbortError'){
+    msg = '응답이 2분 안에 오지 않았습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+  }
+  else if (err && !err.aiKind && (err.name === 'TypeError' || /failed to fetch|networkerror|load failed|network request failed/i.test(errorTextOf(err)))){
+    msg = '인터넷에 연결하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.';
+  }
+  if (err && err.aiKind === 'json' && err.raw) msg += '\n\nAI가 보낸 내용: ' + String(err.raw).replace(/\s+/g, ' ').slice(0, 180);
+  if (msg.indexOf('💡') < 0) msg += '\n\n' + AI_HELP_TIP;
+  aiMsg('⚠️ ' + msg, true);
+  return Promise.resolve(null);
+}
+function aiFailNote(){
+  var n = Number(ai.imageFailures) || 0;
+  return n ? ' (' + n + '장은 읽지 못했습니다 — 그 장만 다시 골라 주세요)' : '';
 }
 function errorTextOf(err){
   return String((err && err.message) || err || '');
@@ -6134,8 +6285,8 @@ function aiFinishRecognition(data, mode, imgCount, ms){
     ai.busy = false;
     aiSetBusy(false);
     renderAiResult();
-    if (!sp.items.length) aiMsg('⚠️ 이미지에서 선수 기록을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.', true);
-    else aiMsg('✅ ' + sp.items.length + '명의 골·어시·디월을 읽었습니다. 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
+    if (!sp.items.length) aiMsg('⚠️ 이미지에서 선수 기록을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.\n\n' + AI_HELP_TIP, true);
+    else aiMsg('✅ ' + sp.items.length + '명의 골·어시·디월을 읽었습니다.' + aiFailNote() + ' 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
     aiFlushPending();
     return ai.result;
   }
@@ -6151,8 +6302,8 @@ function aiFinishRecognition(data, mode, imgCount, ms){
   ai.busy = false;
   aiSetBusy(false);
   renderAiResult();
-  if (!norm.items.length) aiMsg('⚠️ 이미지에서 이름을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.', true);
-  else aiMsg('✅ ' + norm.items.length + '명을 읽었습니다. 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
+  if (!norm.items.length) aiMsg('⚠️ 이미지에서 이름을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.\n\n' + AI_HELP_TIP, true);
+  else aiMsg('✅ ' + norm.items.length + '명을 읽었습니다.' + aiFailNote() + ' 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
   aiFlushPending();
   return ai.result;
 }
@@ -6826,17 +6977,32 @@ var VOTE_ME_KEY = 'fcRapianoMe_v1';
 /* 초기 계정 (2명 운영). 바꾸려면 아래 id/pw를 고치면 됩니다. */
 var ADMIN_USERS = [
   {id:'admin', pw:'lafiano2026', name:'총무'},
-  {id:'subadmin', pw:'lafiano2026', name:'부총무'}
+  {id:'subadmin', pw:'lafiano2026', name:'정현철 (부총무)'}
 ];
 
+/* 휴대폰 타자 스트레스 제거 — 아이디·비밀번호 모두 공백을 지우고 소문자로 맞춘다.
+   자동 대문자(Lafiano2026)·앞뒤 공백·가운데 공백·영/한 오타가 있어도 통과한다. */
+var ADMIN_PASSWORDS = ['lafiano2026', '2026', 'admin'];
+function adminNormId(v){ return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toLowerCase(); }
+function adminNormPw(v){ return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toLowerCase(); }
 function adminCheck(id, pw){
-  var iid = String(id === undefined || id === null ? '' : id).trim().toLowerCase();
-  var ipw = String(pw === undefined || pw === null ? '' : pw);
+  var iid = adminNormId(id);
+  var ipw = adminNormPw(pw);
+  if (!ipw) return null;
+  if (ADMIN_PASSWORDS.indexOf(ipw) < 0) return null;
+  if (!iid){
+    /* 아이디를 비우고 비밀번호 2026(또는 admin)만 넣어도 부총무로 로그인 */
+    if (ipw === '2026' || ipw === 'admin') return {id: 'subadmin', name: '정현철 (부총무)'};
+    return null;
+  }
   for (var i = 0; i < ADMIN_USERS.length; i++){
-    if (ADMIN_USERS[i].id === iid && ADMIN_USERS[i].pw === ipw){
+    if (adminNormId(ADMIN_USERS[i].id) === iid){
       return {id: ADMIN_USERS[i].id, name: ADMIN_USERS[i].name};
     }
   }
+  /* 한글·오타 아이디도 받아 준다 */
+  if (/^(정현철|현철|부총무)$/.test(iid)) return {id: 'subadmin', name: '정현철 (부총무)'};
+  if (/^(아드민|어드민|관리자|총무|amdin|adimin)$/.test(iid)) return {id: 'admin', name: '총무'};
   return null;
 }
 function adminSession(){
@@ -6906,9 +7072,9 @@ function openAdminSheet(){
     if (ca) ca.onclick = closeSheet;
     return;
   }
-  var body = '<div class="field" style="margin-bottom:9px"><label>아이디</label><input type="text" id="adminId" autocomplete="username" placeholder="admin"></div>' +
-    '<div class="field"><label>비밀번호</label><input type="password" id="adminPw" autocomplete="current-password" placeholder="비밀번호"></div>' +
-    '<p class="hint" id="adminMsg">총무·부총무 계정으로 로그인하세요. 기본 계정은 <b>admin</b> / <b>lafiano2026</b> 입니다. 로그인 상태는 이 기기에 유지됩니다.</p>';
+  var body = '<div class="field" style="margin-bottom:9px"><label>아이디</label><input type="text" id="adminId" autocomplete="username" placeholder="admin / subadmin" value="subadmin" autocapitalize="none" autocorrect="off" spellcheck="false"></div>' +
+    '<div class="field"><label>비밀번호</label><input type="password" id="adminPw" autocomplete="current-password" placeholder="2026" autocapitalize="none" autocorrect="off" spellcheck="false"></div>' +
+    '<p class="hint" id="adminMsg">비밀번호는 <b>2026</b> 만 넣어도 됩니다. (lafiano2026·admin 도 가능) 대소문자·공백은 무시하고, 로그인 상태는 이 기기에 유지됩니다.</p>';
   openSheet('🔐 관리자 로그인', body, '<button class="btn primary" id="btnAdminDo">로그인</button><button class="btn ghost" id="sheetCancel">취소</button>');
   function doLogin(){
     var idEl = $('#adminId'), pwEl = $('#adminPw');
