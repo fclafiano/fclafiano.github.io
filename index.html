@@ -86,6 +86,7 @@ h1,h2,h3,h4{margin:0;font-weight:700}
 body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(90,169,255,.42)}
 .tabs.two{grid-template-columns:repeat(2,1fr)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:11px;font-size:11px;color:var(--muted);border:1px solid transparent;line-height:1.15}
+.scopehint{margin:6px 2px 0;font-size:10.5px;color:var(--dim);line-height:1.35;letter-spacing:-.1px}
 .tab i{font-style:normal;font-size:16px;line-height:1}
 .tab.on{color:#dffbea;background:var(--green-t);border-color:rgba(25,195,125,.35)}
 .tab.on i{filter:drop-shadow(0 0 6px rgba(25,195,125,.6))}
@@ -119,6 +120,7 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .wkbar .wtitle{font-size:15px;font-weight:700;letter-spacing:-.2px;min-width:52px}
 .wknav{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#0e1712;color:#b7c9be;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
 .wknav:active{background:var(--green-t);border-color:rgba(25,195,125,.4)}
+.wknav:disabled{opacity:.3;cursor:default}
 .wkbar .wdate{font-size:11.5px;color:var(--muted);margin-left:auto}
 .labelyear{color:var(--green);font-weight:700;font-size:10.5px;margin-left:4px}
 .wkmore{margin-top:10px;border-top:1px dashed rgba(255,255,255,.07);padding-top:8px}
@@ -363,14 +365,20 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .sp-ctl b{font-size:15px;font-variant-numeric:tabular-nums;min-width:16px}
 .spstat.has{border-color:rgba(25,195,125,.42);background:var(--green-t)}
 .spstat.has b{color:#8df3c1}
-.shead,.srow{display:grid;grid-template-columns:28px minmax(0,1fr) 30px 34px 38px 32px;gap:3px;align-items:center}
+.shead,.srow{display:grid;grid-template-columns:22px 28px minmax(0,1fr) 26px 30px 34px 28px;gap:3px;align-items:center}
 .shead{font-size:10px;color:var(--dim);padding:0 10px 5px}
 .shead div{text-align:right}
 .shead .c1{text-align:center}
+.shead .cav{text-align:center}
 .shead .c2{text-align:left}
 .srow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:5px;font-size:12.5px}
 .srow>div{text-align:right;font-variant-numeric:tabular-nums}
-.srow .c2{text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .c2{text-align:left;font-weight:700;display:flex;align-items:center;gap:4px;min-width:0}
+.srow .c2 .rn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .c2 .rno{flex:0 0 auto;font-size:10px;font-weight:800;color:#f2c14e;letter-spacing:-.2px;opacity:.92}
+.srow .sava{position:relative;width:28px;height:28px;text-align:center}
+.srow .savatar{display:block;width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 22%;background:#0e1712;border:1px solid #24352b}
+.srow .savatar.ph{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#8fb3a0;background:radial-gradient(circle at 30% 25%,#1c2c22,#0e1712);border-color:var(--line)}
 .srow .rk{color:var(--dim);font-weight:800;text-align:center}
 .srow.top1{border-color:rgba(242,193,78,.5)}
 .srow.top1 .rk{color:#ffd67d}
@@ -594,9 +602,10 @@ details.card[open] summary{margin-bottom:9px}
     </div>
     <div class="cats" id="catTabs">
       <button type="button" class="cat" data-cat="vote">🗳️ 투표</button>
-      <button type="button" class="cat on" data-cat="admin">📋 행정</button>
+      <button type="button" class="cat on" data-cat="admin">📋 리워드</button>
       <button type="button" class="cat" data-cat="sport">⚽ 운동</button>
     </div>
+    <div class="scopehint" id="weekScopeHint" style="display:none">🔒 이번 주 · 다음 주 일정만 공개 · 전체 기록은 관리자 전용</div>
     <nav class="tabs" id="tabs">
       <button class="tab on" data-tab="today"><i>📋</i><span>오늘 일지</span></button>
       <button class="tab" data-tab="squad"><i>👥</i><span>스쿼드</span></button>
@@ -604,8 +613,8 @@ details.card[open] summary{margin-bottom:9px}
       <button class="tab" data-tab="data"><i>💾</i><span>데이터</span></button>
     </nav>
     <nav class="tabs two" id="sportTabs" style="display:none">
-      <button class="tab on" data-tab="sport"><i>⚽</i><span>경기 기록</span></button>
-      <button class="tab" data-tab="sportrank"><i>🏅</i><span>운동 랭킹</span></button>
+      <button class="tab on" data-tab="sportrank"><i>🏅</i><span>운동 랭킹</span></button>
+      <button class="tab" data-tab="sport"><i>⚽</i><span>경기 기록</span></button>
     </nav>
   </div>
 </header>
@@ -651,7 +660,7 @@ details.card[open] summary{margin-bottom:9px}
         <input type="text" id="voteNote" maxlength="60" placeholder="예: 3쿼터까지만 참석">
       </div>
       <button type="button" class="btn wide primary" id="btnVoteSave">✅ 투표 저장 / 변경</button>
-      <p class="hint" id="voteSaveHint">이름과 상태를 고른 뒤 저장을 누르세요. 저장하면 이번 주 행정 일지(출석·투표순위)에 바로 반영되고, 다시 저장하면 투표가 바뀝니다.</p>
+      <p class="hint" id="voteSaveHint">이름과 상태를 고른 뒤 저장을 누르세요. 저장하면 이번 주 리워드 일지(출석·투표순위)에 바로 반영되고, 다시 저장하면 투표가 바뀝니다.</p>
     </div>
 
     <div class="card">
@@ -667,7 +676,7 @@ details.card[open] summary{margin-bottom:9px}
         <div class="vchips" id="voteMissList"></div>
         <button type="button" class="btn wide" id="btnVoteCopyMiss">📋 미투표자 복사</button>
       </details>
-      <p class="votehelp">⏱ 투표 시간순으로 1~5등에게 순위 배지가 붙습니다. 투표는 저장되는 즉시 행정 일지(출석 O·△ + 투표순위 태그)에 자동 반영됩니다.</p>
+      <p class="votehelp">⏱ 투표 시간순으로 1~5등에게 순위 배지가 붙습니다. 투표는 저장되는 즉시 리워드 일지(출석 O·△ + 투표순위 태그)에 자동 반영됩니다.</p>
     </div>
 
     <div class="card admin-only" id="voteAdminCard">
@@ -855,7 +864,7 @@ details.card[open] summary{margin-bottom:9px}
         <input id="syncUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:8px">
         <button class="btn wide" id="btnSyncUrl" style="margin-top:6px">주소 저장</button>
       </details>
-      <p class="hint">불러오면 이 기기 데이터를 시트 최신본으로 덮어씁니다. 저장하면 행정 주차 탭(체크)·연간 출결·회원명단과 운동 주차 탭(골·어시)에 함께 반영됩니다.</p>
+      <p class="hint">불러오면 이 기기 데이터를 시트 최신본으로 덮어씁니다. 저장하면 리워드 주차 탭(체크)·연간 출결·회원명단과 운동 주차 탭(골·어시)에 함께 반영됩니다.</p>
     </div>
     <div class="card">
       <h3>📤 CSV 내보내기 <span class="sub">엑셀용 · UTF-8 BOM</span></h3>
@@ -898,7 +907,7 @@ details.card[open] summary{margin-bottom:9px}
         <label>주차 · 경기일 <span id="sportWkYear" class="labelyear">2026년</span></label>
         <select id="sportWeekSel"></select>
       </div>
-      <p class="hint">행정 탭과 같은 연도·주차입니다. 골·어시·디월을 <b>− / +</b>로 기록하면 바로 저장되고, 운동 랭킹과 운동 일지에 함께 반영됩니다.</p>
+      <p class="hint">리워드 탭과 같은 연도·주차입니다. 골·어시·디월을 <b>− / +</b>로 기록하면 바로 저장되고, 운동 랭킹과 운동 일지에 함께 반영됩니다.</p>
       <div class="sqbar" id="sportQuarterBar" role="tablist" aria-label="쿼터 선택">
         <button type="button" class="sqchip on" data-q="all">전체 합계</button>
         <button type="button" class="sqchip" data-q="1">1Q</button>
@@ -928,7 +937,7 @@ details.card[open] summary{margin-bottom:9px}
     </div>
     <div class="stats" id="sportStats"></div>
     <div class="mlist" id="sportList" style="margin-top:10px"></div>
-    <div class="legend">⚽ 골 · 🎯 어시 · 🛡 디월(실점방어) &nbsp;|&nbsp; O/△/□ 배지는 행정 탭 출석, 공격P = 골 + 어시</div>
+    <div class="legend">⚽ 골 · 🎯 어시 · 🛡 디월(실점방어) &nbsp;|&nbsp; O/△/□ 배지는 리워드 탭 출석, 공격P = 골 + 어시</div>
   </section>
 
   <!-- ================= SPORT 2 ================= -->
@@ -950,7 +959,7 @@ details.card[open] summary{margin-bottom:9px}
       <div class="stats" id="sportRankStats"></div>
       <p class="hint">0은 순위 미정입니다. 같은 기록이면 같은 순위입니다. 선택한 연도의 누적 기록입니다.</p>
     </div>
-    <div class="shead"><div class="c1">순위</div><div class="c2">회원</div><div>골</div><div>어시</div><div>공격P</div><div>디월</div></div>
+    <div class="shead"><div class="c1">순위</div><div class="cav"></div><div class="c2">회원</div><div>골</div><div>어시</div><div>공격P</div><div>디월</div></div>
     <div id="sportRankList"></div>
   </section>
 </main>
@@ -2098,7 +2107,7 @@ var ui = {
   tab: 'today',
   cat: 'admin',
   tabAdmin: 'today',
-  tabSport: 'sport',
+  tabSport: 'sportrank',
   week: 1,
   search: '',
   filter: 'all',
@@ -2173,6 +2182,61 @@ function currentWeekNo(year){
   return dates.length || 1;
 }
 
+/* ---------- 열람 주차 범위 ----------
+   관리자(로그인): 그 해 1~52(53)주차 전부.
+   일반 회원(비로그인): 실제 오늘 기준 이번 주 경기일 주차 + 다음 주, 2개 주차만.
+   날짜가 바뀌면 다시 계산되므로 다음 주가 되면 자동으로 한 주씩 밀린다. */
+function thisWeekNoOf(year){
+  var dates = weekDatesOf(Number(year));
+  var today = isoOf(new Date());
+  for (var i = 0; i < dates.length; i++){
+    if (dates[i] >= today) return i + 1;
+  }
+  return dates.length || 1;
+}
+/* {min, max, all} — max < min 이면 그 해에 볼 수 있는 주차가 없음 */
+function allowedWeekRange(year){
+  var y = Number(year);
+  var total = totalWeeks(y);
+  if (isAdmin()) return {min: 1, max: total, all: true};
+  var nowY = new Date().getFullYear();
+  var tw = thisWeekNoOf(nowY);
+  var totalNow = totalWeeks(nowY);
+  if (y === nowY) return {min: tw, max: Math.min(total, tw + 1), all: false, thisWeek: tw};
+  /* 이번 주가 그 해 마지막 주라 다음 주가 새해 1주차로 넘어간 경우만 다음 해 1주차 */
+  if (y === nowY + 1 && tw >= totalNow) return {min: 1, max: Math.min(total, 1), all: false, thisWeek: 1};
+  return {min: 1, max: 0, all: false, thisWeek: 0};
+}
+function weekInRange(n, range){ return n >= range.min && n <= range.max; }
+/* 범위 밖으로 나간 주차를 범위 안으로 되돌린다 */
+function clampWeekToRange(year){
+  var r = allowedWeekRange(year === undefined ? activeYear() : year);
+  if (ui.week < r.min) ui.week = r.min;
+  if (ui.week > r.max) ui.week = (r.max >= r.min ? r.max : r.min);
+  return r;
+}
+/* 로그아웃·초기화 때: 일반 회원인데 연도/주차가 범위 밖이면 이번 주로 맞춘다 */
+function applyWeekScope(){
+  var y = activeYear();
+  var r = allowedWeekRange(y);
+  if (r.max < r.min && !isAdmin()){
+    var nowY = new Date().getFullYear();
+    state.activeYear = nowY;
+    yearNode(nowY);
+    ui.week = thisWeekNoOf(nowY);
+    saveCache();
+  } else {
+    clampWeekToRange(y);
+  }
+  refreshScopeHint();
+}
+function refreshScopeHint(){
+  var el = $('#weekScopeHint');
+  if (!el) return;
+  if (isAdmin()){ el.style.display = 'none'; return; }
+  el.style.display = '';
+}
+
 /* ---------- 탭 ---------- */
 function showTab(name){
   ui.tab = name;
@@ -2196,7 +2260,7 @@ function showTab(name){
   if (name === 'sportrank') renderSportRank();
 }
 
-/* 카테고리 전환: 🗳️ 투표 ↔ 📋 행정(출결·포인트) ↔ ⚽ 운동(골·어시·디월) */
+/* 카테고리 전환: 🗳️ 투표 ↔ 📋 리워드(출결·포인트) ↔ ⚽ 운동(골·어시·디월) */
 function setCategory(cat){
   ui.cat = (cat === 'vote' || cat === 'sport') ? cat : 'admin';
   $$('#catTabs .cat').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-cat') === ui.cat); });
@@ -2213,7 +2277,9 @@ function setCategory(cat){
     showTab('vote');
   } else if (ui.cat === 'sport'){
     renderSport();
-    showTab(ui.tabSport || 'sport');
+    /* ⚽ 운동을 열면 왼쪽 첫 탭인 🏅 운동 랭킹부터 보여 준다 (로그인 여부와 무관) */
+    ui.tabSport = 'sportrank';
+    showTab('sportrank');
   } else {
     renderToday();
     var last = ui.tabAdmin;
@@ -2224,15 +2290,27 @@ function setCategory(cat){
 
 function goWeek(n){
   var total = totalWeeks();
-  if (n < 1) n = total;
-  if (n > total) n = 1;
+  var r = allowedWeekRange(activeYear());
+  if (r.all){
+    if (n < 1) n = total;
+    if (n > total) n = 1;
+  } else {
+    if (n < r.min) n = r.min;
+    if (n > r.max) n = (r.max >= r.min ? r.max : r.min);
+  }
   ui.week = n;
   renderToday();
 }
 function goSportWeek(n){
   var total = totalWeeks();
-  if (n < 1) n = total;
-  if (n > total) n = 1;
+  var r = allowedWeekRange(activeYear());
+  if (r.all){
+    if (n < 1) n = total;
+    if (n > total) n = 1;
+  } else {
+    if (n < r.min) n = r.min;
+    if (n > r.max) n = (r.max >= r.min ? r.max : r.min);
+  }
   ui.week = n;
   renderSport();
 }
@@ -2241,6 +2319,8 @@ function goSportWeek(n){
 function setYear(y, keepWeek){
   y = Number(y);
   if (!(y >= 2000 && y <= 2200)) return;
+  /* 일반 회원은 이번 주·다음 주가 있는 해만 열 수 있다 */
+  if (!isAdmin() && allowedWeekRange(y).max < allowedWeekRange(y).min) return;
   state.activeYear = y;
   yearNode(y);
   if (keepWeek){
@@ -2248,6 +2328,8 @@ function setYear(y, keepWeek){
   } else {
     ui.week = currentWeekNo(y);
   }
+  if (!isAdmin()) clampWeekToRange(y);
+  refreshScopeHint();
   saveNow();
   renderToday();
   renderRank();
@@ -2321,15 +2403,21 @@ function sportRowHtml(m){
 }
 function renderSportWeekControls(){
   var y = activeYear(), dates = weekDatesOf(y), ws = weeksOf(y);
+  var range = clampWeekToRange(y);
   var sel = $('#sportWeekSel');
   if (sel){
     sel.innerHTML = dates.map(function(d, i){
-      var ww = ws[String(i + 1)];
+      var n = i + 1;
+      if (!weekInRange(n, range)) return '';
+      var ww = ws[String(n)];
       var dd = (ww && ww.date) || d;
-      return '<option value="' + (i+1) + '"' + ((i+1) === ui.week ? ' selected' : '') + '>' + weekLabel(i + 1, dd) + '</option>';
+      return '<option value="' + n + '"' + (n === ui.week ? ' selected' : '') + '>' + weekLabel(n, dd) + '</option>';
     }).join('');
     sel.value = String(ui.week);
   }
+  var pv = $('#sportWkPrev'), nx = $('#sportWkNext');
+  if (pv) pv.disabled = !range.all && ui.week <= range.min;
+  if (nx) nx.disabled = !range.all && ui.week >= range.max;
   var t = $('#sportWkTitle'); if (t) t.textContent = ui.week + '주차';
   var d0 = weekDateOf(ui.week, y);
   var dt = $('#sportWkDate'); if (dt) dt.textContent = d0 + ' (' + weekdayKo(d0) + ')';
@@ -2423,11 +2511,36 @@ function setSportStatValue(mid, key, val){
 }
 
 /* ---------- 운동 탭: 랭킹 ---------- */
+/* 순위 행 왼쪽의 작은 원형 프로필 사진 — 사진이 없으면 이름 첫 글자, 등번호는 이름 옆에 작게 */
+function sportRankAvatarHtml(r){
+  var m = null;
+  try { m = memberById(r.id); } catch (e){}
+  var p = profileOf(r.name) || {};
+  var name = (m && m.name) || r.name || '?';
+  var avatar = (m && m.avatar) || p.avatar || '';
+  var num = String((m && m.number) || p.number || '').trim();
+  var initial = String(name).trim().charAt(0) || '?';
+  var img = '', ph;
+  if (avatar){
+    img = '<img class="savatar" src="' + esc(avatar) + '" alt="' + esc(name) + '" loading="lazy" decoding="async"' +
+      ' onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">';
+    ph = '<span class="savatar ph" style="display:none">' + esc(initial) + '</span>';
+  } else {
+    ph = '<span class="savatar ph">' + esc(initial) + '</span>';
+  }
+  return '<div class="sava">' + img + ph + '</div>';
+}
 function sportRankRowHtml(r){
   var cls = 'srow' + (r.rank === 1 ? ' top1' : '');
+  var p = profileOf(r.name) || {};
+  var m = null;
+  try { m = memberById(r.id); } catch (e){}
+  var num = String((m && m.number) || p.number || '').trim();
   return '<div class="' + cls + '">' +
     '<div class="rk">' + (r.rank || '–') + '</div>' +
-    '<div class="c2">' + esc(r.name) + '</div>' +
+    sportRankAvatarHtml(r) +
+    '<div class="c2"><span class="rn">' + esc(r.name) + '</span>' +
+      (num ? '<span class="rno">#' + esc(num) + '</span>' : '') + '</div>' +
     '<div>' + r.goals + '</div>' +
     '<div>' + r.assists + '</div>' +
     '<div><b>' + r.ap + '</b></div>' +
@@ -2482,6 +2595,10 @@ function renderYearControls(){
   if (!sel) return;
   var y = activeYear();
   var years = knownYears();
+  if (!isAdmin()){
+    years = years.filter(function(v){ var r = allowedWeekRange(v); return r.max >= r.min; });
+    if (!years.length) years = [new Date().getFullYear()];
+  }
   sel.innerHTML = years.map(function(v){
     return '<option value="' + v + '"' + (v === y ? ' selected' : '') + '>' + v + '년</option>';
   }).join('');
@@ -2498,6 +2615,7 @@ function renderWeekControls(){
   var dates = weekDatesOf(y);
   var ws = weeksOf(y);
   var total = dates.length;
+  var range = clampWeekToRange(y);
   if (ui.week > total) ui.week = total || 1;
   if (ui.week < 1) ui.week = 1;
   var w = getWeek(ui.week);
@@ -2507,15 +2625,20 @@ function renderWeekControls(){
   var sel = $('#weekSel');
   if (sel){
     var opts = dates.map(function(d, i){
-      var ww = ws[String(i + 1)];
+      var n = i + 1;
+      if (!weekInRange(n, range)) return '';
+      var ww = ws[String(n)];
       var dd = (ww && ww.date) || d;
       var changed = ww && ww.date && ww.date !== d;
-      return '<option value="' + (i+1) + '"' + ((i+1) === ui.week ? ' selected' : '') + '>' +
-        weekLabel(i + 1, dd) + (changed ? ' · 변경' : '') + '</option>';
+      return '<option value="' + n + '"' + (n === ui.week ? ' selected' : '') + '>' +
+        weekLabel(n, dd) + (changed ? ' · 변경' : '') + '</option>';
     }).join('');
     sel.innerHTML = opts;
     sel.value = String(ui.week);
   }
+  var pv = $('#wkPrev'), nx = $('#wkNext');
+  if (pv) pv.disabled = !range.all && ui.week <= range.min;
+  if (nx) nx.disabled = !range.all && ui.week >= range.max;
 
   var dt = $('#weekDate');
   if (dt) dt.value = w.date || dates[ui.week - 1] || '';
@@ -5382,6 +5505,7 @@ function syncLoad(silent){
     if (!res.state){ toast('시트에 저장된 기록이 아직 없습니다'); return; }
     state = normalize(res.state);
     ui.week = currentWeekNo();
+    applyWeekScope();
     saveCache();
     renderToday(); renderSquad(); renderRank(); renderData(); renderSport(); renderSportRank(); renderVote();
     toast('시트에서 ' + state.members.length + '명 · v' + res.rev + ' 불러옴');
@@ -5514,6 +5638,7 @@ function applyAdminUI(){
   var asub = $('#adminSub'); if (asub) asub.textContent = on ? '수정 기능 사용 가능' : '일반 회원은 관전·투표만';
   var rh = $('#roHint'); if (rh) rh.style.display = on ? 'none' : '';
   var bl = $('#btnAdminLogin'); if (bl) bl.style.display = on ? 'none' : '';
+  applyWeekScope();
   renderToday();
   renderSquad();
   renderSport();
@@ -5814,7 +5939,9 @@ function refreshBottomBar(){
 
 function renderVote(){
   if (!HAS_DOM) return;
-  var y = activeYear(), wk = ui.week;
+  var y = activeYear();
+  var range0 = clampWeekToRange(y);
+  var wk = ui.week;
   var dates = weekDatesOf(y), date = weekDateOf(wk, y);
   var t = $('#voteWkTitle'); if (t) t.textContent = wk + '주차';
   var d = $('#voteWkDate'); if (d) d.textContent = date + ' (' + weekdayKo(date) + ')';
@@ -5822,12 +5949,18 @@ function renderVote(){
   var sel = $('#voteWeekSel');
   if (sel){
     var ws = weeksOf(y);
+    var range = range0;
     sel.innerHTML = dates.map(function(dt, i){
-      var ww = ws[String(i + 1)];
+      var n = i + 1;
+      if (!weekInRange(n, range)) return '';
+      var ww = ws[String(n)];
       var dd = (ww && ww.date) || dt;
-      return '<option value="' + (i + 1) + '"' + ((i + 1) === wk ? ' selected' : '') + '>' + weekLabel(i + 1, dd) + '</option>';
+      return '<option value="' + n + '"' + (n === wk ? ' selected' : '') + '>' + weekLabel(n, dd) + '</option>';
     }).join('');
     sel.value = String(wk);
+    var pv = $('#voteWkPrev'), nx = $('#voteWkNext');
+    if (pv) pv.disabled = !range.all && wk <= range.min;
+    if (nx) nx.disabled = !range.all && wk >= range.max;
   }
   var ns = $('#voteNameSearch');
   if (ns && ns.value !== ui.voteSearch) ns.value = ui.voteSearch;
@@ -5901,8 +6034,14 @@ function votePickMember(mid){
 
 function voteGoWeek(n){
   var total = totalWeeks();
-  if (n < 1) n = total;
-  if (n > total) n = 1;
+  var r = allowedWeekRange(activeYear());
+  if (r.all){
+    if (n < 1) n = total;
+    if (n > total) n = 1;
+  } else {
+    if (n < r.min) n = r.min;
+    if (n > r.max) n = (r.max >= r.min ? r.max : r.min);
+  }
   ui.week = n;
   var e = ui.voteMember ? voteEntryOf(ui.voteMember, ui.week) : null;
   ui.voteStatus = e ? e.status : '';
@@ -5992,7 +6131,7 @@ function voteSave(){
     renderRank();
     voteSyncText('최신 · ' + voteTimeText((e && e.ts) || new Date().toISOString()) + ' 기준');
     toast((m ? m.name : '') + ' · ' + VOTE_STATUS[st].long + ' 저장 완료');
-    if (hint) hint.textContent = '저장 완료! 이번 주 행정 일지(출석·투표순위)에도 반영됐습니다. 다시 저장하면 투표가 바뀝니다.';
+    if (hint) hint.textContent = '저장 완료! 이번 주 리워드 일지(출석·투표순위)에도 반영됐습니다. 다시 저장하면 투표가 바뀝니다.';
   });
 }
 
@@ -6008,7 +6147,7 @@ function applyVotesToJournal(){
     else if (p.tag === 'vote610') t2++;
     else if (p.tag === 'vote1120') t3++;
   });
-  var msg = activeYear() + '년 ' + ui.week + '주차 행정 일지에 투표 결과를 반영합니다.\n\n' +
+  var msg = activeYear() + '년 ' + ui.week + '주차 리워드 일지에 투표 결과를 반영합니다.\n\n' +
     '출석: O 풀참 ' + o + '명 · △ 풀참외 ' + a + '명\n' +
     '투표순위: 1~5위 ' + t1 + '명 · 6~10위 ' + t2 + '명 · 11~20위 ' + t3 + '명\n' +
     '불참(✕) 투표자는 이전 출석이 O·△였다면 비웁니다.\n\n※ 투표는 저장될 때 자동 반영됩니다. 이 버튼은 화면 기준으로 한 번 더 정리할 때만 쓰세요.\n\n계속할까요?';
@@ -6049,6 +6188,7 @@ function autoSyncStart(){
     }
     state = normalize(res.state);
     if (ui.week > totalWeeks()) ui.week = totalWeeks() || 1;
+    applyWeekScope();
     saveCache();
     renderYearControls();
     renderToday(); renderSquad(); renderRank(); renderData();
@@ -6205,6 +6345,7 @@ function init(){
 
   ui.week = currentWeekNo();
   yearNode(activeYear());
+  applyWeekScope();
 
   /* tabs */
   $('#tabs').addEventListener('click', function(e){
