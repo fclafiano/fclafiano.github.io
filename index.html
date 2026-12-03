@@ -1033,57 +1033,58 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 }
 
 
-/* ================= 앱 오픈 인트로 스플래시 ================= */
+/* ================= 앱 오픈 인트로 스플래시 (한 명씩) ================= */
 #appIntroSplash{position:fixed;inset:0;z-index:9000;background:#070c09;overflow:hidden;
-  opacity:1;transition:opacity .38s ease}
+  opacity:1;transition:opacity .34s ease}
 #appIntroSplash.out{opacity:0;pointer-events:none}
 .isp-bg{position:absolute;inset:-10%;background:#070c09 url("team_intro.jpg") 50% 86%/auto 230% no-repeat;
   filter:blur(18px) brightness(.30) saturate(.5);opacity:.95}
 .isp-vig{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 82% at 50% 46%,rgba(7,12,9,0) 38%,rgba(7,12,9,.55) 78%,rgba(7,12,9,.82) 100%)}
+  background:radial-gradient(120% 78% at 50% 47%,rgba(7,12,9,0) 36%,rgba(7,12,9,.5) 76%,rgba(7,12,9,.8) 100%)}
 .isp-photo{position:absolute;left:0;right:0;top:46.8vh;transform:translateY(-50%);width:100%;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
-.isp-photo-in{width:100%;aspect-ratio:1200/676;transform-origin:50% 50%;
-  animation:ispPhoto 3.4s linear both}
+.isp-photo-in{width:100%;aspect-ratio:1200/676;transform-origin:50% 50%;animation:ispPhoto 5s linear both}
 .isp-photo-in img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes ispPhoto{
   0%{opacity:0;transform:scale(1.02);filter:blur(0px) brightness(1)}
-  9%{opacity:1;transform:scale(1.028);filter:blur(0px) brightness(1)}
-  31%{opacity:1;transform:scale(1.075);filter:blur(0px) brightness(1)}
-  48%{opacity:1;transform:scale(1.095);filter:blur(15px) brightness(.52)}
-  100%{opacity:1;transform:scale(1.10);filter:blur(15px) brightness(.42)}
+  6%{opacity:1;transform:scale(1.03);filter:blur(0px) brightness(1)}
+  24%{transform:scale(1.075);filter:blur(0px) brightness(1)}
+  34%{transform:scale(1.09);filter:blur(15px) brightness(.42)}
+  100%{transform:scale(1.10);filter:blur(15px) brightness(.34)}
 }
-.isp-ribbons{position:absolute;inset:0;overflow:hidden;opacity:0;animation:ispRibbons 3.4s linear both}
-@keyframes ispRibbons{
-  0%,29%{opacity:0}34%{opacity:1}79%{opacity:1}86%,100%{opacity:0}
+.isp-pool{position:absolute;left:50%;top:46.9%;width:82vw;height:82vw;margin:-41vw 0 0 -41vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,0,0,.55) 0%,rgba(0,0,0,.34) 52%,rgba(0,0,0,0) 72%);
+  opacity:0;animation:ispPool 5s linear both}
+@keyframes ispPool{0%,24%{opacity:0}30%{opacity:1}76%{opacity:.85}80%,100%{opacity:0}}
+.isp-card{position:absolute;left:50%;top:46.9%;width:55.5vw;height:55.5vw;margin:-27.75vw 0 0 -27.75vw;
+  border-radius:50%;overflow:hidden;opacity:0;background:#16211a;
+  box-shadow:0 0 0 2.5px rgba(255,255,255,.86),0 0 0 5px rgba(4,9,6,.5),0 16px 40px rgba(0,0,0,.55);
+  animation:ispCard .365s ease both;animation-delay:var(--d)}
+.isp-card img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+@keyframes ispCard{
+  0%{opacity:0;transform:scale(1.055) translateY(10px)}
+  26%{opacity:1;transform:scale(1) translateY(0)}
+  80%{opacity:1;transform:scale(1.006) translateY(0)}
+  100%{opacity:0;transform:scale(1.02) translateY(-4px)}
 }
-#appIntroSplash .isb{position:absolute;left:0;top:calc(var(--y) - 6.85vw);display:flex;
-  gap:4.6vw;width:max-content;will-change:transform}
-#appIntroSplash .isb{animation:ispFlow 1.80s linear var(--d) both}
-#appIntroSplash .isb.r{animation-name:ispFlowR}
-@keyframes ispFlow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.3333%,0,0)}}
-@keyframes ispFlowR{from{transform:translate3d(-33.3333%,0,0)}to{transform:translate3d(0,0,0)}}
-.isa{flex:0 0 auto;width:calc(13.7vw * var(--s));height:calc(13.7vw * var(--s));border-radius:50%;
-  object-fit:cover;background:#16211a;
-  box-shadow:0 0 0 2px rgba(255,255,255,.78),0 0 0 4px rgba(4,9,6,.5),0 6px 14px rgba(0,0,0,.45)}
 .isp-end{position:absolute;left:0;right:0;top:45.8vh;transform:translateY(-50%);
   display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .isp-glow{position:absolute;top:-16vw;left:50%;width:82vw;height:82vw;margin-left:-41vw;border-radius:50%;
   background:radial-gradient(circle,rgba(228,255,238,.22) 0%,rgba(228,255,238,0) 62%);
-  opacity:0;animation:ispGlow 3.4s ease both}
-@keyframes ispGlow{0%,82%{opacity:0;transform:scale(.85)}92%{opacity:1;transform:scale(1)}100%{opacity:.72;transform:scale(1.02)}}
+  opacity:0;animation:ispGlow 5s ease both}
+@keyframes ispGlow{0%,78%{opacity:0;transform:scale(.85)}85%{opacity:1;transform:scale(1)}100%{opacity:.72;transform:scale(1.02)}}
 .isp-crest{width:35vw;height:auto;opacity:0;transform:scale(.78);filter:drop-shadow(0 4px 18px rgba(0,0,0,.55));
-  animation:ispCrest 3.4s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes ispCrest{0%,81%{opacity:0;transform:scale(.78)}87%{opacity:1;transform:scale(1.06)}93%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+  animation:ispCrest 5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes ispCrest{0%,78.5%{opacity:0;transform:scale(.78)}83%{opacity:1;transform:scale(1.06)}88%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
 .isp-rule{width:15.6vw;height:1.5px;background:rgba(255,255,255,.55);margin-top:3.2vh;opacity:0;
-  transform:scaleX(.2);animation:ispRule 3.4s ease both}
-@keyframes ispRule{0%,83%{opacity:0;transform:scaleX(.2)}91%{opacity:1;transform:scaleX(1)}100%{opacity:1;transform:scaleX(1)}}
+  transform:scaleX(.2);animation:ispRule 5s ease both}
+@keyframes ispRule{0%,82%{opacity:0;transform:scaleX(.2)}87%{opacity:1;transform:scaleX(1)}100%{opacity:1;transform:scaleX(1)}}
 .isp-word{margin-top:2.1vh;padding-left:.44em;font-weight:800;font-size:5.5vw;letter-spacing:.44em;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",Arial,sans-serif;
   color:#f2f8f3;opacity:0;transform:translateY(9px);white-space:nowrap;
-  animation:ispWord 3.4s ease both;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-@keyframes ispWord{0%,85%{opacity:0;transform:translateY(9px)}94%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+  animation:ispWord 5s ease both;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+@keyframes ispWord{0%,83%{opacity:0;transform:translateY(9px)}88%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
 .isp-skip{position:absolute;right:4vw;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2;
   padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
   background:rgba(9,17,12,.45);color:#e4f1e9;font:600 12px/1 -apple-system,BlinkMacSystemFont,system-ui,'Malgun Gothic',sans-serif;
@@ -1091,22 +1092,17 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   animation:ispSkip .5s ease .75s both;cursor:pointer}
 @keyframes ispSkip{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  .isp-photo-in,.isp-ribbons,.isb,.isp-crest,.isp-glow,.isp-rule,.isp-word,.isp-skip{animation:none!important}
+  .isp-photo-in,.isp-pool,.isp-card,.isp-crest,.isp-glow,.isp-rule,.isp-word,.isp-skip{animation:none!important}
 }
 </style>
 </head>
 <body>
-<!-- FCL INTRO SPLASH -->
+<!-- FCL INTRO SPLASH v2 -->
 <div id="appIntroSplash" aria-hidden="true">
   <div class="isp-bg"></div>
-  <div class="isp-vig"></div>
   <div class="isp-photo"><div class="isp-photo-in"><img src="team_intro.jpg" alt="FC 라피아노 단체사진"></div></div>
-  <div class="isp-ribbons"><div class="isb" style="--y:12.80vh;--d:1.100s;--s:0.86"><img class="isa" src="avatars/김새암.jpg" alt="" decoding="async"><img class="isa" src="avatars/박기태.jpg" alt="" decoding="async"><img class="isa" src="avatars/김영훈.jpg" alt="" decoding="async"><img class="isa" src="avatars/오민후.jpg" alt="" decoding="async"><img class="isa" src="avatars/전승민.jpg" alt="" decoding="async"><img class="isa" src="avatars/주종철.jpg" alt="" decoding="async"><img class="isa" src="avatars/동용진.jpg" alt="" decoding="async"><img class="isa" src="avatars/진수범.jpg" alt="" decoding="async"><img class="isa" src="avatars/이찬종.jpg" alt="" decoding="async"><img class="isa" src="avatars/임정택.jpg" alt="" decoding="async"><img class="isa" src="avatars/고동경.jpg" alt="" decoding="async"><img class="isa" src="avatars/김새암.jpg" alt="" decoding="async"><img class="isa" src="avatars/박기태.jpg" alt="" decoding="async"><img class="isa" src="avatars/김영훈.jpg" alt="" decoding="async"><img class="isa" src="avatars/오민후.jpg" alt="" decoding="async"><img class="isa" src="avatars/전승민.jpg" alt="" decoding="async"><img class="isa" src="avatars/주종철.jpg" alt="" decoding="async"><img class="isa" src="avatars/동용진.jpg" alt="" decoding="async"><img class="isa" src="avatars/진수범.jpg" alt="" decoding="async"><img class="isa" src="avatars/이찬종.jpg" alt="" decoding="async"><img class="isa" src="avatars/임정택.jpg" alt="" decoding="async"><img class="isa" src="avatars/고동경.jpg" alt="" decoding="async"><img class="isa" src="avatars/김새암.jpg" alt="" decoding="async"><img class="isa" src="avatars/박기태.jpg" alt="" decoding="async"><img class="isa" src="avatars/김영훈.jpg" alt="" decoding="async"><img class="isa" src="avatars/오민후.jpg" alt="" decoding="async"><img class="isa" src="avatars/전승민.jpg" alt="" decoding="async"><img class="isa" src="avatars/주종철.jpg" alt="" decoding="async"><img class="isa" src="avatars/동용진.jpg" alt="" decoding="async"><img class="isa" src="avatars/진수범.jpg" alt="" decoding="async"><img class="isa" src="avatars/이찬종.jpg" alt="" decoding="async"><img class="isa" src="avatars/임정택.jpg" alt="" decoding="async"><img class="isa" src="avatars/고동경.jpg" alt="" decoding="async"></div>
-    <div class="isb r" style="--y:29.50vh;--d:1.122s;--s:0.94"><img class="isa" src="avatars/박동제.jpg" alt="" decoding="async"><img class="isa" src="avatars/공경도.jpg" alt="" decoding="async"><img class="isa" src="avatars/김중섭.jpg" alt="" decoding="async"><img class="isa" src="avatars/김명수.jpg" alt="" decoding="async"><img class="isa" src="avatars/배한주.jpg" alt="" decoding="async"><img class="isa" src="avatars/김성수.jpg" alt="" decoding="async"><img class="isa" src="avatars/조성운.jpg" alt="" decoding="async"><img class="isa" src="avatars/조선희.jpg" alt="" decoding="async"><img class="isa" src="avatars/이중훈.jpg" alt="" decoding="async"><img class="isa" src="avatars/백종찬.jpg" alt="" decoding="async"><img class="isa" src="avatars/양범석.jpg" alt="" decoding="async"><img class="isa" src="avatars/박동제.jpg" alt="" decoding="async"><img class="isa" src="avatars/공경도.jpg" alt="" decoding="async"><img class="isa" src="avatars/김중섭.jpg" alt="" decoding="async"><img class="isa" src="avatars/김명수.jpg" alt="" decoding="async"><img class="isa" src="avatars/배한주.jpg" alt="" decoding="async"><img class="isa" src="avatars/김성수.jpg" alt="" decoding="async"><img class="isa" src="avatars/조성운.jpg" alt="" decoding="async"><img class="isa" src="avatars/조선희.jpg" alt="" decoding="async"><img class="isa" src="avatars/이중훈.jpg" alt="" decoding="async"><img class="isa" src="avatars/백종찬.jpg" alt="" decoding="async"><img class="isa" src="avatars/양범석.jpg" alt="" decoding="async"><img class="isa" src="avatars/박동제.jpg" alt="" decoding="async"><img class="isa" src="avatars/공경도.jpg" alt="" decoding="async"><img class="isa" src="avatars/김중섭.jpg" alt="" decoding="async"><img class="isa" src="avatars/김명수.jpg" alt="" decoding="async"><img class="isa" src="avatars/배한주.jpg" alt="" decoding="async"><img class="isa" src="avatars/김성수.jpg" alt="" decoding="async"><img class="isa" src="avatars/조성운.jpg" alt="" decoding="async"><img class="isa" src="avatars/조선희.jpg" alt="" decoding="async"><img class="isa" src="avatars/이중훈.jpg" alt="" decoding="async"><img class="isa" src="avatars/백종찬.jpg" alt="" decoding="async"><img class="isa" src="avatars/양범석.jpg" alt="" decoding="async"></div>
-    <div class="isb" style="--y:46.10vh;--d:1.144s;--s:1.00"><img class="isa" src="avatars/김태윤.jpg" alt="" decoding="async"><img class="isa" src="avatars/유명관.jpg" alt="" decoding="async"><img class="isa" src="avatars/염두환.jpg" alt="" decoding="async"><img class="isa" src="avatars/안희준.jpg" alt="" decoding="async"><img class="isa" src="avatars/장희성.jpg" alt="" decoding="async"><img class="isa" src="avatars/한제민.jpg" alt="" decoding="async"><img class="isa" src="avatars/이한용.jpg" alt="" decoding="async"><img class="isa" src="avatars/이영재.jpg" alt="" decoding="async"><img class="isa" src="avatars/김태영.jpg" alt="" decoding="async"><img class="isa" src="avatars/장창민.jpg" alt="" decoding="async"><img class="isa" src="avatars/이성섭.jpg" alt="" decoding="async"><img class="isa" src="avatars/김태윤.jpg" alt="" decoding="async"><img class="isa" src="avatars/유명관.jpg" alt="" decoding="async"><img class="isa" src="avatars/염두환.jpg" alt="" decoding="async"><img class="isa" src="avatars/안희준.jpg" alt="" decoding="async"><img class="isa" src="avatars/장희성.jpg" alt="" decoding="async"><img class="isa" src="avatars/한제민.jpg" alt="" decoding="async"><img class="isa" src="avatars/이한용.jpg" alt="" decoding="async"><img class="isa" src="avatars/이영재.jpg" alt="" decoding="async"><img class="isa" src="avatars/김태영.jpg" alt="" decoding="async"><img class="isa" src="avatars/장창민.jpg" alt="" decoding="async"><img class="isa" src="avatars/이성섭.jpg" alt="" decoding="async"><img class="isa" src="avatars/김태윤.jpg" alt="" decoding="async"><img class="isa" src="avatars/유명관.jpg" alt="" decoding="async"><img class="isa" src="avatars/염두환.jpg" alt="" decoding="async"><img class="isa" src="avatars/안희준.jpg" alt="" decoding="async"><img class="isa" src="avatars/장희성.jpg" alt="" decoding="async"><img class="isa" src="avatars/한제민.jpg" alt="" decoding="async"><img class="isa" src="avatars/이한용.jpg" alt="" decoding="async"><img class="isa" src="avatars/이영재.jpg" alt="" decoding="async"><img class="isa" src="avatars/김태영.jpg" alt="" decoding="async"><img class="isa" src="avatars/장창민.jpg" alt="" decoding="async"><img class="isa" src="avatars/이성섭.jpg" alt="" decoding="async"></div>
-    <div class="isb r" style="--y:62.80vh;--d:1.166s;--s:1.00"><img class="isa" src="avatars/피승제.jpg" alt="" decoding="async"><img class="isa" src="avatars/허석재.jpg" alt="" decoding="async"><img class="isa" src="avatars/이승호.jpg" alt="" decoding="async"><img class="isa" src="avatars/김용욱.jpg" alt="" decoding="async"><img class="isa" src="avatars/김동현.jpg" alt="" decoding="async"><img class="isa" src="avatars/이단열.jpg" alt="" decoding="async"><img class="isa" src="avatars/정현철.jpg" alt="" decoding="async"><img class="isa" src="avatars/임종원.jpg" alt="" decoding="async"><img class="isa" src="avatars/이갑선.jpg" alt="" decoding="async"><img class="isa" src="avatars/임호경.jpg" alt="" decoding="async"><img class="isa" src="avatars/김준태.jpg" alt="" decoding="async"><img class="isa" src="avatars/피승제.jpg" alt="" decoding="async"><img class="isa" src="avatars/허석재.jpg" alt="" decoding="async"><img class="isa" src="avatars/이승호.jpg" alt="" decoding="async"><img class="isa" src="avatars/김용욱.jpg" alt="" decoding="async"><img class="isa" src="avatars/김동현.jpg" alt="" decoding="async"><img class="isa" src="avatars/이단열.jpg" alt="" decoding="async"><img class="isa" src="avatars/정현철.jpg" alt="" decoding="async"><img class="isa" src="avatars/임종원.jpg" alt="" decoding="async"><img class="isa" src="avatars/이갑선.jpg" alt="" decoding="async"><img class="isa" src="avatars/임호경.jpg" alt="" decoding="async"><img class="isa" src="avatars/김준태.jpg" alt="" decoding="async"><img class="isa" src="avatars/피승제.jpg" alt="" decoding="async"><img class="isa" src="avatars/허석재.jpg" alt="" decoding="async"><img class="isa" src="avatars/이승호.jpg" alt="" decoding="async"><img class="isa" src="avatars/김용욱.jpg" alt="" decoding="async"><img class="isa" src="avatars/김동현.jpg" alt="" decoding="async"><img class="isa" src="avatars/이단열.jpg" alt="" decoding="async"><img class="isa" src="avatars/정현철.jpg" alt="" decoding="async"><img class="isa" src="avatars/임종원.jpg" alt="" decoding="async"><img class="isa" src="avatars/이갑선.jpg" alt="" decoding="async"><img class="isa" src="avatars/임호경.jpg" alt="" decoding="async"><img class="isa" src="avatars/김준태.jpg" alt="" decoding="async"></div>
-    <div class="isb" style="--y:79.50vh;--d:1.188s;--s:0.94"><img class="isa" src="avatars/진찬규.jpg" alt="" decoding="async"><img class="isa" src="avatars/안건수.jpg" alt="" decoding="async"><img class="isa" src="avatars/안태하.jpg" alt="" decoding="async"><img class="isa" src="avatars/김기백.jpg" alt="" decoding="async"><img class="isa" src="avatars/곽상도.jpg" alt="" decoding="async"><img class="isa" src="avatars/김용섭.jpg" alt="" decoding="async"><img class="isa" src="avatars/오스틴.jpg" alt="" decoding="async"><img class="isa" src="avatars/추병수.jpg" alt="" decoding="async"><img class="isa" src="avatars/이성균.jpg" alt="" decoding="async"><img class="isa" src="avatars/백성현.jpg" alt="" decoding="async"><img class="isa" src="avatars/진찬규.jpg" alt="" decoding="async"><img class="isa" src="avatars/안건수.jpg" alt="" decoding="async"><img class="isa" src="avatars/안태하.jpg" alt="" decoding="async"><img class="isa" src="avatars/김기백.jpg" alt="" decoding="async"><img class="isa" src="avatars/곽상도.jpg" alt="" decoding="async"><img class="isa" src="avatars/김용섭.jpg" alt="" decoding="async"><img class="isa" src="avatars/오스틴.jpg" alt="" decoding="async"><img class="isa" src="avatars/추병수.jpg" alt="" decoding="async"><img class="isa" src="avatars/이성균.jpg" alt="" decoding="async"><img class="isa" src="avatars/백성현.jpg" alt="" decoding="async"><img class="isa" src="avatars/진찬규.jpg" alt="" decoding="async"><img class="isa" src="avatars/안건수.jpg" alt="" decoding="async"><img class="isa" src="avatars/안태하.jpg" alt="" decoding="async"><img class="isa" src="avatars/김기백.jpg" alt="" decoding="async"><img class="isa" src="avatars/곽상도.jpg" alt="" decoding="async"><img class="isa" src="avatars/김용섭.jpg" alt="" decoding="async"><img class="isa" src="avatars/오스틴.jpg" alt="" decoding="async"><img class="isa" src="avatars/추병수.jpg" alt="" decoding="async"><img class="isa" src="avatars/이성균.jpg" alt="" decoding="async"><img class="isa" src="avatars/백성현.jpg" alt="" decoding="async"></div>
-    <div class="isb r" style="--y:93.75vh;--d:1.210s;--s:0.86"><img class="isa" src="avatars/김낙유.jpg" alt="" decoding="async"><img class="isa" src="avatars/유승혁.jpg" alt="" decoding="async"><img class="isa" src="avatars/조배환.jpg" alt="" decoding="async"><img class="isa" src="avatars/김근석.jpg" alt="" decoding="async"><img class="isa" src="avatars/권순영.jpg" alt="" decoding="async"><img class="isa" src="avatars/홍성일.jpg" alt="" decoding="async"><img class="isa" src="avatars/선호철.jpg" alt="" decoding="async"><img class="isa" src="avatars/김상진.jpg" alt="" decoding="async"><img class="isa" src="avatars/하옥찬.jpg" alt="" decoding="async"><img class="isa" src="avatars/이종호.jpg" alt="" decoding="async"><img class="isa" src="avatars/김낙유.jpg" alt="" decoding="async"><img class="isa" src="avatars/유승혁.jpg" alt="" decoding="async"><img class="isa" src="avatars/조배환.jpg" alt="" decoding="async"><img class="isa" src="avatars/김근석.jpg" alt="" decoding="async"><img class="isa" src="avatars/권순영.jpg" alt="" decoding="async"><img class="isa" src="avatars/홍성일.jpg" alt="" decoding="async"><img class="isa" src="avatars/선호철.jpg" alt="" decoding="async"><img class="isa" src="avatars/김상진.jpg" alt="" decoding="async"><img class="isa" src="avatars/하옥찬.jpg" alt="" decoding="async"><img class="isa" src="avatars/이종호.jpg" alt="" decoding="async"><img class="isa" src="avatars/김낙유.jpg" alt="" decoding="async"><img class="isa" src="avatars/유승혁.jpg" alt="" decoding="async"><img class="isa" src="avatars/조배환.jpg" alt="" decoding="async"><img class="isa" src="avatars/김근석.jpg" alt="" decoding="async"><img class="isa" src="avatars/권순영.jpg" alt="" decoding="async"><img class="isa" src="avatars/홍성일.jpg" alt="" decoding="async"><img class="isa" src="avatars/선호철.jpg" alt="" decoding="async"><img class="isa" src="avatars/김상진.jpg" alt="" decoding="async"><img class="isa" src="avatars/하옥찬.jpg" alt="" decoding="async"><img class="isa" src="avatars/이종호.jpg" alt="" decoding="async"></div></div>
+  <div class="isp-pool"></div>
+  <div class="isp-cards" id="ispCards"></div>
   <div class="isp-end">
     <div class="isp-glow"></div>
     <img class="isp-crest" src="fcl_crest.png" alt="FCL">
@@ -1120,6 +1116,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 (function(){
   var el=document.getElementById('appIntroSplash');
   if(!el) return;
+  var NAMES=["고동경", "공경도", "곽상도", "권순영", "김근석", "김기백", "김낙유", "김동현", "김명수", "김상진", "김새암", "김성수", "김영훈", "김용섭", "김용욱", "김준태", "김중섭", "김태영", "김태윤", "동용진", "박기태", "박동제", "배한주", "백성현", "백종찬", "선호철", "안건수", "안태하", "안희준", "양범석", "염두환", "오민후", "오스틴", "유명관", "유승혁", "이갑선", "이단열", "이성균", "이성섭", "이승호", "이영재", "이종호", "이중훈", "이찬종", "이한용", "임정택", "임종원", "임호경", "장창민", "장희성", "전승민", "정현철", "조배환", "조선희", "조성운", "주종철", "진수범", "진찬규", "추병수", "피승제", "하옥찬", "한제민", "허석재", "홍성일"];
   var t=null;
   function done(){ try{ sessionStorage.setItem('fclIntroSeen','1'); }catch(e){} }
   function hide(fast){
@@ -1127,7 +1124,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     done();
     el.className+=' out';
     try{ el.setAttribute('aria-hidden','true'); }catch(e){}
-    setTimeout(function(){ if(el&&el.parentNode) el.parentNode.removeChild(el); }, fast?260:430);
+    setTimeout(function(){ if(el&&el.parentNode) el.parentNode.removeChild(el); }, fast?240:400);
   }
   window.fclIntroSkip=function(){ if(t) clearTimeout(t); hide(true); };
   var skip=false;
@@ -1141,7 +1138,21 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     skip=(m||seen||rm)&&!/[?&]intro=1(?:&|$)/.test(q);
   }catch(e){}
   if(skip){ done(); if(el.parentNode) el.parentNode.removeChild(el); return; }
-  t=setTimeout(function(){ hide(false); },3450);
+  /* 매번 다른 선수 6~7명을 한 명씩 */
+  var pick=NAMES.slice(), n=6+Math.floor(Math.random()*2), box=document.getElementById('ispCards');
+  for(var i=pick.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=pick[i]; pick[i]=pick[j]; pick[j]=tmp; }
+  if(box){
+    for(var k=0;k<n;k++){
+      var d=document.createElement('div');
+      d.className='isp-card';
+      d.style.setProperty('--d',(1.35+k*0.365).toFixed(3)+'s');
+      var im=document.createElement('img');
+      im.src='avatars/'+encodeURIComponent(pick[k])+'.jpg';
+      im.alt=''; im.decoding='async';
+      d.appendChild(im); box.appendChild(d);
+    }
+  }
+  t=setTimeout(function(){ hide(false); },4780);
   document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ if(t)clearTimeout(t); hide(true); } });
 })();
 </script>
