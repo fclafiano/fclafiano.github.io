@@ -8953,6 +8953,22 @@ function voteEntryLabel(e){
   return '△ 참석만할게요';
 }
 
+/* 서버가 돌려준 주차 투표와 이 기기 투표를 합친다
+   ─ 캐프처로 이 기기에만 먼저 반영해 두고 아직 서버로 못 보낸 투표를
+     새로고침·저장 응답이 지워 버리지 않게 한다 (더 최신인 쪽을 남김). */
+function voteMergeMaps(local, server){
+  var out = {}, loc = local || {}, srv = server || {};
+  Object.keys(srv).forEach(function(mid){ out[mid] = srv[mid]; });
+  Object.keys(loc).forEach(function(mid){
+    var l = loc[mid] || {};
+    var s = srv[mid];
+    if (!s){ out[mid] = l; return; }
+    var lt = Date.parse(l.upd || l.ts || '') || 0;
+    var st = Date.parse(s.upd || s.ts || '') || 0;
+    if (lt > st) out[mid] = l;
+  });
+  return out;
+}
 function voteMap(year, wk){
   var y = (year === undefined ? activeYear() : Number(year));
   var node = (state.years || {})[String(y)];
@@ -9624,7 +9640,7 @@ function voteRefresh(silent){
       return;
     }
     if (y !== activeYear() || wk !== ui.week) return;
-    setVoteMap(y, wk, res.votes || {});
+    setVoteMap(y, wk, voteMergeMaps(voteMap(y, wk), res.votes || {}));
     saveCache();
     voteSyncText('최신 · ' + voteTimeText(res.updatedAt || new Date().toISOString()) + ' 기준');
     renderVote();
@@ -9751,7 +9767,7 @@ function voteSave(){
       if (hint) hint.textContent = '서버에 저장되지 않았습니다. 잠시 후 다시 눌러 주세요.';
       return;
     }
-    setVoteMap(activeYear(), ui.week, res.votes || {});
+    setVoteMap(activeYear(), ui.week, voteMergeMaps(voteMap(activeYear(), ui.week), res.votes || {}));
     /* 투표는 저장되는 즉시 그 주차 행정 일지(출석·투표순위)에 자동 반영한다.
        서버가 계산해 돌려준 weekAdmin을 우선 쓰고, 없으면 같은 규칙으로 이 기기에서 계산한다. */
     voteApplyAdmin(ui.week);
