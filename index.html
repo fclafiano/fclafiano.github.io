@@ -1034,57 +1034,64 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 }
 
 
-/* ================= 앱 오픈 인트로 스플래시 v4 — F → C → L → 크레스트 → LAFIANO ================= */
+/* ================= 앱 오픈 인트로 스플래시 v5 — 스타디움 도입 → F → C → L → 크레스트/LAFIANO → 단체사진 엔딩 ================= */
 #appIntroSplash{position:fixed;inset:0;z-index:9000;background:#070c09;overflow:hidden;
-  opacity:1;animation:ispOut 3.4s linear both}
+  opacity:1;animation:ispOut 3.5s linear both}
 #appIntroSplash.out{animation:none;opacity:0;transition:opacity .22s ease;pointer-events:none}
-.isp-bg{position:absolute;inset:-8%;background:#070c09 url("team_intro.jpg") 50% 44%/cover no-repeat;
-  -webkit-filter:blur(22px) brightness(.30) saturate(.42);filter:blur(22px) brightness(.30) saturate(.42);
-  opacity:0;animation:ispBg 3.4s linear both}
-.isp-photo{position:absolute;left:0;right:0;top:35.9%;transform:translateY(-50%);width:100%;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 84%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 84%,transparent 100%)}
-.isp-photo-in{width:100%;aspect-ratio:1200/676;opacity:0;transform-origin:50% 50%;
-  animation:ispPhoto 3.4s linear both;will-change:opacity,transform,filter}
-.isp-photo-in img{display:block;width:100%;height:100%;object-fit:cover}
-.isp-sweep{position:absolute;left:-30%;right:-30%;top:8%;height:74%;pointer-events:none;
-  background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,252,232,.20) 50%,rgba(255,255,255,0) 62%);
-  opacity:0;animation:ispSweep 3.4s linear both}
+.isp-bg{position:absolute;inset:-6%;opacity:0;animation:ispBgIn 3.5s linear both;
+  background:
+    radial-gradient(72vw 36vh at 18% -8%,rgba(78,116,92,.46),rgba(0,0,0,0) 68%),
+    radial-gradient(72vw 36vh at 82% -8%,rgba(78,116,92,.46),rgba(0,0,0,0) 68%),
+    radial-gradient(130vw 50vh at 50% -14%,rgba(60,92,72,.42),rgba(0,0,0,0) 72%),
+    linear-gradient(180deg,#0e1a14 0%,#0a130e 32%,#060b08 62%,#040704 100%)}
+.isp-bg::after{content:"";position:absolute;left:0;right:0;top:38%;bottom:0;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.009) 0 22px,rgba(0,0,0,0) 22px 44px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 36%);mask-image:linear-gradient(180deg,transparent,#000 36%)}
+.isp-photo{position:absolute;left:0;right:0;top:47%;transform:translateY(-50%);width:100%;
+  opacity:0;animation:ispPhotoEnd 3.5s linear both;will-change:opacity}
+.isp-photo-in{width:100%;aspect-ratio:1671/809;transform-origin:50% 50%;animation:ispPhotoZoom 3.5s linear both;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 33%,#000 80%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 33%,#000 80%,transparent 100%);
+  will-change:transform}
+.isp-photo-in img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.isp-sweep{position:absolute;left:-30%;right:-30%;top:-6%;height:88%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(226,255,236,.16) 50%,rgba(255,255,255,0) 60%);
+  opacity:0;animation:ispSweep 3.5s linear both}
 .isp-pitch{position:absolute;left:50%;top:46.9%;width:83.7vw;height:83.7vw;transform:translate(-50%,-50%);
   pointer-events:none;overflow:visible}
-.isp-circle,.isp-half{fill:none;stroke:rgba(255,255,255,.15);stroke-width:3.2}
+.isp-circle,.isp-half{fill:none;stroke:rgba(255,255,255,.16);stroke-width:3.2}
 .isp-circle{stroke-dasharray:2827;stroke-dashoffset:2827;transform:rotate(-90deg);
-  transform-box:fill-box;transform-origin:50% 50%;animation:ispCircle 3.4s linear both}
-.isp-half{stroke-dasharray:904;stroke-dashoffset:904;animation:ispHalf 3.4s linear both}
+  transform-box:fill-box;transform-origin:50% 50%;animation:ispCircle 3.5s linear both}
+.isp-half{stroke-dasharray:904;stroke-dashoffset:904;animation:ispHalf 3.5s linear both}
 .isp-badge{position:absolute;left:50%;top:41.6%;width:37vw;height:46.1vw;transform:translate(-50%,-50%)}
 .isp-pool{position:absolute;left:50%;top:50%;width:132%;height:132%;transform:translate(-50%,-50%);
-  border-radius:50%;opacity:0;animation:ispPool 3.4s linear both;
+  border-radius:50%;opacity:0;animation:ispPool 3.5s linear both;
   background:radial-gradient(closest-side,rgba(5,9,6,.94) 0%,rgba(5,9,6,.78) 46%,rgba(5,9,6,0) 74%)}
 .isp-glow{position:absolute;left:50%;top:50%;width:150%;height:150%;transform:translate(-50%,-50%);
-  border-radius:50%;opacity:0;animation:ispGlow 3.4s linear both;
+  border-radius:50%;opacity:0;animation:ispGlow 3.5s linear both;
   background:radial-gradient(closest-side,rgba(226,255,238,.30) 0%,rgba(226,255,238,.10) 42%,rgba(226,255,238,0) 68%)}
 .isp-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4.1vw;
   font-weight:900;line-height:1;color:#f4faf6;letter-spacing:-.01em;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   text-shadow:0 2px 26px rgba(0,0,0,.55)}
 .isp-mono b{font-weight:900;font-size:32.3vw;opacity:0;display:block;will-change:transform,opacity}
-.isp-mono .m-f{animation:ispMf 3.4s linear both}
-.isp-mono .m-c{animation:ispMc 3.4s linear both}
-.isp-mono .m-l{animation:ispMl 3.4s linear both}
+.isp-mono .m-f{animation:ispMf 3.5s linear both}
+.isp-mono .m-c{animation:ispMc 3.5s linear both}
+.isp-mono .m-l{animation:ispMl 3.5s linear both}
 .isp-crest{position:absolute;left:50%;top:50%;width:100%;height:auto;transform:translate(-50%,-50%) scale(.86);
-  opacity:0;animation:ispCrest 3.4s linear both;will-change:opacity,transform;
+  opacity:0;animation:ispCrest 3.5s linear both;will-change:opacity,transform;
   filter:drop-shadow(0 8px 26px rgba(0,0,0,.55))}
-.isp-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:ispFlash 3.4s linear both}
+.isp-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:ispFlash 3.5s linear both}
 .isp-rule{position:absolute;left:50%;top:calc(41.6% + 26.3vw);width:16.9vw;height:1.5px;
-  transform:translateX(-50%) scaleX(0);opacity:0;animation:ispRule 3.4s linear both;
+  transform:translateX(-50%) scaleX(0);opacity:0;animation:ispRule 3.5s linear both;
   background:linear-gradient(90deg,rgba(255,255,255,0),#fff 20%,#fff 80%,rgba(255,255,255,0))}
 .isp-word{position:absolute;left:50%;top:calc(41.6% + 29.2vw);transform:translate(-50%,0);
   font-weight:800;font-size:8.9vw;line-height:1;letter-spacing:.34em;padding-left:.34em;white-space:nowrap;
-  color:#f4faf6;opacity:0;animation:ispWord 3.4s linear both;text-shadow:0 2px 18px rgba(0,0,0,.5);
+  color:#f4faf6;opacity:0;animation:ispWord 3.5s linear both;text-shadow:0 2px 18px rgba(0,0,0,.5);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .isp-sub{position:absolute;left:50%;top:calc(41.6% + 41.6vw);transform:translate(-50%,0);
   font-weight:700;font-size:2.5vw;line-height:1;letter-spacing:.42em;padding-left:.42em;white-space:nowrap;
-  color:rgba(198,224,208,.88);opacity:0;animation:ispSub 3.4s linear both;
+  color:rgba(198,224,208,.88);opacity:0;animation:ispSub 3.5s linear both;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .isp-skip{position:absolute;right:4vw;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:9;
   padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
@@ -1092,78 +1099,88 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   letter-spacing:.01em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;
   animation:ispSkip .5s ease .7s both;cursor:pointer}
 .isp-skip:active{background:rgba(255,255,255,.14)}
-@keyframes ispBg{0%{opacity:0}1.2%{opacity:0}17.1%{opacity:.92}90%{opacity:.92}100%{opacity:.92}}
-@keyframes ispPhoto{
-  0%{opacity:0;transform:scale(1.075);-webkit-filter:blur(0) brightness(1);filter:blur(0) brightness(1)}
-  1.2%{opacity:0;transform:scale(1.075);-webkit-filter:blur(0) brightness(1);filter:blur(0) brightness(1)}
-  17.1%{opacity:1;transform:scale(1.018);-webkit-filter:blur(0) brightness(1);filter:blur(0) brightness(1)}
-  34.7%{opacity:1;transform:scale(1.028);-webkit-filter:blur(0) brightness(1);filter:blur(0) brightness(1)}
-  47.1%{opacity:.30;transform:scale(1.07);-webkit-filter:blur(14px) brightness(.42);filter:blur(14px) brightness(.42)}
-  49.5%{opacity:0;transform:scale(1.07);-webkit-filter:blur(14px) brightness(.42);filter:blur(14px) brightness(.42)}
-  100%{opacity:0;transform:scale(1.07);-webkit-filter:blur(14px) brightness(.42);filter:blur(14px) brightness(.42)}}
+@keyframes ispBgIn{0%{opacity:0}3%{opacity:1}100%{opacity:1}}
 @keyframes ispSweep{
-  0%,15.3%{opacity:0;transform:translateX(-38%) rotate(-14deg)}
-  21%{opacity:.85}
-  33.5%{opacity:0;transform:translateX(44%) rotate(-14deg)}
+  0%,0.6%{opacity:0;transform:translateX(-38%) rotate(-14deg)}
+  8%{opacity:.8}
+  18.3%{opacity:0;transform:translateX(44%) rotate(-14deg)}
   100%{opacity:0;transform:translateX(44%) rotate(-14deg)}}
-@keyframes ispCircle{0%,37.1%{stroke-dashoffset:2827}57.6%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes ispCircle{0%,1.7%{stroke-dashoffset:2827}16.6%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
 @keyframes ispHalf{
-  0%,44.1%{stroke-dashoffset:904;opacity:.9}
-  64.1%{stroke-dashoffset:0;opacity:.9}
-  100%{stroke-dashoffset:0;opacity:.75}}
-@keyframes ispPool{0%,66.5%{opacity:0}75.3%{opacity:1}100%{opacity:1}}
-@keyframes ispGlow{0%,66.5%{opacity:0;transform:translate(-50%,-50%) scale(.86)}
-  70%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}
-  75.3%{opacity:.82;transform:translate(-50%,-50%) scale(1)}100%{opacity:.82;transform:translate(-50%,-50%) scale(1)}}
+  0%,6.3%{stroke-dashoffset:904;opacity:.9}
+  17.7%{stroke-dashoffset:0;opacity:.9}
+  23%{stroke-dashoffset:0;opacity:.30}
+  100%{stroke-dashoffset:0;opacity:.30}}
+@keyframes ispPool{0%,40.6%{opacity:0}45.7%{opacity:1}68%{opacity:1}73.7%{opacity:0}100%{opacity:0}}
+@keyframes ispGlow{0%,40.6%{opacity:0;transform:translate(-50%,-50%) scale(.86)}
+  45.7%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}
+  49.1%{opacity:.82;transform:translate(-50%,-50%) scale(1)}
+  68%{opacity:.82;transform:translate(-50%,-50%) scale(1)}
+  73.7%{opacity:0;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 @keyframes ispMf{
-  0%,43.5%{opacity:0;transform:translateY(3.4vw) scale(1.05)}
-  48.8%{opacity:1;transform:translateY(0) scale(1)}
-  61.2%{opacity:1;transform:translateY(0) scale(1)}
-  66.5%{opacity:0;transform:translateY(-.6vw) scale(.42) translateX(10vw)}
+  0%,17.1%{opacity:0;transform:translateY(3.4vw) scale(1.05)}
+  22.9%{opacity:1;transform:translateY(0) scale(1)}
+  36%{opacity:1;transform:translateY(0) scale(1)}
+  41.7%{opacity:0;transform:translateY(-.6vw) scale(.42) translateX(10vw)}
   100%{opacity:0;transform:translateY(-.6vw) scale(.42) translateX(10vw)}}
 @keyframes ispMc{
-  0%,49.7%{opacity:0;transform:translateY(3.4vw) scale(1.05)}
-  55%{opacity:1;transform:translateY(0) scale(1)}
-  61.2%{opacity:1;transform:translateY(0) scale(1)}
-  66.5%{opacity:0;transform:translateY(-.6vw) scale(.42)}
+  0%,23.4%{opacity:0;transform:translateY(3.4vw) scale(1.05)}
+  29.1%{opacity:1;transform:translateY(0) scale(1)}
+  36%{opacity:1;transform:translateY(0) scale(1)}
+  41.7%{opacity:0;transform:translateY(-.6vw) scale(.42)}
   100%{opacity:0;transform:translateY(-.6vw) scale(.42)}}
 @keyframes ispMl{
-  0%,55.9%{opacity:0;transform:translateY(3.4vw) scale(1.05)}
-  61.2%{opacity:1;transform:translateY(0) scale(1)}
-  66.5%{opacity:0;transform:translateY(-.6vw) scale(.42) translateX(-9vw)}
+  0%,29.7%{opacity:0;transform:translateY(3.4vw) scale(1.05)}
+  35.4%{opacity:1;transform:translateY(0) scale(1)}
+  36%{opacity:1;transform:translateY(0) scale(1)}
+  41.7%{opacity:0;transform:translateY(-.6vw) scale(.42) translateX(-9vw)}
   100%{opacity:0;transform:translateY(-.6vw) scale(.42) translateX(-9vw)}}
 @keyframes ispCrest{
-  0%,65.9%{opacity:0;transform:translate(-50%,-50%) scale(.86)}
-  70%{opacity:1;transform:translate(-50%,-50%) scale(1.025)}
-  75.3%{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes ispFlash{0%,66.5%{opacity:0}68%{opacity:.17}72.6%{opacity:0}100%{opacity:0}}
+  0%,40.6%{opacity:0;transform:translate(-50%,-50%) scale(.86)}
+  45.7%{opacity:1;transform:translate(-50%,-50%) scale(1.025)}
+  49.1%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  68%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  73.7%{opacity:0;transform:translate(-50%,-50%) scale(1.012)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.012)}}
+@keyframes ispFlash{0%,41.7%{opacity:0}43.4%{opacity:.16}47%{opacity:0}100%{opacity:0}}
 @keyframes ispRule{
-  0%,75.3%{opacity:0;transform:translateX(-50%) scaleX(.08)}
-  80.6%{opacity:1;transform:translateX(-50%) scaleX(1)}
-  100%{opacity:1;transform:translateX(-50%) scaleX(1)}}
+  0%,49.1%{opacity:0;transform:translateX(-50%) scaleX(.08)}
+  54.3%{opacity:1;transform:translateX(-50%) scaleX(1)}
+  68%{opacity:1;transform:translateX(-50%) scaleX(1)}
+  73.7%{opacity:0;transform:translateX(-50%) scaleX(1)}
+  100%{opacity:0;transform:translateX(-50%) scaleX(1)}}
 @keyframes ispWord{
-  0%,77.1%{opacity:0;transform:translate(-50%,1.5vw);letter-spacing:.52em}
-  84.1%{opacity:1;transform:translate(-50%,0);letter-spacing:.34em}
-  100%{opacity:1;transform:translate(-50%,0);letter-spacing:.34em}}
+  0%,50.9%{opacity:0;transform:translate(-50%,1.5vw);letter-spacing:.52em}
+  57.7%{opacity:1;transform:translate(-50%,0);letter-spacing:.34em}
+  68%{opacity:1;transform:translate(-50%,0);letter-spacing:.34em}
+  73.7%{opacity:0;transform:translate(-50%,0);letter-spacing:.34em}
+  100%{opacity:0;transform:translate(-50%,0);letter-spacing:.34em}}
 @keyframes ispSub{
-  0%,81.2%{opacity:0;transform:translate(-50%,1vw)}
-  86.5%{opacity:.9;transform:translate(-50%,0)}
-  100%{opacity:.9;transform:translate(-50%,0)}}
-@keyframes ispOut{0%,92.9%{opacity:1}100%{opacity:0}}
+  0%,54.9%{opacity:0;transform:translate(-50%,1vw)}
+  59.4%{opacity:.9;transform:translate(-50%,0)}
+  68%{opacity:.9;transform:translate(-50%,0)}
+  73.7%{opacity:0;transform:translate(-50%,0)}
+  100%{opacity:0;transform:translate(-50%,0)}}
+@keyframes ispPhotoEnd{0%,70.3%{opacity:0}78.3%{opacity:1}100%{opacity:1}}
+@keyframes ispPhotoZoom{
+  0%,70.3%{transform:scale(1.03)}
+  78.3%{transform:scale(1.045)}
+  92.6%{transform:scale(1.105)}
+  100%{transform:scale(1.11)}}
+@keyframes ispOut{0%,92%{opacity:1}100%{opacity:0}}
 @keyframes ispSkip{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  #appIntroSplash,.isp-bg,.isp-photo-in,.isp-sweep,.isp-circle,.isp-half,.isp-pool,.isp-glow,
+  #appIntroSplash,.isp-bg,.isp-photo,.isp-photo-in,.isp-sweep,.isp-circle,.isp-half,.isp-pool,.isp-glow,
   .isp-mono .m-f,.isp-mono .m-c,.isp-mono .m-l,.isp-crest,.isp-flash,.isp-rule,.isp-word,.isp-sub,.isp-skip{animation:none!important}
   #appIntroSplash{opacity:0}
 }
 </style>
 </head>
 <body>
-<!-- FCL INTRO SPLASH v4 — 단체사진 → F → C → L → FCL 크레스트 → LAFIANO (개인 사진 없음) -->
+<!-- FCL INTRO SPLASH v5 — 스타디움 → F → C → L → FCL 크레스트 → LAFIANO → 단체사진 엔딩 (개인 사진 없음) -->
 <div id="appIntroSplash" aria-hidden="true">
   <div class="isp-bg"></div>
-  <div class="isp-photo"><div class="isp-photo-in"><img src="team_intro.jpg" alt="FC 라피아노 단체사진"></div></div>
   <div class="isp-sweep"></div>
   <svg class="isp-pitch" viewBox="0 0 904 904" aria-hidden="true" focusable="false">
     <circle class="isp-circle" cx="452" cy="452" r="450"></circle>
@@ -1179,6 +1196,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   <div class="isp-word">LAFIANO</div>
   <div class="isp-sub">FOOTBALL CLUB</div>
   <div class="isp-flash"></div>
+  <div class="isp-photo"><div class="isp-photo-in"><img src="team_intro.jpg" alt="FC 라피아노 단체사진"></div></div>
   <button type="button" class="isp-skip" onclick="window.fclIntroSkip&&window.fclIntroSkip()">건너뛰기 ›</button>
 </div>
 <noscript><style>#appIntroSplash{display:none}</style></noscript>
@@ -1207,7 +1225,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     skip=(m||seen||rm)&&!/[?&]intro=1(?:&|$)/.test(q);
   }catch(e){}
   if(skip){ done(); if(el.parentNode) el.parentNode.removeChild(el); return; }
-  t=setTimeout(function(){ hide(false); },3420);
+  t=setTimeout(function(){ hide(false); },3520);
   document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ if(t)clearTimeout(t); hide(true); } });
 })();
 </script>
