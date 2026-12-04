@@ -7657,7 +7657,7 @@ function aiAliasLine(){
 function buildAiPrompt(mode){
   var L = [];
   L.push('너는 조기축구회(FC 라피아노) 관리 앱의 화면 판독기다. 첨부한 이미지는 휴대폰으로 캡처한 고알레(Goale) 앱 화면 또는 출석 명단이다.');
-  L.push('아래 회원 명단에 있는 이름을 기준으로 읽는다. 명단에 없는 이름도 읽은 그대로 적고 matched 를 false 로 둔다.');
+  L.push('아래 회원 명단에 있는 이름을 기준으로 읽는다. 명단에 없는 이름도 읽은 그대로 적는다 (matched 같은 추가 키는 쓰지 않는다).');
   L.push('');
   L.push('[회원 명단 ' + (state.members || []).length + '명]');
   L.push(aiRosterLine());
@@ -7698,13 +7698,16 @@ function buildAiPrompt(mode){
     L.push('- 여러 장의 캡처가 겹칠 수 있다. 같은 이름이 여러 번 나오면 항목별로 큰 값을 적는다.');
   }
   L.push('');
-  L.push('[출력] 설명·인사말·코드블록 표시 없이 아래 형식의 JSON 객체 하나만 출력한다.');
+  L.push('[출력] 설명·인사말·코드블록 없이 JSON 하나만. 응답을 짧게 하려고 키를 아래 약어로 쓴다 (긴 이름 키를 쓰지 않는다).');
   if (mode === AI_MODE_VOTE){
-    L.push('{"type":"vote","detectedDate":"2026-11-29","entries":[{"name":"이성섭","status":"참석","att":"O","quarters":"1~6","voteDate":"2026-11-29","voteTime":"16:20","matched":true}]}');
+    L.push('n=이름 · s=화면 상태(참석/불참) · a=출석코드(O/A/S/빈문자열) · q=쿼터("1~6") · t=시각(HH:MM) · d=날짜(그 줄에 날짜가 안 보일 때만) · g=태그(없으면 생략)');
+    L.push('{"type":"vote","detectedDate":"2026-11-29","entries":[{"n":"이성섭","s":"참석","a":"O","q":"1~6","t":"16:20"}]}');
   } else if (mode === AI_MODE_ATTEND){
-    L.push('{"type":"attend","detectedDate":"2026-11-29","entries":[{"name":"고동경","status":"참석","att":"O","tags":[],"matched":true}]}');
+    L.push('n=이름 · s=화면 상태 · a=출석코드(O/A/S/빈문자열) · g=태그 배열(없으면 [])');
+    L.push('{"type":"attend","detectedDate":"2026-11-29","entries":[{"n":"고동경","s":"참석","a":"O","g":[]}]}');
   } else {
-    L.push('{"type":"sport","detectedDate":"2026-12-06","entries":[{"name":"고동경","goals":2,"assists":1,"walls":0,"matched":true}]}');
+    L.push('n=이름 · g=골 · a=어시 · w=디월');
+    L.push('{"type":"sport","detectedDate":"2026-12-06","entries":[{"n":"고동경","g":2,"a":1,"w":0}]}');
   }
   L.push('entries 에는 이미지에서 읽은 모든 사람을 넣는다. 읽은 사람이 없으면 entries 는 [] 이다.');
   return L.join('\n');
@@ -8051,35 +8054,42 @@ function aiNormalizeEntries(data, mode){
   var items = [], byKey = {}, unknown = [], missingTime = 0, ignored = 0;
   arr.forEach(function(r){
     if (!r || typeof r !== 'object'){ ignored++; return; }
-    var raw = String(r.name !== undefined ? r.name : (r.이름 !== undefined ? r.이름 : '')).trim();
+    var raw = String(r.name !== undefined ? r.name : (r.n !== undefined ? r.n : (r.이름 !== undefined ? r.이름 : ''))).trim();
     if (!raw){ ignored++; return; }
     var member = findMemberByName(raw);
     var key = member ? member.id : ('raw:' + normName(raw));
-    var status = String(r.status !== undefined ? r.status : (r.참석 !== undefined ? r.참석 : '')).trim();
-    var q = aiQuarterOf(r.quarters !== undefined ? r.quarters : (r.쿼터 !== undefined ? r.쿼터 : ''), status);
+    var status = String(r.status !== undefined ? r.status : (r.s !== undefined ? r.s : (r.참석 !== undefined ? r.참석 : ''))).trim();
+    var qRaw = r.quarters !== undefined ? r.quarters : (r.q !== undefined ? r.q : (r.쿼터 !== undefined ? r.쿼터 : ''));
+    var q = aiQuarterOf(qRaw, status);
+    /* 짧은 키 응답에서 q 가 숫자만 올 때 */
+    if (!q && /^\s*\d{1,2}\s*$/.test(String(qRaw))){
+      var qn = Number(qRaw);
+      if (qn >= 1 && qn <= 12) q = {min: 1, max: qn, label: qn >= 6 ? '1~6' : '1~' + qn};
+    }
     /* 상태에 ✕/X·불참이 적혀 있으면 '풀참' 글자가 있어도 불참이 우선한다 */
     var sAtt = aiAttFromStatus(status);
     var attendLike = sAtt !== undefined && sAtt !== '';
     var att;
-    if (r.att !== undefined && r.att !== null){ att = normalizeAttText(r.att); }
+    var attRaw = (r.att !== undefined && r.att !== null) ? r.att : (r.a !== undefined ? r.a : undefined);
+    if (attRaw !== undefined && attRaw !== null){ att = normalizeAttText(attRaw); }
     if (sAtt === '') att = '';
     else if (att === undefined && sAtt !== undefined) att = sAtt;
     else if (att === '' && attendLike) att = sAtt || (q ? aiAttByQuarters(q) : 'O');
     /* 화면에 쿼터가 적혀 있으면 그 기준이 우선: 6쿼터 이상 → O, 1~5쿼터 → △ */
     if (q && attendLike && (att === 'O' || att === 'A')) att = aiAttByQuarters(q);
     var tags = [], unknownTags = [];
-    var rawTags = Array.isArray(r.tags) ? r.tags : (typeof r.tags === 'string' ? r.tags.split(/[\s,]+/) : []);
+    var rawTags = Array.isArray(r.tags) ? r.tags : (Array.isArray(r.g) ? r.g : (typeof r.tags === 'string' ? r.tags.split(/[\s,]+/) : []));
     rawTags.forEach(function(x){
       var k = normalizeTagKey(x);
       if (!k){ if (String(x).trim()) unknownTags.push(String(x).trim()); return; }
       if (tags.indexOf(k) < 0) tags.push(k);
     });
-    var at = mode === AI_MODE_VOTE ? aiTimeMs(r.voteDate || r.date, r.voteTime || r.time) : null;
+    var at = mode === AI_MODE_VOTE ? aiTimeMs(r.voteDate || r.d || r.date, r.voteTime || r.t || r.time) : null;
     var it = {rawName: raw, name: member ? member.name : raw, member: member || null, matched: !!member,
               status: status, att: att, tags: tags, unknownTags: unknownTags,
               quarters: q ? q.label : '', quarterMax: q ? q.max : 0,
-              voteDate: aiIsoDate(r.voteDate || r.date || data.detectedDate),
-              voteTime: String(r.voteTime || r.time || '').trim(), at: at};
+              voteDate: aiIsoDate(r.voteDate || r.d || r.date || data.detectedDate),
+              voteTime: String(r.voteTime || r.t || r.time || '').trim(), at: at};
     if (byKey[key]){
       var prev = byKey[key];
       if (at !== null && (prev.at === null || at < prev.at)){ prev.at = at; prev.voteDate = it.voteDate; prev.voteTime = it.voteTime; }
@@ -8183,15 +8193,15 @@ function aiNormalizeSportEntries(data){
   var items = [], byKey = {}, unknown = [], ignored = 0;
   arr.forEach(function(r){
     if (!r || typeof r !== 'object'){ ignored++; return; }
-    var raw = String(r.name !== undefined ? r.name : (r.이름 !== undefined ? r.이름 : '')).trim();
+    var raw = String(r.name !== undefined ? r.name : (r.n !== undefined ? r.n : (r.이름 !== undefined ? r.이름 : ''))).trim();
     if (!raw){ ignored++; return; }
     var member = findMemberByName(raw);
     var key = member ? member.id : ('raw:' + normName(raw));
     var it = {
       rawName: raw, name: member ? member.name : raw, member: member || null, matched: !!member,
-      goals: aiSportNum(r.goals !== undefined ? r.goals : r.골),
-      assists: aiSportNum(r.assists !== undefined ? r.assists : (r.어시 !== undefined ? r.어시 : r.도움)),
-      walls: aiSportNum(r.walls !== undefined ? r.walls : (r.디월 !== undefined ? r.디월 : (r.defense !== undefined ? r.defense : r.수비)))
+      goals: aiSportNum(r.goals !== undefined ? r.goals : (r.g !== undefined ? r.g : r.골)),
+      assists: aiSportNum(r.assists !== undefined ? r.assists : (r.a !== undefined ? r.a : (r.어시 !== undefined ? r.어시 : r.도움))),
+      walls: aiSportNum(r.walls !== undefined ? r.walls : (r.w !== undefined ? r.w : (r.디월 !== undefined ? r.디월 : (r.defense !== undefined ? r.defense : r.수비))))
     };
     if (byKey[key]){
       /* 여러 장에 같은 선수가 겹치면 항목별로 큰 값을 쓴다 (중복 합산 방지) */
