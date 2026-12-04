@@ -5537,8 +5537,10 @@ function luCardLayout(form){
   var xs = lines.length >= 5 ? [0.075, 0.29, 0.50, 0.69, 0.88] : [0.075, 0.29, 0.55, 0.85];
   var out = [];
   lines.forEach(function(line, li){
+    /* 5명 줄은 위아래로 더 넓게 펴서 이름·등번호가 겹치지 않게 */
+    var top = line.n >= 5 ? 0.13 : 0.18, span = line.n >= 5 ? 0.74 : 0.64;
     for (var i = 0; i < line.n; i++){
-      var y = line.n === 1 ? 0.5 : 0.18 + 0.64 * i / (line.n - 1);
+      var y = line.n === 1 ? 0.5 : top + span * i / (line.n - 1);
       out.push({role:line.role, x:xs[li], y:y});
     }
   });
@@ -5615,7 +5617,7 @@ function luCardWrap(ctx, txt, x, y, maxW, lineH, maxLines){
   if (line){ ccText(ctx, line, x, y); y += lineH; }
   return y;
 }
-function luCardPlayer(ctx, p, x, y, r, tc, imgs){
+function luCardPlayer(ctx, p, x, y, r, tc, imgs, tight){
   ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
   var img = (imgs && p.avatar) ? imgs[p.avatar] : null;
@@ -5646,11 +5648,18 @@ function luCardPlayer(ctx, p, x, y, r, tc, imgs){
     ctx.textBaseline = 'alphabetic';
   }
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff'; ctx.font = '800 21px ' + CARD_FONT;
-  ccText(ctx, p.name || p.role, x, y + r + 23);
-  if (p.number){
-    ctx.fillStyle = 'rgba(242,193,78,0.95)'; ctx.font = '800 17px ' + CARD_FONT;
-    ccText(ctx, '#' + p.number, x, y + r + 43);
+  ctx.fillStyle = '#ffffff';
+  if (tight){
+    /* 5명 줄은 이름과 등번호를 한 줄로 */
+    ctx.font = '800 18px ' + CARD_FONT;
+    ccText(ctx, (p.name || p.role) + (p.number ? ' ' + p.number : ''), x, y + r + 20);
+  } else {
+    ctx.font = '800 21px ' + CARD_FONT;
+    ccText(ctx, p.name || p.role, x, y + r + 23);
+    if (p.number){
+      ctx.fillStyle = 'rgba(242,193,78,0.95)'; ctx.font = '800 17px ' + CARD_FONT;
+      ccText(ctx, '#' + p.number, x, y + r + 43);
+    }
   }
 }
 function luCardDraw(ctx, o){
@@ -5741,13 +5750,14 @@ function luCardDraw(ctx, o){
   /* 선수 — 줄이 5개면 원을 조금 작게 */
   var rowN = 1;
   LU_FORMS[luFormation(o.formation || '4-3-3')].forEach(function(l){ if (l.n > rowN) rowN = l.n; });
-  var gap = rowN > 1 ? ((ph - 92) * 0.64) / (rowN - 1) : ph;
-  var r = Math.max(26, Math.min(42, gap * 0.36));
+  var tight = rowN >= 5;
+  var gap = rowN > 1 ? ((ph - 92) * (tight ? 0.74 : 0.64)) / (rowN - 1) : ph;
+  var r = Math.max(24, Math.min(42, gap * (tight ? 0.33 : 0.36)));
   (o.players || []).forEach(function(p){
     if (!p.name) return;
     var cx = px + 46 + (pw - 92) * p.x;
     var cy = py + 46 + (ph - 92) * p.y;
-    luCardPlayer(ctx, p, cx, cy, r, tc, o.imgs);
+    luCardPlayer(ctx, p, cx, cy, r, tc, o.imgs, tight);
   });
 
   /* 벤치 */
@@ -5758,6 +5768,12 @@ function luCardDraw(ctx, o){
   ctx.textAlign = 'left';
   ctx.fillStyle = '#f2c14e'; ctx.font = '900 24px ' + CARD_FONT;
   ccText(ctx, 'BENCH · 벤치/대기 ' + ((o.bench || []).length) + '명', bx0 + 28, by0 + 42);
+  if (o.countText){
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(157,213,184,0.78)'; ctx.font = '700 19px ' + CARD_FONT;
+    ccText(ctx, o.countText + ' · 고르게', bx0 + bw - 28, by0 + 41);
+  }
+  ctx.textAlign = 'left';
   var bench = o.bench || [];
   if (!bench.length){
     ctx.fillStyle = 'rgba(141,243,193,0.95)'; ctx.font = '800 22px ' + CARD_FONT;
@@ -5781,6 +5797,7 @@ function luCardDraw(ctx, o){
     });
   }
 
+
   /* 바닥 */
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(157,213,184,0.82)'; ctx.font = '700 24px ' + CARD_FONT;
@@ -5789,7 +5806,6 @@ function luCardDraw(ctx, o){
   ctx.fillRect(W / 2 - 120, H - 78, 240, 3);
 }
 function luCardFileName(){
-  var opt = luCardOpt(activeYear(), ui.week, ui.luTeam, ui.luQuarter);
   var y = activeYear();
   var date = (weekDateOf(ui.week, y) || '').replace(/-/g, '');
   var q = String(Number(ui.luQuarter) || 1) + 'Q';
