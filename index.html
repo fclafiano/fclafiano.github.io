@@ -1247,10 +1247,12 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 .feenote{margin:8px 0 0}
 .factions{display:flex;gap:7px;margin-top:9px}
 .factions .btn{flex:1}
-.feehead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--muted)}
-.feesel,.feepd{display:flex;align-items:center;gap:5px}
+.feehead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--muted)}
+.feesel,.feepd{display:flex;align-items:center;gap:5px;flex:0 0 auto;white-space:nowrap}
 .feesel select,.feepd input{background:#0d1711;border:1px solid var(--line);color:var(--txt);border-radius:8px;
   padding:5px 6px;font-size:12px;font-family:inherit}
+.feepd input{width:120px}
+.feehead .feesave{flex:1 0 100%;margin-top:1px}
 .feeopen{margin-left:auto;font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
 .frowlist{display:flex;flex-direction:column;gap:5px;margin-top:9px}
 .frow{background:#0d1711;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
@@ -4592,40 +4594,40 @@ function seasonCardDraw(ctx, o){
   var nameSize = scFit(ctx, o.name || '', 930, 92, 900);
   ctx.fillStyle = '#ffffff';
   ctx.font = scFont(nameSize, 900);
-  ctx.fillText(o.name || '', 68, 926);
+  ctx.fillText(o.name || '', 68, 900);
   if (o.number){
     ctx.fillStyle = gold;
     ctx.font = scFont(40, 900);
-    ctx.fillText('#' + o.number, 70, 976);
+    ctx.fillText('#' + o.number, 70, 946);
   }
   /* 한 줄 소개 */
   if (o.intro){
     var introSize = scFit(ctx, o.intro, 540, 26, 600);
     ctx.fillStyle = 'rgba(198,224,208,0.78)';
     ctx.font = scFont(introSize, 600);
-    ctx.fillText(o.intro, 70, 1006);
+    ctx.fillText(o.intro, 70, 978);
   }
   /* 포지션 · 주발 */
   ctx.fillStyle = '#cfe6d8';
   ctx.font = scFont(30, 800);
-  ctx.fillText('포지션 ' + (o.position || '미입력'), 70, 1052);
+  ctx.fillText('포지션 ' + (o.position || '미입력'), 70, 1024);
   ctx.fillStyle = 'rgba(198,224,208,0.8)';
   ctx.font = scFont(26, 700);
-  ctx.fillText('주발 ' + (o.foot || '미입력'), 360, 1052);
+  ctx.fillText('주발 ' + (o.foot || '미입력'), 360, 1024);
 
   /* 연속 출석 배지 */
   if (o.streak >= 3){
     ctx.fillStyle = 'rgba(242,193,78,0.16)';
-    ccRound(ctx, 640, 1018, 370, 48, 24);
+    ccRound(ctx, 640, 990, 370, 48, 24);
     ctx.fill();
     ctx.strokeStyle = 'rgba(242,193,78,0.55)';
     ctx.lineWidth = 2;
-    ccRound(ctx, 640, 1018, 370, 48, 24);
+    ccRound(ctx, 640, 990, 370, 48, 24);
     ctx.stroke();
     ctx.fillStyle = gold;
     ctx.font = scFont(26, 900);
     ctx.textAlign = 'center';
-    ctx.fillText('🔥 ' + o.streak + '주 연속 출석', 825, 1050);
+    ctx.fillText('🔥 ' + o.streak + '주 연속 출석', 825, 1022);
     ctx.textAlign = 'left';
   }
 
@@ -4638,7 +4640,7 @@ function seasonCardDraw(ctx, o){
     {label:'MOM', value:String(stats.mom || 0)},
     {label:'출석률', value:o.rateText || '–'}
   ];
-  var x0 = 70, colW = 316, rowY = [1160, 1262];
+  var x0 = 70, colW = 316, rowY = [1102, 1206];
   for (var k = 0; k < cols.length; k++){
     var cx = x0 + (k % 3) * colW;
     var cy = rowY[Math.floor(k / 3)];
@@ -4652,18 +4654,18 @@ function seasonCardDraw(ctx, o){
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(70, 1110);
-  ctx.lineTo(W - 70, 1110);
+  ctx.moveTo(70, 1068);
+  ctx.lineTo(W - 70, 1068);
   ctx.stroke();
 
   /* 푸터 */
   ctx.fillStyle = 'rgba(198,224,208,0.5)';
   ctx.font = scFont(18, 600);
-  ctx.fillText((o.club || 'FC 라피아노') + ' · ' + (o.season || '') + ' · 새 유니폼 프로필', 70, 1316);
+  ctx.fillText((o.club || 'FC 라피아노') + ' · ' + (o.season || '') + ' · 새 유니폼 프로필', 70, 1302);
   ctx.textAlign = 'right';
   ctx.font = scFont(15, 600);
   ctx.fillStyle = 'rgba(198,224,208,0.38)';
-  ctx.fillText('출석률 = 참석 주차 / 기록 주차', W - 70, 1316);
+  ctx.fillText('출석률 = 참석 주차 / 기록 주차', W - 70, 1302);
   ctx.textAlign = 'left';
 }
 
@@ -7095,6 +7097,16 @@ function feeSheetRefresh(){
     if (el2){ el2.textContent = keep.text; el2.className = keep.cls; }
   }
 }
+/* 미납 독려 문구 복사 — 장부를 시작하기 전이면 먼저 체크하도록 안내 */
+function feeCopyReminder(y, m){
+  var sm = feeSummary(y || activeYear(), m || ui.feeMonth || feeMonthOfNow());
+  if (!sm.opened){
+    toast((m || ui.feeMonth || feeMonthOfNow()) + '월 장부를 먼저 시작하세요 — 납부한 회원을 체크하면 미납 명단이 만들어집니다');
+    if (!document.getElementById('feeMonthSel')) openFeeSheet();
+    return;
+  }
+  doCopy(feeReminderText(y || activeYear(), m || ui.feeMonth || feeMonthOfNow()));
+}
 function feeSheetClick(e){
   var b = e.target.closest('[data-fee-set]');
   if (b){
@@ -7118,7 +7130,7 @@ function openFeeSheet(){
   if (body) body.onclick = feeSheetClick;
   bindFeeSheet();
   var cp = document.getElementById('feeCopyBtn');
-  if (cp) cp.onclick = function(){ doCopy(feeReminderText(activeYear(), ui.feeMonth)); };
+  if (cp) cp.onclick = function(){ feeCopyReminder(activeYear(), ui.feeMonth); };
   var sv = document.getElementById('feeSaveBtn');
   if (sv) sv.onclick = function(){ feeSaveMonth(activeYear(), ui.feeMonth, true); };
 }
@@ -12915,7 +12927,7 @@ function init(){
     if (act === 'open') openFeeSheet();
     else if (act === 'copy'){
       if (!isAdmin()){ toast('미납 독려 문구는 운영진만 복사할 수 있습니다'); return; }
-      doCopy(feeReminderText(activeYear(), feeMonthOfNow()));
+      feeCopyReminder(activeYear(), feeMonthOfNow());
     }
   });
   var btnSeason = $('#btnSeasonCard');
