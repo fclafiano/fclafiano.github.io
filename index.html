@@ -11503,7 +11503,14 @@ function votePushBulk(y, wk, rows, retried){
     syncPostJson({action:'save', rev: Number(res.rev || 0) || 0,
       author: state.authorDefault || '', state: srv, force: !!retried}, function(e2, r2){
       if (e2 || !r2){
-        votePushStateText('시트 저장 응답이 없습니다 — 잠시 후 [📤] 버튼으로 다시 시도해 주세요', true);
+        /* 응답이 늦거나 끊겨도 실제 반영됐는지 투표현황을 다시 읽어 확인한다 */
+        syncRemote(c.url + '?action=votes&year=' + y + '&week=' + wk, function(e3, r3){
+          var left = (e3 || !r3) ? 1 : votePushDiffRows(voteMap(y, wk), r3.votes || {}, function(mid){
+            var m = memberById(mid); return m ? m.name : '';
+          }).length;
+          if (!left) votePushStateText('✅ 시트 투표 현황 ' + rows.length + '명 반영 완료 (응답 지연)');
+          else votePushStateText('시트 저장 응답이 없습니다 — 잠시 후 [📤] 버튼으로 다시 시도해 주세요', true);
+        });
         return;
       }
       if (r2.ok === false){
