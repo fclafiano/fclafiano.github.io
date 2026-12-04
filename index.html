@@ -114,6 +114,8 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .btn:active{transform:scale(.985)}
 .btn.wide{width:100%;margin-top:8px}
 .btn.primary{background:linear-gradient(180deg,#1bcf85,#0f9e63);border-color:#0b7c4d;color:#03150d}
+.btn[disabled]{opacity:.45;filter:grayscale(.35);cursor:default}
+.btn[disabled]:active{transform:none}
 .btn.ghost{background:transparent}
 .btn.dangerbtn{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.4);color:#ffb3b3}
 
@@ -8756,17 +8758,21 @@ var ADMIN_USERS = [
 
 /* 휴대폰 타자 스트레스 제거 — 아이디·비밀번호 모두 공백을 지우고 소문자로 맞춘다.
    자동 대문자(Lafiano2026)·앞뒤 공백·가운데 공백·영/한 오타가 있어도 통과한다.
-   ※ 공용 기본값('2026'·'admin')은 2026-12-04에 없앴다 — 앱을 아는 팀원이면 누구나
-     관리자로 들어올 수 있었기 때문. 지금은 운영진 비밀번호 하나만 받는다. */
-var ADMIN_PASSWORDS = ['lafiano2026'];
+   ※ 2026-12-04: 로그인 창에 비밀번호를 알려 주던 안내문은 지웠다(안 보이게만).
+     운영진이 원래 쓰던 4자리 2026 은 그대로 받아 준다 (현철님 요청). */
+var ADMIN_PASSWORDS = ['lafiano2026', '2026'];
 function adminNormId(v){ return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toLowerCase(); }
 function adminNormPw(v){ return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toLowerCase(); }
 function adminCheck(id, pw){
   var iid = adminNormId(id);
   var ipw = adminNormPw(pw);
-  /* 아이디와 비밀번호를 모두 넣어야 한다 (아이디 없이 통과하는 길은 두지 않는다) */
-  if (!iid || !ipw) return null;
+  if (!ipw) return null;
   if (ADMIN_PASSWORDS.indexOf(ipw) < 0) return null;
+  if (!iid){
+    /* 아이디를 비우고 4자리 2026 만 넣어도 부총무로 로그인 (운영진 습관 유지) */
+    if (ipw === '2026') return {id: 'subadmin', name: '정현철 (부총무)'};
+    return null;
+  }
   for (var i = 0; i < ADMIN_USERS.length; i++){
     if (adminNormId(ADMIN_USERS[i].id) === iid){
       return {id: ADMIN_USERS[i].id, name: ADMIN_USERS[i].name};
@@ -10999,10 +11005,11 @@ function homeExtraHtml(g, sm){
   }
   /* ③ 이번 주 미투표 독려 */
   if (sm && sm.left > 0){
+    var total = Number(sm.total) || ((state && state.members) ? state.members.length : 0);
     var names = (sm.miss || []).slice(0, 6).map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('');
     if (sm.left > 6) names += '<span>+' + (sm.left - 6) + '명</span>';
     out += '<div class="hhx warn" id="hhMiss">' +
-      '<div class="hhx-h"><b>🗳️ 이번 주 미투표 ' + sm.left + '명</b><span>투표 ' + sm.voted + '/' + sm.total + '</span></div>' +
+      '<div class="hhx-h"><b>🗳️ 이번 주 미투표 ' + sm.left + '명</b><span>투표 ' + (sm.voted || 0) + '/' + total + '</span></div>' +
       '<div class="hhx-names">' + names + '</div>' +
       '<button type="button" class="hhx-go" data-go="vote">🗳️ 바로 투표하기</button>' +
       '</div>';
@@ -11046,7 +11053,7 @@ function renderHomeHero(){
       '<button type="button" data-go="mom">🏆 MOM 투표</button>' +
       '<button type="button" data-go="sport">⚽ 경기 기록</button>' +
     '</div>' +
-    homeExtraHtml(g, {voted: voted, left: left, miss: (function(){ try { return voteSummary(g.week).miss; } catch (e){ return []; } })()});
+    homeExtraHtml(g, {voted: voted, left: left, total: total, miss: (function(){ try { return voteSummary(g.week).miss; } catch (e){ return []; } })()});
   if (iso && wxStale(day, iso)){
     /* 받아 온 값이 있을 때만 다시 그린다 (연결이 없을 때 무한 반복 방지) */
     wxFetch(iso, function(got){ if (got && ui.cat === 'home') renderHomeHero(); });
