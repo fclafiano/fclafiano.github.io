@@ -812,8 +812,11 @@ details.card[open] summary{margin-bottom:9px}
 
 
 /* ============ 🏠 하단 고정 네비게이션 (홈·투표·리워드·운동) ============ */
-body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-body.notoday{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+/* 하단 고정 바(탭바 67px + 카톡 복사 바 58px)에 마지막 줄이 가리지 않도록 넉넉히 둔다.
+   · 카톡 복사 바가 있는 탭(오늘 일지·경기 기록) = 140px
+   · 탭바만 있는 탭(홈·투표·스쿼드·랭킹·데이터·운동 랭킹·라인업·프로필) = 76px */
+body{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+body.notoday{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:58;
   background:rgba(8,14,10,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-top:1px solid var(--line);padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
@@ -883,6 +886,28 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 .hh-go button[data-go="vote"]{border-color:rgba(181,140,255,.45);color:#ecdcff;background:rgba(181,140,255,.14)}
 .hh-go button[data-go="mom"]{border-color:rgba(242,193,78,.45);color:#ffe6ab;background:rgba(242,193,78,.12)}
 .hh-go button[data-go="sport"]{border-color:rgba(90,169,255,.42);color:#dceeff;background:rgba(90,169,255,.12)}
+/* 🏠 홈 보강 카드 — 내 출석·포인트 · 최근 경기 · 미투표 독려 */
+.hh-extra{display:grid;gap:7px;margin-top:10px}
+.hhx{background:#0b130e;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.hhx-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:#cfe6d8}
+.hhx-h b{font-size:12px;letter-spacing:-.2px}
+.hhx-h span{margin-left:auto;font-size:10px;color:var(--muted);font-weight:800;white-space:nowrap}
+.hhx-row{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap}
+.hhx-row .pts{margin-left:auto;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;color:#dffbea}
+.hhx-row .pts.neg{color:#ffb3b3}
+.hhx-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.hhx-tags .tg{font-size:10px;font-weight:800;color:#a9f5cf;background:rgba(25,195,125,.13);
+  border:1px solid rgba(25,195,125,.3);border-radius:999px;padding:1px 6px}
+.hhx-tags .tg.neg{color:#ffb3b3;background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.28)}
+.hhx-sub{font-size:11px;color:var(--muted);font-weight:700;margin-top:4px;line-height:1.45}
+.hhx.warn{border-color:rgba(242,193,78,.4);background:rgba(242,193,78,.06)}
+.hhx.warn .hhx-h b{color:#ffe6ab}
+.hhx-names{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.hhx-names span{font-size:10.5px;font-weight:800;color:#e7d8b4;background:rgba(242,193,78,.1);
+  border:1px solid rgba(242,193,78,.26);border-radius:999px;padding:1px 6px}
+.hhx-go{margin-top:7px;width:100%;font-family:inherit;font-size:11.5px;font-weight:900;padding:8px 3px;border-radius:10px;
+  border:1px solid rgba(181,140,255,.45);background:rgba(181,140,255,.14);color:#ecdcff}
+.hhx-go:active{transform:scale(.98)}
 /* 📍 능곡중학교 구장 배지 · 구장 안내 모달 */
 .hh-stad{display:inline-flex;align-items:center;gap:4px;margin:9px 0 0;padding:5px 9px;
   border-radius:999px;border:1px solid rgba(25,195,125,.42);background:rgba(25,195,125,.13);
@@ -1242,7 +1267,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
       <button type="button" class="mebtn" id="btnMe" aria-label="내 정보 · 회원 전환"><span id="meIco">👤</span><span class="me-txt" id="meTxt">입장</span></button>
       <span class="save" id="saveState"><span class="dot"></span><span class="sv-txt" id="saveTxt">자동 저장</span></span>
     </div>
-    <div class="scopehint" id="weekScopeHint" style="display:none">🔒 이번 주 · 다음 주 일정만 공개 · 전체 기록은 관리자 전용</div>
+    <div class="scopehint" id="weekScopeHint" style="display:none">🔓 관리자 모드 · 올해 전체 주차 조회 가능 (일반 회원에게는 이번 주·다음 주만 공개)</div>
     <nav class="tabs" id="tabs">
       <button class="tab on" data-tab="today"><i>📋</i><span>오늘 일지</span></button>
       <button class="tab" data-tab="squad"><i>👥</i><span>스쿼드</span></button>
@@ -1259,7 +1284,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 
 <main class="app">
   <!-- ================= 👑 이달의 왕 (첫 화면) ================= -->
-  <section class="kings" id="monthlyKings" aria-label="이달의 득점왕·도움왕·디월왕">
+  <section class="kings" id="monthlyKings" aria-label="이달의 득점왕·도움왕·출석왕">
     <div class="kings-head">
       <div class="kings-tabs" id="kingsTabs" role="tablist" aria-label="이달의 / 지난달">
         <button type="button" class="ktab on" id="kingsTab0" data-m="0" role="tab">12월</button>
@@ -1298,12 +1323,13 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
         <button type="button" class="btn" id="btnVoteRefresh">🔄 새로고침</button>
         <span class="hint" id="voteSyncState" style="margin:0">최신 투표를 불러오는 중…</span>
       </div>
-      <p class="hint">로그인 없이 누구나 본인 이름으로 투표할 수 있습니다. 저장하면 바로 서버에 기록되고 모두에게 실시간으로 보입니다.</p>
+      <p class="hint">입장한 <b>본인 이름</b>으로만 투표할 수 있습니다(대리투표 방지). 저장하면 바로 서버에 기록되고 모두에게 실시간으로 보입니다. 운영진은 로그인 후 전체 회원을 대신해 고칠 수 있습니다.</p>
     </div>
 
     <div class="card">
       <h3>🗳️ 내 투표하기 <span class="sub" id="voteMineState"></span></h3>
-      <div class="searchbar" style="margin-bottom:6px">
+      <p class="hint" id="voteEditNotice" style="display:none;margin:0 0 8px"></p>
+      <div class="searchbar admin-only" style="margin-bottom:6px">
         <input type="search" id="voteNameSearch" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off">
         <button type="button" class="btn" id="btnVoteSearchClear" title="지우기">✕</button>
       </div>
@@ -1360,6 +1386,8 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     <div class="card admin-only" id="voteAdminCard">
       <h3>🔐 관리자 전용</h3>
       <button type="button" class="btn wide primary" id="btnVoteApply">📋 투표 결과 수동 재정리 (자동 반영됨)</button>
+      <button type="button" class="btn wide" id="btnVotePush" style="margin-top:7px">📤 투표 현황 시트로 보내기</button>
+      <p class="hint" id="votePushState"></p>
       <p class="hint"><b>투표는 저장될 때 자동 반영됩니다.</b> 이 버튼은 화면 기준으로 출석·투표순위 태그를 한 번 더 정리할 때만 쓰세요. 1~6쿼터 ○ → <b>O 풀참(+300)</b>, 1~5쿼터 ○ → <b>△ 풀참외(+100)</b>, 투표 시간순 1~5위·6~10위·11~20위 태그를 붙이고, 불참(✕)은 이전 출석이 O·△일 때만 비웁니다. 다른 리워드·감점 태그는 그대로 둡니다.</p>
     </div>
   </section>
@@ -4141,8 +4169,15 @@ function applyWeekScope(){
 function refreshScopeHint(){
   var el = $('#weekScopeHint');
   if (!el) return;
-  /* 이번 주·다음 주만 공개된다는 안내는 관리자에게만 보여 준다 (일반 회원 화면에서는 숨김) */
-  el.style.display = isAdmin() ? '' : 'none';
+  /* 주차 공개 범위 안내는 관리자에게만 보여 준다 (일반 회원은 이번 주·다음 주만 보이므로 안내가 필요 없다).
+     관리자에게는 '제한됨'처럼 읽히지 않도록 지금 상태(전체 공개)를 있는 그대로 적는다. */
+  var on = isAdmin();
+  el.style.display = on ? '' : 'none';
+  if (on){
+    var n = 0;
+    try { n = totalWeeks(activeYear()); } catch (e){ n = 0; }
+    el.textContent = '🔓 관리자 모드 · 올해 ' + (n ? '1~' + n + '주' : '전체 주차') + ' 조회 가능 (일반 회원에게는 이번 주·다음 주만 공개)';
+  }
 }
 
 /* ---------- 탭 ---------- */
@@ -5519,9 +5554,13 @@ function setAtt(mid, v){
   if (v && w.att[mid] === v) delete w.att[mid];
   else if (v) w.att[mid] = v;
   else delete w.att[mid];
+  /* 🗳️ 투표 현황도 같이 맞춘다 (이미 투표한 회원만 · □ 번복참석은 그대로) */
+  var voteChanged = false;
+  try { voteChanged = voteSyncFromJournalAtt(mid, w.att[mid] || ''); } catch (eV){ voteChanged = false; }
   updateRow(mid);
   updateSummary();
   save();
+  if (voteChanged) votePushSchedule(3000);
 }
 
 function toggleTag(mid, key){
@@ -7861,13 +7900,24 @@ function aiApplyResult(){
   var r = applyBulkPayload(JSON.stringify({records: plan.records}), {overwrite: overwrite, addMembers: addMembers});
   if (!r.ok){ aiMsg('⚠️ ' + (r.error || '반영하지 못했습니다.'), true); return r; }
   saveNow();
+  /* 📷 캡처 → 🗳️ 투표 되돌림 연동 — 리워드의 출석·순위 태그와 투표 현황을 같이 맞춘다 */
+  var vs = null;
+  try { vs = voteSyncFromCapture(res); } catch (eVs){ vs = null; }
   renderToday();
   renderSquad();
   renderRank();
   renderData();
   renderSport();
   renderSportRank();
-  toast(r.applied + '명 반영 완료');
+  try { renderVote(); } catch (eV){}
+  var voteMsg = (vs && vs.applied) ? (' · 🗳️ 투표 ' + vs.applied + '명 연동') : '';
+  toast(r.applied + '명 반영 완료' + voteMsg);
+  if (vs && vs.applied){
+    aiMsg('✅ 리워드 ' + r.applied + '명 + 🗳️ 투표 ' + vs.applied + '명 연동' +
+      (vs.kept.length ? '\n□ 번복참석 ' + vs.kept.length + '명은 출석만 두고 투표는 건드리지 않았습니다.' : '') +
+      '\n잠시 후 구글 시트 투표현황으로도 보냅니다.');
+    votePushSchedule(2500);
+  }
   closeSheet();
   return r;
 }
@@ -8408,13 +8458,15 @@ function syncSave(opt){
 }
 
 /* =========================================================
-   👑 이달의 득점왕 · 도움왕 · 디월왕 (첫 화면 쇼케이스)
+   👑 이달의 득점왕 · 도움왕 · 출석왕 (첫 화면 쇼케이스)
+   ─ 2026 기록에 디월(수비)이 0건이라 '디월왕' 카드는 계속 '기록 없음'이었다.
+     2026-12-04에 그 자리를 그 달 출석 횟수 기준 '출석왕'으로 바꿨다.
    ========================================================= */
 var KING_SILHOUETTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.2 3.6-6.6 8-6.6s8 2.4 8 6.6z" fill="currentColor"/></svg>';
 var MONTHLY_KING_KINDS = [
-  {key:'goals',   label:'득점왕', unit:'골',   icon:'⚽'},
-  {key:'assists', label:'도움왕', unit:'어시', icon:'🎯'},
-  {key:'walls',   label:'디월왕', unit:'디월', icon:'🛡'}
+  {key:'goals',      label:'득점왕', unit:'골',  icon:'⚽'},
+  {key:'assists',    label:'도움왕', unit:'어시', icon:'🎯'},
+  {key:'attendance', label:'출석왕', unit:'회',  icon:'📅'}
 ];
 /* offset 0 = 이달, -1 = 지난달 (연도 넘어감도 계산) */
 function kingsMonthOf(offset){
@@ -8449,6 +8501,21 @@ function computeMonthlyKings(year, month){
       });
     });
   });
+  /* 출석왕 — 그 달 경기 주차에 출석(O/△/□)한 횟수 (디월 기록이 0건인 2026 기록을 위해 추가) */
+  var attCount = {};
+  var wkNodes = weeksOf(r.year) || {};
+  Object.keys(wkNodes).forEach(function(wk){
+    var n = Number(wk);
+    if (!(n >= 1)) return;
+    var wdate = weekDateOf(n, r.year);
+    if (!wdate || wdate < r.start || wdate > r.end) return;
+    var att = (wkNodes[wk] || {}).att || {};
+    Object.keys(att).forEach(function(mid){
+      var v = String(att[mid] || '').toUpperCase();
+      if (v === 'O' || v === 'A' || v === 'S') attCount[mid] = (attCount[mid] || 0) + 1;
+    });
+  });
+  sums.attendance = attCount;
   function topOf(k){
     var best = 0, ids = [];
     Object.keys(sums[k]).forEach(function(mid){
@@ -8462,7 +8529,7 @@ function computeMonthlyKings(year, month){
     return { value:best, members:members, names:names,
              label: names.length ? (names[0] + (names.length > 1 ? ' 외 ' + (names.length - 1) + '명' : '')) : '기록 없음' };
   }
-  return { range:r, goals:topOf('goals'), assists:topOf('assists'), walls:topOf('walls') };
+  return { range:r, goals:topOf('goals'), assists:topOf('assists'), attendance:topOf('attendance') };
 }
 function kingCardHtml(meta, top){
   var m = (top && top.members && top.members[0]) || null;
@@ -8501,7 +8568,7 @@ function renderMonthlyKings(){
   var data = computeMonthlyKings(ym.year, ym.month);
   grid.innerHTML = MONTHLY_KING_KINDS.map(function(k){ return kingCardHtml(k, data[k.key]); }).join('');
   var note = $('#kingsNote');
-  if (note) note.textContent = ym.year + '년 ' + ym.month + '월 · 골·어시·디월 합계';
+  if (note) note.textContent = ym.year + '년 ' + ym.month + '월 · 골·어시·출석 합계';
 }
 
 /* =========================================================
@@ -8688,20 +8755,18 @@ var ADMIN_USERS = [
 ];
 
 /* 휴대폰 타자 스트레스 제거 — 아이디·비밀번호 모두 공백을 지우고 소문자로 맞춘다.
-   자동 대문자(Lafiano2026)·앞뒤 공백·가운데 공백·영/한 오타가 있어도 통과한다. */
-var ADMIN_PASSWORDS = ['lafiano2026', '2026', 'admin'];
+   자동 대문자(Lafiano2026)·앞뒤 공백·가운데 공백·영/한 오타가 있어도 통과한다.
+   ※ 공용 기본값('2026'·'admin')은 2026-12-04에 없앴다 — 앱을 아는 팀원이면 누구나
+     관리자로 들어올 수 있었기 때문. 지금은 운영진 비밀번호 하나만 받는다. */
+var ADMIN_PASSWORDS = ['lafiano2026'];
 function adminNormId(v){ return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toLowerCase(); }
 function adminNormPw(v){ return String(v === undefined || v === null ? '' : v).replace(/\s+/g, '').toLowerCase(); }
 function adminCheck(id, pw){
   var iid = adminNormId(id);
   var ipw = adminNormPw(pw);
-  if (!ipw) return null;
+  /* 아이디와 비밀번호를 모두 넣어야 한다 (아이디 없이 통과하는 길은 두지 않는다) */
+  if (!iid || !ipw) return null;
   if (ADMIN_PASSWORDS.indexOf(ipw) < 0) return null;
-  if (!iid){
-    /* 아이디를 비우고 비밀번호 2026(또는 admin)만 넣어도 부총무로 로그인 */
-    if (ipw === '2026' || ipw === 'admin') return {id: 'subadmin', name: '정현철 (부총무)'};
-    return null;
-  }
   for (var i = 0; i < ADMIN_USERS.length; i++){
     if (adminNormId(ADMIN_USERS[i].id) === iid){
       return {id: ADMIN_USERS[i].id, name: ADMIN_USERS[i].name};
@@ -8781,8 +8846,8 @@ function openAdminSheet(){
     return;
   }
   var body = '<div class="field" style="margin-bottom:9px"><label>아이디</label><input type="text" id="adminId" autocomplete="username" placeholder="admin / subadmin" value="subadmin" autocapitalize="none" autocorrect="off" spellcheck="false"></div>' +
-    '<div class="field"><label>비밀번호</label><input type="password" id="adminPw" autocomplete="current-password" placeholder="2026" autocapitalize="none" autocorrect="off" spellcheck="false"></div>' +
-    '<p class="hint" id="adminMsg">비밀번호는 <b>2026</b> 만 넣어도 됩니다. (lafiano2026·admin 도 가능) 대소문자·공백은 무시하고, 로그인 상태는 이 기기에 유지됩니다.</p>';
+    '<div class="field"><label>비밀번호</label><input type="password" id="adminPw" autocomplete="current-password" placeholder="운영진 비밀번호" autocapitalize="none" autocorrect="off" spellcheck="false"></div>' +
+    '<p class="hint" id="adminMsg">아이디는 <b>admin</b>(총무) 또는 <b>subadmin</b>(부총무)입니다. 비밀번호는 운영진만 알고, 로그인 상태는 이 기기에 유지됩니다.</p>';
   openSheet('🔐 관리자 로그인', body, '<button class="btn primary" id="btnAdminDo">로그인</button><button class="btn ghost" id="sheetCancel">취소</button>');
   function doLogin(){
     var idEl = $('#adminId'), pwEl = $('#adminPw');
@@ -8802,8 +8867,34 @@ function openAdminSheet(){
 }
 
 /* =========================================================
-   🗳️ 투표 — 모든 회원 실시간 투표 (로그인 불필요)
+   🗳️ 투표 — 모든 회원 실시간 투표 (입장한 본인 이름으로만)
    ========================================================= */
+
+/* ---------- 🚫 대리투표 방지 (2026-12-04) ----------
+   · 관리자로 로그인하면 전체 회원을 대신해 고칠 수 있다 (운영진 대리 수정).
+   · 일반 회원은 입장 게이트에서 본인확인(이름 + 전화번호 뒷4자리)한 그 이름만 저장할 수 있다.
+     투표 순위가 리워드 점수(1~5위 +100 …)와 직결돼서 남의 이름으로 바뀌면 안 된다. */
+function voteMe(){
+  try { return authMember(); } catch (e){ return null; }
+}
+function voteMyMember(){
+  var me = voteMe();
+  if (!me) return null;
+  return memberById(me.id) || memberByName(me.name) || null;
+}
+function voteCanEdit(mid){
+  if (isAdmin()) return true;
+  var mine = voteMyMember();
+  if (!mine || !mid) return false;
+  return String(mine.id) === String(mid);
+}
+/* 저장이 왜 막혔는지 화면에 보여 줄 한 줄 */
+function voteEditNotice(){
+  if (isAdmin()) return '';
+  var mine = voteMyMember();
+  if (!mine) return '🔐 입장(이름 + 전화번호 뒷4자리)한 본인 이름으로만 투표할 수 있습니다. 위 [입장]을 먼저 눌러 주세요.';
+  return '✅ ' + mine.name + '님 본인 이름으로만 투표할 수 있습니다. (관리자는 전체 회원 대리 수정)';
+}
 var VOTE_STATUS = {
   O: {label:'풀참',   plain:'1~6쿼터 ○ (풀참)',   long:'🟢 1~6쿼터 ○ (풀참)',   badge:'🟢 ○', cls:'o', mark:'○', pts:300},
   A: {label:'참석만', plain:'△ 참석만할게요 (풀참외)', long:'🟡 △ 참석만할게요 (풀참외)', badge:'🟡 △', cls:'a', mark:'△', pts:100},
@@ -9018,6 +9109,242 @@ function applyServerWeekAdmin(wk, adm){
   return true;
 }
 
+/* =========================================================
+   📷 리워드 캡처 → 🗳️ 투표 되돌림 연동 (2026-12-04)
+   ─ 지금까지는 🗳️ 투표 → 📋 리워드 로만 자동 반영됐다.
+     고알레 투표 화면 캡처를 리워드에 반영하면 출석·순위 태그만 들어가고
+     🗳️ 투표 현황은 비어 있었다. 그 구멍을 메운다.
+   · 대상: 인식 결과에 참석 O/△/✕ 와 1~6쿼터가 있는 회원
+   · 예외: □ 번복참석(S)은 투표(O/△/✕)에 없는 상태라 출석만 두고 투표는 건드리지 않는다
+   · 투표 시각(it.at)이 있으면 그 시각을, 없으면 캡처 순위 순서로 시각을 만든다
+   ========================================================= */
+
+/* 캡처 인식 결과의 쿼터 표기("1~5", "3", "1·3·5") → [1,2,3,4,5] */
+function voteQuartersFromCapture(it){
+  var st = String((it && it.att) || '').toUpperCase();
+  if (st !== 'O' && st !== 'A') return [];
+  var max = Number((it && it.quarterMax) || 0);
+  if (!max) return st === 'O' ? voteAllQuarters() : [];   /* 쿼터 없이 '풀참'만 = 1~6Q · '△ 참석만' = 쿼터 없음 */
+  if (max >= 6) return voteAllQuarters();                  /* 6쿼터 이상 = 풀참 */
+  var raw = String((it && it.quarters) || '');
+  var min = 1;
+  var m = raw.match(/(\d{1,2})\s*[~\u2013\u2014\-]\s*(\d{1,2})/);
+  if (m) min = Number(m[1]) || 1;
+  else {
+    var nums = (raw.match(/\d{1,2}/g) || []).map(Number);
+    if (nums.length) min = Math.min.apply(null, nums);
+  }
+  var qs = [];
+  for (var q = Math.max(1, min); q <= Math.min(6, max); q++) qs.push(q);
+  if (!qs.length) return st === 'O' ? voteAllQuarters() : [];
+  return voteNormQuarters(qs);
+}
+
+/* 캡처 → 투표 반영 계획 (순수 계산 — 테스트용)
+   opts.create: 투표 화면(시각·순위가 있는 캡처)일 때만 새 투표를 만든다.
+   출석 명단만 있는 캡처로는 순위를 지어내지 않는다. */
+function voteCapturePlan(items, wk, opts){
+  opts = opts || {};
+  var create = !!opts.create;
+  var y = activeYear();
+  var week = String(wk === undefined ? ui.week : wk);
+  var cur = voteMap(y, week);
+  var journal = getWeek(week);
+  var base = Date.parse(String(weekDateOf(Number(week), y) || '') + 'T09:00:00+09:00');
+  if (isNaN(base)) base = Date.now();
+  var out = {plan: [], kept: [], skipped: [], changed: 0, create: create};
+  var idx = 0;
+  (Array.isArray(items) ? items : []).forEach(function(it){
+    idx++;
+    if (!it || typeof it !== 'object') return;
+    var nm = String(it.name || it.rawName || '').trim();
+    var member = it.member || (it.matched ? findMemberByName(nm) : null);
+    if (!member){ if (nm) out.skipped.push(nm + ' (명단에 없음)'); return; }
+    var mid = member.id;
+    var hasAtt = (it.att !== undefined && it.att !== null);
+    var st = hasAtt ? String(it.att).toUpperCase() : '';
+    var jAtt = String((journal.att || {})[mid] || '').toUpperCase();
+    /* □ 번복참석은 투표 상태로 옮길 수 없다 — 출석만 남기고 투표는 그대로 */
+    if ((hasAtt && st === 'S') || jAtt === 'S'){ out.kept.push(member.name); return; }
+    var absent = hasAtt ? (st === '') : aiStatusAbsent(it.status);
+    if (!hasAtt && !absent){ out.skipped.push(member.name + ' (참석 여부 없음)'); return; }
+    var status = '';
+    var qs = [];
+    if (absent){
+      status = 'X';
+    } else {
+      if (st !== 'O' && st !== 'A'){ out.skipped.push(member.name + ' (참석 여부 없음)'); return; }
+      qs = voteQuartersFromCapture(it);
+      if (!qs.length && st === 'O') qs = voteAllQuarters();
+      status = qs.length >= 6 ? 'O' : (st === 'O' ? 'O' : 'A');
+      if (!qs.length) status = 'A';   /* △ 참석만할게요 */
+    }
+    var prev = cur[mid] || null;
+    var same = !!(prev && String(prev.status).toUpperCase() === status &&
+      voteNormQuarters(prev.quarters).join(',') === qs.join(','));
+    if (same) return;
+    if (!prev && !create){ out.skipped.push(member.name + ' (투표 기록 없음)'); return; }
+    var ts;
+    if (it.at) ts = new Date(it.at).toISOString();
+    else if (Number(it.rank)) ts = new Date(base + Number(it.rank) * 60000).toISOString();
+    else ts = new Date(base + 12 * 3600000 + idx * 1000).toISOString();
+    out.plan.push({mid: mid, name: member.name, status: status, quarters: qs, ts: ts,
+                   rank: Number(it.rank) || 0, prevStatus: prev ? String(prev.status) : ''});
+  });
+  out.changed = out.plan.length;
+  return out;
+}
+
+/* 캡처 인식 결과를 그 주차 votes 에 합친다 (기존 투표자는 새 값으로, 나머지는 그대로) */
+function voteSyncFromCapture(res){
+  if (!res || res.mode !== AI_MODE_VOTE) return null;
+  var items = res.items || [];
+  var create = (Number(res.ranked) > 0) || items.some(function(it){ return it && it.at !== null && it.at !== undefined; });
+  var plan = voteCapturePlan(items, ui.week, {create: create});
+  var y = activeYear(), wk = String(ui.week);
+  if (plan.plan.length){
+    var cur = voteMap(y, wk);
+    var merged = {};
+    Object.keys(cur).forEach(function(mid){ merged[mid] = cur[mid]; });
+    var now = new Date().toISOString();
+    plan.plan.forEach(function(p){
+      var prev = merged[p.mid] || {};
+      merged[p.mid] = {status: p.status, quarters: p.quarters,
+                       ts: p.ts || prev.ts || now, upd: now,
+                       note: prev.note || '', name: prev.name || p.name};
+    });
+    setVoteMap(y, wk, merged);
+    saveCache();
+  }
+  return {applied: plan.plan.length, kept: plan.kept, skipped: plan.skipped,
+          year: y, week: wk, create: create, plan: plan.plan};
+}
+
+/* 리워드에서 출석을 직접 바꿀 때도 투표 현황을 맞춘다.
+   · 이미 투표한 회원만 바꾼다 (투표한 적 없는 회원에게 순위를 지어 주지 않는다)
+   · □ 번복참석(S)은 투표 상태가 없다 — 그대로 둔다 */
+function voteSyncFromJournalAtt(mid, v){
+  if (!mid) return false;
+  var y = activeYear(), wk = String(ui.week);
+  var cur = voteMap(y, wk)[mid];
+  if (!cur) return false;
+  var code = String(v === undefined || v === null ? '' : v).toUpperCase();
+  if (code === 'S') return false;
+  var st = code === 'O' ? 'O' : (code === 'A' ? 'A' : 'X');
+  var qs;
+  if (st === 'X') qs = [];
+  else if (st === 'O') qs = voteAllQuarters();
+  else {
+    qs = voteNormQuarters(cur.quarters);
+    if (qs.length >= 6) qs = [1, 2, 3, 4, 5];
+  }
+  if (String(cur.status).toUpperCase() === st && voteNormQuarters(cur.quarters).join(',') === qs.join(',')) return false;
+  var map = voteMap(y, wk);
+  var merged = {};
+  Object.keys(map).forEach(function(k){ merged[k] = map[k]; });
+  var now = new Date().toISOString();
+  merged[mid] = {status: st, quarters: qs, ts: cur.ts || now, upd: now,
+                 note: cur.note || '', name: cur.name || ''};
+  setVoteMap(y, wk, merged);
+  saveCache();
+  return true;
+}
+
+/* =========================================================
+   📤 🗳️ 투표 현황을 서버(=구글 시트 '투표현황')로 밀어 넣기
+   ─ 서버의 vote 액션(한 명씩)을 순서대로 부른다. 서버는 부른 순서대로
+     투표 시각을 붙이므로, 투표 시각이 빠른(캡처 순위가 높은) 순서로
+     보내면 🗳️ 투표 탭과 함께 순위도 그대로 유지된다.
+   ========================================================= */
+var VOTE_PUSH = {busy: false, queue: [], total: 0, done: 0, failed: 0, chain: 0, year: 0, week: 0};
+var votePushTimer = null;
+function votePushPossible(){
+  try { return (typeof window !== 'undefined') && typeof fetch === 'function' && !!syncCfg().url; } catch (e){ return false; }
+}
+function votePushStateText(msg, err){
+  var el = $('#votePushState');
+  if (el){ el.textContent = msg || ''; el.style.color = err ? '#ffb3b3' : ''; }
+}
+/* 로컬 투표와 서버 투표를 비교해 '보내야 할 것'만 고른다 (순수 계산 — 테스트용) */
+function votePushDiffRows(localMap, serverMap, nameOf){
+  var loc = localMap || {}, srv = serverMap || {};
+  var rows = [];
+  Object.keys(loc).forEach(function(mid){
+    var e = loc[mid] || {};
+    var s = srv[mid] || null;
+    var lq = voteNormQuarters(e.quarters).join(',');
+    var sq = s ? voteNormQuarters(s.quarters).join(',') : null;
+    if (s && String(s.status || '').toUpperCase() === String(e.status || '').toUpperCase() && sq === lq) return;
+    if (s){
+      var lt = Date.parse(e.upd || e.ts || '') || 0;
+      var st = Date.parse(s.upd || s.ts || '') || 0;
+      if (st > lt) return;      /* 서버가 더 최신이면 건드리지 않는다 */
+    }
+    rows.push({mid: mid, name: (nameOf ? nameOf(mid) : '') || e.name || mid,
+               status: String(e.status || '').toUpperCase(), quarters: voteNormQuarters(e.quarters),
+               note: String(e.note || ''), at: Date.parse(e.ts || '') || 0});
+  });
+  rows.sort(function(a, b){ if (a.at !== b.at) return a.at - b.at; return String(a.name).localeCompare(String(b.name), 'ko'); });
+  return rows;
+}
+function votePushWeek(week){
+  if (!HAS_DOM) return;
+  if (!votePushPossible()){ votePushStateText('웹 앱 주소가 없어 시트로 보내지 못했습니다', true); return; }
+  var y = Number(activeYear()), wk = Number(week === undefined ? ui.week : week);
+  if (!y || !wk) return;
+  votePushStateText('시트 투표 현황 확인 중…');
+  syncRemote(syncCfg().url + '?action=votes&year=' + y + '&week=' + wk, function(err, res){
+    if (err || !res || res.ok === false){
+      votePushStateText('서버에 연결하지 못했습니다 — 잠시 후 다시 시도해 주세요', true);
+      return;
+    }
+    var rows = votePushDiffRows(voteMap(y, wk), res.votes || {}, function(mid){
+      var m = memberById(mid); return m ? m.name : '';
+    });
+    if (!rows.length){ votePushStateText('시트 투표 현황이 이미 최신입니다'); return; }
+    VOTE_PUSH.queue = rows; VOTE_PUSH.total = rows.length; VOTE_PUSH.done = 0;
+    VOTE_PUSH.failed = 0; VOTE_PUSH.chain = 0; VOTE_PUSH.year = y; VOTE_PUSH.week = wk;
+    votePushFlush();
+  });
+}
+function votePushFlush(){
+  if (VOTE_PUSH.busy) return;
+  var row = VOTE_PUSH.queue.shift();
+  if (!row){
+    var failN = VOTE_PUSH.failed, okN = VOTE_PUSH.done;
+    if (!okN && !failN){ votePushStateText(''); return; }
+    votePushStateText(failN
+      ? ('시트 반영 ' + okN + '/' + VOTE_PUSH.total + '명 · 실패 ' + failN + '명 (버튼을 다시 누르면 재시도)')
+      : ('✅ 시트 투표 현황 반영 완료 · ' + okN + '명'), !!failN);
+    return;
+  }
+  VOTE_PUSH.busy = true;
+  votePushStateText('시트에 반영 중… ' + (VOTE_PUSH.done + VOTE_PUSH.failed + 1) + '/' + VOTE_PUSH.total + ' (' + row.name + ')');
+  syncPostJson({
+    action: 'vote', year: VOTE_PUSH.year, week: VOTE_PUSH.week,
+    memberId: row.mid, memberName: row.name,
+    status: row.status, quarters: row.quarters, note: row.note
+  }, function(err, res){
+    VOTE_PUSH.busy = false;
+    if (err || !res || res.ok === false){
+      VOTE_PUSH.failed++;
+      VOTE_PUSH.chain++;
+    } else {
+      VOTE_PUSH.done++;
+      VOTE_PUSH.chain = 0;
+    }
+    /* 연속 3번 실패하면 연결이 끊긴 것으로 보고 멈춘다 (버튼으로 재시도) */
+    if (VOTE_PUSH.chain >= 3){ VOTE_PUSH.queue = []; }
+    setTimeout(votePushFlush, 300);
+  });
+}
+/* 자료를 바꾼 뒤 잠시 기다렸다가 한 번만 시트로 보낸다 (연타해도 요청이 쌓이지 않게) */
+function votePushSchedule(delay){
+  if (!HAS_DOM || !isAdmin() || !votePushPossible()) return;
+  clearTimeout(votePushTimer);
+  votePushTimer = setTimeout(function(){ votePushWeek(ui.week); }, delay === undefined ? 2000 : delay);
+}
+
 function voteFilteredMembers(){
   var q = String(ui.voteSearch || '').trim();
   var list = sortMembers(state.members);
@@ -9035,8 +9362,18 @@ function renderVoteNameSelect(){
   if (!sel) return;
   var list = voteFilteredMembers();
   var cur = ui.voteMember || '';
+  /* 일반 회원은 본인 이름만 고를 수 있다 — 목록을 본인 한 명으로 잠근다 */
+  if (!isAdmin()){
+    var mine = voteMyMember();
+    list = mine ? [mine] : [];
+    if (mine){
+      cur = mine.id;
+      /* 고를 수 있는 이름이 본인뿐이니 처음부터 본인으로 맞춰 둔다 (저장 버튼이 잠기지 않게) */
+      if (String(ui.voteMember || '') !== String(mine.id)) ui.voteMember = mine.id;
+    } else cur = '';
+  }
   var found = false;
-  var html = '<option value="">이름 선택…</option>' + list.map(function(m){
+  var html = (isAdmin() ? '<option value="">이름 선택…</option>' : '') + list.map(function(m){
     if (m.id === cur) found = true;
     return '<option value="' + m.id + '"' + (m.id === cur ? ' selected' : '') + '>' + esc(m.name) + '</option>';
   }).join('');
@@ -9046,6 +9383,7 @@ function renderVoteNameSelect(){
     html += '<option value="' + cur + '" selected>' + esc(cm ? cm.name : cur) + '</option>';
     found = true;
   }
+  if (!html) html = '<option value="">입장 후 투표할 수 있어요</option>';
   sel.innerHTML = html;
   sel.value = found ? cur : '';
 }
@@ -9131,7 +9469,10 @@ function voteSetRange(a, b){
 function renderVoteMineState(){
   var el = $('#voteMineState');
   if (!el) return;
-  if (!ui.voteMember){ el.textContent = '이름을 선택하세요'; return; }
+  if (!ui.voteMember){
+    el.textContent = isAdmin() ? '이름을 선택하세요' : '입장 후 투표할 수 있어요';
+    return;
+  }
   var m = memberById(ui.voteMember);
   var e = voteEntryOf(ui.voteMember, ui.week);
   var nm = m ? m.name : '';
@@ -9208,8 +9549,25 @@ function renderVote(){
     if (nx) nx.disabled = !range.all && wk >= range.max;
   }
   var ns = $('#voteNameSearch');
-  if (ns && ns.value !== ui.voteSearch) ns.value = ui.voteSearch;
+  if (ns){
+    ns.value = ui.voteSearch;
+    /* 검색은 관리자(전체 회원 대리 수정)에게만 필요하다 */
+    var nsWrap = ns.parentNode;
+    if (nsWrap) nsWrap.style.display = isAdmin() ? '' : 'none';
+  }
+  var nsc = $('#btnVoteSearchClear');
+  if (nsc && nsc.parentNode) nsc.parentNode.style.display = isAdmin() ? '' : 'none';
   renderVoteNameSelect();
+  var vNotice = $('#voteEditNotice');
+  if (vNotice){
+    var ntxt = voteEditNotice();
+    vNotice.textContent = ntxt;
+    vNotice.style.display = ntxt ? '' : 'none';
+  }
+  var vSaveBtn = $('#btnVoteSave');
+  if (vSaveBtn) vSaveBtn.disabled = !voteCanEdit(ui.voteMember);
+  var nSel = $('#voteNameSel');
+  if (nSel) nSel.disabled = !isAdmin();
   renderVoteStatusBtns();
   renderVoteMineState();
   var sm = voteSummary(wk);
@@ -9265,6 +9623,11 @@ function voteRefresh(silent){
 }
 
 function votePickMember(mid){
+  /* 일반 회원은 자기 이름만 고를 수 있다 (대리투표 방지) */
+  if (mid && !voteCanEdit(mid)){
+    toast('본인 이름으로만 투표할 수 있습니다');
+    return;
+  }
   ui.voteMember = mid || '';
   if (mid){
     try { localStorage.setItem(VOTE_ME_KEY, mid); } catch (e){}
@@ -9343,6 +9706,15 @@ function voteSave(){
   ui.voteStatus = st;
   if (!mid){ toast('본인 이름을 먼저 선택하세요'); return; }
   if (!st){ toast('참석 상태를 선택하세요'); return; }
+  /* 🚫 대리투표 방지 — 본인확인한 이름(또는 관리자)만 저장할 수 있다 */
+  if (!voteCanEdit(mid)){
+    var deny = isAdmin() ? '저장할 수 없습니다' : (voteMyMember() ? '본인 이름으로만 투표할 수 있습니다' : '입장(이름 + 전화번호 뒷4자리) 후 투표할 수 있습니다');
+    toast(deny);
+    var nh = $('#voteSaveHint');
+    if (nh) nh.textContent = '⚠️ ' + deny + ' — 다른 회원의 투표는 운영진만 고칠 수 있습니다.';
+    renderVote();
+    return;
+  }
   var m = memberById(mid);
   var noteEl = $('#voteNote');
   var note = noteEl ? String(noteEl.value || '').trim().slice(0, 60) : '';
@@ -10570,6 +10942,74 @@ function renderNotices(){
   box.innerHTML = list.map(noticeCardHtml).join('');
 }
 /* 이번 주(다음 경기 일요일) 요약 — 날짜·날씨·투표·MOM */
+/* 최근 경기가 있던 주차(골·어시·디월 기록 또는 출석이 있는 주)를 뒤에서부터 찾는다 */
+function homeLastMatch(g){
+  var start = Math.max(1, g.week - 8);
+  for (var n = g.week; n >= start; n--){
+    var t = sportWeekTotals(n, g.year);
+    if (t.players) return {week: n, totals: t, mom: momLeader(g.year, n)};
+  }
+  return null;
+}
+/* 🏠 홈 빈 공간 보강 — ① 내 이번 주 출석·포인트 ② 최근 경기 결과·MOM ③ 미투표 독려 */
+function homeExtraHtml(g, sm){
+  var out = '<div class="hh-extra">';
+  var w = getWeek(g.week);
+  /* ① 내 이번 주 */
+  var mine = null;
+  try { mine = voteMyMember(); } catch (eM){ mine = null; }
+  if (mine){
+    var bd = weekBreakdown(w, mine.id);
+    var a = String((w.att && w.att[mine.id]) || '');
+    var pill = a
+      ? '<span class="attpill ' + (a === 'O' ? 'o' : (a === 'A' ? 'a' : 's')) + '">' +
+        esc(ATT[a].mark + ' ' + ATT[a].label + ' ' + fmtPts(ATT[a].pts)) + '</span>'
+      : '<span class="attpill none">아직 출석 없음</span>';
+    var tags = (bd.items || []).filter(function(it){ return it.key !== 'full' && it.key !== 'partial' && it.key !== 'revert'; })
+      .slice(0, 4).map(function(it){
+        return '<span class="tg' + (it.pts < 0 ? ' neg' : '') + '">' + esc(it.label) + ' ' + fmtPts(it.pts) + '</span>';
+      }).join('');
+    out += '<div class="hhx" id="hhMine">' +
+      '<div class="hhx-h"><b>👤 ' + esc(mine.name) + ' · 내 이번 주</b><span>' + g.week + '주차</span></div>' +
+      '<div class="hhx-row">' + pill + '<b class="pts' + (bd.total < 0 ? ' neg' : '') + '">' + fmtPts(bd.total) + '점</b></div>' +
+      (tags ? '<div class="hhx-tags">' + tags + '</div>' : '') +
+      '</div>';
+  } else {
+    out += '<div class="hhx" id="hhMine">' +
+      '<div class="hhx-h"><b>👤 내 이번 주</b><span>미입장</span></div>' +
+      '<div class="hhx-sub">입장(이름 + 전화번호 뒷4자리)하면 내 이번 주 출석·포인트가 여기에 보입니다.</div>' +
+      '</div>';
+  }
+  /* ② 최근 경기 결과·MOM */
+  var last = null;
+  try { last = homeLastMatch(g); } catch (eL){ last = null; }
+  if (last){
+    var mom = last.mom;
+    out += '<div class="hhx" id="hhLast">' +
+      '<div class="hhx-h"><b>⚽ 최근 경기</b><span>' + last.week + '주차' + (weekDateOf(last.week, g.year) ? ' · ' + esc(mdOf(weekDateOf(last.week, g.year))) : '') + '</span></div>' +
+      '<div class="hhx-row">' +
+        '<span class="attpill o">⚽ ' + last.totals.goals + '</span>' +
+        '<span class="attpill a">🎯 ' + last.totals.assists + '</span>' +
+        '<span class="attpill s">🛡 ' + last.totals.walls + '</span>' +
+        '<b class="pts">공P ' + last.totals.ap + '</b>' +
+      '</div>' +
+      '<div class="hhx-sub">' + (mom ? ('🏆 MOM <b>' + esc(mom.name) + '</b> · ' + mom.votes + '표') : '🏆 MOM 투표 기록 없음') +
+        ' · 기록 인원 ' + last.totals.players + '명</div>' +
+      '</div>';
+  }
+  /* ③ 이번 주 미투표 독려 */
+  if (sm && sm.left > 0){
+    var names = (sm.miss || []).slice(0, 6).map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('');
+    if (sm.left > 6) names += '<span>+' + (sm.left - 6) + '명</span>';
+    out += '<div class="hhx warn" id="hhMiss">' +
+      '<div class="hhx-h"><b>🗳️ 이번 주 미투표 ' + sm.left + '명</b><span>투표 ' + sm.voted + '/' + sm.total + '</span></div>' +
+      '<div class="hhx-names">' + names + '</div>' +
+      '<button type="button" class="hhx-go" data-go="vote">🗳️ 바로 투표하기</button>' +
+      '</div>';
+  }
+  out += '</div>';
+  return out;
+}
 function renderHomeHero(){
   var box = $('#homeHero');
   if (!box) return;
@@ -10605,7 +11045,8 @@ function renderHomeHero(){
       '<button type="button" data-go="vote">🗳️ 투표하기</button>' +
       '<button type="button" data-go="mom">🏆 MOM 투표</button>' +
       '<button type="button" data-go="sport">⚽ 경기 기록</button>' +
-    '</div>';
+    '</div>' +
+    homeExtraHtml(g, {voted: voted, left: left, miss: (function(){ try { return voteSummary(g.week).miss; } catch (e){ return []; } })()});
   if (iso && wxStale(day, iso)){
     /* 받아 온 값이 있을 때만 다시 그린다 (연결이 없을 때 무한 반복 방지) */
     wxFetch(iso, function(got){ if (got && ui.cat === 'home') renderHomeHero(); });
@@ -11254,6 +11695,7 @@ function init(){
     doCopy(text);
   });
   var vApply = $('#btnVoteApply'); if (vApply) vApply.addEventListener('click', applyVotesToJournal);
+  var vPush = $('#btnVotePush'); if (vPush) vPush.addEventListener('click', function(){ votePushWeek(ui.week); });
 
   /* 🔐 관리자 */
   var adm1 = $('#btnAdmin'); if (adm1) adm1.addEventListener('click', openAdminSheet);
