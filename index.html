@@ -1226,6 +1226,66 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   .isp-mono .m-f,.isp-mono .m-c,.isp-mono .m-l,.isp-crest,.isp-flash,.isp-rule,.isp-word,.isp-sub,.isp-skip{animation:none!important}
   #appIntroSplash{opacity:0}
 }
+/* ================= 💰 회비 장부 · 🔥 연속 출석 · 📸 시즌 카드 ================= */
+.fee-mine{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);
+  border:1px solid var(--line);border-radius:10px;background:#0d1711;padding:8px 10px;margin-bottom:8px}
+.fee-mine b{font-size:13px;color:#e9f2ec}
+.fee-mine em{font-style:normal;font-size:11px;color:var(--dim)}
+.fee-mine.paid{border-color:rgba(25,195,125,.45);background:rgba(25,195,125,.09)}
+.fee-mine.paid b{color:#8df3c1}
+.fee-mine.exempt{border-color:rgba(242,193,78,.4);background:var(--yellow-t)}
+.fee-mine.exempt b{color:#ffd67d}
+.fee-mine.unpaid{border-color:rgba(255,107,107,.4);background:var(--red-t)}
+.fee-mine.unpaid b{color:#ffb3b3}
+.feecounts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.feecounts .fc{border:1px solid var(--line);border-radius:11px;background:#0e1712;padding:7px 4px;text-align:center}
+.feecounts .fc b{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+.feecounts .fc span{font-size:10px;color:var(--muted)}
+.feecounts .fc.paid b{color:#8df3c1}
+.feecounts .fc.exempt b{color:#ffd67d}
+.feecounts .fc.unpaid b{color:#ffb3b3}
+.feenote{margin:8px 0 0}
+.factions{display:flex;gap:7px;margin-top:9px}
+.factions .btn{flex:1}
+.feehead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--muted)}
+.feesel,.feepd{display:flex;align-items:center;gap:5px}
+.feesel select,.feepd input{background:#0d1711;border:1px solid var(--line);color:var(--txt);border-radius:8px;
+  padding:5px 6px;font-size:12px;font-family:inherit}
+.feeopen{margin-left:auto;font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.frowlist{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.frow{background:#0d1711;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+.fname{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700}
+.fname em{font-style:normal;font-size:10px;color:#f2c14e;font-weight:800}
+.fname .fdate{margin-left:auto;font-size:10px;color:var(--dim);font-weight:600}
+.fbtns{display:flex;gap:4px;margin-top:5px}
+.fbtn{flex:1;min-width:0;font-size:10.5px;padding:6px 1px;border-radius:8px;border:1px solid var(--line);
+  background:#0a130e;color:var(--muted);font-family:inherit;white-space:nowrap}
+.fbtn.paid.on{background:rgba(25,195,125,.18);border-color:rgba(25,195,125,.55);color:#b9f5d6;font-weight:700}
+.fbtn.exempt.on{background:var(--yellow-t);border-color:rgba(242,193,78,.5);color:#ffe6ab;font-weight:700}
+.fbtn.unpaid.on{background:var(--red-t);border-color:rgba(255,107,107,.5);color:#ffc2c2;font-weight:700}
+.fpropose{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:10.5px;color:#ffe6ab;flex-wrap:wrap}
+.fpropose em{font-style:normal;color:#8df3c1;font-weight:700}
+.fadd{margin-left:auto;font-size:10.5px;padding:4px 9px;border-radius:999px;border:1px solid rgba(242,193,78,.5);
+  background:var(--yellow-t);color:#ffe6ab;font-family:inherit;font-weight:700;white-space:nowrap}
+.feesave{font-size:10.5px;color:var(--dim);margin-top:7px;display:block}
+.feesave.err{color:#ffb3b3}
+.streak{display:inline-flex;align-items:center;gap:1px;font-size:9.5px;font-weight:900;line-height:1;
+  padding:2px 5px;border-radius:999px;background:rgba(242,193,78,.16);border:1px solid rgba(242,193,78,.42);
+  color:#ffd67d;white-space:nowrap;letter-spacing:-.2px}
+.streak.hot{background:rgba(255,138,61,.16);border-color:rgba(255,138,61,.5);color:#ffb27a}
+.streak.gold{background:linear-gradient(180deg,rgba(242,193,78,.3),rgba(242,193,78,.12));
+  border-color:rgba(242,193,78,.7);color:#ffe9a8;box-shadow:0 0 0 1px rgba(242,193,78,.12) inset}
+.srow .c2 .streak{flex:0 0 auto}
+.pattline{margin-top:8px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pattline b{color:#8df3c1;font-size:13px}
+.pattline em{font-style:normal;font-size:11px;color:var(--dim)}
+.feestatus{margin-top:5px;font-size:12px;font-weight:700;color:var(--muted)}
+.feestatus.paid{color:#8df3c1}.feestatus.exempt{color:#ffd67d}.feestatus.unpaid{color:#ffb3b3}
+.ebtn.scbtn{flex:0 0 auto;font-size:12px;padding:6px 8px}
+.seasonbtn{margin-top:10px}
+.scwrap{background:#04100a;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.scwrap canvas{display:block;width:100%;height:auto}
+
 </style>
 </head>
 <body>
@@ -1463,6 +1523,8 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
         <div class="ac s"><b>□ 번복참석</b><em>+50</em><span>전날·당일<br>카톡 번복</span></div>
       </div>
     </div>
+
+    <div class="card feecard" id="feeCard"></div>
 
     <div class="bulkbar admin-only">
       <button type="button" class="btn bulkbtn" id="btnBulkPaste">📥 일괄 붙여넣기</button>
@@ -1714,12 +1776,14 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
           <option value="goals">골</option>
           <option value="assists">어시</option>
           <option value="walls">디월</option>
+          <option value="att">출석률</option>
+          <option value="attcnt">출석 횟수</option>
         </select>
       </div>
       <div class="stats" id="sportRankStats"></div>
-      <p class="hint">0은 순위 미정입니다. 같은 기록이면 같은 순위입니다. 선택한 연도의 누적 기록입니다.</p>
+      <p class="hint" id="sportRankHint">0은 순위 미정입니다. 같은 기록이면 같은 순위입니다. 선택한 연도의 누적 기록입니다. 3주 이상 연속 출석은 🔥 배지로 보여 줍니다.</p>
     </div>
-    <div class="shead"><div class="c1">순위</div><div class="cav"></div><div class="c2">회원</div><div>골</div><div>어시</div><div>공격P</div><div>디월</div></div>
+    <div class="shead"><div class="c1">순위</div><div class="cav"></div><div class="c2">회원</div><div id="srCol1">골</div><div id="srCol2">어시</div><div id="srCol3">공격P</div><div id="srCol4">디월</div></div>
     <div id="sportRankList"></div>
   </section>
 
@@ -1806,7 +1870,9 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     <div class="card">
       <h3>📊 <span id="profStatYear">2026</span> 시즌 내 스탯 <span class="sub" id="profStatSub"></span></h3>
       <div class="pstats" id="profStats"></div>
-      <p class="hint">출전은 출석(O·△·□) 주차 수, 골·어시·디월은 경기 기록 합계, MOM은 그 주차 MOM 1위 횟수입니다.</p>
+      <div class="pattline" id="profAttLine"></div>
+      <button type="button" class="btn wide primary seasonbtn" id="btnSeasonCard">📸 시즌 선수 카드 만들기</button>
+      <p class="hint">출전은 출석(O·△·□) 주차 수, 골·어시·디월은 경기 기록 합계, MOM은 그 주차 MOM 1위 횟수입니다. 출석률은 경기가 기록된 주차 기준입니다.</p>
     </div>
 
     <div class="card" id="profEditCard">
@@ -2208,7 +2274,7 @@ function defaultState(){
     createdAt: new Date().toISOString(),
     updatedAt: ''
   };
-  st.years[String(YEAR_DEFAULT)] = {weeks: {}, sportsWeeks: {}, votes: {}};
+  st.years[String(YEAR_DEFAULT)] = {weeks: {}, sportsWeeks: {}, votes: {}, fees: {}};
   applySeed2026(st);
   return st;
 }
@@ -2290,6 +2356,159 @@ function normalizeVotes(raw){
     if (Object.keys(clean).length) out[String(n)] = clean;
   });
   return out;
+}
+
+/* =========================================================
+   💰 회비 장부 — state.years[연도].fees = {"12": {회원ID: {status, at, by, upd}}}
+   status: paid(납부) · exempt(면제) · unpaid(미납)
+   한 달에 한 명이라도 기록하면 그 달 장부가 '시작'된 것으로 보고,
+   기록이 없는 나머지 회원은 미납으로 센다.
+   ========================================================= */
+var FEE_STATUS = {
+  paid:   {label:'납부', mark:'✅'},
+  exempt: {label:'면제', mark:'🎫'},
+  unpaid: {label:'미납', mark:'⚠️'}
+};
+var FEE_MONTHS = [1,2,3,4,5,6,7,8,9,10,11,12];
+function feeStatusKey(v){
+  var s = String(v === undefined || v === null ? '' : v).trim().toLowerCase();
+  if (s === 'paid' || s === 'o' || s === '납부' || s === '완납') return 'paid';
+  if (s === 'exempt' || s === '면제' || s === '감면') return 'exempt';
+  if (s === 'unpaid' || s === '미납' || s === '체납') return 'unpaid';
+  return '';
+}
+function normalizeFees(raw){
+  var out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(function(mk){
+    var m = Number(mk);
+    if (!isFinite(m) || m < 1 || m > 12 || Math.floor(m) !== m) return;
+    var map = raw[mk];
+    if (!map || typeof map !== 'object') return;
+    var clean = {};
+    Object.keys(map).forEach(function(mid){
+      var e = map[mid];
+      if (!e || typeof e !== 'object') return;
+      var st = feeStatusKey(e.status);
+      if (!st) return;
+      clean[String(mid)] = {
+        status: st,
+        at: String(e.at || e.date || '').slice(0, 10),
+        by: String(e.by || '').slice(0, 20),
+        upd: String(e.upd || e.updatedAt || '')
+      };
+    });
+    if (Object.keys(clean).length) out[String(m)] = clean;
+  });
+  return out;
+}
+function feeStatusInfo(status){ return FEE_STATUS[status] || {label:'미기록', mark:'·'}; }
+function feeMonthOfNow(){
+  var d = new Date();
+  if (Number(activeYear()) === d.getFullYear()) return d.getMonth() + 1;
+  return 12;
+}
+function feeStore(year){
+  var node = yearNode(year);
+  if (!node.fees || typeof node.fees !== 'object' || Array.isArray(node.fees)) node.fees = {};
+  return node.fees;
+}
+function feeMapOf(year, month, create){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var m = Number(month) || 1;
+  var store = feeStore(y);
+  var k = String(m);
+  if (!store[k] && create) store[k] = {};
+  return store[k] || null;
+}
+function feeEntryOf(year, month, mid){
+  var map = feeMapOf(year, month, false);
+  return (map && map[String(mid)]) || null;
+}
+function feeMonthOpened(year, month){
+  var map = feeMapOf(year, month, false);
+  return !!(map && Object.keys(map).length);
+}
+function feeStatusOf(year, month, mid){
+  var e = feeEntryOf(year, month, mid);
+  if (e && e.status) return e.status;
+  return feeMonthOpened(year, month) ? 'unpaid' : 'none';
+}
+/* 월별 요약 — 납부·면제·미납(기록 없으면 장부 시작 전에는 none) */
+function feeSummary(year, month){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var m = Number(month) || 1;
+  var paid = [], exempt = [], unpaid = [], none = [];
+  sortMembers(state.members || []).forEach(function(mem){
+    var st = feeStatusOf(y, m, mem.id);
+    if (st === 'paid') paid.push(mem);
+    else if (st === 'exempt') exempt.push(mem);
+    else if (st === 'unpaid') unpaid.push(mem);
+    else none.push(mem);
+  });
+  return {year:y, month:m, opened: feeMonthOpened(y, m), paid:paid, exempt:exempt, unpaid:unpaid, none:none,
+          total:(state.members || []).length};
+}
+/* 📋 미납 독려 카톡 문구 */
+function feeReminderText(year, month){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var m = Number(month) || 1;
+  var sm = feeSummary(y, m);
+  var names = sm.unpaid.map(function(x){ return x.name; });
+  var lines = [];
+  lines.push('[FC 라피노] ' + y + '년 ' + m + '월 회비 납부 안내');
+  if (!sm.opened){
+    lines.push('이번 달 회비 장부가 아직 시작되지 않았습니다.');
+  } else if (!names.length){
+    lines.push('이번 달 회비를 모두 납부했습니다. 감사합니다!');
+  } else {
+    lines.push('아직 납부하지 않으신 회원: ' + names.join(', ') + ' (' + names.length + '명)');
+    lines.push('회비는 매월 5일까지 납부 부탁드립니다. 납부 후 총무에게 알려 주세요.');
+  }
+  var exempt = sm.exempt.map(function(x){ return x.name; });
+  if (exempt.length) lines.push('면제: ' + exempt.join(', '));
+  return lines.join('\n');
+}
+/* 납부일이 속한 달의 일요일 중 가장 가까운 주차 (없으면 그 해에서 가장 가까운 주차) */
+function feeWeekForDate(year, month, iso){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var s = parseIsoDate(iso);
+  if (!s) return 0;
+  var ymd = s.slice(0, 7);
+  var dates = weekDatesOf(y);
+  var t = Date.parse(s + 'T00:00:00');
+  var best = 0, bestDiff = Infinity, i;
+  for (i = 0; i < dates.length; i++){
+    if (String(dates[i]).slice(0, 7) !== ymd) continue;
+    var diff = Math.abs(Date.parse(String(dates[i]) + 'T00:00:00') - t);
+    if (diff < bestDiff){ bestDiff = diff; best = i + 1; }
+  }
+  if (!best){
+    for (i = 0; i < dates.length; i++){
+      var d2 = Math.abs(Date.parse(String(dates[i]) + 'T00:00:00') - t);
+      if (d2 < bestDiff){ bestDiff = d2; best = i + 1; }
+    }
+  }
+  return best;
+}
+/* 납부일/미납 상태 → 붙일 리워드 태그 제안 (빠른 회비 1일/2~5일 · 미납은 회비 납부 지연) */
+function feeTagSuggestion(year, month, entry, fallbackWeek){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var e = entry || {};
+  if (e.status === 'unpaid'){
+    var wk0 = Number(fallbackWeek) || weekNoForDate(e.at) || currentWeekNo(y);
+    if (!wk0) return null;
+    return {key:'feedelay', week:wk0, label:ITEM_MAP.feedelay.label, pts:ITEM_MAP.feedelay.pts};
+  }
+  if (e.status !== 'paid') return null;
+  var iso = parseIsoDate(e.at);
+  if (!iso) return null;
+  var day = Number(iso.slice(8, 10));
+  var key = (day === 1) ? 'fee1' : ((day >= 2 && day <= 5) ? 'fee25' : '');
+  if (!key) return null;
+  var wk = feeWeekForDate(y, month, iso);
+  if (!wk) return null;
+  return {key:key, week:wk, label:ITEM_MAP[key].label, pts:ITEM_MAP[key].pts};
 }
 
 /* 📋 라인업 저장본 정리 — {연도: {주차: {formation, red:{1~6:[mid…]}, blue:{…}, auto, summary, savedAt, savedBy}}} */
@@ -2467,19 +2686,20 @@ function normalize(s){
         weeks: normalizeYearWeeks(node.weeks || node, y),
         sportsWeeks: normalizeSportWeeks(node.sportsWeeks, y),
         votes: normalizeVotes(node.votes),
-        mom: normalizeMom(node.mom)
+        mom: normalizeMom(node.mom),
+        fees: normalizeFees(node.fees)
       };
     });
   } else {
     var y0 = Number(s.season) || YEAR_DEFAULT;
     if (y0 < YEAR_START || y0 > 2200) y0 = YEAR_DEFAULT;
-    out.years[String(y0)] = {weeks: normalizeYearWeeks(s.weeks, y0, true), sportsWeeks: {}, votes: {}, mom: {}};
+    out.years[String(y0)] = {weeks: normalizeYearWeeks(s.weeks, y0, true), sportsWeeks: {}, votes: {}, mom: {}, fees: {}};
   }
 
   var ay = Number(s.activeYear);
   if (!out.years[String(ay)]) ay = Number(s.season) || 0;
   if (!out.years[String(ay)]) ay = guessYear();
-  if (!out.years[String(ay)]) out.years[String(ay)] = {weeks: {}, sportsWeeks: {}, votes: {}, mom: {}};
+  if (!out.years[String(ay)]) out.years[String(ay)] = {weeks: {}, sportsWeeks: {}, votes: {}, mom: {}, fees: {}};
   out.activeYear = ay;
   /* 예전 저장본·시트 데이터에도 이름으로 등번호·사진을 채운다 */
   migrateMemberProfiles(out);
@@ -2520,6 +2740,7 @@ function yearNode(year){
   if (!state.years[k].sportsWeeks || typeof state.years[k].sportsWeeks !== 'object') state.years[k].sportsWeeks = {};
   if (!state.years[k].votes || typeof state.years[k].votes !== 'object') state.years[k].votes = {};
   if (!state.years[k].mom || typeof state.years[k].mom !== 'object') state.years[k].mom = {};
+  if (!state.years[k].fees || typeof state.years[k].fees !== 'object') state.years[k].fees = {};
   return state.years[k];
 }
 function weeksOf(year){ return yearNode(year).weeks; }
@@ -2786,6 +3007,74 @@ function rankMembers(agg){
   return arr;
 }
 
+/* =========================================================
+   🔥 출석률 · 연속 출석 — 52주 출결(O·△·□)에서 자동 계산
+   · 출석률 = 참석(O·△·□) 주차 ÷ 경기가 기록된 주차 (아직 안 치른 주는 분모에서 뺀다)
+   · 현재 연속 = 마지막으로 기록된 주차부터 거꾸로 이어진 참석 주 수
+   · 최장 연속 = 시즌 중 가장 길게 이어진 참석 주 수 (기록 없는 주는 끊지 않는다)
+   ========================================================= */
+function attendanceWeeksOf(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var ws = weeksOf(y), out = [], n = totalWeeks(y);
+  for (var i = 1; i <= n; i++){
+    var w = ws[String(i)];
+    if (!w || !w.att) continue;
+    for (var mid in w.att){
+      if (w.att[mid]) { out.push(i); break; }
+    }
+  }
+  return out;
+}
+function attendanceStats(year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var played = attendanceWeeksOf(y);
+  var ws = weeksOf(y);
+  var byId = {};
+  (state.members || []).forEach(function(m){
+    var o = 0, a = 0, s = 0, run = 0, longest = 0, lastWeek = 0;
+    played.forEach(function(n){
+      var w = ws[String(n)];
+      var v = (w && w.att) ? w.att[m.id] : '';
+      if (v === 'O' || v === 'A' || v === 'S'){
+        if (v === 'O') o++; else if (v === 'A') a++; else s++;
+        run++;
+        if (run > longest) longest = run;
+        lastWeek = n;
+      } else run = 0;
+    });
+    var streak = 0;
+    for (var i = played.length - 1; i >= 0; i--){
+      var w2 = ws[String(played[i])];
+      var v2 = (w2 && w2.att) ? w2.att[m.id] : '';
+      if (v2 === 'O' || v2 === 'A' || v2 === 'S') streak++;
+      else break;
+    }
+    var attended = o + a + s;
+    byId[m.id] = {
+      id: m.id, name: m.name, played: played.length, attended: attended,
+      o: o, a: a, s: s,
+      rate: played.length ? Math.round(attended * 100 / played.length) : 0,
+      streak: streak, longest: longest, lastWeek: lastWeek
+    };
+  });
+  return {year:y, weeks: played.length, played: played, byId: byId};
+}
+function attRateText(stat){
+  if (!stat) return '–';
+  var played = (stat.played === undefined) ? stat.attPlayed : stat.played;
+  if (!played) return '–';
+  var rate = (stat.rate === undefined) ? stat.attRate : stat.rate;
+  return (Number(rate) || 0) + '%';
+}
+/* 3주 이상 연속 출석 배지 — 연속참석 3/6/12주 리워드 판정을 한눈에 */
+function attStreakBadge(stat, long){
+  if (!stat || !stat.streak || stat.streak < 3) return '';
+  var n = stat.streak;
+  var cls = n >= 12 ? 'gold' : (n >= 6 ? 'hot' : '');
+  var txt = long ? ('🔥 ' + n + '주 연속') : ('🔥 ' + n + '주');
+  return '<span class="streak ' + cls + '" title="연속참석 3주 +200 · 6주 +400 · 12주 +1,000">' + txt + '</span>';
+}
+
 function gradeOf(rank){
   if (!rank) return {name:'순위 미정', cls:'g0'};
   if (rank === 1) return {name:'ICON', full:'ICON (아이콘)', cls:'g1'};
@@ -2801,8 +3090,12 @@ function buildSportAggregate(members, year){
   var y = (year === undefined ? activeYear() : Number(year));
   var list = members || state.members;
   var res = {};
+  var att = attendanceStats(y);
   list.forEach(function(m){
-    res[m.id] = {id:m.id, name:m.name, goals:0, assists:0, walls:0, ap:0, weeks:0};
+    var a = att.byId[m.id] || {};
+    res[m.id] = {id:m.id, name:m.name, goals:0, assists:0, walls:0, ap:0, weeks:0,
+                 attPlayed:a.played || 0, attCount:a.attended || 0, attRate:a.rate || 0,
+                 attStreak:a.streak || 0, attLongest:a.longest || 0};
   });
   var ws = sportWeeksOf(y);
   Object.keys(ws).forEach(function(k){
@@ -2823,11 +3116,26 @@ function buildSportAggregate(members, year){
   Object.keys(res).forEach(function(id){ res[id].ap = res[id].goals + res[id].assists; });
   return res;
 }
-/* sortKey: ap(골+어시) | goals | assists | walls */
+/* sortKey: ap(골+어시) | goals | assists | walls | att(출석률) | attcnt(출석 횟수) */
 function sportRankMembers(agg, sortKey){
-  var key = (sortKey === 'goals' || sortKey === 'assists' || sortKey === 'walls') ? sortKey : 'ap';
+  var keys = ['goals','assists','walls','att','attcnt'];
+  var key = (keys.indexOf(sortKey) >= 0) ? sortKey : 'ap';
   var arr = Object.keys(agg).map(function(k){ return agg[k]; });
   arr.sort(function(a, b){
+    if (key === 'att'){
+      if ((b.attRate || 0) !== (a.attRate || 0)) return (b.attRate || 0) - (a.attRate || 0);
+      if ((b.attCount || 0) !== (a.attCount || 0)) return (b.attCount || 0) - (a.attCount || 0);
+      if ((b.attLongest || 0) !== (a.attLongest || 0)) return (b.attLongest || 0) - (a.attLongest || 0);
+      if (b.ap !== a.ap) return b.ap - a.ap;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    }
+    if (key === 'attcnt'){
+      if ((b.attCount || 0) !== (a.attCount || 0)) return (b.attCount || 0) - (a.attCount || 0);
+      if ((b.attRate || 0) !== (a.attRate || 0)) return (b.attRate || 0) - (a.attRate || 0);
+      if ((b.attLongest || 0) !== (a.attLongest || 0)) return (b.attLongest || 0) - (a.attLongest || 0);
+      if (b.ap !== a.ap) return b.ap - a.ap;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    }
     if (b[key] !== a[key]) return b[key] - a[key];
     if (b.goals !== a.goals) return b.goals - a.goals;
     if (b.assists !== a.assists) return b.assists - a.assists;
@@ -2835,8 +3143,9 @@ function sportRankMembers(agg, sortKey){
     return String(a.name).localeCompare(String(b.name), 'ko');
   });
   var prev = null, prevRank = 0;
+  var rankField = (key === 'att') ? 'attRate' : ((key === 'attcnt') ? 'attCount' : key);
   for (var i = 0; i < arr.length; i++){
-    var v = arr[i][key];
+    var v = arr[i][rankField];
     if (!v) arr[i].rank = 0;
     else if (prev !== null && v === prev) arr[i].rank = prevRank;
     else { arr[i].rank = i + 1; prevRank = i + 1; }
@@ -4064,6 +4373,301 @@ function ccShare(){
 }
 
 /* =========================================================
+   📸 시즌 선수 카드 — 프로 구단/FIFA 스타일 1080×1350 PNG
+   새 유니폼 프로필 사진 · 이름 · 등번호 · 포지션 · 주발 ·
+   2026 시즌 출전/골/어시/공격P/MOM/출석률을 한 장에 담는다.
+   ========================================================= */
+var SC_W = 1080, SC_H = 1350;
+function seasonCardRating(st){
+  st = st || {};
+  var ap = Math.min(20, Math.round((Number(st.ap) || 0) * 0.28));
+  var rate = st.played ? Math.round((Number(st.rate) || 0) * 0.18) : 0;
+  var mom = Math.min(8, (Number(st.mom) || 0) * 2);
+  var wall = Math.min(3, Math.round((Number(st.walls) || 0) * 0.5));
+  var v = 50 + ap + rate + mom + wall;
+  return Math.max(55, Math.min(99, v));
+}
+/* 카드에 그릴 값 묶음 — 화면·테스트가 같은 함수를 쓴다 */
+function seasonCardOpt(name, year){
+  var y = (year === undefined ? activeYear() : Number(year));
+  var m = memberByName(name);
+  var nm = m ? m.name : String(name || '');
+  var st = profSeasonStats(nm);
+  var att = attendanceStats(y);
+  var a = m ? (att.byId[m.id] || null) : null;
+  var rewardRank = 0, sportRank = 0, i;
+  try {
+    var rr = rankMembers(buildAggregate(null, y));
+    for (i = 0; i < rr.length; i++) if (m && rr[i].id === m.id) rewardRank = rr[i].rank || 0;
+  } catch (e1){}
+  try {
+    var sa = sportRankMembers(buildSportAggregate(null, y), 'ap');
+    for (i = 0; i < sa.length; i++) if (m && sa[i].id === m.id) sportRank = sa[i].rank || 0;
+  } catch (e2){}
+  var p = profileOf(nm) || {};
+  var ps = profPositions(nm);
+  var pos = ps.length ? ps.join('·') : ((m && m.position) ? m.position : '미입력');
+  var foot = profFoot(nm);
+  var goals = Number(st.goals) || 0, assists = Number(st.assists) || 0;
+  var stats = {
+    apps: a ? a.attended : (Number(st.attendance) || 0),
+    goals: goals, assists: assists, ap: goals + assists,
+    mom: Number(st.mom) || 0, walls: Number(st.walls) || 0,
+    played: a ? a.played : 0, rate: a ? a.rate : 0
+  };
+  return {
+    club: 'FC 라피아노', clubEn: 'FC LAFIANO',
+    season: y + ' 시즌', seasonYear: String(y),
+    name: nm, number: profNumber(nm) || '',
+    position: pos, foot: foot || '미입력',
+    avatar: (m && m.avatar) || p.avatar || '',
+    intro: profIntro(nm),
+    stats: stats,
+    rateText: (a && a.played) ? (a.rate + '%') : '–',
+    streak: a ? a.streak : 0, longest: a ? a.longest : 0,
+    rating: seasonCardRating(stats),
+    rewardRank: rewardRank, sportRank: sportRank,
+    grade: gradeOf(rewardRank).name
+  };
+}
+function scFont(size, weight){
+  return (weight || 900) + ' ' + size + 'px "Noto Sans KR","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif';
+}
+function scFit(ctx, txt, maxW, size, weight){
+  var s = size;
+  if (!ctx || typeof ctx.measureText !== 'function') return s;
+  ctx.font = scFont(s, weight);
+  while (s > 20 && ctx.measureText(String(txt)).width > maxW){
+    s -= 2;
+    ctx.font = scFont(s, weight);
+  }
+  return s;
+}
+/* 사진을 영역에 꽉 차게(cover) 그린다 — 얼굴이 위쪽에 오도록 18% 지점 기준 */
+function scCover(ctx, img, x, y, w, h){
+  var iw = (img && (img.naturalWidth || img.width)) || 0;
+  var ih = (img && (img.naturalHeight || img.height)) || 0;
+  if (!iw || !ih){
+    try { ctx.drawImage(img, x, y, w, h); } catch (e){}
+    return;
+  }
+  var scale = Math.max(w / iw, h / ih);
+  var sw = w / scale, sh = h / scale;
+  var sx = (iw - sw) / 2, sy = (ih - sh) * 0.18;
+  try { ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h); } catch (e){}
+}
+/* 1080×1350 시즌 카드를 그린다 (CanvasRenderingContext2D 규약만 사용 — 테스트는 가짜 ctx) */
+function seasonCardDraw(ctx, o){
+  if (!ctx) return;
+  o = o || {};
+  var W = SC_W, H = SC_H;
+  var stats = o.stats || {};
+  var gold = '#f2c14e', mint = '#8df3c1';
+
+  /* 배경 */
+  var bg = ctx.createLinearGradient(0, 0, W * 0.35, H);
+  bg.addColorStop(0, '#06120c');
+  bg.addColorStop(0.48, '#0a2418');
+  bg.addColorStop(1, '#030c07');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  var glow = ctx.createRadialGradient(W * 0.68, 420, 60, W * 0.68, 420, 640);
+  glow.addColorStop(0, 'rgba(25,195,125,0.30)');
+  glow.addColorStop(1, 'rgba(25,195,125,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+  /* 대각선 잔디 결 */
+  ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+  ctx.lineWidth = 2;
+  for (var i = 0; i < 12; i++){
+    ctx.beginPath();
+    ctx.moveTo(-100, 120 + i * 118);
+    ctx.lineTo(W + 100, 40 + i * 118);
+    ctx.stroke();
+  }
+  /* 금색 테두리 */
+  ctx.strokeStyle = 'rgba(242,193,78,0.55)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(26, 26, W - 52, H - 52);
+  ctx.fillStyle = 'rgba(242,193,78,0.9)';
+  ctx.fillRect(26, 26, W - 52, 8);
+
+  /* 헤더 — 엠블럼 · 클럽명 · 시즌 */
+  var drewLogo = false;
+  if (o.logo){
+    try {
+      ctx.save();
+      ccRound(ctx, 64, 60, 88, 88, 22);
+      ctx.clip();
+      ctx.drawImage(o.logo, 64, 60, 88, 88);
+      ctx.restore();
+      drewLogo = true;
+    } catch (e){ drewLogo = false; }
+  }
+  if (!drewLogo){
+    ctx.fillStyle = '#19c37d';
+    ccRound(ctx, 64, 60, 88, 88, 22);
+    ctx.fill();
+    ctx.fillStyle = '#04150c';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = scFont(42);
+    ctx.fillText('F', 108, 105);
+  }
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#f4faf6';
+  ctx.font = scFont(36);
+  ctx.fillText(o.club || 'FC 라피아노', 172, 100);
+  ctx.fillStyle = 'rgba(198,224,208,0.72)';
+  ctx.font = scFont(17, 700);
+  ctx.fillText((o.clubEn || 'FC LAFIANO') + ' · FOOTBALL CLUB', 172, 128);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = gold;
+  ctx.font = scFont(46);
+  ctx.fillText(o.seasonYear || '', W - 64, 104);
+  ctx.fillStyle = 'rgba(242,193,78,0.72)';
+  ctx.font = scFont(16, 800);
+  ctx.fillText('SEASON', W - 64, 132);
+  ctx.textAlign = 'left';
+
+  /* 왼쪽 — OVR · 등급 */
+  ctx.fillStyle = 'rgba(198,224,208,0.8)';
+  ctx.font = scFont(24, 800);
+  ctx.fillText('OVR', 70, 250);
+  ctx.fillStyle = gold;
+  ctx.font = scFont(132, 900);
+  ctx.fillText(String(o.rating || 0), 62, 368);
+  ctx.fillStyle = mint;
+  ctx.font = scFont(24, 800);
+  var gradeTxt = (o.grade && o.grade !== '순위 미정') ? o.grade : 'SEASON PLAYER';
+  ctx.fillText(gradeTxt, 74, 412);
+  ctx.fillStyle = 'rgba(198,224,208,0.62)';
+  ctx.font = scFont(19, 700);
+  ctx.fillText('리워드 ' + (o.rewardRank ? o.rewardRank + '위' : '–') + ' · 공격P ' + (o.sportRank ? o.sportRank + '위' : '–'), 74, 444);
+
+  /* 오른쪽 — 등번호 워터마크 + 사진 */
+  if (o.number){
+    ctx.save();
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(255,255,255,0.075)';
+    ctx.font = scFont(400, 900);
+    ctx.fillText(String(o.number), 1030, 790);
+    ctx.restore();
+    ctx.textAlign = 'left';
+  }
+  ctx.save();
+  ccRound(ctx, 470, 178, 540, 690, 30);
+  ctx.clip();
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.fillRect(470, 178, 540, 690);
+  var drewPhoto = false;
+  if (o.avatar){
+    try {
+      var img = o.image || o.avatarImg;
+      if (img && (img.naturalWidth || img.width)){
+        scCover(ctx, img, 470, 178, 540, 690);
+        drewPhoto = true;
+      }
+    } catch (ePhoto){ drewPhoto = false; }
+  }
+  if (!drewPhoto){
+    ctx.fillStyle = 'rgba(141,243,193,0.25)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = scFont(180, 900);
+    ctx.fillText(String(o.name || '?').charAt(0) || '?', 740, 520);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  }
+  /* 아래쪽을 배경색으로 자연스럽게 */
+  var fade = ctx.createLinearGradient(0, 700, 0, 872);
+  fade.addColorStop(0, 'rgba(6,18,12,0)');
+  fade.addColorStop(1, 'rgba(6,18,12,0.92)');
+  ctx.fillStyle = fade;
+  ctx.fillRect(470, 690, 540, 180);
+  ctx.restore();
+
+  /* 이름 · 등번호 */
+  var nameSize = scFit(ctx, o.name || '', 930, 92, 900);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = scFont(nameSize, 900);
+  ctx.fillText(o.name || '', 68, 926);
+  if (o.number){
+    ctx.fillStyle = gold;
+    ctx.font = scFont(40, 900);
+    ctx.fillText('#' + o.number, 70, 976);
+  }
+  /* 한 줄 소개 */
+  if (o.intro){
+    var introSize = scFit(ctx, o.intro, 540, 26, 600);
+    ctx.fillStyle = 'rgba(198,224,208,0.78)';
+    ctx.font = scFont(introSize, 600);
+    ctx.fillText(o.intro, 70, 1006);
+  }
+  /* 포지션 · 주발 */
+  ctx.fillStyle = '#cfe6d8';
+  ctx.font = scFont(30, 800);
+  ctx.fillText('포지션 ' + (o.position || '미입력'), 70, 1052);
+  ctx.fillStyle = 'rgba(198,224,208,0.8)';
+  ctx.font = scFont(26, 700);
+  ctx.fillText('주발 ' + (o.foot || '미입력'), 360, 1052);
+
+  /* 연속 출석 배지 */
+  if (o.streak >= 3){
+    ctx.fillStyle = 'rgba(242,193,78,0.16)';
+    ccRound(ctx, 640, 1018, 370, 48, 24);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(242,193,78,0.55)';
+    ctx.lineWidth = 2;
+    ccRound(ctx, 640, 1018, 370, 48, 24);
+    ctx.stroke();
+    ctx.fillStyle = gold;
+    ctx.font = scFont(26, 900);
+    ctx.textAlign = 'center';
+    ctx.fillText('🔥 ' + o.streak + '주 연속 출석', 825, 1050);
+    ctx.textAlign = 'left';
+  }
+
+  /* 스탯 6칸 */
+  var cols = [
+    {label:'출전', value:String(stats.apps || 0)},
+    {label:'골', value:String(stats.goals || 0)},
+    {label:'어시', value:String(stats.assists || 0)},
+    {label:'공격P', value:String(stats.ap || 0)},
+    {label:'MOM', value:String(stats.mom || 0)},
+    {label:'출석률', value:o.rateText || '–'}
+  ];
+  var x0 = 70, colW = 316, rowY = [1160, 1262];
+  for (var k = 0; k < cols.length; k++){
+    var cx = x0 + (k % 3) * colW;
+    var cy = rowY[Math.floor(k / 3)];
+    ctx.fillStyle = 'rgba(198,224,208,0.62)';
+    ctx.font = scFont(19, 700);
+    ctx.fillText(cols[k].label, cx, cy);
+    ctx.fillStyle = (k === 5 ? mint : '#ffffff');
+    ctx.font = scFont(50, 900);
+    ctx.fillText(cols[k].value, cx, cy + 52);
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(70, 1110);
+  ctx.lineTo(W - 70, 1110);
+  ctx.stroke();
+
+  /* 푸터 */
+  ctx.fillStyle = 'rgba(198,224,208,0.5)';
+  ctx.font = scFont(18, 600);
+  ctx.fillText((o.club || 'FC 라피아노') + ' · ' + (o.season || '') + ' · 새 유니폼 프로필', 70, 1316);
+  ctx.textAlign = 'right';
+  ctx.font = scFont(15, 600);
+  ctx.fillStyle = 'rgba(198,224,208,0.38)';
+  ctx.fillText('출석률 = 참석 주차 / 기록 주차', W - 70, 1316);
+  ctx.textAlign = 'left';
+}
+
+/* =========================================================
    DOM / UI
    ========================================================= */
 var HAS_DOM = (typeof document !== 'undefined');
@@ -4097,6 +4701,8 @@ var ui = {
   voteMember: '',
   voteQuarters: [],
   profName: '',
+  feeMonth: 0,
+  feePayDate: '',
   momSearch: '',
   momPick: '',
   kingsMonth: 0
@@ -4548,15 +5154,26 @@ function sportRankRowHtml(r){
   var m = null;
   try { m = memberById(r.id); } catch (e){}
   var num = String((m && m.number) || p.number || '').trim();
+  var mode = (ui.sportSort === 'att' || ui.sportSort === 'attcnt') ? 'att' : 'ap';
+  var cells;
+  if (mode === 'att'){
+    cells = '<div><b>' + attRateText(r) + '</b></div>' +
+      '<div>' + (r.attCount || 0) + '</div>' +
+      '<div>' + (r.attStreak ? '🔥' + r.attStreak : '–') + '</div>' +
+      '<div>' + (r.attLongest || '–') + '</div>';
+  } else {
+    cells = '<div>' + r.goals + '</div>' +
+      '<div>' + r.assists + '</div>' +
+      '<div><b>' + r.ap + '</b></div>' +
+      '<div>' + r.walls + '</div>';
+  }
   return '<div class="' + cls + '">' +
     '<div class="rk">' + (r.rank || '–') + '</div>' +
     sportRankAvatarHtml(r) +
     '<div class="c2"><span class="rn">' + esc(r.name) + '</span>' +
-      (num ? '<span class="rno">#' + esc(num) + '</span>' : '') + '</div>' +
-    '<div>' + r.goals + '</div>' +
-    '<div>' + r.assists + '</div>' +
-    '<div><b>' + r.ap + '</b></div>' +
-    '<div>' + r.walls + '</div>' +
+      (num ? '<span class="rno">#' + esc(num) + '</span>' : '') +
+      attStreakBadge({streak:r.attStreak}, false) + '</div>' +
+    cells +
   '</div>';
 }
 /* ⚽ 운동을 열면 바로 보이는 MOM 리본 — 누르면 투표 칸으로 이동 */
@@ -4605,16 +5222,44 @@ function renderSportRank(){
     if (r.goals || r.assists || r.walls) tot.players++;
   });
   var top = ranked.filter(function(r){ return r.rank === 1; })[0];
+  var mode = (ui.sportSort === 'att' || ui.sportSort === 'attcnt') ? 'att' : 'ap';
   var box = $('#sportRankStats');
   if (box){
-    box.innerHTML = '<div class="stat acc"><b>' + tot.goals + '</b><span>⚽ 골</span></div>' +
-      '<div class="stat acc"><b>' + tot.assists + '</b><span>🎯 어시</span></div>' +
-      '<div class="stat acc"><b>' + tot.walls + '</b><span>🛡 디월</span></div>' +
-      '<div class="stat"><b>' + tot.ap + '</b><span>공격P</span></div>' +
-      '<div class="stat"><b>' + tot.players + '</b><span>기록 인원</span></div>' +
-      '<div class="stat"><b style="font-size:13px">' + (top ? esc(top.name) : '-') + '</b><span>1위</span></div>';
+    if (mode === 'att'){
+      var attWeek = attendanceWeeksOf(y).length;
+      var rateSum = 0, rateN = 0, onFire = 0, perfect = 0;
+      ranked.forEach(function(r){
+        if (r.attPlayed){ rateSum += r.attRate; rateN++; if (r.attRate === 100) perfect++; }
+        if ((r.attStreak || 0) >= 3) onFire++;
+      });
+      box.innerHTML = '<div class="stat acc"><b>' + (rateN ? Math.round(rateSum / rateN) + '%' : '–') + '</b><span>평균 출석률</span></div>' +
+        '<div class="stat"><b>' + attWeek + '</b><span>기록 주차</span></div>' +
+        '<div class="stat"><b>' + perfect + '</b><span>개근(100%)</span></div>' +
+        '<div class="stat"><b>' + onFire + '</b><span>🔥 3주+ 연속</span></div>' +
+        '<div class="stat"><b>' + tot.players + '</b><span>기록 인원</span></div>' +
+        '<div class="stat"><b style="font-size:13px">' + (top ? esc(top.name) : '-') + '</b><span>1위</span></div>';
+    } else {
+      box.innerHTML = '<div class="stat acc"><b>' + tot.goals + '</b><span>⚽ 골</span></div>' +
+        '<div class="stat acc"><b>' + tot.assists + '</b><span>🎯 어시</span></div>' +
+        '<div class="stat acc"><b>' + tot.walls + '</b><span>🛡 디월</span></div>' +
+        '<div class="stat"><b>' + tot.ap + '</b><span>공격P</span></div>' +
+        '<div class="stat"><b>' + tot.players + '</b><span>기록 인원</span></div>' +
+        '<div class="stat"><b style="font-size:13px">' + (top ? esc(top.name) : '-') + '</b><span>1위</span></div>';
+    }
   }
-  var sub = $('#sportRankSub'); if (sub) sub.textContent = recordedSportWeeks(y).length + '주 기록';
+  var labels = mode === 'att' ? ['출석률','출석','연속','최장'] : ['골','어시','공격P','디월'];
+  ['srCol1','srCol2','srCol3','srCol4'].forEach(function(id, i){
+    var el = document.getElementById(id);
+    if (el) el.textContent = labels[i];
+  });
+  var hint = $('#sportRankHint');
+  if (hint){
+    hint.innerHTML = mode === 'att'
+      ? '출석률 = 참석(O·△·□) 주차 ÷ 경기가 기록된 주차입니다. 연속은 마지막 경기부터 이어진 참석 주수이고, 🔥 배지는 3주 이상(3주 +200 · 6주 +400 · 12주 +1,000)입니다.'
+      : '0은 순위 미정입니다. 같은 기록이면 같은 순위입니다. 선택한 연도의 누적 기록입니다. 3주 이상 연속 출석은 🔥 배지로 보여 줍니다.';
+  }
+  var sub = $('#sportRankSub');
+  if (sub) sub.textContent = (mode === 'att' ? attendanceWeeksOf(y).length + '주 출결' : recordedSportWeeks(y).length + '주 기록');
   var q = String(ui.sportRankSearch || '').trim();
   var rows = q ? ranked.filter(function(r){ return matchName(r.name, q); }) : ranked;
   var el = $('#sportRankList');
@@ -6286,9 +6931,348 @@ function updateSummary(){
   body.innerHTML = html;
 }
 
+/* ---------- 💰 회비 장부 카드 · 장부 시트 ---------- */
+var feeSaveTimer = null;
+function setFeeSaveState(msg, err){
+  var el = document.getElementById('feeSaveState');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.className = 'feesave' + (err ? ' err' : '');
+}
+function feeSaveSchedule(y, m){
+  clearTimeout(feeSaveTimer);
+  setFeeSaveState('저장 대기…');
+  feeSaveTimer = setTimeout(function(){ feeSaveMonth(y, m); }, 900);
+}
+/* 이 달의 회비 기록만 서버에 저장한다 (rev를 올리지 않아 관리자 전체 저장과 충돌하지 않음) */
+function feeSaveMonth(y, m, manual){
+  if (!isAdmin()) return;
+  var map = feeMapOf(y, m, false) || {};
+  var entries = {};
+  Object.keys(map).forEach(function(mid){
+    entries[mid] = {status: map[mid].status, at: map[mid].at || ''};
+  });
+  setFeeSaveState('☁️ 시트에 저장 중…');
+  syncPostJson({
+    action: 'saveFees',
+    year: Number(y),
+    month: Number(m),
+    author: adminName() || authName() || '',
+    entries: entries
+  }, function(err, res){
+    if (err || !res || res.ok === false){
+      setFeeSaveState('저장 실패 — 이 기기에는 저장됨', true);
+      return;
+    }
+    var got = normalizeFees((function(){ var o = {}; o[String(m)] = res.fees || {}; return o; })())[String(m)] || {};
+    var mm = feeMapOf(y, m, true);
+    Object.keys(got).forEach(function(k){ mm[k] = got[k]; });
+    saveCache();
+    setFeeSaveState('☁️ 저장됨 · ' + syncStamp());
+    if (manual) toast('회비 장부를 시트에 저장했습니다');
+  });
+}
+function renderFeeCard(){
+  var box = $('#feeCard');
+  if (!box) return;
+  var y = activeYear(), m = feeMonthOfNow();
+  var sm = feeSummary(y, m);
+  var mine = '';
+  var me = authName();
+  var mem = me ? memberByName(me) : null;
+  if (mem){
+    var st = feeStatusOf(y, m, mem.id);
+    var e = feeEntryOf(y, m, mem.id);
+    var info = feeStatusInfo(st);
+    var cls = (st === 'none') ? 'none' : st;
+    mine = '<div class="fee-mine ' + cls + '"><span>내 ' + m + '월 회비</span><b>' + info.mark + ' ' + info.label + '</b>' +
+      (e && e.status === 'paid' && e.at ? '<em>' + esc(mdOf(e.at)) + ' 납부</em>' : '') + '</div>';
+  } else {
+    mine = '<div class="fee-mine none"><span>내 ' + m + '월 회비</span><b>입장하면 내 납부 상태가 보여요</b></div>';
+  }
+  var counts = '<div class="feecounts">' +
+    '<div class="fc paid"><b>' + sm.paid.length + '</b><span>✅ 납부</span></div>' +
+    '<div class="fc exempt"><b>' + sm.exempt.length + '</b><span>🎫 면제</span></div>' +
+    '<div class="fc unpaid"><b>' + sm.unpaid.length + '</b><span>⚠️ 미납</span></div>' +
+    '</div>';
+  var note = sm.opened ? '' : '<p class="hint feenote">' + m + '월 장부는 아직 시작 전입니다. 장부를 열어 납부한 회원을 체크하면 나머지는 <b>미납</b>으로 잡힙니다.</p>';
+  box.innerHTML = '<h3>💰 회비 장부 <span class="sub">' + y + '년 ' + m + '월</span></h3>' +
+    mine + counts + note +
+    '<div class="factions">' +
+      '<button type="button" class="btn" data-fee="open">📖 장부 열기</button>' +
+      (isAdmin() ? '<button type="button" class="btn primary" data-fee="copy">📋 미납 독려 복사</button>' : '') +
+    '</div>';
+}
+function feeRowHtml(y, m, member){
+  var st = feeStatusOf(y, m, member.id);
+  var e = feeEntryOf(y, m, member.id);
+  var btns = ['paid','exempt','unpaid'].map(function(k){
+    return '<button type="button" class="fbtn ' + k + (st === k ? ' on' : '') +
+      '" data-fee-set="' + k + '" data-mid="' + member.id + '">' + FEE_STATUS[k].mark + ' ' + FEE_STATUS[k].label + '</button>';
+  }).join('');
+  var sug = '';
+  if (e){
+    var s = feeTagSuggestion(y, m, e, ui.week);
+    if (s){
+      var w = getWeek(s.week);
+      var on = !!(w.tags && w.tags[member.id] && w.tags[member.id][s.key]);
+      sug = '<div class="fpropose"><span>🎁 ' + s.week + '주차 ' + esc(s.label) + ' ' + fmtPts(s.pts) + '</span>' +
+        (on ? '<em class="on">반영됨</em>' :
+          '<button type="button" class="fadd" data-fee-tag="' + s.key + '" data-fee-week="' + s.week + '" data-mid="' + member.id + '">붙이기</button>') +
+        '</div>';
+    }
+  }
+  return '<div class="frow" data-frow="' + member.id + '">' +
+    '<div class="fname"><b>' + esc(member.name) + '</b>' +
+      (member.number ? '<em>#' + esc(member.number) + '</em>' : '') +
+      (e && e.status === 'paid' && e.at ? '<span class="fdate">' + esc(mdOf(e.at)) + '</span>' : '') +
+    '</div>' +
+    '<div class="fbtns">' + btns + '</div>' + sug + '</div>';
+}
+function feeMyRowHtml(y, m, member){
+  var st = feeStatusOf(y, m, member.id);
+  var e = feeEntryOf(y, m, member.id);
+  var info = feeStatusInfo(st);
+  return '<div class="frow"><div class="fname"><b>' + esc(member.name) + '</b>' +
+    (member.number ? '<em>#' + esc(member.number) + '</em>' : '') + '</div>' +
+    '<div class="feestatus ' + st + '">' + info.mark + ' ' + info.label +
+      (e && e.status === 'paid' && e.at ? ' · ' + esc(mdOf(e.at)) + ' 납부' : '') + '</div></div>';
+}
+function feeSheetBodyHtml(y, m){
+  var sm = feeSummary(y, m);
+  var opts = FEE_MONTHS.map(function(x){
+    return '<option value="' + x + '"' + (x === Number(m) ? ' selected' : '') + '>' + x + '월</option>';
+  }).join('');
+  var head = '<div class="feehead">' +
+    '<label class="feesel">월 <select id="feeMonthSel">' + opts + '</select></label>' +
+    (isAdmin() ? '<label class="feepd">납부일 <input type="date" id="feePayDate" value="' + esc(ui.feePayDate || isoOf(new Date())) + '"></label>' : '') +
+    '<span class="feeopen">' + (sm.opened ? '장부 진행 중' : '장부 시작 전') + '</span>' +
+    '<span class="feesave" id="feeSaveState"></span>' +
+  '</div>' +
+  '<div class="feecounts">' +
+    '<div class="fc paid"><b>' + sm.paid.length + '</b><span>✅ 납부</span></div>' +
+    '<div class="fc exempt"><b>' + sm.exempt.length + '</b><span>🎫 면제</span></div>' +
+    '<div class="fc unpaid"><b>' + sm.unpaid.length + '</b><span>⚠️ 미납</span></div>' +
+  '</div>';
+  var list;
+  if (!isAdmin()){
+    var me = authName();
+    var mm = me ? memberByName(me) : null;
+    list = mm
+      ? '<div class="frowlist">' + feeMyRowHtml(y, m, mm) + '</div>'
+      : '<div class="empty">입장(이름 + 전화번호 뒷4자리)하면 내 회비 상태를 볼 수 있습니다.</div>';
+    list += '<p class="hint">' + (sm.unpaid.length ? '이번 달 미납 ' + sm.unpaid.length + '명이 있습니다. 납부는 총무에게 알려 주세요.' : '이번 달 회비 현황입니다.') + '</p>';
+  } else {
+    list = '<div class="frowlist">' + sortMembers(state.members || []).map(function(x){ return feeRowHtml(y, m, x); }).join('') + '</div>' +
+      '<p class="hint">납부한 회원을 누르면 <b>빠른 회비(1일/2~5일)</b> 태그를 그 주차에 바로 붙일 수 있습니다. 미납은 <b>회비 납부 지연</b> 태그를 제안합니다.</p>';
+  }
+  return head + list;
+}
+function bindFeeSheet(){
+  var sel = document.getElementById('feeMonthSel');
+  if (sel){
+    sel.value = String(ui.feeMonth);
+    sel.onchange = function(){
+      ui.feeMonth = Number(this.value) || 1;
+      feeSheetRefresh();
+    };
+  }
+  var pd = document.getElementById('feePayDate');
+  if (pd){
+    pd.value = ui.feePayDate || isoOf(new Date());
+    pd.onchange = function(){ ui.feePayDate = parseIsoDate(this.value) || isoOf(new Date()); };
+  }
+}
+function feeSheetRefresh(){
+  var b = document.getElementById('sheetBody');
+  if (!b) return;
+  var el = document.getElementById('feeSaveState');
+  var keep = el ? {text: el.textContent, cls: el.className} : null;
+  b.innerHTML = feeSheetBodyHtml(activeYear(), ui.feeMonth);
+  bindFeeSheet();
+  if (keep){
+    var el2 = document.getElementById('feeSaveState');
+    if (el2){ el2.textContent = keep.text; el2.className = keep.cls; }
+  }
+}
+function feeSheetClick(e){
+  var b = e.target.closest('[data-fee-set]');
+  if (b){
+    feeSetStatus(b.getAttribute('data-mid'), b.getAttribute('data-fee-set'));
+    return;
+  }
+  var t = e.target.closest('[data-fee-tag]');
+  if (t){
+    feeApplyTag(t.getAttribute('data-mid'), Number(t.getAttribute('data-fee-week')), t.getAttribute('data-fee-tag'));
+  }
+}
+function openFeeSheet(){
+  if (!HAS_DOM) return;
+  var y = activeYear();
+  ui.feeMonth = ui.feeMonth || feeMonthOfNow();
+  ui.feePayDate = ui.feePayDate || isoOf(new Date());
+  openSheet('💰 회비 장부 · ' + y + '년', feeSheetBodyHtml(y, ui.feeMonth),
+    '<button type="button" class="btn" id="feeCopyBtn">📋 미납 독려 복사</button>' +
+    (isAdmin() ? '<button type="button" class="btn primary" id="feeSaveBtn">☁️ 시트에 저장</button>' : ''));
+  var body = document.getElementById('sheetBody');
+  if (body) body.onclick = feeSheetClick;
+  bindFeeSheet();
+  var cp = document.getElementById('feeCopyBtn');
+  if (cp) cp.onclick = function(){ doCopy(feeReminderText(activeYear(), ui.feeMonth)); };
+  var sv = document.getElementById('feeSaveBtn');
+  if (sv) sv.onclick = function(){ feeSaveMonth(activeYear(), ui.feeMonth, true); };
+}
+function feePayDateValue(){
+  var el = document.getElementById('feePayDate');
+  return (el && parseIsoDate(el.value)) || ui.feePayDate || isoOf(new Date());
+}
+function feeSetStatus(mid, status){
+  if (!requireAdmin() || !mid) return;
+  var s = feeStatusKey(status);
+  if (!s) return;
+  var y = activeYear(), m = ui.feeMonth || feeMonthOfNow();
+  var map = feeMapOf(y, m, true);
+  var prev = map[mid] || {};
+  var at = (s === 'paid') ? (prev.status === 'paid' && prev.at ? prev.at : feePayDateValue()) : '';
+  map[mid] = {status: s, at: at, by: adminName() || '', upd: new Date().toISOString()};
+  saveNow();
+  renderFeeCard();
+  feeSheetRefresh();
+  setFeeSaveState('저장 대기…');
+  feeSaveSchedule(y, m);
+  toast(FEE_STATUS[s].label + '로 표시했습니다');
+}
+function feeApplyTag(mid, week, key){
+  if (!requireAdmin()) return;
+  if (!ITEM_MAP[key]) return;
+  var w = getWeek(week);
+  if (!w.tags[mid]) w.tags[mid] = {};
+  w.tags[mid][key] = true;
+  saveNow();
+  updateSummary();
+  renderFeeCard();
+  feeSheetRefresh();
+  toast(week + '주차에 ' + ITEM_MAP[key].label + ' ' + fmtPts(ITEM_MAP[key].pts) + ' 반영');
+}
+
+/* ---------- 📸 시즌 선수 카드 시트 ---------- */
+function seasonCardRender(name){
+  var cv = null;
+  try { cv = document.getElementById('scCanvas'); } catch (e){ cv = null; }
+  if (!cv || !cv.getContext) return;
+  var ctx = null;
+  try { ctx = cv.getContext('2d'); } catch (e){ ctx = null; }
+  if (!ctx) return;
+  var opt = seasonCardOpt(name, activeYear());
+  ccImage(ccLogo(), function(logo){
+    ccImage(opt.avatar || '', function(ava){
+      opt.logo = logo;
+      opt.image = ava;
+      try {
+        seasonCardDraw(ctx, opt);
+      } catch (e){
+        var h = document.getElementById('scHint');
+        if (h) h.textContent = '카드를 그리지 못했습니다: ' + (e && e.message ? e.message : e);
+      }
+    });
+  });
+}
+function seasonCardFileName(name){
+  var nm = String(name || '선수').replace(/[\\/:*?"<>|]/g, '');
+  return 'FC라피아노_시즌카드_' + nm + '_' + activeYear() + '.png';
+}
+function seasonCardSavePng(name){
+  var cv = document.getElementById('scCanvas');
+  if (!cv) return;
+  function done(ok){ toast(ok ? '시즌 카드를 저장했어요! 카톡에 붙여넣기 하세요.' : '이미지 저장에 실패했습니다'); }
+  try {
+    if (typeof cv.toBlob === 'function'){
+      cv.toBlob(function(blob){
+        if (!blob){ done(false); return; }
+        var url = null;
+        try { url = URL.createObjectURL(blob); } catch (e){ url = null; }
+        if (!url){ done(false); return; }
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = seasonCardFileName(name);
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ try { document.body.removeChild(a); } catch (e){} URL.revokeObjectURL(url); }, 1200);
+        done(true);
+      }, 'image/png');
+      return;
+    }
+    var data = cv.toDataURL('image/png');
+    var a2 = document.createElement('a');
+    a2.href = data;
+    a2.download = seasonCardFileName(name);
+    a2.style.display = 'none';
+    document.body.appendChild(a2);
+    a2.click();
+    setTimeout(function(){ try { document.body.removeChild(a2); } catch (e){} }, 1200);
+    done(true);
+  } catch (e){ done(false); }
+}
+function seasonCardShare(name){
+  var cv = document.getElementById('scCanvas');
+  if (!cv) return;
+  var o = seasonCardOpt(name, activeYear());
+  var s = o.stats;
+  var text = '⚽ ' + o.club + ' ' + o.season + ' · ' + o.name + (o.number ? ' #' + o.number : '') +
+    '\n' + o.position + ' · 주발 ' + o.foot +
+    '\n출전 ' + s.apps + ' · 골 ' + s.goals + ' · 어시 ' + s.assists + ' · 공격P ' + s.ap +
+    '\nMOM ' + s.mom + ' · 출석률 ' + o.rateText + (o.streak >= 3 ? ' · 🔥 ' + o.streak + '주 연속' : '');
+  var nav = (typeof navigator !== 'undefined') ? navigator : null;
+  function fallback(){
+    if (nav && typeof nav.share === 'function'){
+      try { nav.share({title: o.name + ' 시즌 카드', text: text}).catch(function(){}); return; } catch (e){}
+    }
+    seasonCardSavePng(name);
+  }
+  if (!nav || typeof nav.share !== 'function' || typeof cv.toBlob !== 'function'){ fallback(); return; }
+  try {
+    cv.toBlob(function(blob){
+      if (!blob){ fallback(); return; }
+      var file = null;
+      try { file = new File([blob], seasonCardFileName(name), {type: 'image/png'}); } catch (e){ file = null; }
+      if (file && typeof nav.canShare === 'function'){
+        var can = false;
+        try { can = nav.canShare({files: [file]}); } catch (e){ can = false; }
+        if (can){
+          try { nav.share({files: [file], title: o.name + ' 시즌 카드', text: text}).catch(function(){}); return; } catch (e){}
+        }
+      }
+      fallback();
+    }, 'image/png');
+  } catch (e){ fallback(); }
+}
+function openSeasonCardSheet(name){
+  if (!HAS_DOM) return;
+  var nm = name || profileTargetName();
+  if (!nm || !memberByName(nm)){ toast('선수를 먼저 선택하세요'); return; }
+  var o = seasonCardOpt(nm, activeYear());
+  var body = '<div class="scwrap"><canvas id="scCanvas" width="' + SC_W + '" height="' + SC_H + '"></canvas></div>' +
+    '<div class="ccsum">' +
+      '<div>👕 ' + esc(o.position) + ' · 주발 ' + esc(o.foot) + (o.number ? ' · #' + esc(o.number) : '') + '</div>' +
+      '<div>⚽ 출전 ' + o.stats.apps + ' · 골 ' + o.stats.goals + ' · 어시 ' + o.stats.assists + ' · 공격P ' + o.stats.ap + '</div>' +
+      '<div>👑 MOM ' + o.stats.mom + ' · 📊 출석률 ' + esc(o.rateText) + (o.streak >= 3 ? ' · 🔥 ' + o.streak + '주 연속' : '') + '</div>' +
+    '</div>' +
+    '<p class="hint" id="scHint">새 유니폼 프로필 사진과 ' + activeYear() + ' 시즌 기록으로 만든 카드입니다. 저장해서 단톡방에 자랑하세요.</p>';
+  var foot = '<button type="button" class="btn primary" id="btnScSave">💾 이미지 저장 (PNG)</button>' +
+             '<button type="button" class="btn" id="btnScShare">📤 카톡/공유</button>';
+  openSheet('📸 ' + nm + ' 시즌 선수 카드', body, foot);
+  var sv = document.getElementById('btnScSave');
+  if (sv) sv.onclick = function(){ seasonCardSavePng(nm); };
+  var sh = document.getElementById('btnScShare');
+  if (sh) sh.onclick = function(){ seasonCardShare(nm); };
+  seasonCardRender(nm);
+}
+
 function renderToday(){
   if (!HAS_DOM) return;
   renderWeekControls();
+  renderFeeCard();
   var si = $('#searchInput');
   if (si && si.value !== ui.search) si.value = ui.search;
   $$('#attFilters .fchip').forEach(function(b){ b.classList.toggle('on', b.dataset.f === ui.filter); });
@@ -8758,6 +9742,7 @@ function renderSquad(){
         '<div class="smeta">' + meta.join('') + '</div>' +
         (m.note ? '<div class="snote">' + esc(m.note) + '</div>' : '') +
       '</div>' +
+      '<button type="button" class="ebtn scbtn" data-act="season" data-name="' + esc(m.name) + '" aria-label="' + esc(m.name) + ' 시즌 카드">📸</button>' +
       (isAdmin() ? '<button type="button" class="ebtn" data-act="edit" data-id="' + m.id + '">편집</button>' : '') +
     '</div>';
   }).join('');
@@ -8955,6 +9940,7 @@ function rankDetailHtml(r){
     var c = r.counts[it.key];
     if (c) lines.push('<div class="dline"><span>' + esc(it.label) + ' ×' + c + '</span><b>' + fmtPts(it.pts * c) + '</b></div>');
   });
+  lines.push('<button type="button" class="btn wide seasonbtn" data-act="rseason" data-name="' + esc(r.name) + '">📸 시즌 선수 카드</button>');
   lines.push('<div class="dline" style="border-top:1px dashed rgba(255,255,255,.1);margin-top:5px;padding-top:5px"><span>가점 / 감점</span><b>' + fmtPts(r.plus) + ' / ' + fmtPts(r.minus) + '</b></div>');
   return '<div class="rdetail">' + lines.join('') + '</div>';
 }
@@ -10680,6 +11666,23 @@ function renderProfile(){
       '<div class="pstat"><b>' + st.mom + '</b><span>MOM</span></div>';
   }
 
+  var attLine = $('#profAttLine');
+  if (attLine){
+    if (!name){
+      attLine.innerHTML = '<span>출석률은 입장 후 볼 수 있습니다.</span>';
+    } else {
+      var as = attendanceStats(y);
+      var arow = m ? as.byId[m.id] : null;
+      if (!arow || !arow.played){
+        attLine.innerHTML = '<span>출석 기록이 아직 없습니다.</span>';
+      } else {
+        attLine.innerHTML = '<span>📊 출석률 <b>' + arow.rate + '%</b> <em>(' + arow.attended + '/' + arow.played + '주)</em></span>' +
+          attStreakBadge(arow, true) +
+          '<span>최장 ' + arow.longest + '주</span>';
+      }
+    }
+  }
+
   var who = $('#profEditWho');
   if (who) who.textContent = !name ? '본인확인 필요' : (canEdit ? (isAdmin() && authName() !== name ? '관리자 수정' : '내 프로필') : '보기 전용');
 
@@ -11903,6 +12906,20 @@ function init(){
   });
   var ntcNew = $('#btnNoticeNew');
   if (ntcNew) ntcNew.addEventListener('click', function(){ openNoticeSheet(''); });
+  /* 💰 회비 장부 · 📸 시즌 카드 */
+  var feeCardEl = $('#feeCard');
+  if (feeCardEl) feeCardEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-fee]');
+    if (!b) return;
+    var act = b.getAttribute('data-fee');
+    if (act === 'open') openFeeSheet();
+    else if (act === 'copy'){
+      if (!isAdmin()){ toast('미납 독려 문구는 운영진만 복사할 수 있습니다'); return; }
+      doCopy(feeReminderText(activeYear(), feeMonthOfNow()));
+    }
+  });
+  var btnSeason = $('#btnSeasonCard');
+  if (btnSeason) btnSeason.addEventListener('click', function(){ openSeasonCardSheet(profileTargetName()); });
   var ntcBox = $('#noticeList');
   if (ntcBox) ntcBox.addEventListener('click', function(e){
     var b = e.target.closest('[data-ntc]');
@@ -12211,6 +13228,8 @@ function init(){
   $('#posFilter').addEventListener('change', function(){ ui.squadPos = this.value; renderSquad(); });
   $('#btnAddMember').addEventListener('click', function(){ openMemberEditor(null); });
   squadEl.addEventListener('click', function(e){
+    var sc = e.target.closest('[data-act="season"]');
+    if (sc){ openSeasonCardSheet(sc.getAttribute('data-name')); return; }
     var b = e.target.closest('[data-act="edit"]');
     if (b) openMemberEditor(b.dataset.id);
   });
@@ -12228,6 +13247,8 @@ function init(){
   /* ranking */
   $('#rankSearch').addEventListener('input', function(){ ui.rankSearch = this.value; renderRank(); });
   rankEl.addEventListener('click', function(e){
+    var sc = e.target.closest('[data-act="rseason"]');
+    if (sc){ openSeasonCardSheet(sc.getAttribute('data-name')); return; }
     var t = e.target.closest('[data-act="rtoggle"]');
     if (!t) return;
     var id = t.dataset.id;
@@ -12264,7 +13285,8 @@ function init(){
     var y = activeYear();
     if (!confirm(y + '년 주차 기록만 지웁니다. (명단과 다른 연도 기록은 유지)')) return;
     if (!confirm(y + '년 출결·운동 기록을 정말 초기화할까요? 되돌릴 수 없습니다.')) return;
-    state.years[String(y)] = {weeks:{}, sportsWeeks:{}, votes:{}};
+    var keepFees = (state.years[String(y)] || {}).fees || {};
+    state.years[String(y)] = {weeks:{}, sportsWeeks:{}, votes:{}, fees:keepFees};
     renderToday(); renderRank(); renderData(); renderSport(); renderSportRank();
     saveNow();
     toast(y + '년 주차 기록을 초기화했습니다');
