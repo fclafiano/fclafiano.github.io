@@ -9215,8 +9215,11 @@ function voteSyncFromCapture(res){
     var now = new Date().toISOString();
     plan.plan.forEach(function(p){
       var prev = merged[p.mid] || {};
+      /* 캐프처로 새로 만든 투표는 수정 표시(↻)가 붙지 않게 upd = 투표 시각,
+         이미 있던 투표를 바꿀 때만 upd = 지금 */
       merged[p.mid] = {status: p.status, quarters: p.quarters,
-                       ts: p.ts || prev.ts || now, upd: now,
+                       ts: p.ts || prev.ts || now,
+                       upd: prev.status ? now : (p.ts || now),
                        note: prev.note || '', name: prev.name || p.name};
     });
     setVoteMap(y, wk, merged);
