@@ -5161,7 +5161,7 @@ function sportRankRowHtml(r){
   if (mode === 'att'){
     cells = '<div><b>' + attRateText(r) + '</b></div>' +
       '<div>' + (r.attCount || 0) + '</div>' +
-      '<div>' + (r.attStreak ? '🔥' + r.attStreak : '–') + '</div>' +
+      '<div>' + (r.attStreak ? r.attStreak : '–') + '</div>' +
       '<div>' + (r.attLongest || '–') + '</div>';
   } else {
     cells = '<div>' + r.goals + '</div>' +
