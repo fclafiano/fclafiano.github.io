@@ -1552,7 +1552,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   <!-- ================= TAB 1 ================= -->
   <section class="view" id="view-today">
     <div class="errbar" id="storageWarn" style="display:none">⚠️ 이 브라우저에서는 자동 저장이 막혀 있습니다. 앱은 그대로 쓸 수 있지만 새로고침하면 입력한 내용이 사라집니다. 작업 후 <b>데이터 → JSON 백업</b>으로 파일을 받아 두세요.</div>
-    <div class="robanner" id="rewardRoBanner">🔒 <span><b>읽기 전용</b> — 출결·태그·점수·AI 캐처는 운영진(관리자)만 수정할 수 있습니다. 관리자로 로그인하면 수정 버튼이 나타납니다.</span></div>
+    <div class="robanner" id="rewardRoBanner">🔒 <span><b>읽기 전용</b> — 출결·태그·점수·AI 캡처는 운영진(관리자)만 수정할 수 있습니다. 관리자로 로그인하면 수정 버튼이 나타납니다.</span></div>
     <div class="card">
       <div class="wkbar">
         <button type="button" class="wknav" id="wkPrev" aria-label="이전 주차">‹</button>
@@ -3798,6 +3798,8 @@ function wxFetch(iso, cb){
     delete wxBusy[iso];
     if (cb) cb(day || null);
     wxRenderBadge();
+    /* 홈 카드에 남아 있는 '확인 중…'도 실제 결과로 바꿔 준다 */
+    setTimeout(wxRefreshHomeHero, 0);
   }
   wxBusy[iso] = true;
   wxRenderBadge();
@@ -3824,6 +3826,11 @@ function wxFetch(iso, cb){
       })
       .catch(function(){ wxFailAt[iso] = Date.now(); finish(null); });
   } catch (e){ wxFailAt[iso] = Date.now(); finish(null); }
+}
+/* 홈 카드의 날씨 표시를 한 번 다시 그린다 (예보 요청이 끝났을 때) */
+function wxRefreshHomeHero(){
+  if (!HAS_DOM || ui.cat !== 'home') return;
+  try { renderHomeHero(); } catch (e){}
 }
 /* 그 날짜가 지금 보고 있는 주차면 날씨 값을 채우고 화면을 갱신한다 */
 function wxApplyDay(iso){
