@@ -1657,7 +1657,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
       <div class="kv"><span>연도</span><b id="dYear">2026년</b></div>
       <div class="kv"><span>출결 기록 주차</span><b id="dWeeks">0 / 52</b></div>
       <div class="kv"><span>운동 기록 주차</span><b id="dSportWeeks">0 / 52</b></div>
-      <div class="kv"><span>등록 회원</span><b id="dMembers">57명</b></div>
+      <div class="kv"><span>등록 회원</span><b id="dMembers">56명</b></div>
       <p class="hint">새로고침·앱 종료 후에도 유지됩니다. 기기를 바꾸거나 총무단과 공유하려면 JSON 백업을 쓰세요. 백업에는 출결·포인트와 함께 운동(골·어시·디월) 기록도 담깁니다.</p>
     </div>
     <div class="card">
@@ -1935,7 +1935,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   <div class="bottombar-in">
     <div class="bbinfo">
       <div class="l1"><b id="bbAttend">0명 참석</b> · <span id="bbPoints">0점</span></div>
-      <div class="l2" id="bbSub">미참 57명</div>
+      <div class="l2" id="bbSub">미참 56명</div>
     </div>
     <button class="bbbtn" id="btnCopyLog">📋 카톡 복사</button>
   </div>
@@ -2007,8 +2007,10 @@ var YEAR_START = 2026;      /* 앱을 쓰기 시작한 해 (이전 연도는 만
 var YEAR_DEFAULT = 2026;
 var YEAR_AHEAD = 3;         /* 올해 + 이만큼까지 연도 선택지로 보여 준다 */
 
-/* 엑셀 [1주차] 시트 A3:A59 / 연간 출결 체크 — 57명 (가나다순) */
-var ROSTER = ['고동경','공경도','권순영','김근석','김낙유','김동현','김명수','김상진','김새암','김성수','김영훈','김용섭','김용욱','김중섭','김태영','김태윤','동용진','박기태','박동제','배한주','백성현','백종찬','선호철','안희준','양범석','염두환','오민후','유명관','유승혁','이갑선','이단열','이성균','이성섭','이승호','이영재','이종호','이중훈','이찬종','이한용','임정택','임종원','장창민','장희성','전승민','정현철','조배환','조선희','조성운','주종철','진수범','진찬규','추병수','피승제','하옥찬','한제민','허석재','홍성일','김준태','안태하','오스틴'];
+/* 엑셀 [1주차] 시트 A3:A59 / 연간 출결 체크 — 2026-12-05 탈퇴 4명(김준태·김태영·안태하·이종호) 제외 56명 (가나다순) */
+var ROSTER = ['고동경','공경도','권순영','김근석','김낙유','김동현','김명수','김상진','김새암','김성수','김영훈','김용섭','김용욱','김중섭','김태윤','동용진','박기태','박동제','배한주','백성현','백종찬','선호철','안희준','양범석','염두환','오민후','유명관','유승혁','이갑선','이단열','이성균','이성섭','이승호','이영재','이중훈','이찬종','이한용','임정택','임종원','장창민','장희성','전승민','정현철','조배환','조선희','조성운','주종철','진수범','진찬규','추병수','피승제','하옥찬','한제민','허석재','홍성일','오스틴'];
+/* 회원 ID 고정표 — 명단에서 사람이 빠져도 나머지 ID가 밀리지 않게 한다 (서버·시트 기록이 ID로 연결됨) */
+var MEMBER_IDS = {'고동경':'m1','공경도':'m2','권순영':'m3','김근석':'m4','김낙유':'m5','김동현':'m6','김명수':'m7','김상진':'m8','김새암':'m9','김성수':'m10','김영훈':'m11','김용섭':'m12','김용욱':'m13','김중섭':'m14','김태윤':'m16','동용진':'m17','박기태':'m18','박동제':'m19','배한주':'m20','백성현':'m21','백종찬':'m22','선호철':'m23','안희준':'m24','양범석':'m25','염두환':'m26','오민후':'m27','유명관':'m28','유승혁':'m29','이갑선':'m30','이단열':'m31','이성균':'m32','이성섭':'m33','이승호':'m34','이영재':'m35','이중훈':'m37','이찬종':'m38','이한용':'m39','임정택':'m40','임종원':'m41','장창민':'m42','장희성':'m43','전승민':'m44','정현철':'m45','조배환':'m46','조선희':'m47','조성운':'m48','주종철':'m49','진수범':'m50','진찬규':'m51','추병수':'m52','피승제':'m53','하옥찬':'m54','한제민':'m55','허석재':'m56','홍성일':'m57','오스틴':'m60'};
 
 /* 고알레 닉네임 → 명단 이름. 같은 사람이 앱 명단과 다른 이름으로 올라올 때 자동으로 이어 준다.
    (예: 오영진 = 오민후) 회원별 별칭은 회원 편집의 '별칭' 칸에서 추가할 수 있다. */
@@ -2033,9 +2035,7 @@ var MEMBER_PROFILES = {
   '김영훈': {number:'27',   avatar:'avatars/김영훈.jpg'},
   '김용섭': {number:'26',   avatar:'avatars/김용섭.jpg'},
   '김용욱': {number:'13',   avatar:'avatars/김용욱.jpg'},
-  '김준태': {number:'45',   avatar:'avatars/김준태.jpg'},
   '김중섭': {number:'16',   avatar:'avatars/김중섭.jpg'},
-  '김태영': {number:'70',   avatar:'avatars/김태영.jpg'},
   '김태윤': {number:'84',   avatar:'avatars/김태윤.jpg'},
   '동용진': {number:'44',   avatar:'avatars/동용진.jpg'},
   '박기태': {number:'29',   avatar:'avatars/박기태.jpg'},
@@ -2045,7 +2045,6 @@ var MEMBER_PROFILES = {
   '백종찬': {number:'93',   avatar:'avatars/백종찬.jpg'},
   '선호철': {number:'9',    avatar:'avatars/선호철.jpg'},
   '안건수': {number:'12',   avatar:'avatars/안건수.jpg'},
-  '안태하': {number:'23',   avatar:'avatars/안태하.jpg'},
   '안희준': {number:'35',   avatar:'avatars/안희준.jpg'},
   '양범석': {number:'86',   avatar:'avatars/양범석.jpg'},
   '염두환': {number:'85',   avatar:'avatars/염두환.jpg'},
@@ -2059,7 +2058,6 @@ var MEMBER_PROFILES = {
   '이성섭': {number:'18',   avatar:'avatars/이성섭.jpg'},
   '이승호': {number:'69',   avatar:'avatars/이승호.jpg'},
   '이영재': {number:'8',    avatar:'avatars/이영재.jpg'},
-  '이종호': {number:'31',   avatar:'avatars/이종호.jpg'},
   '이중훈': {number:'88',   avatar:'avatars/이중훈.jpg'},
   '이찬종': {number:'30',   avatar:'avatars/이찬종.jpg'},
   '이한용': {number:'60',   avatar:'avatars/이한용.jpg'},
@@ -2308,7 +2306,7 @@ function matchName(name, q){
 function defaultState(){
   var members = ROSTER.map(function(name, i){
     var p = profileOf(name);
-    return {id:'m' + (i + 1), name:name, alias:DEFAULT_ALIASES[name] || '', number:(p && p.number) || '', foot:'', position:'', note:'', avatar:(p && p.avatar) || ''};
+    return {id:MEMBER_IDS[name] || uid(), name:name, alias:DEFAULT_ALIASES[name] || '', number:(p && p.number) || '', foot:'', position:'', note:'', avatar:(p && p.avatar) || ''};
   });
   var st = {
     version: 2,
@@ -2751,7 +2749,41 @@ function normalize(s){
   out.activeYear = ay;
   /* 예전 저장본·시트 데이터에도 이름으로 등번호·사진을 채운다 */
   migrateMemberProfiles(out);
+  /* 탈퇴·이적한 회원의 기록은 화면에 남기지 않는다 */
+  pruneUnknownMembers(out);
   return out;
+}
+
+/* 명단에 없는 회원 ID의 투표·출석·태그·회비 기록과 이름 프로필을 지운다.
+   · 서버 mergeVotes 는 지운 투표를 다시 합쳐 넣기 때문에, 읽어 들일 때 한 번 걸러 낸다.
+   · 회원 ID는 MEMBER_IDS 로 고정돼 있어 사람이 빠져도 나머지 기록은 그대로 남는다. */
+function pruneUnknownMembers(st){
+  if (!st || typeof st !== 'object') return st;
+  var ok = {}, names = {};
+  (st.members || []).forEach(function(m){
+    ok[String(m.id)] = 1;
+    names[String(m.name)] = 1;
+  });
+  Object.keys(st.years || {}).forEach(function(yk){
+    var node = st.years[yk] || {};
+    Object.keys(node.votes || {}).forEach(function(wk){
+      var v = node.votes[wk] || {};
+      Object.keys(v).forEach(function(mid){ if (!ok[mid]) delete v[mid]; });
+    });
+    Object.keys(node.weeks || {}).forEach(function(wk){
+      var w = node.weeks[wk] || {};
+      ['att', 'tags'].forEach(function(k){
+        var map = w[k] || {};
+        Object.keys(map).forEach(function(mid){ if (!ok[mid]) delete map[mid]; });
+      });
+    });
+    Object.keys(node.fees || {}).forEach(function(mo){
+      var f = node.fees[mo] || {};
+      Object.keys(f).forEach(function(mid){ if (!ok[mid]) delete f[mid]; });
+    });
+  });
+  Object.keys(st.profiles || {}).forEach(function(nm){ if (!names[nm]) delete st.profiles[nm]; });
+  return st;
 }
 
 function guessYear(){
@@ -7791,9 +7823,11 @@ function buildAiPrompt(mode){
     L.push('- “풀참 ✕”·“불참 ✕”처럼 뒤에 ✕(또는 X)가 붙은 줄은 “풀참” 글자가 있어도 불참이다: status="불참", att="", quarters="".');
     L.push('- "불참 ✕" 이면 status="불참", att="", quarters="" 로 적는다.');
     L.push('- 화면 가운데의 날짜 구분선 "2026.11.29 (일)" 은 그 아래 줄들의 투표 날짜다. 다음 날짜 구분선이 나오면 그 아래부터 새 날짜를 적용한다.');
+    L.push('- 날짜 구분선이 화면 위로 밀려 안 보이는 윗줄은 날짜를 지어내지 말고 d 를 넣지 않는다. (앱이 아래 줄과 순서를 보고 날짜를 맞춘다)');
+    L.push('- 화면 맨 아래 줄이 하단 내비게이션 바나 화면 끝에 반쯤 걸려 있어도 이름과 참석표시·시각을 읽을 수 있으면 반드시 넣는다. (예: "공경도 | 1~6쿼터 ○  06:54" 가 바에 걸쳐 있어도 읽힌다)');
     L.push('- 시각은 24시간제 HH:MM 로 적는다. (예: 16:20, 05:36)');
     L.push('- 여러 장의 캡처가 겹칠 수 있다. 같은 이름이 여러 번 나오면 가장 이른 날짜·시각 하나로 합친다.');
-    L.push('- 잘리거나 흐려서 확실하지 않은 줄은 추측하지 말고 빼라. 이름 철자를 임의로 바꾸지 마라.');
+    L.push('- 이름이나 참석표시를 정말로 읽을 수 없는 줄만 뺀다. 이름 철자를 임의로 바꾸지 마라.');
   } else if (mode === AI_MODE_ATTEND){
     L.push('[화면 종류] 당일 출석/기타 명단 캡처');
     L.push('- 이름 옆이나 아래의 표시를 읽는다: ○ 또는 O = 참석(att "O"), △ = 풀참외(att "A"), □ = 번복참석(att "S"), ✕ 또는 X = 미참(att "")');
@@ -7815,7 +7849,8 @@ function buildAiPrompt(mode){
   L.push('[출력] 설명·인사말·코드블록 없이 JSON 하나만. 응답을 짧게 하려고 키를 아래 약어로 쓴다 (긴 이름 키를 쓰지 않는다).');
   if (mode === AI_MODE_VOTE){
     L.push('n=이름 · s=화면 상태(참석/불참) · a=출석코드(O/A/S/빈문자열) · q=쿼터("1~6") · t=시각(HH:MM) · d=날짜(그 줄에 날짜가 안 보일 때만) · g=태그(없으면 생략)');
-    L.push('{"type":"vote","detectedDate":"2026-11-29","entries":[{"n":"이성섭","s":"참석","a":"O","q":"1~6","t":"16:20"}]}');
+    L.push('{"type":"vote","detectedDate":"2026-11-29","totals":{"voted":54,"o":19,"a":0,"x":35,"miss":4},"entries":[{"n":"이성섭","s":"참석","a":"O","q":"1~6","t":"16:20"}]}');
+    L.push('totals 는 화면 맨 위 합계다. "투표 54 / 미투표 4" 와 "○ 19 △ 0 ✕ 35" 가 보이면 voted·miss·o·a·x 에 그대로 적고, 안 보이면 totals 자체를 넣지 않는다.');
   } else if (mode === AI_MODE_ATTEND){
     L.push('n=이름 · s=화면 상태 · a=출석코드(O/A/S/빈문자열) · g=태그 배열(없으면 [])');
     L.push('{"type":"attend","detectedDate":"2026-11-29","entries":[{"n":"고동경","s":"참석","a":"O","g":[]}]}');
@@ -8075,6 +8110,90 @@ function aiExtractText(json){
 }
 
 /* ---------- 응답 파싱 ---------- */
+/* 캡처 한 줄의 날짜·시각을 꺼낸다 (짧은 키 d/t, 긴 키 voteDate/voteTime 모두) */
+function aiEntryDate(e){ return String((e && (e.d || e.voteDate || e.date)) || '').trim(); }
+function aiEntryTime(e){ return String((e && (e.t || e.voteTime || e.time)) || '').trim(); }
+/* 날짜 구분선이 화면 밖으로 밀린 윗줄의 날짜를 순서로 맞춘다 (순수 계산 — 테스트용)
+   · 고알레 목록은 최신순이라 날짜 없는 줄은 바로 아래 줄보다 '나중'이다.
+   · 그래서 이미지마다 아래에서 위로 올라가며 "아래 줄 시각보다 늦어지는 가장 이른 날짜"를 고른다.
+   · 후보 날짜는 이번에 올린 캡처들에서 본 날짜 구분선 전부 + detectedDate.
+   · 이미지(청크) 안에서만 비교한다 — 캡처끼리는 겹치거나 순서가 뒤집힐 수 있어서. */
+/* 날짜 후보 — 캡처에서 본 날짜 사이의 모든 날짜 (구분선이 화면에 없는 날짜도 후보가 되게) */
+function aiDateRange(dates){
+  var list = [];
+  (dates || []).forEach(function(d){
+    var iso = aiIsoDate(d) || String(d || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) list.push(iso);
+  });
+  if (!list.length) return [];
+  list.sort();
+  var a = list[0].split('-'), b = list[list.length - 1].split('-');
+  var d0 = new Date(Number(a[0]), Number(a[1]) - 1, Number(a[2]));
+  var d1 = new Date(Number(b[0]), Number(b[1]) - 1, Number(b[2]));
+  var out = [], guard = 0;
+  for (var d = d0; d <= d1 && guard < 400; d.setDate(d.getDate() + 1), guard++){
+    out.push(d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()));
+  }
+  return out;
+}
+function aiFillMissingDates(chunks, dates){
+  var cands = aiDateRange(dates);
+  if (!cands.length) return 0;
+  var filled = 0;
+  (chunks || []).forEach(function(list){
+    if (!Array.isArray(list)) return;
+    var below = null;
+    for (var i = list.length - 1; i >= 0; i--){
+      var e = list[i];
+      if (!e || typeof e !== 'object') continue;
+      var d = aiEntryDate(e), t = aiEntryTime(e);
+      if (d){
+        var ms = t ? aiTimeMs(d, t) : null;
+        if (ms !== null) below = ms;
+        continue;
+      }
+      if (!t) continue;
+      var pick = null, c, m2;
+      for (c = 0; c < cands.length; c++){
+        m2 = aiTimeMs(cands[c], t);
+        if (m2 === null) continue;
+        if (below === null || m2 >= below){ pick = {d: cands[c], ms: m2}; break; }
+      }
+      if (!pick && below !== null){   /* 아래보다 늦은 날짜가 없으면 가장 늦은 날짜로 둔다 */
+        for (c = cands.length - 1; c >= 0; c--){
+          m2 = aiTimeMs(cands[c], t);
+          if (m2 === null) continue;
+          pick = {d: cands[c], ms: m2}; break;
+        }
+      }
+      if (pick){ e.d = pick.d; e.dg = true; below = pick.ms; filled++; }
+    }
+  });
+  return filled;
+}
+/* 화면 합계(투표 N · ○ · △ · ✕)와 읽은 결과를 견준다 — 빠진 줄을 사용자에게 알린다 */
+function aiVoteTallyWarning(items, totals){
+  if (!totals || typeof totals !== 'object') return '';
+  var voted = Number(totals.voted || totals.v || 0) || 0;
+  var o = Number(totals.o || 0) || 0, a = Number(totals.a || 0) || 0, x = Number(totals.x || 0) || 0;
+  if (!voted && !o && !a && !x) return '';
+  var list = items || [], n = list.length;
+  var co = 0, ca = 0, cx = 0;
+  list.forEach(function(it){
+    var s = String((it && it.att) || '').toUpperCase();
+    if (s === 'O') co++;
+    else if (s === 'A') ca++;
+    else if (/불참|✕|X/i.test(String((it && it.status) || ''))) cx++;
+  });
+  var parts = [];
+  if (voted && voted !== n) parts.push('화면 투표 ' + voted + '명 ↔ 읽음 ' + n + '명' + (voted > n ? ' (' + (voted - n) + '명 누락)' : ''));
+  if (o && o !== co && co) parts.push('○ ' + o + ' ↔ 읽음 ' + co);
+  if (a && a !== ca && ca) parts.push('△ ' + a + ' ↔ 읽음 ' + ca);
+  if (x && x !== cx && cx) parts.push('✕ ' + x + ' ↔ 읽음 ' + cx);
+  if (!parts.length) return '';
+  return '⚠️ ' + parts.join(' · ') + ' — 빠진 줄이 있습니다. 그 구간 캡처를 한 장 더 올려 주세요.';
+}
+
 function stripCodeFence(text){
   var t = String(text === undefined || text === null ? '' : text).trim();
   if (!t) return '';
@@ -8203,7 +8322,7 @@ function aiNormalizeEntries(data, mode){
               status: status, att: att, tags: tags, unknownTags: unknownTags,
               quarters: q ? q.label : '', quarterMax: q ? q.max : 0,
               voteDate: aiIsoDate(r.voteDate || r.d || r.date || data.detectedDate),
-              voteTime: String(r.voteTime || r.t || r.time || '').trim(), at: at};
+              voteTime: String(r.voteTime || r.t || r.time || '').trim(), at: at, dateGuessed: !!r.dg};
     if (byKey[key]){
       var prev = byKey[key];
       if (at !== null && (prev.at === null || at < prev.at)){ prev.at = at; prev.voteDate = it.voteDate; prev.voteTime = it.voteTime; }
@@ -8768,7 +8887,7 @@ function voiceSheetBodyHtml(){
     '<p class="hint" style="margin:0 2px">문장에 “2쿼터”처럼 말하면 그 쿼터로 자동 이동합니다. 쿼터 말이 없으면 위에서 고른 쿼터에 들어갑니다.</p></div>');
   L.push('<div class="vairec" id="voiceAiRec">' +
     '<div class="vairec-h">🎙️ AI 음성 녹음 <span>야외 소음에도 정확 · 1~2초 분석</span></div>' +
-    '<p class="hint" style="margin:4px 0 7px">말한 소리를 그대로 녹음해 AI가 60명 명단과 대조합니다. "1쿼터 정현철 골 오민후 어시 박동제 디월"처럼 한 번에 말하고 [⏹]만 누르세요.</p>' +
+    '<p class="hint" style="margin:4px 0 7px">말한 소리를 그대로 녹음해 AI가 56명 명단과 대조합니다. "1쿼터 정현철 골 오민후 어시 박동제 디월"처럼 한 번에 말하고 [⏹]만 누르세요.</p>' +
     '<div class="vrecpanel" id="voiceRecPanel" hidden><canvas class="vrecwave" id="voiceWave" width="600" height="112"></canvas><div class="vrectime" id="voiceRecTime">00:00</div></div>' +
     '<button type="button" class="btn wide" id="voiceRecBtn">🎙️ 녹음 시작</button>' +
     '<p class="vrecmsg" id="voiceRecMsg"></p></div>');
@@ -9957,8 +10076,14 @@ function renderAiResult(){
   var warns = [];
   if (res.unknown.length) warns.push('명단에 없는 이름 ' + res.unknown.length + '명: ' + res.unknown.join(', ') + ' (별칭을 넣거나 신규 회원으로 추가하세요)');
   if (res.missingTime) warns.push('시간을 읽지 못해 순위에서 뺀 사람 ' + res.missingTime + '명');
+  if (res.tallyWarn) warns.push(String(res.tallyWarn).replace(/^⚠️\s*/, ''));
   var guessed = items.filter(function(x){ return !!x.dateGuessed; });
-  if (guessed.length) warns.push('날짜가 화면에 없던 ' + guessed.length + '명은 목록이 최신순인 점을 이용해 ' + guessed[0].voteDate + ' 로 보고 순위를 매겼습니다 (≈ 표시).');
+  if (guessed.length){
+    var gdates = [];
+    guessed.forEach(function(x){ if (x.voteDate && gdates.indexOf(x.voteDate) < 0) gdates.push(x.voteDate); });
+    warns.push('날짜 구분선이 화면에 없던 ' + guessed.length + '명은 줄 순서로 날짜를 맞췄습니다' +
+      (gdates.length ? ' (' + gdates.join(', ') + ')' : '') + ' — ≈ 표시된 줄을 확인하세요.');
+  }
   if (res.ignored) warns.push('읽을 수 없어 건너뛴 줄 ' + res.ignored + '개');
   if (plan.skipped.length) warns.push('적용할 내용이 없어 뺀 사람: ' + plan.skipped.join(', '));
   var y = activeYear(), wk = ui.week, w = getWeek(ui.week);
@@ -10143,12 +10268,19 @@ function aiRunParallel(key, mode, imgs, started){
   var datas = [], errors = [], results = [], next = 0, active = 0, done = 0;
   var resolveRun = null, rejectRun = null;
   function mergedResult(){
-    var merged = {type: mode, entries: [], detectedDate: ''};
+    var merged = {type: mode, entries: [], detectedDate: '', chunks: [], totals: null};
     results.forEach(function(d){
       if (!d || typeof d !== 'object') return;
       if (!merged.detectedDate && d.detectedDate) merged.detectedDate = d.detectedDate;
       var arr = Array.isArray(d) ? d : (d.entries || d.members || d.players || d.stats || d.items || []);
-      if (Array.isArray(arr)) merged.entries = merged.entries.concat(arr);
+      if (Array.isArray(arr)){
+        merged.entries = merged.entries.concat(arr);
+        merged.chunks.push(arr);
+      }
+      var tt = (!Array.isArray(d) && d.totals) ? d.totals : null;
+      if (tt && typeof tt === 'object'){
+        if (!merged.totals || (Number(tt.voted || 0) || 0) >= (Number(merged.totals.voted || 0) || 0)) merged.totals = tt;
+      }
     });
     return merged;
   }
@@ -10222,6 +10354,16 @@ function errorTextOf(err){
   return String((err && err.message) || err || '');
 }
 function aiFinishRecognition(data, mode, imgCount, ms){
+  /* 고알레 투표 캡처: 날짜 구분선이 화면 밖인 윗줄의 날짜를 순서로 먼저 맞춘다 */
+  if (mode === AI_MODE_VOTE && data && typeof data === 'object'){
+    var chunks = Array.isArray(data.chunks) && data.chunks.length ? data.chunks : [data.entries || []];
+    var ds = [];
+    chunks.forEach(function(l){
+      (Array.isArray(l) ? l : []).forEach(function(e){ var d = aiEntryDate(e); if (d) ds.push(d); });
+    });
+    ds.push(data.detectedDate || data.date || '');
+    try { aiFillMissingDates(chunks, ds); } catch (eFill){}
+  }
   if (mode === AI_MODE_SPORT){
     var sp = aiNormalizeSportEntries(data);
     ai.result = {mode: mode, items: sp.items, unknown: sp.unknown, ignored: sp.ignored,
@@ -10236,18 +10378,21 @@ function aiFinishRecognition(data, mode, imgCount, ms){
   }
   var norm = aiNormalizeEntries(data, mode);
   var ranked = 0;
+  var tallyWarn = '';
   if (mode === AI_MODE_VOTE){
     var skip = !!($('#aiSkipAbsent') && $('#aiSkipAbsent').checked);
     ranked = aiAssignRanks(norm.items, skip);
+    tallyWarn = aiVoteTallyWarning(norm.items, data && data.totals);
   }
   ai.result = {mode: mode, items: norm.items, unknown: norm.unknown, missingTime: norm.missingTime,
                ignored: norm.ignored, detectedDate: norm.detectedDate, ranked: ranked,
+               totals: (data && data.totals) || null, tallyWarn: tallyWarn,
                images: imgCount, ms: ms, at: new Date()};
   ai.busy = false;
   aiProgressStop();
   renderAiResult();
   if (!norm.items.length) aiMsg('⚠️ 이미지에서 이름을 읽지 못했습니다. 캡처가 흐리지 않은지 확인하고 다시 시도해 주세요.\n\n' + AI_HELP_TIP, true);
-  else aiMsg('✅ ' + norm.items.length + '명을 읽었습니다.' + aiFailNote() + ' 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.');
+  else aiMsg('✅ ' + norm.items.length + '명을 읽었습니다.' + aiFailNote() + ' 아래에서 확인한 뒤 [이대로 적용하기]를 눌러 주세요.' + (tallyWarn ? '\n' + tallyWarn : ''), !!tallyWarn);
   aiFlushPending();
   return ai.result;
 }
@@ -12719,7 +12864,7 @@ function sha256Hex(msg){
   for (i = 0; i < 8; i++) out += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
   return out;
 }
-var MEMBER_AUTH = {"고동경": "d7870d8c7a92759d42d94d9d","공경도": "52674279d497ae491e765d22","권순영": "ad1acf17dd4547657bb8c556","김근석": "7e3592a33ab1cc70f710e24d","김낙유": "63f8400e0bca6d0302142753","김동현": "4bf99e3d601168c03ce117e8","김명수": "ce97c0d5933069865af379e5","김상진": "8c13513882c9511c46036caf","김새암": "001f0e99a647ce3487de3ec2","김성수": "493fe28b205bd0440f3094b0","김영훈": "a69f519727268d1107a25769","김용섭": "32d3a3a3fb0c0396f81444f2","김용욱": "c46c3ad2891d1fec9dab33cd","김중섭": "a54201b088a66fe75252b488","김태영": "13b490d8871a53ca34110a15","김태윤": "7d35b8e39fa8f0fbb22a3ee5","동용진": "ee0cea985b5a8f45da27bc53","박기태": "7a223933d7d6ea64f50fcd77","박동제": "0892d51d400bff3ffa7762f0","배한주": "e560d26f282a8b281ae6ef21","백성현": "258cd2925a546cb018c9f331","백종찬": "23b41e90dc3b96cd32e80208","선호철": "214800901fbb6cbab28e3524","안희준": "d84b864d17e21322ae61a36a","양범석": "5f930ad87cf3f5dcbf46c847","염두환": "06c5156ceb55cc3aac5662d1","오민후": "ede3773d4e768204837767e7","유명관": "0bd6946de2008658c067e4af","유승혁": "71f6855fdc8202cbcf3f0294","이갑선": "00e6c073d4e5cbf5dd3e3738","이단열": "65bab0fc4b0cf027775f4d15","이성균": "d5e217b86ec1ed93c37265ab","이성섭": "8ec79d9b6badeb9674e2def9","이승호": "62c44e5670d3dfa7c49cff74","이영재": "56eb979674417420fc5406f7","이종호": "94010a7cc06c6fd8e2f9b6ed","이중훈": "3dad22d7e08a9cbf712c43db","이찬종": "ae2efdd74b2315338e1d9b60","이한용": "325ca5acc01da10ac40b0a81","임정택": "20a58137ae4e12a808fecd1c","임종원": "490770fa484807ce9520f5fc","장창민": "7ac46c876ad30bb0ffc769b6","장희성": "2fd33872267f1a92e5e0b935","전승민": "0aea9d5e97565b6fce7edb67","정현철": "7e5ef6b3f8c50077c03b68a8","조배환": "7c62165628503add88e50add","조선희": "4da0b84308e2132940fed1e9","조성운": "7ff7d4c5d5be580468768994","주종철": "0ccd4b942cd5af82636b2d2b","진수범": "374771a42f8d7067858c10aa","진찬규": "5e0361378978b836ff8d9391","추병수": "93808c16fa509db82f2d944e","피승제": "7c7708540a975630b113327c","하옥찬": "d0e417e478ca3bf93bfcadfc","한제민": "f47e7db565b34270d7447492","허석재": "7766f00d5f33f1471995d08a","홍성일": "b239f7ac32972114f5018d5b"};
+var MEMBER_AUTH = {"고동경": "d7870d8c7a92759d42d94d9d","공경도": "52674279d497ae491e765d22","권순영": "ad1acf17dd4547657bb8c556","김근석": "7e3592a33ab1cc70f710e24d","김낙유": "63f8400e0bca6d0302142753","김동현": "4bf99e3d601168c03ce117e8","김명수": "ce97c0d5933069865af379e5","김상진": "8c13513882c9511c46036caf","김새암": "001f0e99a647ce3487de3ec2","김성수": "493fe28b205bd0440f3094b0","김영훈": "a69f519727268d1107a25769","김용섭": "32d3a3a3fb0c0396f81444f2","김용욱": "c46c3ad2891d1fec9dab33cd","김중섭": "a54201b088a66fe75252b488","김태윤": "7d35b8e39fa8f0fbb22a3ee5","동용진": "ee0cea985b5a8f45da27bc53","박기태": "7a223933d7d6ea64f50fcd77","박동제": "0892d51d400bff3ffa7762f0","배한주": "e560d26f282a8b281ae6ef21","백성현": "258cd2925a546cb018c9f331","백종찬": "23b41e90dc3b96cd32e80208","선호철": "214800901fbb6cbab28e3524","안희준": "d84b864d17e21322ae61a36a","양범석": "5f930ad87cf3f5dcbf46c847","염두환": "06c5156ceb55cc3aac5662d1","오민후": "ede3773d4e768204837767e7","유명관": "0bd6946de2008658c067e4af","유승혁": "71f6855fdc8202cbcf3f0294","이갑선": "00e6c073d4e5cbf5dd3e3738","이단열": "65bab0fc4b0cf027775f4d15","이성균": "d5e217b86ec1ed93c37265ab","이성섭": "8ec79d9b6badeb9674e2def9","이승호": "62c44e5670d3dfa7c49cff74","이영재": "56eb979674417420fc5406f7","이중훈": "3dad22d7e08a9cbf712c43db","이찬종": "ae2efdd74b2315338e1d9b60","이한용": "325ca5acc01da10ac40b0a81","임정택": "20a58137ae4e12a808fecd1c","임종원": "490770fa484807ce9520f5fc","장창민": "7ac46c876ad30bb0ffc769b6","장희성": "2fd33872267f1a92e5e0b935","전승민": "0aea9d5e97565b6fce7edb67","정현철": "7e5ef6b3f8c50077c03b68a8","조배환": "7c62165628503add88e50add","조선희": "4da0b84308e2132940fed1e9","조성운": "7ff7d4c5d5be580468768994","주종철": "0ccd4b942cd5af82636b2d2b","진수범": "374771a42f8d7067858c10aa","진찬규": "5e0361378978b836ff8d9391","추병수": "93808c16fa509db82f2d944e","피승제": "7c7708540a975630b113327c","하옥찬": "d0e417e478ca3bf93bfcadfc","한제민": "f47e7db565b34270d7447492","허석재": "7766f00d5f33f1471995d08a","홍성일": "b239f7ac32972114f5018d5b"};
 
 function authHashOf(name, code){
   return sha256Hex(AUTH_SALT + ':' + String(name || '').trim() + ':' + String(code || '').replace(/\D/g, '')).slice(0, 24);
