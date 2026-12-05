@@ -1297,6 +1297,58 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 .scwrap{background:#04100a;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .scwrap canvas{display:block;width:100%;height:auto}
 
+/* ===== 2026-12-05 개편: 📢 공지 팝업 · 🔒 리워드 읽기전용 · 🔄 재투표 잠금 · 1~6쿼터 가로 스크롤 ===== */
+/* 🗳️ 1~6쿼터 — 고알레처럼 한 줄 가로 스크롤 (overflow-x:auto · white-space:nowrap) */
+.qchips{flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.qchips::-webkit-scrollbar{display:none}
+.qchips .qchip{flex:0 0 auto;min-width:50px;padding:8px 10px;font-size:12px}
+.qrange{flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.qrange::-webkit-scrollbar{display:none}
+.qrange .qf,.qrange select,.qrange .btn{flex:0 0 auto}
+/* ⚽ 운동 쿼터 바도 같은 한 줄 가로 스크롤 */
+.sqbar{flex-wrap:nowrap;white-space:nowrap}
+.sqbar .sqchip{flex:0 0 auto;min-width:46px;text-align:center}
+/* 🗳️ 내 투표 고정 표시 (일반 회원 — 이름 검색·선택 없이 본인만) */
+.vwho{display:flex;align-items:center;gap:7px;flex-wrap:wrap;border:1px solid rgba(181,140,255,.4);
+  background:rgba(181,140,255,.1);border-radius:12px;padding:9px 11px;margin:0 0 9px}
+.vwho .ic{font-size:15px;line-height:1}
+.vwho b{font-size:13.5px;color:#ecdcff;letter-spacing:-.2px}
+.vwho em{font-style:normal;font-size:10.5px;color:#bda9e6}
+/* 🔄 재투표 잠금 카드 */
+.vlock{border:1px solid rgba(25,195,125,.4);background:rgba(25,195,125,.07);border-radius:12px;padding:11px 12px}
+.vlock-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.vlock-h b{font-size:13px;color:#c9ffe4}
+.vlock-h span{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700}
+.vlock-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.vlock-row em{font-style:normal;font-size:11.5px;font-weight:800;color:#ffeec2;background:rgba(242,193,78,.12);
+  border:1px solid rgba(242,193,78,.35);border-radius:999px;padding:2px 8px}
+.vlock-note{margin-top:7px;font-size:11.5px;color:#cfe6d8;line-height:1.45;word-break:break-word}
+.vlock-hint{margin:8px 0 9px;font-size:11px;color:var(--muted);line-height:1.45}
+.vlock .btn.wide{display:block;width:100%}
+.vreopen{display:flex;align-items:center;gap:7px;background:rgba(242,193,78,.1);border:1px dashed rgba(242,193,78,.4);
+  border-radius:10px;padding:7px 10px;margin:0 0 8px;font-size:11px;color:#ffe6ab;line-height:1.4}
+.vreopen .btn{margin-left:auto;font-size:10.5px;padding:4px 9px;min-height:28px;border-radius:8px;flex:0 0 auto}
+/* 🔒 리워드 읽기 전용 안내 */
+.robadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#ffe6ab;
+  background:rgba(242,193,78,.1);border:1px solid rgba(242,193,78,.34);border-radius:999px;padding:2px 8px}
+.robanner{display:flex;align-items:center;gap:7px;font-size:11px;line-height:1.45;color:#ffe6ab;
+  background:rgba(242,193,78,.08);border:1px solid rgba(242,193,78,.3);border-radius:10px;padding:8px 10px;margin:0 0 10px}
+/* 📢 첫 화면 공지 팝업 */
+.ntc-pop{max-width:400px;max-height:88vh;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ntc-pop-top{display:flex;align-items:center;gap:7px;padding:14px 15px 0}
+.ntc-pop-badge{font-size:10.5px;font-weight:900;letter-spacing:.3px;color:#8df3c1;background:rgba(25,195,125,.14);
+  border:1px solid rgba(25,195,125,.36);border-radius:999px;padding:2px 8px}
+.ntc-pop-x{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#16211a;
+  color:var(--muted);font-size:13px;font-family:inherit;line-height:1}
+.ntc-pop-x:active{transform:scale(.94)}
+.ntc-pop h3{padding:9px 15px 0;font-size:16.5px;line-height:1.35;letter-spacing:-.3px;word-break:break-word}
+.ntc-pop-meta{padding:5px 15px 0;font-size:10.5px;color:var(--dim);font-weight:700}
+.ntc-pop-body{padding:9px 15px 4px;font-size:12.5px;line-height:1.66;color:#d6e6dc;white-space:pre-wrap;
+  word-break:break-word;overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:46vh}
+.ntc-pop-foot{display:flex;gap:7px;padding:11px 15px 14px;border-top:1px solid var(--line);margin-top:8px}
+.ntc-pop-foot .btn{flex:1;font-size:12px;min-height:38px}
+.ntc-pop-foot .btn.mute{background:#16211a;border-color:var(--line);color:var(--muted);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -1427,14 +1479,20 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     <div class="card">
       <h3>🗳️ 내 투표하기 <span class="sub" id="voteMineState"></span></h3>
       <p class="hint" id="voteEditNotice" style="display:none;margin:0 0 8px"></p>
-      <div class="searchbar admin-only" style="margin-bottom:6px">
+      <div class="searchbar admin-only" id="voteSearchWrap" style="margin-bottom:6px">
         <input type="search" id="voteNameSearch" placeholder="이름 검색 (초성 가능: ㄱㄷㄱ)" autocomplete="off">
         <button type="button" class="btn" id="btnVoteSearchClear" title="지우기">✕</button>
       </div>
-      <div class="field" style="margin-bottom:9px">
-        <label>내 이름</label>
+      <div class="field" id="votePickField" style="margin-bottom:9px">
+        <label id="votePickLabel">내 이름</label>
         <select id="voteNameSel"></select>
       </div>
+      <div class="vwho" id="voteWhoFixed" style="display:none">
+        <span class="ic">🗳️</span><b id="voteWhoName">내 투표</b><em id="voteWhoHint">입장한 본인 이름으로만 투표할 수 있어요</em>
+      </div>
+      <div class="vlock" id="voteLocked" style="display:none"></div>
+      <div id="voteEditor">
+        <div class="vreopen" id="voteReopenNote" style="display:none">🔄 <span>재투표 준비됨 — 상태·쿼터를 고른 뒤 저장하세요</span><button type="button" class="btn" id="btnVoteReopenCancel">취소</button></div>
       <div class="votehero" id="voteStatusBtns">
         <button type="button" class="vopt o" data-v="O"><span>🟢 1~6쿼터 ○</span><b>O 풀참 +100</b><em>1~6쿼터 모두 참석</em></button>
         <button type="button" class="vopt a" data-v="A"><span>🟡 △ 참석만할게요</span><b>△ 풀참외 +70</b><em>일부 쿼터 · 경기만 참석</em></button>
@@ -1461,8 +1519,9 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
         <label>한 줄 메모 (선택)</label>
         <input type="text" id="voteNote" maxlength="60" placeholder="예: 3쿼터까지만 참석">
       </div>
-      <button type="button" class="btn wide primary" id="btnVoteSave">✅ 투표 저장 / 변경</button>
-      <p class="hint" id="voteSaveHint">이름과 상태를 고른 뒤 저장을 누르세요. 저장하면 이번 주 리워드 일지(출석·조기 투표)에 바로 반영되고, 다시 저장하면 투표가 바뀝니다.</p>
+        <button type="button" class="btn wide primary" id="btnVoteSave">✅ 투표 저장 / 변경</button>
+        <p class="hint" id="voteSaveHint">이름과 상태를 고른 뒤 저장을 누르세요. 저장하면 이번 주 리워드 일지(출석·조기 투표)에 바로 반영되고, 다시 저장하면 투표가 바뀝니다.</p>
+      </div>
     </div>
 
     <div class="card">
@@ -1493,6 +1552,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   <!-- ================= TAB 1 ================= -->
   <section class="view" id="view-today">
     <div class="errbar" id="storageWarn" style="display:none">⚠️ 이 브라우저에서는 자동 저장이 막혀 있습니다. 앱은 그대로 쓸 수 있지만 새로고침하면 입력한 내용이 사라집니다. 작업 후 <b>데이터 → JSON 백업</b>으로 파일을 받아 두세요.</div>
+    <div class="robanner" id="rewardRoBanner">🔒 <span><b>읽기 전용</b> — 출결·태그·점수·AI 캐처는 운영진(관리자)만 수정할 수 있습니다. 관리자로 로그인하면 수정 버튼이 나타납니다.</span></div>
     <div class="card">
       <div class="wkbar">
         <button type="button" class="wknav" id="wkPrev" aria-label="이전 주차">‹</button>
@@ -1967,6 +2027,22 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     <div class="gate-code"><input type="tel" id="gateCode" inputmode="numeric" maxlength="4" placeholder="전화번호 뒷자리 4자리" autocomplete="one-time-code"></div>
     <button type="button" class="gate-go" id="gateGo">입장하기</button>
     <p class="gate-msg" id="gateMsg">한 번 입장하면 이 폰에 기억돼 다음부터 바로 열려요. 연락처가 등록되지 않은 회원은 팀 공통코드 <b>2026</b>으로 입장할 수 있어요.</p>
+  </div>
+</div>
+
+<div class="imodal" id="noticePop" role="dialog" aria-modal="true" aria-labelledby="ntcPopTitle" aria-hidden="true">
+  <div class="ibox ntc-pop">
+    <div class="ntc-pop-top">
+      <span class="ntc-pop-badge" id="ntcPopBadge">📢 팀 공지</span>
+      <button type="button" class="ntc-pop-x" id="ntcPopX" aria-label="공지 닫기">✕</button>
+    </div>
+    <h3 id="ntcPopTitle"></h3>
+    <div class="ntc-pop-meta" id="ntcPopMeta"></div>
+    <div class="ntc-pop-body" id="ntcPopBody"></div>
+    <div class="ntc-pop-foot">
+      <button type="button" class="btn mute" id="ntcPopMute">오늘 하루 안 보기</button>
+      <button type="button" class="btn primary" id="ntcPopClose">확인</button>
+    </div>
   </div>
 </div>
 
@@ -3552,9 +3628,14 @@ function buildSportCsv(year){
 /* =========================================================
    🌤 경기일 날씨·기온 자동 연동 (고양시 능곡중학교 · Open-Meteo, API 키 없음)
    ========================================================= */
-var WX_KEY = 'fcRapianoWeather_v1';
+var WX_KEY = 'fcRapianoWeather_v2';
 var WX_NAME = '고양시 능곡중학교';
-var WX_LAT = 37.625, WX_LON = 126.815;
+/* 좌표는 능곡중학교 실제 위치(37.6229405, 126.8266838) — 2026-12-05 정확도 점검에서 맞췄다 */
+var WX_LAT = 37.6229405, WX_LON = 126.8266838;
+/* ⏰ 경기 시작 — 고알레 경기 시각이 일요일 18:00 이라 18~20시 예보를 대표값으로 쓴다.
+   (하루 전체 최고 강수확률을 쓰면 새벽 비 때문에 낮·저녁 맑음도 '비 80%'로 보였다) */
+var WX_KICKOFF_HOUR = 18;
+var WX_GAME_SPAN = 3;                      /* 18 · 19 · 20시 세 시간 */
 var WX_FRESH_MS = 3 * 60 * 60 * 1000;      /* 예보는 3시간마다 새로 받는다 */
 var wxCache = (function(){
   try {
@@ -3572,7 +3653,8 @@ function wxDayOf(iso){ return (iso && wxCache[iso]) ? wxCache[iso] : null; }
 /* WMO 날씨 코드 + 바람·기온 → 앱 드롭다운과 같은 낱말 (맑음·흐림·비·눈·바람·무더위) */
 function wxWeatherOf(day){
   if (!day) return '';
-  var code = Number(day.code), tmax = Number(day.tmax), wind = Number(day.wind);
+  var code = Number(isFinite(Number(day.codeGame)) ? day.codeGame : day.code);
+  var tmax = Number(isFinite(Number(day.tgame)) ? day.tgame : day.tmax), wind = Number(day.wind);
   if (code === 71 || code === 73 || code === 75 || code === 77 || code === 85 || code === 86) return '눈';
   if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) return '비';
   if (isFinite(wind) && wind >= 30) return '바람';
@@ -3581,20 +3663,36 @@ function wxWeatherOf(day){
   if (code === 2 || code === 3 || code === 45 || code === 48) return '흐림';
   return '';
 }
-/* 배지 문구 — 예: "12°C · 강수 10%" */
+/* 경기 시간대 표기 — 예: "18~20시" */
+function wxGameLabel(day){
+  var h1 = Number(day && day.hourGame), h2 = Number(day && day.hourTo);
+  if (!isFinite(h1)) return '';
+  if (!isFinite(h2) || h2 === h1) return h1 + '시';
+  return h1 + '~' + h2 + '시';
+}
+/* 배지 문구 — 경기 시간대 기준: "18~20시 10°C · 강수 16%"
+   (예보에 시간별 값이 없으면 예전처럼 하루 최고/최저로 보여 준다) */
 function wxBadgeText(day){
   if (!day) return '';
   var out = [];
-  if (isFinite(Number(day.tmax))) out.push(Math.round(Number(day.tmax)) + '°C');
-  if (isFinite(Number(day.pop)) && Number(day.pop) >= 0) out.push('강수 ' + Math.round(Number(day.pop)) + '%');
+  var hasGame = isFinite(Number(day.tgame)) || isFinite(Number(day.popGame));
+  var t = isFinite(Number(day.tgame)) ? Number(day.tgame) : Number(day.tmax);
+  var p = isFinite(Number(day.popGame)) ? Number(day.popGame) : Number(day.pop);
+  var lab = hasGame ? wxGameLabel(day) : '';
+  if (isFinite(t)) out.push((lab ? lab + ' ' : '') + Math.round(t) + '°C');
+  if (isFinite(p) && p >= 0) out.push('강수 ' + Math.round(p) + '%');
   return out.join(' · ');
 }
 function wxDetailText(day){
   if (!day) return '';
   var bits = [];
+  var lab = wxGameLabel(day);
+  var hasGame = isFinite(Number(day.tgame)) || isFinite(Number(day.popGame));
+  if (lab && hasGame) bits.push('경기 ' + lab + ' 기준');
+  if (isFinite(Number(day.tgame))) bits.push(Math.round(Number(day.tgame)) + '°');
+  if (isFinite(Number(day.popGame))) bits.push('강수 ' + Math.round(Number(day.popGame)) + '%');
   if (isFinite(Number(day.tmax))) bits.push('최고 ' + Math.round(Number(day.tmax)) + '°');
   if (isFinite(Number(day.tmin))) bits.push('최저 ' + Math.round(Number(day.tmin)) + '°');
-  if (isFinite(Number(day.pop))) bits.push('강수 ' + Math.round(Number(day.pop)) + '%');
   if (isFinite(Number(day.wind))) bits.push('바람 ' + Math.round(Number(day.wind)) + 'km/h');
   return bits.join(' · ');
 }
@@ -3603,9 +3701,46 @@ function wxUrl(iso){
   var q = 'latitude=' + WX_LAT + '&longitude=' + WX_LON + '&timezone=Asia%2FSeoul' +
     '&start_date=' + iso + '&end_date=' + iso +
     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,precipitation_sum';
-  /* 80일 넘게 지난 날은 기록(archive) API, 그 밖은 예보 API */
-  return (gap < -80) ? ('https://archive-api.open-meteo.com/v1/archive?' + q)
-                     : ('https://api.open-meteo.com/v1/forecast?' + q);
+  /* 80일 넘게 지난 날은 기록(archive) API, 그 밖은 예보 API
+     — 예보는 경기 시간(18~20시) 기온·강수확률을 시간별로 따로 받는다 */
+  if (gap < -80) return 'https://archive-api.open-meteo.com/v1/archive?' + q;
+  return 'https://api.open-meteo.com/v1/forecast?' + q +
+    '&hourly=temperature_2m,precipitation_probability,weather_code,apparent_temperature';
+}
+/* 그 날짜의 경기 시간대(18~20시) 값 — 기온은 평균, 강수확률은 그 사이 최고값을 보여 준다 */
+function wxGameOf(json, iso){
+  var h = json && json.hourly;
+  if (!h || !Array.isArray(h.time) || !h.time.length) return null;
+  var picks = [];
+  for (var k = 0; k < h.time.length; k++){
+    var t = String(h.time[k] || '');
+    if (t.slice(0, 10) !== String(iso)) continue;
+    var hh = Number(t.slice(11, 13));
+    if (!isFinite(hh)) continue;
+    if (hh >= WX_KICKOFF_HOUR && hh < WX_KICKOFF_HOUR + WX_GAME_SPAN) picks.push({ i: k, hh: hh });
+  }
+  if (!picks.length) return null;
+  var temps = [], pops = [], codes = [];
+  picks.forEach(function(o){
+    var tv = h.temperature_2m ? Number(h.temperature_2m[o.i]) : NaN;
+    if (isFinite(tv)) temps.push(tv);
+    var pv = h.precipitation_probability ? Number(h.precipitation_probability[o.i]) : NaN;
+    if (isFinite(pv)) pops.push(pv);
+    var cv = h.weather_code ? Number(h.weather_code[o.i]) : NaN;
+    if (isFinite(cv)) codes.push(cv);
+  });
+  if (!temps.length && !pops.length) return null;
+  var tSum = 0;
+  temps.forEach(function(v){ tSum += v; });
+  var popMax = NaN;
+  pops.forEach(function(v){ if (!isFinite(popMax) || v > popMax) popMax = v; });
+  return {
+    hour: picks[0].hh,
+    hourTo: picks[picks.length - 1].hh,
+    tgame: temps.length ? tSum / temps.length : NaN,
+    popGame: popMax,
+    codeGame: codes.length ? codes[Math.floor(codes.length / 2)] : NaN
+  };
 }
 function wxParse(json, iso){
   var d = json && json.daily;
@@ -3621,7 +3756,7 @@ function wxParse(json, iso){
   }
   var code = pick('weather_code');
   if (!isFinite(code)) return null;
-  return {
+  var day = {
     code: code,
     tmax: pick('temperature_2m_max'),
     tmin: pick('temperature_2m_min'),
@@ -3631,6 +3766,17 @@ function wxParse(json, iso){
     at: new Date().toISOString(),
     final: String(iso) < wxToday()
   };
+  /* 경기 시간대(18~20시) 시간별 값 — 있으면 배지는 이 값을 보여 준다 */
+  var game = null;
+  try { game = wxGameOf(json, iso); } catch (eG){ game = null; }
+  if (game){
+    day.hourGame = game.hour;
+    day.hourTo = game.hourTo;
+    day.tgame = game.tgame;
+    day.popGame = game.popGame;
+    day.codeGame = game.codeGame;
+  }
+  return day;
 }
 /* 지난 날짜는 한 번 받으면 그대로, 오늘·앞날은 3시간마다 새로 */
 function wxStale(day, iso){
@@ -4850,6 +4996,7 @@ var ui = {
   voteSort: 'time',
   voteStatus: '',
   voteMember: '',
+  voteReopen: false,
   voteQuarters: [],
   profName: '',
   feeMonth: 0,
@@ -11146,6 +11293,33 @@ function requireAdmin(){
   openAdminSheet();
   return false;
 }
+/* 🔐 위험한 초기화 확인 — 관리자 비밀번호(lafiano2026 또는 2026)를 한 번 더 받는다.
+   실수로 누르거나 옆에서 누르는 것을 막기 위해서다. */
+function adminPwOk(pw){ return ADMIN_PASSWORDS.indexOf(adminNormPw(pw)) >= 0; }
+function askAdminPassword(title, lead, cb){
+  if (!HAS_DOM) return;
+  if (!requireAdmin()) return;
+  var body = '<p class="hint" style="margin-top:0">' + esc(lead) + '</p>' +
+    '<div class="field" style="margin-top:9px"><label>관리자 비밀번호</label>' +
+    '<input type="password" id="rstPw" inputmode="numeric" autocomplete="off" placeholder="관리자 비밀번호"></div>' +
+    '<p class="hint warn" id="rstPwMsg">초기화는 되돌릴 수 없습니다. 계속하려면 관리자 비밀번호를 입력하세요.</p>';
+  openSheet('🔐 ' + title, body, '<button type="button" class="btn dangerbtn" id="rstPwGo">확인하고 실행</button><button type="button" class="btn ghost" id="sheetCancel">취소</button>');
+  var inp = $('#rstPw'), msg = $('#rstPwMsg'), go = $('#rstPwGo');
+  function run(){
+    var pw = inp ? String(inp.value || '') : '';
+    if (!adminPwOk(pw)){
+      if (msg){ msg.textContent = '⚠️ 비밀번호가 맞지 않습니다. 다시 입력해 주세요.'; msg.className = 'hint warn'; }
+      if (inp){ inp.value = ''; try { inp.focus(); } catch (e){} }
+      return;
+    }
+    closeSheet();
+    cb();
+  }
+  if (go) go.onclick = run;
+  if (inp) inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') run(); });
+  var ca = $('#sheetCancel'); if (ca) ca.onclick = closeSheet;
+  setTimeout(function(){ try { if (inp) inp.focus(); } catch (e){} }, 60);
+}
 
 /* 로그인 상태에 따라 화면 전체(수정 UI)를 다시 그린다 */
 function applyAdminUI(){
@@ -11160,6 +11334,9 @@ function applyAdminUI(){
   var ast = $('#adminState'); if (ast) ast.textContent = on ? (adminName() + ' 로그인됨 · 모든 수정 가능') : '일반 회원 (관전·투표·경기 기록)';
   var asub = $('#adminSub'); if (asub) asub.textContent = on ? '수정 기능 사용 가능' : '일반 회원은 관전·투표·경기 기록';
   var rh = $('#roHint'); if (rh) rh.style.display = on ? 'none' : '';
+  /* 📋 리워드 탭 — 일반 회원은 완전한 읽기 전용(보기만) */
+  var rob = $('#rewardRoBanner'); if (rob) rob.style.display = on ? 'none' : '';
+  var rv = $('#view-today'); if (rv) rv.classList.toggle('readonly', !on);
   var bl = $('#btnAdminLogin'); if (bl) bl.style.display = on ? 'none' : '';
   applyWeekScope();
   renderToday();
@@ -11232,6 +11409,51 @@ function voteEditNotice(){
   var mine = voteMyMember();
   if (!mine) return '🔐 입장(이름 + 전화번호 뒷4자리)한 본인 이름으로만 투표할 수 있습니다. 위 [입장]을 먼저 눌러 주세요.';
   return '✅ ' + mine.name + '님 본인 이름으로만 투표할 수 있습니다. (관리자는 전체 회원 대리 수정)';
+}
+/* ---------- 🔄 재투표 잠금 (2026-12-05 #4719) ----------
+   이번 주에 이미 투표를 마쳤으면 선택 UI를 잠그고 현재 투표 상태 + [🔄 재투표]만 보여 준다.
+   재투표를 누르면 그때 선택·수정·저장이 열리고, 저장하면 다시 잠긴다 (고알레와 같은 방식). */
+function voteLocked(){
+  if (!ui.voteMember) return false;
+  if (ui.voteReopen) return false;
+  return !!voteEntryOf(ui.voteMember, ui.week);
+}
+function voteLockedHtml(){
+  var m = memberById(ui.voteMember);
+  var e = voteEntryOf(ui.voteMember, ui.week);
+  if (!e) return '';
+  var st = VOTE_STATUS[String(e.status || '').toUpperCase()] || VOTE_STATUS.X;
+  var q = voteQuartersText(voteQuartersOfEntry(e));
+  return '<div class="vlock-h"><b>✅ ' + esc((m && m.name) || '') + '님 투표 완료</b>' +
+      '<span>' + esc(voteTimeText(e.ts)) + (e.upd && e.upd !== e.ts ? ' ↻' : '') + '</span></div>' +
+    '<div class="vlock-row"><span class="vpill ' + st.cls + '">' + st.badge + ' ' + esc(st.plain) + '</span>' +
+      (q ? '<em>' + esc(q) + '</em>' : '') + '</div>' +
+    (e.note ? '<div class="vlock-note">📝 ' + esc(e.note) + '</div>' : '') +
+    '<p class="vlock-hint">이번 주 투표가 이미 저장됐어요. 바꾸려면 <b>🔄 재투표</b>를 눌러 주세요.</p>' +
+    '<button type="button" class="btn wide primary" id="btnVoteReopen">🔄 재투표</button>';
+}
+function voteReopenNow(){
+  if (!ui.voteMember) return;
+  var e = voteEntryOf(ui.voteMember, ui.week);
+  if (!e){ toast('아직 투표하지 않았어요 — 바로 투표할 수 있습니다'); ui.voteReopen = true; renderVote(); return; }
+  ui.voteReopen = true;
+  ui.voteStatus = e.status;
+  ui.voteQuarters = voteQuartersOfEntry(e);
+  var n = $('#voteNote');
+  if (n) n.value = e.note || '';
+  renderVote();
+  toast('🔄 재투표 — 상태·쿼터를 고른 뒤 저장하세요');
+}
+function voteReopenCancel(){
+  ui.voteReopen = false;
+  var e = ui.voteMember ? voteEntryOf(ui.voteMember, ui.week) : null;
+  if (e){
+    ui.voteStatus = e.status;
+    ui.voteQuarters = voteQuartersOfEntry(e);
+    var n = $('#voteNote');
+    if (n) n.value = e.note || '';
+  }
+  renderVote();
 }
 var VOTE_STATUS = {
   O: {label:'풀참',   plain:'1~6쿼터 ○ (풀참)',   long:'🟢 1~6쿼터 ○ (풀참)',   badge:'🟢 ○', cls:'o', mark:'○', pts:100},
@@ -12059,26 +12281,48 @@ function renderVote(){
     if (pv) pv.disabled = !range.all && wk <= range.min;
     if (nx) nx.disabled = !range.all && wk >= range.max;
   }
+  var adminNow = isAdmin();
   var ns = $('#voteNameSearch');
-  if (ns){
-    ns.value = ui.voteSearch;
-    /* 검색은 관리자(전체 회원 대리 수정)에게만 필요하다 */
-    var nsWrap = ns.parentNode;
-    if (nsWrap) nsWrap.style.display = isAdmin() ? '' : 'none';
-  }
+  if (ns) ns.value = ui.voteSearch;
+  var nsWrap = $('#voteSearchWrap') || (ns ? ns.parentNode : null);
+  /* 이름 검색은 관리자(전체 회원 대리 수정)에게만 필요하다 */
+  if (nsWrap) nsWrap.style.display = adminNow ? '' : 'none';
   var nsc = $('#btnVoteSearchClear');
-  if (nsc && nsc.parentNode) nsc.parentNode.style.display = isAdmin() ? '' : 'none';
+  if (nsc && nsc.parentNode) nsc.parentNode.style.display = adminNow ? '' : 'none';
   renderVoteNameSelect();
+  /* 일반 회원은 이름 검색·회원 선택 없이 '내 투표 · 이름'만 고정 (2026-12-05 #4741) */
+  var pickField = $('#votePickField');
+  if (pickField) pickField.style.display = adminNow ? '' : 'none';
+  var pickLabel = $('#votePickLabel');
+  if (pickLabel) pickLabel.textContent = adminNow ? '관리자 대리 선택 (회원)' : '내 이름';
+  var who = $('#voteWhoFixed'), whoName = $('#voteWhoName'), whoHint = $('#voteWhoHint');
+  if (who){
+    who.style.display = adminNow ? 'none' : '';
+    var mineM = null;
+    try { mineM = voteMyMember(); } catch (eWh){ mineM = null; }
+    if (whoName) whoName.textContent = mineM ? ('내 투표 · ' + mineM.name) : '내 투표 · 입장 필요';
+    if (whoHint) whoHint.textContent = mineM ? '입장한 본인 이름으로만 투표할 수 있어요' : '이름 + 전화번호 뒷4자리로 입장하면 투표할 수 있어요';
+  }
   var vNotice = $('#voteEditNotice');
   if (vNotice){
     var ntxt = voteEditNotice();
     vNotice.textContent = ntxt;
     vNotice.style.display = ntxt ? '' : 'none';
   }
+  /* 🔄 이미 투표했으면 잠그고 [재투표]만 보여 준다 */
+  var locked = voteLocked();
+  var ed = $('#voteEditor'); if (ed) ed.style.display = locked ? 'none' : '';
+  var lk = $('#voteLocked');
+  if (lk){ lk.style.display = locked ? '' : 'none'; if (locked) lk.innerHTML = voteLockedHtml(); }
+  var ro = $('#voteReopenNote');
+  if (ro) ro.style.display = (!locked && ui.voteReopen && ui.voteMember && voteEntryOf(ui.voteMember, ui.week)) ? '' : 'none';
   var vSaveBtn = $('#btnVoteSave');
-  if (vSaveBtn) vSaveBtn.disabled = !voteCanEdit(ui.voteMember);
+  if (vSaveBtn){
+    vSaveBtn.disabled = !voteCanEdit(ui.voteMember);
+    vSaveBtn.textContent = ui.voteReopen ? '🔄 재투표 저장' : '✅ 투표 저장 / 변경';
+  }
   var nSel = $('#voteNameSel');
-  if (nSel) nSel.disabled = !isAdmin();
+  if (nSel) nSel.disabled = !adminNow;
   renderVoteStatusBtns();
   renderVoteMineState();
   var sm = voteSummary(wk);
@@ -12150,6 +12394,7 @@ function votePickMember(mid){
     return;
   }
   ui.voteMember = mid || '';
+  ui.voteReopen = false;          /* 회원을 바꾸면 다시 잠금 상태로 */
   if (mid){
     try { localStorage.setItem(VOTE_ME_KEY, mid); } catch (e){}
   }
@@ -12173,6 +12418,7 @@ function voteGoWeek(n){
     if (n > r.max) n = (r.max >= r.min ? r.max : r.min);
   }
   ui.week = n;
+  ui.voteReopen = false;          /* 주차를 바꾸면 다시 잠금 상태로 */
   var e = ui.voteMember ? voteEntryOf(ui.voteMember, ui.week) : null;
   ui.voteStatus = e ? e.status : '';
   ui.voteQuarters = voteQuartersOfEntry(e);
@@ -12271,6 +12517,7 @@ function voteSave(){
     saveCache();
     ui.voteStatus = st;
     ui.voteQuarters = voteQuartersOfEntry(voteEntryOf(mid, ui.week));
+    ui.voteReopen = false;        /* 저장했으면 다시 잠그고 [재투표]만 보여 준다 */
     var e = voteEntryOf(mid, ui.week);
     if (noteEl && e) noteEl.value = e.note || '';
     renderVote();
@@ -13333,6 +13580,8 @@ function closeGate(){
   g.classList.remove('show');
   g.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  /* 입장을 마쳤으면 밀려 뒀던 공지 팝업을 띄운다 */
+  if (noticePopPending){ noticePopPending = false; setTimeout(maybeShowNoticePopup, 350); }
 }
 function gateShake(){
   var g = $('#gate'); if (!g) return;
@@ -13568,9 +13817,9 @@ function renderHomeHero(){
     : '<b>–</b><span>MOM 아직</span>';
   box.innerHTML =
     '<div class="hh-top">' +
-      '<div class="hh-wk"><em>이번 주</em><b>' + g.week + '주차</b></div>' +
+      '<div class="hh-wk"><em>이번 주</em></div>' +
       '<div class="hh-date">' + esc(mdOf(iso)) + ' <em>(' + weekdayKo(iso) + ')</em></div>' +
-      '<span class="' + wxCls + '" id="homeWx" title="' + esc(WX_NAME) + ' 기준">' + esc(wxTxt) + '</span>' +
+      '<span class="' + wxCls + '" id="homeWx" title="' + esc(WX_NAME + ' · 경기 ' + WX_KICKOFF_HOUR + '시 기준') + '">' + esc(wxTxt) + '</span>' +
     '</div>' +
     '<button type="button" class="hh-stad" data-stadium="1" title="구장 오는길 · 잔디 구장 사진">📍 능곡중학교 <span class="ar">›</span></button>' +
     '<div class="hh-stats">' +
@@ -13662,6 +13911,7 @@ function noticeRefresh(silent){
     if (res.noticesUpd) state.noticesUpd = String(res.noticesUpd);
     saveCache();
     renderNotices();
+    maybeShowNoticePopup();   /* 첫 화면 공지 팝업 */
   });
 }
 function openNoticeSheet(id){
@@ -13743,6 +13993,63 @@ function noticeDelete(id){
     toast('공지를 삭제했습니다');
   });
 }
+/* ---------- 📢 첫 화면 공지 팝업 (2026-12-05) ----------
+   앱을 열면 가장 위 고정 공지(없으면 최신 공지)를 창으로 띄운다.
+   [오늘 하루 안 보기]를 누르면 오늘 날짜를 localStorage에 저장해 그날은 다시 뜨지 않는다. */
+var NOTICE_POP_MUTE_KEY = 'fcRapianoNoticeMute_v1';   /* 'YYYY-MM-DD' */
+var noticePopShown = false;
+var noticePopPending = false;
+function noticePopMutedToday(){
+  try { return String(localStorage.getItem(NOTICE_POP_MUTE_KEY) || '') === wxToday(); } catch (e){ return false; }
+}
+function noticePopTop(){
+  var list = noticeSorted();
+  for (var i = 0; i < list.length; i++){ if (list[i].pinned) return list[i]; }
+  return list.length ? list[0] : null;
+}
+function noticePopIsOpen(){
+  var m = $('#noticePop');
+  return !!(m && m.classList.contains('on'));
+}
+function closeNoticePopup(){
+  var m = $('#noticePop');
+  if (!m) return;
+  m.classList.remove('on');
+  m.setAttribute('aria-hidden', 'true');
+}
+function muteNoticePopupToday(){
+  try { localStorage.setItem(NOTICE_POP_MUTE_KEY, wxToday()); } catch (e){}
+  closeNoticePopup();
+  toast('오늘 하루 이 공지를 다시 띄우지 않습니다');
+}
+function maybeShowNoticePopup(){
+  if (!HAS_DOM) return;
+  if (noticePopShown || noticePopIsOpen()) return;
+  if (noticePopMutedToday()) return;
+  var gEl = $('#gate');
+  if (gEl && gEl.classList.contains('show')){ noticePopPending = true; return; }
+  var n = noticePopTop();
+  var m = $('#noticePop');
+  if (!n || !m) return;
+  noticePopShown = true;
+  noticePopPending = false;
+  var t = $('#ntcPopTitle'), meta = $('#ntcPopMeta'), body = $('#ntcPopBody');
+  if (t) t.textContent = n.title;
+  if (meta) meta.textContent = (n.pinned ? '📌 고정 · ' : '') + (n.author || '운영진') +
+    (noticeDateText(n.createdAt) ? ' · ' + noticeDateText(n.createdAt) : '');
+  if (body) body.textContent = n.body || '';
+  try { if (body) body.scrollTop = 0; } catch (e){}
+  m.classList.add('on');
+  m.setAttribute('aria-hidden', 'false');
+}
+function bindNoticePopup(){
+  var x = $('#ntcPopX'); if (x) x.onclick = closeNoticePopup;
+  var c = $('#ntcPopClose'); if (c) c.onclick = closeNoticePopup;
+  var mu = $('#ntcPopMute'); if (mu) mu.onclick = muteNoticePopupToday;
+  var m = $('#noticePop');
+  if (m) m.addEventListener('click', function(e){ if (e.target === m) closeNoticePopup(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && noticePopIsOpen()) closeNoticePopup(); });
+}
 
 
 function init(){
@@ -13777,6 +14084,7 @@ function init(){
   });
   var ntcNew = $('#btnNoticeNew');
   if (ntcNew) ntcNew.addEventListener('click', function(){ openNoticeSheet(''); });
+  bindNoticePopup();
   /* 💰 회비 장부 · 📸 시즌 카드 */
   var feeCardEl = $('#feeCard');
   if (feeCardEl) feeCardEl.addEventListener('click', function(e){
@@ -14155,25 +14463,27 @@ function init(){
     if (!requireAdmin()) return;
     var y = activeYear();
     if (!confirm(y + '년 주차 기록만 지웁니다. (명단과 다른 연도 기록은 유지)')) return;
-    if (!confirm(y + '년 출결·운동 기록을 정말 초기화할까요? 되돌릴 수 없습니다.')) return;
-    var keepFees = (state.years[String(y)] || {}).fees || {};
-    state.years[String(y)] = {weeks:{}, sportsWeeks:{}, votes:{}, fees:keepFees};
-    renderToday(); renderRank(); renderData(); renderSport(); renderSportRank();
-    saveNow();
-    toast(y + '년 주차 기록을 초기화했습니다');
+    askAdminPassword('연도 기록 초기화', y + '년 출결·운동 기록을 정말 초기화할까요? 되돌릴 수 없습니다.', function(){
+      var keepFees = (state.years[String(y)] || {}).fees || {};
+      state.years[String(y)] = {weeks:{}, sportsWeeks:{}, votes:{}, fees:keepFees};
+      renderToday(); renderRank(); renderData(); renderSport(); renderSportRank();
+      saveNow();
+      toast(y + '년 주차 기록을 초기화했습니다');
+    });
   });
   $('#btnResetAll').addEventListener('click', function(){
     if (!requireAdmin()) return;
     if (!confirm('명단과 모든 연도의 기록을 지우고 처음 상태로 돌립니다.')) return;
-    if (!confirm('정말 전체 초기화할까요? 되돌릴 수 없습니다.')) return;
-    state = defaultState();
-    state.activeYear = Math.max(YEAR_START, guessYear());
-    yearNode(state.activeYear);
-    ui.week = currentWeekNo();
-    ui.expanded = {}; ui.rankOpen = {}; ui.search = ''; ui.filter = 'all'; ui.quickTag = null; ui.quickAtt = null;
-    renderToday(); renderSquad(); renderRank(); renderData(); renderSport(); renderSportRank(); renderVote();
-    saveNow();
-    toast('전체 초기화했습니다');
+    askAdminPassword('전체 초기화', '명단과 모든 연도 기록을 지우고 처음 상태로 되돌립니다. 정말 초기화할까요?', function(){
+      state = defaultState();
+      state.activeYear = Math.max(YEAR_START, guessYear());
+      yearNode(state.activeYear);
+      ui.week = currentWeekNo();
+      ui.expanded = {}; ui.rankOpen = {}; ui.search = ''; ui.filter = 'all'; ui.quickTag = null; ui.quickAtt = null;
+      renderToday(); renderSquad(); renderRank(); renderData(); renderSport(); renderSportRank(); renderVote();
+      saveNow();
+      toast('전체 초기화했습니다');
+    });
   });
 
   /* sheet */
@@ -14206,6 +14516,12 @@ function init(){
     ui.voteSearch = ''; var q = $('#voteNameSearch'); if (q) q.value = ''; renderVote();
   });
   var vNm = $('#voteNameSel'); if (vNm) vNm.addEventListener('change', function(){ votePickMember(this.value); });
+  /* 🔄 재투표 — 잠금 카드의 버튼은 다시 그려지므로 위임으로 받는다 */
+  var vLk = $('#voteLocked'); if (vLk) vLk.addEventListener('click', function(e){
+    var b = e.target.closest('#btnVoteReopen');
+    if (b) voteReopenNow();
+  });
+  var vRoX = $('#btnVoteReopenCancel'); if (vRoX) vRoX.addEventListener('click', voteReopenCancel);
   var vBox = $('#voteStatusBtns'); if (vBox) vBox.addEventListener('click', function(e){
     var b = e.target.closest('.vopt');
     if (!b) return;
@@ -14301,6 +14617,9 @@ function init(){
   }
   updateMonthlyKingsVisibility();
   autoSyncStart();
+  /* 📢 첫 화면 공지 팝업 — 인트로 스플래시(3.5초) 뒤에 한 번 띄워 본다 */
+  setTimeout(maybeShowNoticePopup, 900);
+  setTimeout(maybeShowNoticePopup, 4300);
   var dl0 = $('#dLastSave');
   if (dl0 && !state.updatedAt) dl0.textContent = '아직 저장 전';
 }
