@@ -3632,10 +3632,11 @@ var WX_KEY = 'fcRapianoWeather_v2';
 var WX_NAME = '고양시 능곡중학교';
 /* 좌표는 능곡중학교 실제 위치(37.6229405, 126.8266838) — 2026-12-05 정확도 점검에서 맞췄다 */
 var WX_LAT = 37.6229405, WX_LON = 126.8266838;
-/* ⏰ 경기 시작 — 고알레 경기 시각이 일요일 18:00 이라 18~20시 예보를 대표값으로 쓴다.
-   (하루 전체 최고 강수확률을 쓰면 새벽 비 때문에 낮·저녁 맑음도 '비 80%'로 보였다) */
-var WX_KICKOFF_HOUR = 18;
-var WX_GAME_SPAN = 3;                      /* 18 · 19 · 20시 세 시간 */
+/* ⏰ 경기 시간 — 일요일 아침 06:50 ~ 09:30 이라 07·08·09시 예보를 대표값으로 쓴다.
+   (하루 전체 최고 강수확률을 쓰면 새벽 비 때문에 아침 맑음도 '비 80%'로 보였다) */
+var WX_KICKOFF_HOUR = 7;
+var WX_GAME_SPAN = 3;                      /* 07 · 08 · 09시 세 시간 */
+var WX_GAME_TEXT = '06:50~09:30';          /* 실제 경기 시간 — 툴팁·자세히 보기에만 쓴다 */
 var WX_FRESH_MS = 3 * 60 * 60 * 1000;      /* 예보는 3시간마다 새로 받는다 */
 var wxCache = (function(){
   try {
@@ -3663,23 +3664,20 @@ function wxWeatherOf(day){
   if (code === 2 || code === 3 || code === 45 || code === 48) return '흐림';
   return '';
 }
-/* 경기 시간대 표기 — 예: "18~20시" */
+/* 경기 시간 표기 — 실제 경기 시간(06:50~09:30)을 그대로 쓴다 */
 function wxGameLabel(day){
-  var h1 = Number(day && day.hourGame), h2 = Number(day && day.hourTo);
+  var h1 = Number(day && day.hourGame);
   if (!isFinite(h1)) return '';
-  if (!isFinite(h2) || h2 === h1) return h1 + '시';
-  return h1 + '~' + h2 + '시';
+  return WX_GAME_TEXT;
 }
-/* 배지 문구 — 경기 시간대 기준: "18~20시 10°C · 강수 16%"
-   (예보에 시간별 값이 없으면 예전처럼 하루 최고/최저로 보여 준다) */
+/* 배지 문구 — 시간 문구 없이 온도·강수만: "9°C · 강수 0%"
+   (경기 시간은 툴팁·자세히 보기에만 보여 준다) */
 function wxBadgeText(day){
   if (!day) return '';
   var out = [];
-  var hasGame = isFinite(Number(day.tgame)) || isFinite(Number(day.popGame));
   var t = isFinite(Number(day.tgame)) ? Number(day.tgame) : Number(day.tmax);
   var p = isFinite(Number(day.popGame)) ? Number(day.popGame) : Number(day.pop);
-  var lab = hasGame ? wxGameLabel(day) : '';
-  if (isFinite(t)) out.push((lab ? lab + ' ' : '') + Math.round(t) + '°C');
+  if (isFinite(t)) out.push(Math.round(t) + '°C');
   if (isFinite(p) && p >= 0) out.push('강수 ' + Math.round(p) + '%');
   return out.join(' · ');
 }
@@ -3702,12 +3700,12 @@ function wxUrl(iso){
     '&start_date=' + iso + '&end_date=' + iso +
     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,precipitation_sum';
   /* 80일 넘게 지난 날은 기록(archive) API, 그 밖은 예보 API
-     — 예보는 경기 시간(18~20시) 기온·강수확률을 시간별로 따로 받는다 */
+     — 예보는 경기 시간(07~09시) 기온·강수확률을 시간별로 따로 받는다 */
   if (gap < -80) return 'https://archive-api.open-meteo.com/v1/archive?' + q;
   return 'https://api.open-meteo.com/v1/forecast?' + q +
     '&hourly=temperature_2m,precipitation_probability,weather_code,apparent_temperature';
 }
-/* 그 날짜의 경기 시간대(18~20시) 값 — 기온은 평균, 강수확률은 그 사이 최고값을 보여 준다 */
+/* 그 날짜의 경기 시간대(07~09시) 값 — 기온은 평균, 강수확률은 그 사이 최고값을 보여 준다 */
 function wxGameOf(json, iso){
   var h = json && json.hourly;
   if (!h || !Array.isArray(h.time) || !h.time.length) return null;
@@ -3766,7 +3764,7 @@ function wxParse(json, iso){
     at: new Date().toISOString(),
     final: String(iso) < wxToday()
   };
-  /* 경기 시간대(18~20시) 시간별 값 — 있으면 배지는 이 값을 보여 준다 */
+  /* 경기 시간대(07~09시) 시간별 값 — 있으면 배지는 이 값을 보여 준다 */
   var game = null;
   try { game = wxGameOf(json, iso); } catch (eG){ game = null; }
   if (game){
@@ -13826,7 +13824,7 @@ function renderHomeHero(){
     '<div class="hh-top">' +
       '<div class="hh-wk"><em>이번 주</em></div>' +
       '<div class="hh-date">' + esc(mdOf(iso)) + ' <em>(' + weekdayKo(iso) + ')</em></div>' +
-      '<span class="' + wxCls + '" id="homeWx" title="' + esc(WX_NAME + ' · 경기 ' + WX_KICKOFF_HOUR + '시 기준') + '">' + esc(wxTxt) + '</span>' +
+      '<span class="' + wxCls + '" id="homeWx" title="' + esc(WX_NAME + ' · 경기 ' + WX_GAME_TEXT + ' 기준') + '">' + esc(wxTxt) + '</span>' +
     '</div>' +
     '<button type="button" class="hh-stad" data-stadium="1" title="구장 오는길 · 잔디 구장 사진">📍 능곡중학교 <span class="ar">›</span></button>' +
     '<div class="hh-stats">' +
