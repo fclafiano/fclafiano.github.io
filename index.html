@@ -614,6 +614,8 @@ body.votecat .cat.on{background:rgba(181,140,255,.16);color:#ecdcff;border-color
 .adminbtn:active{transform:scale(.96)}
 @media (max-width:430px){.adminbtn{padding:3px 6px}.adminbtn .ab-txt{display:none}.brand .save .sv-txt{display:none}.brand .save{display:none}}
 body:not(.isadmin) .admin-only{display:none!important}
+/* 💾 데이터 탭은 관리자 전용 — 일반 회원에게는 탭 자체를 숨긴다(남은 3칸으로 폭 맞춤) */
+body:not(.isadmin) #tabs{grid-template-columns:repeat(3,1fr)}
 .lockhint{display:flex;align-items:center;gap:6px;background:rgba(242,193,78,.09);border:1px solid rgba(242,193,78,.28);color:#ffe6ab;border-radius:10px;padding:7px 10px;font-size:11px;line-height:1.45;margin:0 0 10px}
 .lockhint b{font-weight:800}
 
@@ -1561,7 +1563,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
       <button class="tab on" data-tab="today"><i>📋</i><span>오늘 일지</span></button>
       <button class="tab" data-tab="squad"><i>👥</i><span>스쿼드</span></button>
       <button class="tab" data-tab="rank"><i>🏆</i><span>랭킹</span></button>
-      <button class="tab" data-tab="data"><i>💾</i><span>데이터</span></button>
+      <button class="tab admin-only" data-tab="data"><i>💾</i><span>데이터</span></button>
     </nav>
     <nav class="tabs three lu-tabs3" id="sportTabs" style="display:none">
       <button class="tab on" data-tab="sportrank"><i>🏅</i><span>운동 랭킹</span></button>
@@ -1857,7 +1859,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   </section>
 
   <!-- ================= TAB 4 ================= -->
-  <section class="view" id="view-data">
+  <section class="view admin-only" id="view-data">
     <div class="card" id="adminCard">
       <h3>🔐 관리자 로그인 <span class="sub" id="adminSub">일반 회원은 관전·투표만</span></h3>
       <div class="kv"><span>현재 상태</span><b id="adminState">일반 회원 (관전·투표)</b></div>
@@ -1873,10 +1875,10 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
       <div class="kv"><span>출결 기록 주차</span><b id="dWeeks">0 / 52</b></div>
       <div class="kv"><span>운동 기록 주차</span><b id="dSportWeeks">0 / 52</b></div>
       <div class="kv"><span>등록 회원</span><b id="dMembers">56명</b></div>
-      <p class="hint">새로고침·앱 종료 후에도 유지됩니다. 기기를 바꾸거나 총무단과 공유하려면 JSON 백업을 쓰세요. 백업에는 출결·포인트와 함께 운동(골·어시·디월) 기록도 담깁니다.</p>
+      <p class="hint">새로고침·앱 종료 후에도 유지됩니다. 기기를 바꾸거나 관리자와 공유하려면 JSON 백업을 쓰세요. 백업에는 출결·포인트와 함께 운동(골·어시·디월) 기록도 담깁니다.</p>
     </div>
     <div class="card">
-      <h3>☁️ 구글 시트 연동 <span class="sub">FC라피아노 총무용</span></h3>
+      <h3>☁️ 구글 시트 연동 <span class="sub">FC라피아노 관리자용</span></h3>
       <div class="kv"><span>연결 상태</span><b id="syncState">확인 전</b></div>
       <div class="kv"><span>마지막 동기화</span><b id="syncLast">-</b></div>
       <button class="btn wide primary admin-only" id="btnSyncLoad">☁️ 시트에서 불러오기</button>
@@ -2758,7 +2760,7 @@ function feeReminderText(year, month){
     lines.push('이번 달 회비를 모두 납부했습니다. 감사합니다!');
   } else {
     lines.push('아직 납부하지 않으신 회원: ' + names.join(', ') + ' (' + names.length + '명)');
-    lines.push('회비는 매월 5일까지 납부 부탁드립니다. 납부 후 총무에게 알려 주세요.');
+    lines.push('회비는 매월 5일까지 납부 부탁드립니다. 납부 후 관리자에게 알려 주세요.');
   }
   return lines.join('\n');
 }
@@ -5387,6 +5389,9 @@ function refreshScopeHint(){
 
 /* ---------- 탭 ---------- */
 function showTab(name){
+  /* 💾 데이터(저장·시트·백업·CSV) 탭은 관리자 전용 —
+     일반 회원에게는 탭이 보이지 않고, 코드·주소로 열어도 오늘 일지로 돌려보낸다. */
+  if (name === 'data' && !isAdmin()) name = 'today';
   ui.tab = name;
   if (ui.cat === 'sport') ui.tabSport = name;
   else if (ui.cat === 'admin') ui.tabAdmin = name;
@@ -5451,6 +5456,7 @@ function setCategory(cat){
     renderToday();
     var last = ui.tabAdmin;
     if (!last || last === 'vote' || last === 'sport' || last === 'sportrank') last = 'today';
+    if (last === 'data' && !isAdmin()) last = 'today';
     showTab(last);
   }
 }
@@ -7623,7 +7629,7 @@ function feeSheetBodyHtml(y, m){
     list = mm
       ? '<div class="frowlist">' + feeMyRowHtml(y, m, mm) + '</div>'
       : '<div class="empty">입장(이름 + 전화번호 뒷4자리)하면 내 회비 상태를 볼 수 있습니다.</div>';
-    list += '<p class="hint">' + (sm.unpaid.length ? '이번 달 미납 ' + sm.unpaid.length + '명이 있습니다. 납부는 총무에게 알려 주세요.' : '이번 달 회비 현황입니다.') + '</p>';
+    list += '<p class="hint">' + (sm.unpaid.length ? '이번 달 미납 ' + sm.unpaid.length + '명이 있습니다. 납부는 관리자에게 알려 주세요.' : '이번 달 회비 현황입니다.') + '</p>';
   } else {
     list = '<div class="frowlist">' + sortMembers(state.members || []).map(function(x){ return feeRowHtml(y, m, x); }).join('') + '</div>' +
       '<p class="hint">납부한 회원을 누르면 <b>빠른 회비(1일/2~5일)</b> 태그를 그 주차에 바로 붙일 수 있습니다. 미납은 <b>회비 납부 지연</b> 태그를 제안합니다.</p>';
@@ -11964,7 +11970,16 @@ function adminCheck(id, pw){
 function adminSession(){
   try {
     var o = JSON.parse(localStorage.getItem(ADMIN_KEY) || 'null');
-    if (o && o.id) return o;
+    if (o && o.id){
+      /* 계정은 admin 하나 — 예전에 저장된 세션(부총무·총무·subadmin 등)도
+         지금 계정 이름(관리자)으로 보여 준다. */
+      for (var i = 0; i < ADMIN_USERS.length; i++){
+        if (adminNormId(ADMIN_USERS[i].id) === adminNormId(o.id)){
+          return {id: ADMIN_USERS[i].id, name: ADMIN_USERS[i].name, at: o.at};
+        }
+      }
+      return {id: ADMIN_USERS[0].id, name: ADMIN_USERS[0].name, at: o.at};
+    }
   } catch (e){}
   return null;
 }
@@ -12027,6 +12042,8 @@ function applyAdminUI(){
   if (typeof document !== 'undefined' && document.body && document.body.classList){
     document.body.classList.toggle('isadmin', on);
   }
+  /* 로그아웃했는데 💾 데이터 탭에 남아 있으면 오늘 일지로 돌려보낸다 */
+  if (!on && ui.tab === 'data'){ try { showTab('today'); } catch (e){} }
   var ico = $('#adminIco'); if (ico) ico.textContent = on ? '🔓' : '🔐';
   var tx = $('#adminTxt'); if (tx) tx.textContent = on ? (adminName() || '관리자') : '관리자';
   var ab = $('#btnAdmin'); if (ab) ab.classList.toggle('on', on);
