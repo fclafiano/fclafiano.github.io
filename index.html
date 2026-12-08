@@ -175,9 +175,9 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .kings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .kings-grid.one{grid-template-columns:1fr}
 .kings-year{margin-bottom:7px}
-.kcard.wide{width:100%;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;text-align:left}
+.kcard.wide{width:100%;flex-direction:row;align-items:center;gap:10px;padding:9px 12px;text-align:left;min-height:0}
 .kcard.wide .klabel{order:0;margin:0;font-size:11px;flex:none}
-.kcard.wide .kava{order:1;width:44px;height:44px;flex:none;margin:0}
+.kcard.wide .kava{order:1;width:42px;height:42px;flex:none;margin:0}
 .kcard.wide .kname{order:2;margin:0;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kcard.wide .knum{order:3;margin:0;font-size:11px;flex:none}
 .kcard.wide .kstat{order:4;margin:0;font-size:13px;flex:none}
@@ -801,7 +801,7 @@ body:not(.isadmin) .lu-legend:not(.lu-ro-note){display:none}
 .wxsrc{font-size:10px;color:var(--dim)}
 .wxline{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
 
-/* ---------- 🏆 MOM 투표 ---------- */
+/* ---------- 🏆 오늘의 MOM (관리자 지정) ---------- */
 .momhero{position:relative;display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:14px;
   background:radial-gradient(130% 140% at 8% -10%,rgba(242,193,78,.24),rgba(242,193,78,.05) 52%,transparent),#0e1712;
   border:1px solid rgba(242,193,78,.38)}
@@ -4649,7 +4649,7 @@ function momCardDraw(ctx, o){
   ctx.fillStyle = '#f2c14e';
   ctx.font = '900 26px ' + CARD_FONT;
   ccText(ctx, "TODAY'S MOM", boxX + 306, boxY + 86);
-  var momName = (o.mom && o.mom.name) ? o.mom.name : 'MOM 투표 없음';
+  var momName = (o.mom && o.mom.name) ? o.mom.name : 'MOM 미정';
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 58px ' + CARD_FONT;
   ccText(ctx, momName, boxX + 306, boxY + 156);
@@ -4657,7 +4657,7 @@ function momCardDraw(ctx, o){
   ctx.font = '700 30px ' + CARD_FONT;
   var momSub = o.mom
     ? ((o.mom.number ? '#' + o.mom.number + ' · ' : '') + o.mom.votes + '표' + (o.momTotal ? ' / ' + o.momTotal + '명 참여' : ''))
-    : '경기 후 MOM 투표를 열어 주세요';
+    : '운영진이 경기 후 MOM 을 지정합니다';
   ccText(ctx, momSub, boxX + 306, boxY + 206);
   if (o.mom){
     ctx.fillStyle = 'rgba(242,193,78,0.92)';
@@ -14516,7 +14516,7 @@ function homeExtraHtml(g, sm){
         '<span class="attpill s">🛡 ' + last.totals.walls + '</span>' +
         '<b class="pts">공P ' + last.totals.ap + '</b>' +
       '</div>' +
-      '<div class="hhx-sub">' + (mom ? ('🏆 MOM <b>' + esc(mom.name) + '</b> · ' + mom.votes + '표') : '🏆 MOM 투표 기록 없음') +
+      '<div class="hhx-sub">' + (mom ? ('🏆 MOM <b>' + esc(mom.name) + '</b>' + (mom.admin ? ' · 운영진 지정' : ' · ' + mom.votes + '표')) : '🏆 MOM 미정') +
         ' · 기록 인원 ' + last.totals.players + '명</div>' +
       '</div>';
   }
