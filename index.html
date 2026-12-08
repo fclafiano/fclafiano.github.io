@@ -2176,6 +2176,8 @@ function adminSessionClear(){lsDel(ADMIN_SESSION_KEY);}
 function apiToken(){var s=sessionGet();return s?String(s.token):'';}
 function apiAdminToken(){var a=adminSessionGet();return a?String(a.token):'';}
 function authMigrate(){if(lsGet(AUTH_KEY_LEGACY))lsDel(AUTH_KEY_LEGACY);if(lsGet(ADMIN_KEY_LEGACY))lsDel(ADMIN_KEY_LEGACY);}
+function memberByName(name){var want=String(name||'').replace(/\s+/g,'');if(!want)return null;var list=(state&&state.members)||[];for(var i=0;i<list.length;i++){if(String(list[i].name||'').replace(/\s+/g,'')===want)return list[i];}
+return null;}
 function authMember(){return sessionGet();}
 function authName(){var a=sessionGet();return a?String(a.name):'';}
 function authClear(){sessionClear();try{state=defaultState();}catch(eS){}
