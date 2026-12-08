@@ -173,6 +173,15 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .ktab.on{background:rgba(242,193,78,.16);color:#ffe1a3}
 .kings-note{font-size:9.5px;color:var(--dim);text-align:right;line-height:1.25}
 .kings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kings-grid.one{grid-template-columns:1fr}
+.kings-year{margin-bottom:7px}
+.kcard.wide{width:100%;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;text-align:left}
+.kcard.wide .klabel{order:0;margin:0;font-size:11px;flex:none}
+.kcard.wide .kava{order:1;width:44px;height:44px;flex:none;margin:0}
+.kcard.wide .kname{order:2;margin:0;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kcard.wide .knum{order:3;margin:0;font-size:11px;flex:none}
+.kcard.wide .kstat{order:4;margin:0;font-size:13px;flex:none}
+.kcard.wide .kgo{order:5;position:static;margin:0;flex:none}
 .kcard{position:relative;border:1px solid var(--line);border-radius:12px;background:#0e1712;padding:14px 5px 8px;text-align:center;min-height:128px;display:flex;flex-direction:column;align-items:center}
 .kcard .klabel{font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#ffd98a;margin-bottom:1px;white-space:nowrap}
 .kcard .kava{position:relative;width:46px;height:46px;margin:9px 0 4px}
@@ -723,6 +732,9 @@ details.card[open] summary{margin-bottom:9px}
 .lu-empty-note span{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.62)}
 .lu-foot{display:flex;gap:6px;margin-top:10px}
 .lu-foot .btn{flex:1;font-size:11.5px;padding:9px 6px;white-space:nowrap}
+.lu-ro-note{display:none}
+body:not(.isadmin) .lu-ro-note{display:block}
+body:not(.isadmin) .lu-legend:not(.lu-ro-note){display:none}
 .lu-mode{margin-top:8px;font-size:11px;line-height:1.55;border-radius:9px;padding:7px 10px;background:#0b130e;border:1px solid var(--line);color:var(--muted);letter-spacing:-.1px}
 .lu-mode b{color:#dcece3}
 .lu-mode.draft{border-color:rgba(242,193,78,.4);background:rgba(242,193,78,.07);color:#e8d9a8}
@@ -1011,6 +1023,26 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 .ev-q-h span{margin-left:auto;font-size:10.5px;font-weight:800;color:#e7d8b4;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev-q .qchips{margin-top:7px;gap:4px;overflow:visible}
 .ev-q .qchips .qchip{flex:1 1 0;min-width:0;padding:8px 2px;font-size:12px}
+/* 🗳️ 1~6쿼터 드래그 선택 — 끌어서 시작~끝, 한 칸 탭이면 그 쿼터만 (2026-12-08) */
+.qslide{margin-top:7px;-webkit-user-select:none;user-select:none}
+.qslide-track{position:relative;touch-action:none;border:1px solid var(--line);border-radius:12px;
+  background:#0b130e;padding:4px}
+.qslide-fill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:9px;opacity:0;
+  background:linear-gradient(180deg,rgba(242,193,78,.45),rgba(242,193,78,.22));
+  border:1px solid rgba(242,193,78,.6);box-shadow:0 2px 10px -6px rgba(242,193,78,.9);
+  transition:left .07s linear,width .07s linear,opacity .12s;pointer-events:none;z-index:0}
+.qslide .qchips{gap:0;overflow:visible;position:relative;z-index:1;padding:0}
+.qslide .qchips .qchip{flex:1 1 0;min-width:0;padding:10px 2px;border:0;background:transparent;
+  border-radius:8px;color:#9db3a7;font-size:12px;font-weight:800;pointer-events:none;line-height:1.1}
+.qslide .qchips .qchip.on{color:#2a1c05;background:transparent}
+.qslide .qchips .qchip.on em{color:#4a3208}
+.qhandle{position:absolute;top:2px;bottom:2px;width:9px;margin-left:-4.5px;border-radius:6px;opacity:0;
+  background:linear-gradient(180deg,#ffe08a,#e8a92f);box-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2;
+  pointer-events:none;transition:left .07s linear,opacity .12s}
+.qslide-cap{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:10px;font-weight:700;color:var(--dim)}
+.qquick{display:flex;gap:6px;margin-top:6px}
+.qquick .btn{flex:1;font-size:11.5px;padding:8px 4px}
+.qslide-cap b{margin-left:auto;font-size:11px;color:#ffe6ab;font-variant-numeric:tabular-nums}
 .ev-q .qchip.on{border-color:rgba(242,193,78,.75);background:rgba(242,193,78,.2);color:#ffeec2}
 .ev-save{margin-top:8px;width:100%;font-family:inherit;font-size:12.5px;font-weight:900;padding:10px 6px;
   border-radius:11px;border:1px solid rgba(242,193,78,.55);background:rgba(242,193,78,.18);color:#ffeec2;letter-spacing:-.2px}
@@ -1327,6 +1359,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 .fee-mine.unpaid{border-color:rgba(255,107,107,.4);background:var(--red-t)}
 .fee-mine.unpaid b{color:#ffb3b3}
 .feecounts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.feecounts.two{grid-template-columns:repeat(2,1fr)}
 .feecounts .fc{border:1px solid var(--line);border-radius:11px;background:#0e1712;padding:7px 4px;text-align:center}
 .feecounts .fc b{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
 .feecounts .fc span{font-size:10px;color:var(--muted)}
@@ -1512,18 +1545,6 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 </header>
 
 <main class="app">
-  <!-- ================= 👑 이달의 왕 (첫 화면) ================= -->
-  <section class="kings" id="monthlyKings" aria-label="이달의 득점왕·도움왕·리워드왕" style="display:none">
-    <div class="kings-head">
-      <div class="kings-tabs" id="kingsTabs" role="tablist" aria-label="이달의 / 지난달">
-        <button type="button" class="ktab on" id="kingsTab0" data-m="0" role="tab">12월</button>
-        <button type="button" class="ktab" id="kingsTab1" data-m="-1" role="tab">11월</button>
-      </div>
-      <div class="kings-note" id="kingsNote">⚽ FC 라피아노</div>
-    </div>
-    <div class="kings-grid" id="kingsGrid"></div>
-  </section>
-
   <!-- ================= 🏠 홈 (소식·공지) ================= -->
   <section class="view on" id="view-home">
     <div class="home-hero" id="homeHero"></div>
@@ -1579,20 +1600,30 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
           <button type="button" class="vopt x" data-v="X"><span>🔴 불참 ✕</span><b>미참</b><em>이번 주 불참</em></button>
         </div>
         <div class="qpick" id="voteQuarterBox">
-          <div class="qpick-h"><b>🗳️ 참석 쿼터 선택</b><span id="voteQuarterSum">1~6쿼터</span></div>
-          <div class="qchips" id="voteQuarterChips" role="group" aria-label="참석 쿼터 선택">
-            <button type="button" class="qchip" data-q="1">1Q</button>
-            <button type="button" class="qchip" data-q="2">2Q</button>
-            <button type="button" class="qchip" data-q="3">3Q</button>
-            <button type="button" class="qchip" data-q="4">4Q</button>
-            <button type="button" class="qchip" data-q="5">5Q</button>
-            <button type="button" class="qchip" data-q="6">6Q</button>
+          <div class="qpick-h"><b>🗳️ 참석 쿼터</b><span id="voteQuarterSum">1~6쿼터</span></div>
+          <div class="qslide" id="voteQSlider">
+            <div class="qslide-track" id="voteQTrack">
+              <div class="qslide-fill" id="voteQFill"></div>
+              <div class="qchips" id="voteQuarterChips" role="group" aria-label="참석 쿼터 선택">
+                <button type="button" class="qchip" data-q="1">1Q</button>
+                <button type="button" class="qchip" data-q="2">2Q</button>
+                <button type="button" class="qchip" data-q="3">3Q</button>
+                <button type="button" class="qchip" data-q="4">4Q</button>
+                <button type="button" class="qchip" data-q="5">5Q</button>
+                <button type="button" class="qchip" data-q="6">6Q</button>
+              </div>
+              <span class="qhandle" id="voteQH1" aria-hidden="true"></span>
+              <span class="qhandle" id="voteQH2" aria-hidden="true"></span>
+            </div>
+            <div class="qslide-cap"><span>👆 끌어서 시작~끝 · 한 칸만 누르면 그 쿼터</span><b id="voteQCap"></b></div>
           </div>
-          <div class="qrange">
+          <div class="qquick">
+            <button type="button" class="btn" id="btnVoteQAll">1~6쿼터 전체</button>
+            <button type="button" class="btn" id="btnVoteQClear">쿼터 비우기</button>
+          </div>
+          <div class="qrange" style="display:none">
             <label class="qf">시작 <select id="voteQFrom" aria-label="시작 쿼터"></select></label>
             <label class="qf">끝 <select id="voteQTo" aria-label="끝 쿼터"></select></label>
-            <button type="button" class="btn" id="btnVoteQAll">1~6쿼터</button>
-            <button type="button" class="btn" id="btnVoteQClear">초기화</button>
           </div>
         </div>
         <div class="field" style="margin-top:9px">
@@ -1631,6 +1662,18 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
 
   <!-- ================= TAB 1 ================= -->
   <section class="view" id="view-today">
+    <!-- 👑 연간 리워드왕 · 🏆 월별 리워드왕 (2026-12-08 리워드 탭으로 이동) -->
+    <section class="kings" id="rewardKings" aria-label="리워드왕">
+      <div class="kings-head">
+        <div class="kings-tabs" id="rewardKingTabs" role="tablist" aria-label="이번 달 / 지난달">
+          <button type="button" class="ktab on" id="rkTab0" data-m="0" role="tab">12월</button>
+          <button type="button" class="ktab" id="rkTab1" data-m="-1" role="tab">11월</button>
+        </div>
+        <div class="kings-note" id="rkNote">리워드 점수 1위</div>
+      </div>
+      <div class="kings-year" id="rewardYearWrap"></div>
+      <div class="kings-grid one" id="rewardMonthWrap"></div>
+    </section>
     <div class="errbar" id="storageWarn" style="display:none">⚠️ 이 브라우저에서는 자동 저장이 막혀 있습니다. 앱은 그대로 쓸 수 있지만 새로고침하면 입력한 내용이 사라집니다. 작업 후 <b>데이터 → JSON 백업</b>으로 파일을 받아 두세요.</div>
     <div class="robanner" id="rewardRoBanner">🔒 <span><b>읽기 전용</b> — 출결·태그·점수·AI 캡처는 운영진(관리자)만 수정할 수 있습니다. 관리자로 로그인하면 수정 버튼이 나타납니다.</span></div>
     <div class="card">
@@ -1872,7 +1915,6 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     <div class="bulkbar sportbulk">
       <button type="button" class="btn bulkbtn micbtn" id="btnSportVoice">🎤 음성 기록</button>
       <button type="button" class="btn bulkbtn" id="btnSportLog">📋 운동 일지</button>
-      <button type="button" class="btn bulkbtn mombtn" id="btnMomJump">🏆 MOM 투표</button>
       <button type="button" class="btn bulkbtn" id="btnMakeCard">📸 결과 카드</button>
       <button type="button" class="btn bulkbtn capbtn" id="btnSportCaptureAI">📷 운동 캡처 자동인식</button>
     </div>
@@ -1894,28 +1936,40 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     </div>
     <div class="stats" id="sportStats"></div>
 
-    <div class="card momcard" id="momCard" style="margin-top:11px">
-      <h3>🏆 오늘 경기 MOM 투표 <span class="sub" id="momSub"></span></h3>
-      <div id="momBody"></div>
-      <div class="momform">
-        <div class="field">
-          <label>내 이름 (투표자)</label>
-          <select id="momVoterSel"></select>
-        </div>
-        <input type="search" id="momSearch" placeholder="MOM 선수 검색 (초성 가능: ㅇㅁㅎ)" autocomplete="off">
-        <div class="momchips" id="momChips"></div>
-        <button type="button" class="btn wide primary" id="btnMomVote">🏆 이 선수에게 MOM 한 표</button>
-        <p class="hint" id="momHint">이 기기에서 한 표만 행사할 수 있고, 다시 투표하면 내 표만 바뀝니다.</p>
-      </div>
-    </div>
-
     <div class="mlist" id="sportList" style="margin-top:10px"></div>
     <div class="legend">⚽ 골 · 🎯 어시 · 🛡 디월(실점방어) &nbsp;|&nbsp; O/△/□ 배지는 리워드 탭 출석, 공격P = 골 + 어시</div>
   </section>
 
   <!-- ================= SPORT 2 ================= -->
   <section class="view" id="view-sportrank">
-    <div id="momRibbon"></div>
+    <div class="card momcard" id="momCard" style="margin:0 0 12px">
+      <h3>🏆 오늘의 MOM <span class="sub" id="momSub"></span></h3>
+      <div id="momBody"></div>
+      <div class="momform admin-only" id="momAdminForm" style="display:none">
+        <div class="field">
+          <label>MOM 선수 지정 <span class="labelyear">운영진</span></label>
+          <select id="momPickSel"></select>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button type="button" class="btn primary" id="btnMomPickSave" style="flex:1">🏆 이 선수를 MOM 으로</button>
+          <button type="button" class="btn" id="btnMomPickClear">해제</button>
+        </div>
+        <p class="hint" id="momAdminHint">선수를 골라 지정하면 모든 회원 화면에 바로 보입니다.</p>
+      </div>
+    </div>
+    <div id="momRibbon" style="display:none"></div>
+    <!-- 👑 이달의 왕 — ⚽ 운동 랭킹에서만 (MOM 카드 아래) -->
+  <section class="kings" id="monthlyKings" aria-label="이달의 득점왕·도움왕·수비왕" style="display:none">
+    <div class="kings-head">
+      <div class="kings-tabs" id="kingsTabs" role="tablist" aria-label="이달의 / 지난달">
+        <button type="button" class="ktab on" id="kingsTab0" data-m="0" role="tab">12월</button>
+        <button type="button" class="ktab" id="kingsTab1" data-m="-1" role="tab">11월</button>
+      </div>
+      <div class="kings-note" id="kingsNote">⚽ FC 라피아노</div>
+    </div>
+    <div class="kings-grid" id="kingsGrid"></div>
+  </section>
+
     <div class="card">
       <h3>🏅 <span id="sportRankTitle">2026 운동 랭킹</span> <span class="sub" id="sportRankSub"></span></h3>
       <div class="searchbar" style="margin-bottom:6px">
@@ -1972,7 +2026,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
         <button type="button" class="lu-q" data-q="5">5Q</button>
         <button type="button" class="lu-q" data-q="6">6Q</button>
       </div>
-      <div class="lu-tools">
+      <div class="lu-tools admin-only">
         <select id="luFormation" aria-label="포메이션">
           <option value="4-3-3">4-3-3</option>
           <option value="4-4-2">4-4-2</option>
@@ -1981,10 +2035,10 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
         </select>
         <button type="button" class="lu-auto" id="btnLuAuto">⚡ 2026 기록 기반 자동 스쿼드</button>
       </div>
-      <div class="lu-tools2">
+      <div class="lu-tools2 admin-only">
         <button type="button" class="lu-rotate" id="btnLuRotate">🔄 6쿼터 자동 로테이션</button>
       </div>
-      <label class="lu-supp" id="luSuppWrap"><input type="checkbox" id="luSupplement" checked> 참석 투표가 적으면 2026 출석 상위 회원으로 보충</label>
+      <label class="lu-supp admin-only" id="luSuppWrap"><input type="checkbox" id="luSupplement" checked> 참석 투표가 적으면 2026 출석 상위 회원으로 보충</label>
     </div>
 
     <div class="lu-pitchwrap">
@@ -1998,12 +2052,13 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
     <div class="lu-rot" id="luRot"></div>
     <div class="lu-foot">
       <button type="button" class="btn primary" id="btnLuCard">📸 라인업 카드</button>
-      <button type="button" class="btn" id="btnLuCopyQ">📋 다른 쿼터로 복사</button>
+      <button type="button" class="btn admin-only" id="btnLuCopyQ">📋 다른 쿼터로 복사</button>
       <button type="button" class="btn admin-only" id="btnLuShare">☁️ 팀에 저장</button>
     </div>
     <div class="lu-saveinfo" id="luSaveInfo"></div>
     <div class="lu-summary" id="luSummary"></div>
     <div class="lu-mode" id="luModeNote"></div>
+    <p class="lu-legend lu-ro-note">🔒 라인업은 <b>관리자(운영진)</b>만 짜고 고칠 수 있어요. 짜여진 라인업과 <b>📸 라인업 카드</b>는 누구나 볼 수 있습니다.</p>
     <p class="lu-legend">빈 자리나 선수를 <b>누르면</b> 그 자리에 넣을 회원을 고를 수 있습니다. ⚡ 자동 스쿼드는 <b>투표 ○·△</b> 참석자(없으면 2026 출석 상위)를 <b>공격P·디월·출석</b>으로 평가해 RED·BLUE를 스네이크 드래프트로 나누고, △(1~5쿼터) 참석자는 6쿼터에 넣지 않습니다. 🔄 <b>6쿼터 자동 로테이션</b>은 11명이 넘는 참석자를 1~6쿼터에 <b>출전 쿼터 수가 고르게</b> 돌리고, 빠지는 인원을 <b>🪑 벤치/대기</b>로 보여 줍니다. 포지션을 입력한 회원은 그 자리에 우선 배치하고, 미입력자는 기록으로 추정합니다.</p>
   </section>
   <!-- ================= 👤 프로필 ================= -->
@@ -2651,6 +2706,12 @@ function feeSummary(year, month){
   return {year:y, month:m, opened: feeMonthOpened(y, m), paid:paid, exempt:exempt, unpaid:unpaid, none:none,
           total:(state.members || []).length};
 }
+/* 화면 표시용 — 면제는 화면에서 '납부'로 합산한다 (2026-12-08 운영진 요청: 면제는 노출하지 않음)
+   데이터(status 'exempt')는 그대로 두고 표시만 통일한다. */
+function feePaidView(sm){
+  return {paid: (sm.paid || []).concat(sm.exempt || []), unpaid: sm.unpaid || [], exempt: (sm.paid || []).concat(sm.exempt || [])};
+}
+function feeStatusView(st){ return (st === 'exempt') ? 'paid' : st; }
 /* 📋 미납 독려 카톡 문구 */
 function feeReminderText(year, month){
   var y = (year === undefined ? activeYear() : Number(year));
@@ -2667,8 +2728,6 @@ function feeReminderText(year, month){
     lines.push('아직 납부하지 않으신 회원: ' + names.join(', ') + ' (' + names.length + '명)');
     lines.push('회비는 매월 5일까지 납부 부탁드립니다. 납부 후 총무에게 알려 주세요.');
   }
-  var exempt = sm.exempt.map(function(x){ return x.name; });
-  if (exempt.length) lines.push('면제: ' + exempt.join(', '));
   return lines.join('\n');
 }
 /* 납부일이 속한 달의 일요일 중 가장 가까운 주차 (없으면 그 해에서 가장 가까운 주차) */
@@ -3977,8 +4036,11 @@ function wxRenderBadge(){
 }
 
 /* =========================================================
-   🏆 오늘 경기 MOM(Man of the Match) 투표 — 로그인 없이 누구나 1표
-   state.years[연도].mom = { "49": { 투표자ID: {pick, name, ts, upd} } }
+   🏆 오늘의 MOM — 2026-12-08부터 회원 투표 없이 **관리자가 직접 지정**한다.
+   state.years[연도].mom = { "49": { 회원ID: {pick, name, ts, upd} } }
+   · 관리자 지정은 '지정한 선수를 그 선수 자신이 고른 한 줄'(pick === 키)로 저장한다.
+     (서버 saveMom 이 명단에 있는 회원만 받기 때문에, 서버를 고치지 않고 쓰는 방법)
+   · momPickInfo() 가 그 줄을 먼저 찾고, 없으면 예전 투표 집계에서 1위를 쓴다.
    ========================================================= */
 var MOM_ME_KEY = 'fcRapianoMomMe_v1';
 var momImgCache = {};
@@ -4031,12 +4093,13 @@ function momPickName(y, w, mid){
   });
   return out;
 }
-/* 득표 집계 — 표 많은 순, 같으면 먼저 표를 받은 순. 같은 표 수는 같은 순위 */
+/* 득표 집계 — 예전(회원 투표) 주차의 표 집계. 표 많은 순, 같으면 먼저 표를 받은 순 */
 function momTally(y, w){
   var map = momMap(y, w, false), by = {}, rows = [];
   Object.keys(map).forEach(function(vid){
     var e = map[vid] || {}, mid = String(e.pick || '');
     if (!mid) return;
+    if (mid === String(vid)) return;          /* 관리자 지정 줄은 표로 세지 않는다 */
     if (!by[mid]) by[mid] = {mid: mid, votes: 0, first: ''};
     by[mid].votes++;
     var t = String(e.ts || '');
@@ -4066,7 +4129,36 @@ function momTally(y, w){
   });
   return rows;
 }
-function momLeader(y, w){ var t = momTally(y, w); return t.length ? t[0] : null; }
+/* 관리자가 지정한 MOM 한 줄 (pick === 투표자 키) */
+function momAdminPickRow(y, w){
+  var map = momMap(y, w, false);
+  var keys = Object.keys(map);
+  for (var i = 0; i < keys.length; i++){
+    var k = keys[i], e = map[k] || {};
+    if (String(e.pick) === String(k)){
+      var m = null;
+      try { m = memberById(k); } catch (e2){ m = null; }
+      var name = (m && m.name) || String(e.name || '') || '?';
+      var p = profileOf(name) || {};
+      return {mid: String(k), name: name, votes: 1, admin: true,
+              avatar: (m && m.avatar) || p.avatar || '', number: String((m && m.number) || p.number || ''),
+              at: String(e.upd || e.ts || '')};
+    }
+  }
+  return null;
+}
+/* 화면에 보여 줄 MOM — 관리자 지정 우선, 없으면 예전 투표 1위 */
+function momPickInfo(y, w){
+  var adm = null;
+  try { adm = momAdminPickRow(y, w); } catch (e){ adm = null; }
+  if (adm) return adm;
+  var t = momTally(y, w);
+  if (!t.length) return null;
+  var top = t[0];
+  return {mid: top.mid, name: top.name, votes: top.votes, admin: false,
+          avatar: top.avatar, number: top.number, at: ''};
+}
+function momLeader(y, w){ return momPickInfo(y, w); }
 function momCount(y, w){ return Object.keys(momMap(y, w, false)).length; }
 function momVoter(){
   try { return String(localStorage.getItem(MOM_ME_KEY) || ''); } catch (e){ return ''; }
@@ -4093,134 +4185,124 @@ function renderMomBody(){
   var box = $('#momBody');
   if (!box) return;
   var y = activeYear(), w = ui.week;
-  var tally = momTally(y, w), total = momCount(y, w), leader = tally.length ? tally[0] : null;
+  var pick = null;
+  try { pick = momPickInfo(y, w); } catch (e){ pick = null; }
   var sub = $('#momSub');
-  if (sub) sub.textContent = total ? (total + '명 참여 · ' + w + '주차') : (w + '주차 · 로그인 없이 1표');
+  if (sub) sub.textContent = w + '주차' + (pick ? ' · ' + (pick.admin ? '운영진 지정' : pick.votes + '표') : '');
   var html = '';
-  if (leader){
-    html += '<div class="momhero">' +
-      '<div class="momava"><span class="crown">👑</span>' + momAvatarHtml(leader.name, leader.avatar) + '</div>' +
-      '<div class="mominfo"><span class="lab">오늘의 MOM</span><b>' + esc(leader.name) + '</b>' +
-        '<em>' + (leader.number ? '#' + esc(leader.number) + ' · ' : '') + leader.votes + '표</em></div>' +
-      '<div class="momcount"><b>' + leader.votes + '</b><span>표</span></div>' +
-      '</div>';
+  if (pick){
+    html += '<div class="momhero"' + (pick.mid ? ' data-mom-card="' + esc(pick.mid) + '" role="button" tabindex="0"' : '') + '>' +
+      '<div class="momava"><span class="crown">👑</span>' + momAvatarHtml(pick.name, pick.avatar) + '</div>' +
+      '<div class="mominfo"><span class="lab">오늘의 MOM</span><b>' + esc(pick.name) + '</b>' +
+        '<em>' + (pick.number ? '#' + esc(pick.number) + ' · ' : '') + (pick.admin ? '운영진 지정' : pick.votes + '표') + '</em></div>' +
+      '<div class="momcount"><b>' + esc(pick.admin ? '🏆' : pick.votes) + '</b><span>' + (pick.admin ? '지정' : '표') + '</span></div>' +
+      '</div>' +
+      '<p class="hint momcardgo">👆 눌러서 <b>' + esc(pick.name) + '</b> 피파 카드 보기</p>';
   } else {
-    html += '<div class="momempty">🏆 아직 표가 없어요.<br><span>오늘 제일 잘한 선수에게 첫 한 표를 던져 주세요!</span></div>';
+    html += '<div class="momempty">🏆 MOM 미정<br><span>' + (isAdmin() ? '아래에서 오늘의 MOM 을 지정해 주세요.' : '운영진이 경기 후 지정합니다.') + '</span></div>';
   }
-  if (tally.length > 1){
-    var max = tally[0].votes || 1;
-    html += '<div class="momrank">';
-    tally.slice(0, 5).forEach(function(r){
-      html += '<div class="momrow' + (r.rank === 1 ? ' top' : '') + '">' +
-        '<span class="rk">' + r.rank + '</span>' +
-        '<span class="nm">' + esc(r.name) + '</span>' +
-        '<span class="bar"><i style="width:' + Math.max(8, Math.round(r.votes / max * 100)) + '%"></i></span>' +
-        '<span class="vv">' + r.votes + '표</span></div>';
-    });
-    html += '</div>';
+  /* 예전(회원 투표) 주차만 표 순위를 함께 보여 준다 */
+  if (!pick || !pick.admin){
+    var tally = [];
+    try { tally = momTally(y, w); } catch (eT){ tally = []; }
+    if (tally.length > 1){
+      var max = tally[0].votes || 1;
+      html += '<div class="momrank">';
+      tally.slice(0, 5).forEach(function(r){
+        html += '<div class="momrow' + (r.rank === 1 ? ' top' : '') + '">' +
+          '<span class="rk">' + r.rank + '</span>' +
+          '<span class="nm">' + esc(r.name) + '</span>' +
+          '<span class="bar"><i style="width:' + Math.max(8, Math.round(r.votes / max * 100)) + '%"></i></span>' +
+          '<span class="vv">' + r.votes + '표</span></div>';
+      });
+      html += '</div>';
+    }
   }
   box.innerHTML = html;
 }
-function momCandidates(){
-  var w = getWeek(ui.week);
-  var list = sortMembers(state.members || []);
-  var att = [], rest = [];
-  list.forEach(function(m){ (w.att && w.att[m.id] ? att : rest).push(m); });
-  return att.concat(rest);
-}
-function renderMomChips(){
-  var box = $('#momChips');
+/* 관리자용 MOM 지정 폼 */
+function renderMomAdminForm(){
+  var box = $('#momAdminForm');
   if (!box) return;
-  var tally = momTally(activeYear(), ui.week), votes = {};
-  tally.forEach(function(r){ votes[r.mid] = r.votes; });
-  var q = String(ui.momSearch || '').trim();
-  var list = momCandidates().filter(function(m){ return !q || matchName(m.name, q); }).slice(0, 80);
-  if (!list.length){ box.innerHTML = '<div class="momempty small">해당하는 선수가 없습니다.</div>'; return; }
-  box.innerHTML = list.map(function(m){
-    var p = profileOf(m.name) || {};
-    var av = m.avatar || p.avatar || '';
-    var on = String(ui.momPick) === String(m.id);
-    return '<button type="button" class="momchip' + (on ? ' on' : '') + '" data-mom-pick="' + esc(m.id) + '">' +
-      (av ? '<img src="' + esc(av) + '" alt="">' : '<span class="ini">' + esc(String(m.name).charAt(0)) + '</span>') +
-      '<span>' + esc(m.name) + '</span>' +
-      (votes[m.id] ? '<em>' + votes[m.id] + '표</em>' : '') +
-      '</button>';
-  }).join('');
-}
-function renderMomForm(){
-  var sel = $('#momVoterSel');
+  var sel = $('#momPickSel');
   if (sel){
-    var keep = sel.value || momVoter() || '';
-    sel.innerHTML = '<option value="">내 이름 선택</option>' + sortMembers(state.members || []).map(function(m){
+    var keep = sel.value || (momPickInfo(activeYear(), ui.week) || {}).mid || '';
+    sel.innerHTML = '<option value="">MOM 선수 선택…</option>' + sortMembers(state.members || []).map(function(m){
       return '<option value="' + esc(m.id) + '">' + esc(m.name) + (m.number ? ' #' + esc(m.number) : '') + '</option>';
     }).join('');
     if (keep && memberById(keep)) sel.value = keep;
   }
-  var hint = $('#momHint');
+  var hint = $('#momAdminHint');
   if (hint){
-    var my = momMyPick(activeYear(), ui.week);
-    var m = my ? memberById(my) : null;
-    var me = momVoter() ? memberById(momVoter()) : null;
-    hint.textContent = my
-      ? ((me ? me.name + '님은 ' : '이 기기는 ') + (m ? m.name : '?') + '에게 한 표를 줬어요. 다른 선수를 눌러 다시 투표하면 내 표만 바뀝니다.')
-      : '이 기기에서 한 표만 행사할 수 있고, 다시 투표하면 내 표만 바뀝니다.';
+    var pick = momPickInfo(activeYear(), ui.week);
+    hint.textContent = pick
+      ? (pick.name + ' 님이 이번 주 MOM 입니다. 다른 선수를 골라 다시 지정할 수 있어요.')
+      : '아직 MOM 이 없습니다. 선수를 골라 지정하면 모든 회원 화면에 바로 보입니다.';
   }
-  renderMomChips();
 }
 function renderMom(){
   if (!HAS_DOM) return;
   if (!$('#momBody')) return;
+  var form = $('#momAdminForm');
+  if (form) form.style.display = isAdmin() ? '' : 'none';
   renderMomBody();
-  renderMomForm();
+  if (isAdmin()) renderMomAdminForm();
 }
-function momPickMember(mid){
-  ui.momPick = String(mid || '');
-  renderMomChips();
-  var el = $('#momChips');
-  if (el && ui.momPick){
-    var chip = null;
-    try { chip = el.querySelector('[data-mom-pick="' + ui.momPick + '"]'); } catch (e){ chip = null; }
-    if (chip && chip.scrollIntoView) { try { chip.scrollIntoView({block: 'nearest'}); } catch (e){} }
-  }
+/* 관리자 지정 — 예전에 지정한 줄은 지우고 새 선수 한 줄만 남긴다 */
+function momPost(body, cb){
+  if (typeof syncPostJson !== 'function'){ cb(new Error('연결 없음'), null); return; }
+  syncPostJson(body, cb);
 }
-function momVote(){
-  var sel = $('#momVoterSel');
-  var voter = sel ? String(sel.value || '') : '';
-  var pick = String(ui.momPick || '');
-  if (!voter){ toast('내 이름을 먼저 선택하세요'); if (sel && sel.focus) sel.focus(); return; }
-  if (!pick){ toast('MOM 선수를 선택하세요'); return; }
-  var vm = memberById(voter), pm = memberById(pick);
+function momStaleAdminKeys(y, w, keepMid){
+  var map = momMap(y, w, false), out = [];
+  Object.keys(map).forEach(function(k){
+    var e = map[k] || {};
+    if (String(e.pick) === String(k) && String(k) !== String(keepMid || '')) out.push(k);
+  });
+  return out;
+}
+function momSetPick(mid, btn){
+  if (!requireAdmin()) return;
   var y = activeYear(), w = ui.week;
-  var btn = $('#btnMomVote'), label = btn ? btn.textContent : '';
-  if (btn){ btn.disabled = true; btn.textContent = '투표 저장 중…'; }
-  momSetVoter(voter);
-  function finish(ok, res){
-    if (btn){ btn.disabled = false; btn.textContent = label || '🏆 이 선수에게 MOM 한 표'; }
-    if (!ok){
-      toast('MOM 투표 저장 실패 — 연결을 확인해 주세요');
-      var h0 = $('#momHint');
-      if (h0) h0.textContent = '서버에 저장하지 못했습니다. 잠시 후 다시 눌러 주세요.';
-      return;
-    }
-    momSetMap(y, w, res.mom || {});
-    saveNow();
-    if (y === activeYear() && w === ui.week){ renderMom(); try { renderMomRibbon(); } catch (e){} }
-    toast((pm ? pm.name : '선수') + ' MOM 투표 완료!');
-    var h = $('#momHint');
-    if (h) h.textContent = (pm ? pm.name : '') + '에게 한 표를 줬어요. 다시 투표하면 내 표만 바뀝니다.';
+  var m = mid ? memberById(mid) : null;
+  if (mid && !m){ toast('명단에 없는 회원입니다'); return; }
+  var label = btn ? btn.textContent : '';
+  if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  function done(ok){
+    if (btn){ btn.disabled = false; btn.textContent = label; }
+    if (!ok) return;
+    renderMom();
+    try { renderMomRibbon(); } catch (e){}
+    try { renderHomeHero(); } catch (e2){}
+    toast(mid ? ((m ? m.name : '선수') + ' 님을 MOM 으로 지정했습니다') : 'MOM 지정을 해제했습니다');
   }
-  var body = { action: 'saveMom', year: y, week: w, voterId: voter, voterName: vm ? vm.name : '',
-               pickId: pick, pickName: pm ? pm.name : '' };
-  if (typeof syncPostJson === 'function'){
-    syncPostJson(body, function(err, res){
-      if (err || !res || res.ok === false){ finish(false, res); return; }
-      finish(true, res);
+  var stale = momStaleAdminKeys(y, w, mid);
+  function finishSave(){
+    momPost({action:'saveMom', year:y, week:w, voterId:mid || '', voterName:m ? m.name : '',
+             pickId:mid || '', pickName:m ? m.name : ''}, function(err, res){
+      if (err || !res || res.ok === false){
+        toast('MOM 저장 실패 — ' + ((res && res.error) || '연결을 확인해 주세요'));
+        done(false);
+        return;
+      }
+      momSetMap(y, w, res.mom || {});
+      saveCache();
+      done(true);
     });
-  } else {
-    finish(false, null);
   }
+  function delNext(){
+    if (!stale.length){ finishSave(); return; }
+    var k = stale.shift();
+    var km = memberById(k);
+    momPost({action:'saveMom', year:y, week:w, voterId:k, voterName:km ? km.name : '',
+             pickId:'', pickName:''}, function(err, res){
+      if (!err && res && res.ok !== false){ momSetMap(y, w, res.mom || {}); saveCache(); }
+      delNext();
+    });
+  }
+  delNext();
 }
-/* 운동 탭을 열 때 그 주차 MOM 표만 가볍게 새로 읽는다 */
+/* 운동 탭을 열 때 그 주차 MOM 만 가볍게 새로 읽는다 */
 function momRefresh(silent){
   if (!HAS_DOM) return;
   var c = syncCfg();
@@ -5626,15 +5708,16 @@ function renderMomRibbon(){
     html = '<button type="button" class="momribbon" id="btnMomRibbon" data-mom-card="1">' +
       '<span class="mr-ava">' + momAvatarHtml(leader.name, leader.avatar) + '<i>👑</i></span>' +
       '<span class="mr-txt"><em>오늘의 MOM · ' + w + '주차</em><b>' + esc(leader.name) + '</b>' +
-        '<span>' + (leader.number ? '#' + esc(leader.number) + ' · ' : '') + leader.votes + '표' +
-        (total ? ' / ' + total + '명 참여' : '') + '</span></span>' +
+        '<span>' + (leader.number ? '#' + esc(leader.number) + ' · ' : '') +
+        (leader.admin ? '운영진 지정' : (leader.votes + '표' + (total ? ' / ' + total + '명 참여' : ''))) +
+        '</span></span>' +
       '<span class="mr-go">피파카드 ›</span></button>';
   } else {
     html = '<button type="button" class="momribbon empty" id="btnMomRibbon">' +
       '<span class="mr-ava"><span class="ph">🏆</span></span>' +
-      '<span class="mr-txt"><em>오늘의 MOM · ' + w + '주차</em><b>아직 표가 없어요</b>' +
-        '<span>경기 후 제일 잘한 선수에게 첫 한 표를!</span></span>' +
-      '<span class="mr-go">투표하기 ›</span></button>';
+      '<span class="mr-txt"><em>오늘의 MOM · ' + w + '주차</em><b>MOM 미정</b>' +
+        '<span>운영진이 경기 후 지정합니다</span></span>' +
+      '<span class="mr-go">' + (isAdmin() ? '지정하기 ›' : '') + '</span></button>';
   }
   box.innerHTML = html;
 }
@@ -6413,7 +6496,13 @@ function renderLineup(){
     }).join('');
   }
   var note = $('#luEmptyNote');
-  if (note) note.style.display = (node && filled) ? 'none' : 'flex';
+  if (note){
+    note.style.display = (node && filled) ? 'none' : 'flex';
+    var ntitle = note.querySelector('span');
+    if (ntitle) ntitle.textContent = isAdmin()
+      ? '⚡ 자동 스쿼드로 채우거나 빈 자리를 눌러 보세요'
+      : '운영진이 경기 전에 라인업을 짜서 올립니다';
+  }
   renderLuBench(node);
   renderLuRotation(node);
 
@@ -7417,19 +7506,19 @@ function renderFeeCard(){
   var me = authName();
   var mem = me ? memberByName(me) : null;
   if (mem){
-    var st = feeStatusOf(y, m, mem.id);
+    var st0 = feeStatusView(feeStatusOf(y, m, mem.id));
     var e = feeEntryOf(y, m, mem.id);
-    var info = feeStatusInfo(st);
-    var cls = (st === 'none') ? 'none' : st;
+    var info = feeStatusInfo(st0);
+    var cls = (st0 === 'none') ? 'none' : st0;
     mine = '<div class="fee-mine ' + cls + '"><span>내 ' + m + '월 회비</span><b>' + info.mark + ' ' + info.label + '</b>' +
       (e && e.status === 'paid' && e.at ? '<em>' + esc(mdOf(e.at)) + ' 납부</em>' : '') + '</div>';
   } else {
     mine = '<div class="fee-mine none"><span>내 ' + m + '월 회비</span><b>입장하면 내 납부 상태가 보여요</b></div>';
   }
-  var counts = '<div class="feecounts">' +
-    '<div class="fc paid"><b>' + sm.paid.length + '</b><span>✅ 납부</span></div>' +
-    '<div class="fc exempt"><b>' + sm.exempt.length + '</b><span>🎫 면제</span></div>' +
-    '<div class="fc unpaid"><b>' + sm.unpaid.length + '</b><span>⚠️ 미납</span></div>' +
+  var fv = feePaidView(sm);
+  var counts = '<div class="feecounts two">' +
+    '<div class="fc paid"><b>' + fv.paid.length + '</b><span>✅ 납부</span></div>' +
+    '<div class="fc unpaid"><b>' + fv.unpaid.length + '</b><span>⚠️ 미납</span></div>' +
     '</div>';
   var note = sm.opened ? '' : '<p class="hint feenote">' + m + '월 장부는 아직 시작 전입니다. 장부를 열어 납부한 회원을 체크하면 나머지는 <b>미납</b>으로 잡힙니다.</p>';
   box.innerHTML = '<h3>💰 회비 장부 <span class="sub">' + y + '년 ' + m + '월</span></h3>' +
@@ -7442,8 +7531,9 @@ function renderFeeCard(){
 function feeRowHtml(y, m, member){
   var st = feeStatusOf(y, m, member.id);
   var e = feeEntryOf(y, m, member.id);
-  var btns = ['paid','exempt','unpaid'].map(function(k){
-    return '<button type="button" class="fbtn ' + k + (st === k ? ' on' : '') +
+  var stv = feeStatusView(st);
+  var btns = ['paid','unpaid'].map(function(k){
+    return '<button type="button" class="fbtn ' + k + (stv === k ? ' on' : '') +
       '" data-fee-set="' + k + '" data-mid="' + member.id + '">' + FEE_STATUS[k].mark + ' ' + FEE_STATUS[k].label + '</button>';
   }).join('');
   var sug = '';
@@ -7466,7 +7556,7 @@ function feeRowHtml(y, m, member){
     '<div class="fbtns">' + btns + '</div>' + sug + '</div>';
 }
 function feeMyRowHtml(y, m, member){
-  var st = feeStatusOf(y, m, member.id);
+  var st = feeStatusView(feeStatusOf(y, m, member.id));
   var e = feeEntryOf(y, m, member.id);
   var info = feeStatusInfo(st);
   return '<div class="frow"><div class="fname"><b>' + esc(member.name) + '</b>' +
@@ -7479,16 +7569,16 @@ function feeSheetBodyHtml(y, m){
   var opts = FEE_MONTHS.map(function(x){
     return '<option value="' + x + '"' + (x === Number(m) ? ' selected' : '') + '>' + x + '월</option>';
   }).join('');
+  var smV = feePaidView(sm);
   var head = '<div class="feehead">' +
     '<label class="feesel">월 <select id="feeMonthSel">' + opts + '</select></label>' +
     (isAdmin() ? '<label class="feepd">납부일 <input type="date" id="feePayDate" value="' + esc(ui.feePayDate || isoOf(new Date())) + '"></label>' : '') +
     '<span class="feeopen">' + (sm.opened ? '장부 진행 중' : '장부 시작 전') + '</span>' +
     '<span class="feesave" id="feeSaveState"></span>' +
   '</div>' +
-  '<div class="feecounts">' +
-    '<div class="fc paid"><b>' + sm.paid.length + '</b><span>✅ 납부</span></div>' +
-    '<div class="fc exempt"><b>' + sm.exempt.length + '</b><span>🎫 면제</span></div>' +
-    '<div class="fc unpaid"><b>' + sm.unpaid.length + '</b><span>⚠️ 미납</span></div>' +
+  '<div class="feecounts two">' +
+    '<div class="fc paid"><b>' + smV.paid.length + '</b><span>✅ 납부</span></div>' +
+    '<div class="fc unpaid"><b>' + smV.unpaid.length + '</b><span>⚠️ 미납</span></div>' +
   '</div>';
   var list;
   if (!isAdmin()){
@@ -7718,6 +7808,7 @@ function openSeasonCardSheet(name){
 function renderToday(){
   if (!HAS_DOM) return;
   renderWeekControls();
+  try { renderRewardKings(); } catch (eRK){}
   renderFeeCard();
   var si = $('#searchInput');
   if (si && si.value !== ui.search) si.value = ui.search;
@@ -11087,7 +11178,7 @@ var KING_SILHOUETTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="1
 var MONTHLY_KING_KINDS = [
   {key:'goals',   label:'득점왕',   unit:'골',  icon:'⚽'},
   {key:'assists', label:'도움왕',   unit:'어시', icon:'🎯'},
-  {key:'reward',  label:'리워드왕', unit:'점',  icon:'🏆'}
+  {key:'walls',   label:'수비왕',   unit:'디월', icon:'🛡️'}
 ];
 /* offset 0 = 이달, -1 = 지난달 (연도 넘어감도 계산) */
 function kingsMonthOf(offset){
@@ -11145,9 +11236,10 @@ function computeMonthlyKings(year, month){
   });
   sums.attendance = attCount;
   sums.reward = rewardSums;
-  function topOf(k){
+  function topOf(k, skip){
     var best = 0, ids = [];
     Object.keys(sums[k]).forEach(function(mid){
+      if (skip && skip[mid]) return;
       var v = sums[k][mid];
       if (v > best){ best = v; ids = [mid]; }
       else if (v === best && v > 0) ids.push(mid);
@@ -11158,10 +11250,19 @@ function computeMonthlyKings(year, month){
     return { value:best, members:members, names:names,
              label: names.length ? (names[0] + (names.length > 1 ? ' 외 ' + (names.length - 1) + '명' : '')) : '기록 없음' };
   }
-  return { range:r, goals:topOf('goals'), assists:topOf('assists'), reward:topOf('reward'),
-           attendance:topOf('attendance'), sums:sums };
+  var goalsTop = topOf('goals'), assistsTop = topOf('assists');
+  /* 🏆 리워드왕은 그 달 득점왕·도움왕(공동 1위 포함)을 빼고 고른다 — 한 사람이 왕을 겹치지 않게.
+     제외하고 나서 점수 > 0 인 후보가 하나도 없을 때만 전체에서 뽑는다 (안전장치). */
+  var kingIds = {};
+  goalsTop.members.forEach(function(m){ kingIds[String(m.id)] = 1; });
+  assistsTop.members.forEach(function(m){ kingIds[String(m.id)] = 1; });
+  var rewardTop = topOf('reward', kingIds);
+  if (!rewardTop.members.length) rewardTop = topOf('reward');
+  return { range:r, goals:goalsTop, assists:assistsTop, walls:topOf('walls'), reward:rewardTop,
+           attendance:topOf('attendance'), sums:sums,
+           rewardExcluded: Object.keys(kingIds).map(function(id){ return (memberById(id) || {}).name || ''; }).filter(function(n){ return !!n; }) };
 }
-function kingCardHtml(meta, top){
+function kingCardHtml(meta, top, extraCls){
   var m = (top && top.members && top.members[0]) || null;
   var many = !!(top && top.members && top.members.length > 1);
   var name = m ? (m.name + (many ? ' 외 ' + (top.members.length - 1) + '명' : '')) : '기록 없음';
@@ -11183,7 +11284,7 @@ function kingCardHtml(meta, top){
     valTxt = (isFinite(nv) ? fmtNum(nv) : String(top.value)) + meta.unit;
   }
   var aria = meta.label + ' 피파 카드' + (m ? ' — ' + name + ' ' + valTxt : '');
-  return '<button type="button" class="kcard' + (m ? '' : ' kempty') + '"' +
+  return '<button type="button" class="kcard' + (m ? '' : ' kempty') + (extraCls ? ' ' + extraCls : '') + '"' +
     (m ? ' data-king="' + esc(meta.key) + '" data-mid="' + esc(m.id) + '"' : ' disabled') +
     ' aria-label="' + esc(aria) + '">' +
     (m ? '<span class="kgo" aria-hidden="true">›</span>' : '') +
@@ -11193,6 +11294,63 @@ function kingCardHtml(meta, top){
     '<div class="knum">' + (m && m.number ? '#' + esc(m.number) : '\u00a0') + '</div>' +
     '<div class="kstat' + (m ? '' : ' none') + '">' + valTxt + '</div>' +
   '</button>';
+}
+/* 👑 연간 리워드왕 — 그 해 주차별 리워드 점수(출석·가점·감점·연속)를 전부 합산한 1위 */
+function computeYearKings(year){
+  var y = Number(year);
+  var wkNodes = weeksOf(y) || {};
+  var reward = {}, att = {};
+  Object.keys(wkNodes).forEach(function(wk){
+    var n = Number(wk);
+    if (!(n >= 1)) return;
+    var node = wkNodes[wk] || {};
+    (state.members || []).forEach(function(m){
+      var b = weekBreakdown(node, m.id, n, y);
+      if (b && b.total) reward[m.id] = (reward[m.id] || 0) + b.total;
+    });
+    var a = node.att || {};
+    Object.keys(a).forEach(function(mid){
+      var v = String(a[mid] || '').toUpperCase();
+      if (v === 'O' || v === 'A' || v === 'S') att[mid] = (att[mid] || 0) + 1;
+    });
+  });
+  function topOfMap(map){
+    var best = 0, ids = [];
+    Object.keys(map).forEach(function(mid){
+      var v = map[mid];
+      if (v > best){ best = v; ids = [mid]; }
+      else if (v === best && v > 0) ids.push(mid);
+    });
+    var members = ids.map(function(mid){ return memberById(mid); }).filter(function(m){ return !!m; });
+    members.sort(function(a, b){ return String(a.name).localeCompare(String(b.name), 'ko'); });
+    var names = members.map(function(m){ return m.name; });
+    return {value:best, members:members, names:names,
+            label: names.length ? (names[0] + (names.length > 1 ? ' 외 ' + (names.length - 1) + '명' : '')) : '기록 없음'};
+  }
+  return {year:y, reward:topOfMap(reward), attendance:topOfMap(att),
+          sums:{reward:reward, attendance:att, goals:{}, assists:{}, walls:{}}};
+}
+var YEAR_KING_META = {key:'yearreward', label:'연간 리워드왕', unit:'점', icon:'👑'};
+var MONTH_KING_META = {key:'reward', label:'월별 리워드왕', unit:'점', icon:'🏆'};
+/* 📋 리워드 탭 맨 위 — 👑 연간 리워드왕 + 🏆 월별 리워드왕 (12월 | 11월) */
+function renderRewardKings(){
+  if (!HAS_DOM) return;
+  var yw = $('#rewardYearWrap'), mw = $('#rewardMonthWrap');
+  if (!yw && !mw) return;
+  var y = activeYear();
+  var yk = null;
+  try { yk = computeYearKings(y); } catch (e){ yk = null; }
+  if (yw) yw.innerHTML = kingCardHtml(YEAR_KING_META, yk ? yk.reward : null, 'wide');
+  var offset = Number(ui.kingsMonth) === -1 ? -1 : 0;
+  var ym = kingsMonthOf(offset);
+  var cur = kingsMonthOf(0), prev = kingsMonthOf(-1);
+  var t0 = $('#rkTab0'), t1 = $('#rkTab1');
+  if (t0){ t0.textContent = cur.month + '월'; t0.classList.toggle('on', offset === 0); t0.setAttribute('aria-selected', offset === 0 ? 'true' : 'false'); }
+  if (t1){ t1.textContent = prev.month + '월'; t1.classList.toggle('on', offset === -1); t1.setAttribute('aria-selected', offset === -1 ? 'true' : 'false'); }
+  var data = computeMonthlyKings(ym.year, ym.month);
+  if (mw) mw.innerHTML = kingCardHtml(MONTH_KING_META, data.reward, 'wide');
+  var note = $('#rkNote');
+  if (note) note.textContent = ym.year + '년 ' + ym.month + '월 · 득점·도움왕 제외';
 }
 function renderMonthlyKings(){
   if (!HAS_DOM) return;
@@ -11207,7 +11365,7 @@ function renderMonthlyKings(){
   var data = computeMonthlyKings(ym.year, ym.month);
   grid.innerHTML = MONTHLY_KING_KINDS.map(function(k){ return kingCardHtml(k, data[k.key]); }).join('');
   var note = $('#kingsNote');
-  if (note) note.textContent = ym.year + '년 ' + ym.month + '월 · 골·어시·리워드 합계';
+  if (note) note.textContent = ym.year + '년 ' + ym.month + '월 · 골·어시·디월 합계';
 }
 
 /* =========================================================
@@ -11216,8 +11374,10 @@ function renderMonthlyKings(){
    ─ 공동 1위(예: '고동경 외 18명')는 이름 칩을 눌러 바로 전환한다.
    ========================================================= */
 var AWARD_KINDS = {
-  goals:   {icon:'⚽', label:'득점왕',   unit:'골'},
-  assists: {icon:'🎯', label:'도움왕',   unit:'어시'},
+  goals:   {icon:'⚽', label:'득점왕',      unit:'골'},
+  assists: {icon:'🎯', label:'도움왕',      unit:'어시'},
+  walls:   {icon:'🛡️', label:'수비왕',      unit:'디월'},
+  yearreward: {icon:'👑', label:'연간 리워드왕', unit:'점'},
   reward:  {icon:'🏆', label:'리워드왕', unit:'점'},
   mom:     {icon:'👑', label:'MOM',      unit:'표'}
 };
@@ -11226,15 +11386,25 @@ function awardCtx(kind, offset){
   var key = String(kind || 'goals');
   var meta = AWARD_KINDS[key] || AWARD_KINDS.goals;
   if (key === 'mom'){
-    var y = activeYear(), w = ui.week, tally = [], total = 0;
-    try { tally = momTally(y, w); } catch (e){ tally = []; }
+    var y = activeYear(), w = ui.week, pick = null, total = 0;
+    try { pick = momPickInfo(y, w); } catch (e){ pick = null; }
     try { total = momCount(y, w); } catch (e2){ total = 0; }
-    var win = tally.filter(function(r){ return r.rank === 1; });
     return {kind:'mom', icon:meta.icon, label:meta.label, unit:meta.unit,
             period:(w + '주차'), monthCn:(w + '주차'), year:y, month:0,
-            value:(win.length ? Number(win[0].votes) || 0 : 0), total:total,
-            members: win.map(function(r){ return {id:r.mid, name:r.name, number:r.number, avatar:r.avatar}; }),
+            value:(pick && !pick.admin ? Number(pick.votes) || 0 : 0), total:total,
+            adminPick: !!(pick && pick.admin),
+            members: pick ? [{id:pick.mid, name:pick.name, number:pick.number, avatar:pick.avatar}] : [],
             sums:null, range:null};
+  }
+  if (key === 'yearreward'){
+    var yy = activeYear(), yk = null;
+    try { yk = computeYearKings(yy); } catch (e){ yk = null; }
+    var ytop = (yk && yk.reward) || {value:0, members:[]};
+    return {kind:'yearreward', icon:meta.icon, label:meta.label, unit:meta.unit,
+            period:(yy + '년'), monthCn:(yy + '년'), year:yy, month:0,
+            value:Number(ytop.value) || 0, total:0,
+            members:(ytop.members || []).map(function(m){ return {id:m.id, name:m.name, number:m.number, avatar:m.avatar}; }),
+            sums:(yk ? yk.sums : null), range:null};
   }
   var off = Number(offset) === -1 ? -1 : 0;
   var ym = kingsMonthOf(off);
@@ -11264,11 +11434,15 @@ function awardCardOpt(ctx, mid){
   o.award = {
     icon: ctx.icon,
     banner: ctx.icon + ' ' + ctx.period + ' ' + ctx.label,
-    value: fmtNum(ctx.value) + ctx.unit,
+    value: ctx.adminPick ? 'MOM' : (fmtNum(ctx.value) + ctx.unit),
     sub: ''
   };
   if (ctx.kind === 'mom'){
-    o.award.sub = ctx.period + ' MOM ' + fmtNum(ctx.value) + '표' + (ctx.total ? ' · ' + ctx.total + '명 참여' : '');
+    o.award.sub = ctx.adminPick
+      ? (ctx.period + ' MOM · 운영진 지정')
+      : (ctx.period + ' MOM ' + fmtNum(ctx.value) + '표' + (ctx.total ? ' · ' + ctx.total + '명 참여' : ''));
+  } else if (ctx.kind === 'yearreward'){
+    o.award.sub = ctx.period + ' 리워드 ' + fmtNum(month.reward) + '점 · 출석 ' + month.attendance + '회';
   } else if (ctx.kind === 'reward'){
     o.award.sub = ctx.period + ' 리워드 ' + fmtNum(month.reward) + '점 · 출석 ' + month.attendance + '회';
   } else {
@@ -11297,15 +11471,18 @@ function awardSummaryHtml(ctx, mid){
   var o = awardCardOpt(ctx, mid);
   if (!o) return '';
   var s = o.stats, mo = o.month || {};
-  var l1 = '🏅 ' + ctx.monthCn + ' ' + ctx.label + ' · ' + fmtNum(ctx.value) + ctx.unit;
+  var l1 = '🏅 ' + ctx.monthCn + ' ' + ctx.label + (ctx.adminPick ? ' · 운영진 지정' : (' · ' + fmtNum(ctx.value) + ctx.unit));
   var who = [];
   if (o.position && o.position !== '미입력') who.push(esc(o.position));
   if (o.foot && o.foot !== '미입력') who.push('주발 ' + esc(o.foot));
   if (o.number) who.push('#' + esc(o.number));
   var l2 = '👕 ' + (who.length ? who.join(' · ') : '프로필 미등록');
   var l3 = (ctx.kind === 'mom')
-    ? ('📅 ' + esc(ctx.period) + ' MOM ' + fmtNum(ctx.value) + '표' + (ctx.total ? ' · ' + ctx.total + '명 참여' : ''))
-    : ('📅 ' + ctx.period + ' 골 ' + mo.goals + ' · 어시 ' + mo.assists + ' · 출석 ' + mo.attendance + '회 · 리워드 ' + fmtNum(mo.reward) + '점');
+    ? (ctx.adminPick ? ('📅 ' + esc(ctx.period) + ' MOM · 운영진 지정')
+       : ('📅 ' + esc(ctx.period) + ' MOM ' + fmtNum(ctx.value) + '표' + (ctx.total ? ' · ' + ctx.total + '명 참여' : '')))
+    : (ctx.kind === 'yearreward'
+       ? ('📅 ' + ctx.period + ' 리워드 ' + fmtNum(mo.reward) + '점 · 출석 ' + mo.attendance + '회')
+       : ('📅 ' + ctx.period + ' 골 ' + mo.goals + ' · 어시 ' + mo.assists + ' · 출석 ' + mo.attendance + '회 · 리워드 ' + fmtNum(mo.reward) + '점'));
   var l4 = '⚽ 시즌 출전 ' + s.apps + ' · 골 ' + s.goals + ' · 어시 ' + s.assists + ' · 공격P ' + s.ap + ' · MOM ' + s.mom;
   return '<div>' + l1 + '</div><div>' + l2 + '</div><div>' + l3 + '</div><div>' + l4 + '</div>';
 }
@@ -11438,7 +11615,7 @@ function openAwardCardSheet(kind, mid, offset){
   body += '<div class="scwrap"><canvas id="scCanvas" width="' + SC_W + '" height="' + SC_H + '"></canvas></div>' +
     '<div class="ccsum" id="awSum">' + awardSummaryHtml(ctx, sel) + '</div>' +
     '<p class="hint">' + esc(ctx.monthCn) + ' 기록으로 만든 ' + esc(ctx.label) + ' 피파 카드입니다. 저장해서 단톡방에 자랑하세요.</p>' +
-    (ctx.kind === 'mom' ? '<button type="button" class="btn ghost" id="awVoteGo">🗳️ MOM 투표하러 가기</button>' : '');
+    (ctx.kind === 'mom' && isAdmin() ? '<button type="button" class="btn ghost" id="awVoteGo">🏆 MOM 지정하러 가기</button>' : '');
   var foot = '<button type="button" class="btn primary" id="btnAwSave">💾 이미지 저장 (PNG)</button>' +
              '<button type="button" class="btn" id="btnAwShare">📤 카톡/공유</button>';
   openSheet(ctx.icon + ' ' + ctx.period + ' ' + ctx.label + ' · 피파 카드', body, foot);
@@ -11862,6 +12039,109 @@ var VOTE_STATUS = {
   A: {label:'참석만', plain:'△ 참석만할게요 (풀참외)', long:'🟡 △ 참석만할게요 (풀참외)', badge:'🟡 △', cls:'a', mark:'△', pts:70},
   X: {label:'불참',   plain:'불참 ✕',             long:'🔴 불참 ✕',             badge:'🔴 ✕', cls:'x', mark:'✕', pts:0}
 };
+
+/* =========================================================
+   🗳️ 1~6쿼터 드래그 선택 (2026-12-08)
+   · 끌면 시작~끝 범위가 금색 바로 이어지고, 한 칸만 누르면 그 쿼터만 골라진다 (고알레 화면 참고)
+   · 홈 '이번 경기' 카드와 🗳️ 투표 탭이 같은 규칙(qTapLogic)을 쓴다.
+   ========================================================= */
+/* 탭 한 번의 결과 — 범위 안쪽을 누르면 그 쿼터만, 끝/고른 칸은 해제, 범위 밖은 범위 확장 */
+function qTapLogic(qs, q){
+  var cur = voteNormQuarters(qs);
+  var q1 = Number(q);
+  if (!(q1 >= 1 && q1 <= 6)) return cur;
+  if (!cur.length) return [q1];
+  var a = cur[0], b = cur[cur.length - 1];
+  var contiguous = (b - a + 1 === cur.length);
+  if (cur.length === 1 && cur[0] === q1) return [];
+  if (contiguous && q1 > a && q1 < b) return [q1];
+  var i = cur.indexOf(q1);
+  if (i >= 0){ cur.splice(i, 1); return cur; }
+  cur.push(q1);
+  cur.sort(function(x, y){ return x - y; });
+  return cur;
+}
+function qRangeOf(a, b){
+  var lo = Math.min(a, b), hi = Math.max(a, b), out = [];
+  for (var q = lo; q <= hi; q++) out.push(q);
+  return out;
+}
+/* 트랙 위 좌표 → 쿼터(1~6) */
+function qSlideIndexAt(track, x){
+  var chips = $$('.qchip', track);
+  if (!chips.length) return 1;
+  var r = chips[0].getBoundingClientRect();
+  var r2 = chips[chips.length - 1].getBoundingClientRect();
+  var n = chips.length;
+  var w = (r2.right - r.left) / n;
+  if (!(w > 0)) return 1;
+  var i = Math.floor((x - r.left) / w);
+  return Math.max(0, Math.min(n - 1, i)) + 1;
+}
+/* 선택 상태를 칩·금색 바·손잡이에 그린다 */
+function qSlidePaint(track, qs){
+  if (!track) return;
+  var cur = voteNormQuarters(qs);
+  var chips = $$('.qchip', track);
+  chips.forEach(function(b){ b.classList.toggle('on', cur.indexOf(Number(b.getAttribute('data-q'))) >= 0); });
+  var n = chips.length || 6;
+  var a = cur.length ? cur[0] : 1, b = cur.length ? cur[cur.length - 1] : 1;
+  var fill = $('.qslide-fill', track);
+  if (fill){
+    fill.style.left = ((a - 1) / n * 100) + '%';
+    fill.style.width = (cur.length ? ((b - a + 1) / n * 100) : 0) + '%';
+    fill.style.opacity = cur.length ? '1' : '0';
+  }
+  $$('.qhandle', track).forEach(function(h, i){
+    h.style.left = ((((i === 0 ? a : b) - 1) + 0.5) / n * 100) + '%';
+    h.style.opacity = cur.length ? '1' : '0';
+  });
+}
+/* 드래그 · 탭 연결 — api = {get:()=>쿼터배열, onChange:(qs)=>{} } */
+function qSlideBind(track, api){
+  if (!track || track.__qslide) return;
+  track.__qslide = true;
+  var drag = null;
+  function apply(qs){
+    api.onChange(voteNormQuarters(qs));
+    qSlidePaint(track, api.get());
+  }
+  function down(e){
+    if (e.pointerType === 'mouse' && e.button) return;
+    var before = api.get();
+    var q = qSlideIndexAt(track, e.clientX);
+    var anchor = q;
+    if (before.length > 1){
+      var a = before[0], b = before[before.length - 1];
+      if (q >= a && q <= b) anchor = ((q - a) <= (b - q)) ? a : b;
+    }
+    drag = {anchor: anchor, q: q, moved: false, before: before.slice()};
+    try { track.setPointerCapture(e.pointerId); } catch (er){}
+    apply(qRangeOf(anchor, q));
+    if (e.cancelable) e.preventDefault();
+  }
+  function move(e){
+    if (!drag) return;
+    var q = qSlideIndexAt(track, e.clientX);
+    if (q !== drag.q){ drag.moved = true; drag.q = q; }
+    apply(qRangeOf(drag.anchor, q));
+    if (e.cancelable) e.preventDefault();
+  }
+  function up(e){
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    try { track.releasePointerCapture(e.pointerId); } catch (er){}
+    if (!d.moved){
+      var q = qSlideIndexAt(track, e.clientX);
+      apply(qTapLogic(d.before, q));
+    }
+  }
+  track.addEventListener('pointerdown', down);
+  track.addEventListener('pointermove', move);
+  track.addEventListener('pointerup', up);
+  track.addEventListener('pointercancel', function(){ drag = null; });
+}
 
 /* ---------- 🗳️ 참석 쿼터 (1~6Q) ----------
    · 6개 모두 선택 = O 풀참(+100) · 일부만 선택 = A 풀참외(+70)
@@ -12558,6 +12838,13 @@ function renderVoteQuarters(){
     else if (!qs.length) sum.textContent = '△ 참석만할게요 · +70';
     else sum.textContent = voteQuartersText(qs) + ' · ' + (qs.length >= 6 ? 'O 풀참 +100' : '△ 풀참외 +70');
   }
+  var trk = $('#voteQTrack');
+  if (trk){
+    qSlideBind(trk, {get: function(){ return ui.voteQuarters; }, onChange: voteSetQuarterList});
+    qSlidePaint(trk, ui.voteQuarters);
+    var cap = $('#voteQCap');
+    if (cap) cap.textContent = qs.length ? (qs.length + '쿼터') : '';
+  }
 }
 /* 참석 옵션 버튼 → 상태·쿼터 맞추기 */
 function voteSetStatus(st){
@@ -12571,7 +12858,18 @@ function voteSetStatus(st){
   renderVoteStatusBtns();
   renderVoteMineState();
 }
-/* 쿼터 칩 토글 — 모두 선택되면 자동으로 O 풀참 */
+/* 쿼터 목록을 통째로 설정 (드래그·탭 공통) */
+function voteSetQuarterList(qs){
+  ui.voteQuarters = voteNormQuarters(qs);
+  ui.voteStatus = ui.voteQuarters.length ? voteStatusForQuarters(ui.voteQuarters) : 'A';
+  renderVoteStatusBtns();
+  renderVoteMineState();
+}
+/* 한 칸 탭 — 범위 안쪽이면 그 쿼터만, 끝/고른 칸은 해제, 밖은 범위 확장 */
+function voteTapQuarter(q){
+  voteSetQuarterList(qTapLogic(ui.voteQuarters, q));
+}
+/* 쿼터 칩 토글 — 모두 선택되면 자동으로 O 풀참 (예전 경로) */
 function voteToggleQuarter(q){
   var qs = voteNormQuarters(ui.voteQuarters);
   var i = qs.indexOf(Number(q));
@@ -13626,9 +13924,7 @@ function applyAuthToForms(){
   } catch (e){}
   try {
     momSetVoter(m.id);
-    var sel = $('#momVoterSel');
-    if (sel) sel.value = m.id;
-    if ($('#momChips')) renderMomForm();
+    if ($('#momPickSel') && isAdmin()) renderMomAdminForm();
   } catch (e2){}
 }
 
@@ -14271,11 +14567,19 @@ function renderHomeHero(){
     '</div>' +
     (mine ? '<p class="ev-hint">' + (mySt ? '다른 버튼을 누르면 바로 바뀝니다' : '누르면 바로 저장돼요 — 언제든 바꿀 수 있어요') + '</p>' : '') +
     (qOpen && mine ? '<div class="ev-q" id="homeQBox">' +
-      '<div class="ev-q-h">🗳️ 참석할 쿼터 <span id="homeQSum">' + esc(homeQSumText(qs)) + '</span></div>' +
-      '<div class="qchips" id="homeQChips" role="group" aria-label="참석 쿼터 선택">' +
-        VOTE_QUARTERS.map(function(q){
-          return '<button type="button" class="qchip' + (qs.indexOf(q) >= 0 ? ' on' : '') + '" data-q="' + q + '">' + q + 'Q</button>';
-        }).join('') +
+      '<div class="ev-q-h">🗳️ 참석할 쿼터 <span id="homeQSum">' + esc(homeEvCapText(qs)) + '</span></div>' +
+      '<div class="qslide" id="homeQSlider">' +
+        '<div class="qslide-track" id="homeQTrack">' +
+          '<div class="qslide-fill" id="homeQFill"></div>' +
+          '<div class="qchips" id="homeQChips" role="group" aria-label="참석 쿼터 선택">' +
+            VOTE_QUARTERS.map(function(q){
+              return '<button type="button" class="qchip' + (qs.indexOf(q) >= 0 ? ' on' : '') + '" data-q="' + q + '">' + q + 'Q</button>';
+            }).join('') +
+          '</div>' +
+          '<span class="qhandle" id="homeQH1" aria-hidden="true"></span>' +
+          '<span class="qhandle" id="homeQH2" aria-hidden="true"></span>' +
+        '</div>' +
+        '<div class="qslide-cap"><span>👆 끌어서 시작~끝 · 한 칸만 누르면 그 쿼터</span><b id="homeQCap"></b></div>' +
       '</div>' +
       '<button type="button" class="ev-save" id="btnHomeQSave">' + (qs.length >= 6 ? '✅ 풀참으로 저장 (+100)' : '✅ 일부 참석 저장 (+70)') + '</button>' +
     '</div>' : '') +
@@ -14303,6 +14607,13 @@ function renderHomeHero(){
     '</div>' +
     homeExtraHtml(g, {voted: voted, left: left, total: total, miss: miss});
   box.innerHTML = html;
+  var htr = $('#homeQTrack');
+  if (htr){
+    qSlideBind(htr, {get: function(){ return ui.homeQuarters; }, onChange: homeSetQuarterList});
+    qSlidePaint(htr, ui.homeQuarters);
+    var hcap = $('#homeQCap');
+    if (hcap) hcap.textContent = qs.length ? (qs.length + '쿼터') : '';
+  }
   if (iso && wxStale(day, iso)){
     /* 받아 온 값이 있을 때만 다시 그린다 (연결이 없을 때 무한 반복 방지) */
     wxFetch(iso, function(got){ if (got && ui.cat === 'home') renderHomeHero(); });
@@ -14332,11 +14643,26 @@ function homeEvSync(g, mine, e){
     ui.homeQOpen = null;      /* null = 자동 (일부 참석이면 펼침) */
   }
 }
-function homeQSumText(qs){
+function homeEvCapText(qs){
   var q = voteNormQuarters(qs);
   if (!q.length) return '쿼터 안 고르면 참석만(+70)';
-  return voteQuartersText(q) + ' · ' + (q.length >= 6 ? '풀참 +100' : '일부 참석 +70');
+  return voteQuartersText(q) + ' · ' + q.length + '쿼터';
 }
+function homeQSumText(qs){ return homeEvCapText(qs); }
+/* 쿼터 목록을 통째로 설정 (드래그·탭 공통) */
+function homeSetQuarterList(qs){
+  ui.homeQuarters = voteNormQuarters(qs);
+  ui.homeQOpen = true;
+  var sum = $('#homeQSum');
+  if (sum) sum.textContent = homeEvCapText(ui.homeQuarters);
+  var cap = $('#homeQCap');
+  if (cap) cap.textContent = ui.homeQuarters.length ? (ui.homeQuarters.length + '쿼터') : '';
+  var sv = $('#btnHomeQSave');
+  if (sv) sv.textContent = ui.homeQuarters.length >= 6 ? '✅ 풀참으로 저장 (+100)' : '✅ 일부 참석 저장 (+70)';
+  var trk = $('#homeQTrack');
+  if (trk) qSlidePaint(trk, ui.homeQuarters);
+}
+function homeTapQ(q){ homeSetQuarterList(qTapLogic(ui.homeQuarters, q)); }
 /* 내 응답 한 칸 — 미입장 / 미응답 / 응답 완료 */
 var HOME_ST = {
   O: {cls:'o', label:'🟢 참석', pts:100},
@@ -14719,7 +15045,7 @@ function init(){
     var hv = e.target.closest('[data-hv]');
     if (hv){ homeVoteTap(hv.getAttribute('data-hv'), hv); return; }
     var qc = e.target.closest('#homeQChips .qchip');
-    if (qc){ homeToggleQ(Number(qc.getAttribute('data-q'))); return; }
+    if (qc){ homeTapQ(Number(qc.getAttribute('data-q'))); return; }
     if (e.target.closest('#btnHomeQSave')){ homeSaveQuarters(); return; }
     if (e.target.closest('#btnHomeGate')){ openGate(); return; }
     if (e.target.closest('#btnHomePts')){ ui.homePts = !ui.homePts; renderHomeHero(); return; }
@@ -14811,37 +15137,27 @@ function init(){
   var btnSportReload = $('#btnSportReload');
   if (btnSportReload) btnSportReload.addEventListener('click', sportReloadWeek);
 
-  /* 🏆 MOM 투표 */
-  var momChipsEl = $('#momChips');
-  if (momChipsEl) momChipsEl.addEventListener('click', function(e){
-    var b = e.target.closest('[data-mom-pick]');
-    if (b) momPickMember(b.getAttribute('data-mom-pick'));
+  /* 🏆 MOM — 회원 투표는 없고, 관리자만 직접 지정한다 (2026-12-08) */
+  var momSaveBtn = $('#btnMomPickSave');
+  if (momSaveBtn) momSaveBtn.addEventListener('click', function(){
+    var sel = $('#momPickSel');
+    var mid = sel ? String(sel.value || '') : '';
+    if (!mid){ toast('MOM 으로 지정할 선수를 먼저 고르세요'); if (sel && sel.focus) sel.focus(); return; }
+    momSetPick(mid, momSaveBtn);
   });
-  var momSearchEl = $('#momSearch');
-  if (momSearchEl) momSearchEl.addEventListener('input', function(){
-    ui.momSearch = this.value;
-    renderMomChips();
+  var momClearBtn = $('#btnMomPickClear');
+  if (momClearBtn) momClearBtn.addEventListener('click', function(){ momSetPick('', momClearBtn); });
+  var momBodyEl = $('#momBody');
+  if (momBodyEl) momBodyEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-mom-card]') : null;
+    if (b){ openAwardCardSheet('mom'); }
   });
-  var momVoterEl = $('#momVoterSel');
-  if (momVoterEl) momVoterEl.addEventListener('change', function(){
-    momSetVoter(this.value);
-    renderMomForm();
-  });
-  var btnMomVote = $('#btnMomVote');
-  if (btnMomVote) btnMomVote.addEventListener('click', momVote);
   var momRibbonEl = $('#momRibbon');
   if (momRibbonEl) momRibbonEl.addEventListener('click', function(e){
     var btn = (e.target.closest ? e.target.closest('#btnMomRibbon') : null);
     if (!btn) return;
     if (btn.getAttribute && btn.getAttribute('data-mom-card')){ openAwardCardSheet('mom'); return; }
     momRibbonGo();
-  });
-  var btnMomJump = $('#btnMomJump');
-  if (btnMomJump) btnMomJump.addEventListener('click', function(){
-    var card = $('#momCard');
-    if (card && card.scrollIntoView){ try { card.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e){} }
-    var h = $('#momHint');
-    if (h) h.textContent = '내 이름을 고르고, 오늘 제일 잘한 선수를 눌러 한 표를 주세요.';
   });
   /* 📸 결과 카드 */
   var btnMakeCard = $('#btnMakeCard');
@@ -14857,6 +15173,21 @@ function init(){
   });
   var kingsGrid = $('#kingsGrid');
   if (kingsGrid) kingsGrid.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.kcard[data-king]') : null;
+    if (!b) return;
+    openAwardCardSheet(b.getAttribute('data-king'), b.getAttribute('data-mid'),
+                       Number(ui.kingsMonth) === -1 ? -1 : 0);
+  });
+  /* 👑 리워드 탭 — 연간·월별 리워드왕 */
+  var rkTabs = $('#rewardKingTabs');
+  if (rkTabs) rkTabs.addEventListener('click', function(e){
+    var b = e.target.closest('.ktab');
+    if (!b) return;
+    ui.kingsMonth = Number(b.getAttribute('data-m')) === -1 ? -1 : 0;
+    renderRewardKings();
+  });
+  var rkBox = $('#rewardKings');
+  if (rkBox) rkBox.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.kcard[data-king]') : null;
     if (!b) return;
     openAwardCardSheet(b.getAttribute('data-king'), b.getAttribute('data-mid'),
@@ -14896,6 +15227,7 @@ function init(){
   });
   var luForm = $('#luFormation');
   if (luForm) luForm.addEventListener('change', function(){
+    if (!isAdmin()){ toast('라인업 편집은 관리자만 할 수 있어요'); renderLineup(); return; }
     var f = luFormation(this.value);
     var cur = luActive().node;
     ui.luFormation = f;
@@ -14913,16 +15245,17 @@ function init(){
     edit.summary = '';
     luPersist(edit);
   });
-  var luAuto = $('#btnLuAuto'); if (luAuto) luAuto.addEventListener('click', luRunAuto);
-  var luRotateBtn = $('#btnLuRotate'); if (luRotateBtn) luRotateBtn.addEventListener('click', luRunRotation);
+  var luAuto = $('#btnLuAuto'); if (luAuto) luAuto.addEventListener('click', function(){ if (!isAdmin()){ toast('라인업 편집은 관리자만 할 수 있어요'); return; } luRunAuto(); });
+  var luRotateBtn = $('#btnLuRotate'); if (luRotateBtn) luRotateBtn.addEventListener('click', function(){ if (!isAdmin()){ toast('라인업 편집은 관리자만 할 수 있어요'); return; } luRunRotation(); });
   var luCardBtn = $('#btnLuCard'); if (luCardBtn) luCardBtn.addEventListener('click', openLuCardSheet);
   var luSlots = $('#luSlots');
   if (luSlots) luSlots.addEventListener('click', function(e){
     var b = e.target.closest('[data-lu-slot]');
     if (!b) return;
+    if (!isAdmin()){ toast('라인업 편집은 관리자만 할 수 있어요 — 짜여진 라인업은 그대로 볼 수 있어요'); return; }
     luOpenSlotSheet(b.getAttribute('data-lu-team'), b.getAttribute('data-lu-q'), Number(b.getAttribute('data-lu-slot')));
   });
-  var luCopy = $('#btnLuCopyQ'); if (luCopy) luCopy.addEventListener('click', luOpenCopySheet);
+  var luCopy = $('#btnLuCopyQ'); if (luCopy) luCopy.addEventListener('click', function(){ if (!isAdmin()){ toast('라인업 편집은 관리자만 할 수 있어요'); return; } luOpenCopySheet(); });
   var luShareBtn = $('#btnLuShare'); if (luShareBtn) luShareBtn.addEventListener('click', luShare);
 
   /* week controls */
@@ -15186,7 +15519,7 @@ function init(){
   var qChips = $('#voteQuarterChips'); if (qChips) qChips.addEventListener('click', function(e){
     var b = e.target.closest('.qchip');
     if (!b) return;
-    voteToggleQuarter(Number(b.getAttribute('data-q')));
+    voteTapQuarter(Number(b.getAttribute('data-q')));
   });
   var qFrom = $('#voteQFrom'); if (qFrom) qFrom.addEventListener('change', function(){
     var to = $('#voteQTo');
@@ -15241,10 +15574,7 @@ function init(){
     if (me && memberById(me)) votePickMember(me);
   } catch (e){}
   try {
-    var mv = momVoter();
-    if (mv && memberById(mv)){ var msel = $('#momVoterSel'); if (msel) msel.value = mv; }
-    var mp = momMyPick(activeYear(), ui.week);
-    if (mp && memberById(mp)) ui.momPick = mp;
+    if ($('#momPickSel') && isAdmin()) renderMomAdminForm();
   } catch (e){}
 
   renderToday();
