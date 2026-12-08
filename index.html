@@ -990,8 +990,8 @@ syncPostJson({action:'momVote',year:y,week:w,voterId:me.id,pickId:mid},function(
 momSetMap(y,w,res.mom||{});if(res.cand)momCandSetMap(y,w,res.cand);saveNow();renderMom();try{renderMomRibbon();}catch(e){}
 try{renderHomeHero();}catch(e2){}
 toast((res.pick&&res.pick.name?res.pick.name+' 님에게':'')+' 투표했습니다');});}
-var momRefreshAt=0,momRefreshKey='';function momRefresh(silent){if(!HAS_DOM)return;var c=syncCfg();if(!c.url||typeof syncRemote!=='function')return;var y=activeYear(),w=ui.week;var key=y+'-'+w;if(!silent&&momRefreshKey===key&&(Date.now()-momRefreshAt)<20000)return;if(momRefreshKey===key&&(Date.now()-momRefreshAt)<20000)return;momRefreshAt=Date.now();momRefreshKey=key;syncRemote(c.url+'?action=mom&year='+y+'&week='+w,function(err,res){if(err||!res||res.ok===false)return;if(y!==activeYear()||w!==ui.week)return;momSetMap(y,w,res.mom||{});if(res.cand&&res.cand.ids)momCandSetMap(y,w,res.cand);try{saveNow();}catch(e){}
-if(ui.tab==='sport'||ui.tab==='sportrank')renderMom();});}
+var momRefreshAt=0,momRefreshKey='';function momRefresh(silent){if(!HAS_DOM)return;var c=syncCfg();if(!c.url||typeof syncRemote!=='function')return;if(!apiToken()&&!apiAdminToken())return;var y=activeYear(),w=ui.week;var key=y+'-'+w;if(momRefreshKey===key&&(Date.now()-momRefreshAt)<20000)return;syncRemote(c.url+'?action=mom&year='+y+'&week='+w,function(err,res){if(err||!res||res.ok===false)return;momRefreshAt=Date.now();momRefreshKey=key;if(y!==activeYear()||w!==ui.week)return;momSetMap(y,w,res.mom||{});if(res.cand&&res.cand.ids)momCandSetMap(y,w,res.cand);try{saveNow();}catch(e){}
+if(ui.tab==='sport'||ui.tab==='sportrank')renderMom();if(ui.cat==='home'){try{renderHomeHero();}catch(eH){}}});}
 var CARD_W=1080,CARD_H=1350;var CARD_FONT='"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif';var ccScore=null;function ccRound(ctx,x,y,w,h,r){var rr=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rr,y);ctx.lineTo(x+w-rr,y);ctx.quadraticCurveTo(x+w,y,x+w,y+rr);ctx.lineTo(x+w,y+h-rr);ctx.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);ctx.lineTo(x+rr,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-rr);ctx.lineTo(x,y+rr);ctx.quadraticCurveTo(x,y,x+rr,y);ctx.closePath();}
 function ccDefaultScore(y,w){var out={red:0,blue:0};var node=null;try{node=luOfficial(y,w);}catch(e){node=null;}
 if(!node)return out;var goals={};sportWeekRows(w,y).forEach(function(r){goals[r.name]=r.goals;});['red','blue'].forEach(function(team){var seen={};Object.keys(node[team]||{}).forEach(function(q){(node[team][q]||[]).forEach(function(mid){if(!mid||seen[mid])return;seen[mid]=1;var m=null;try{m=memberById(mid);}catch(e){m=null;}
@@ -2150,7 +2150,7 @@ if(!apiToken()&&!apiAdminToken()){if(cb)cb(false);return;}
 if(stateLoading){if(cb)cb(false);return;}
 stateLoading=true;syncRemote(c.url+'?action=load',function(err,res){stateLoading=false;if(err||!res||res.ok===false||!res.state){if(authHandledExpired(res)){if(cb)cb(false);return;}
 if(!silent)toast('서버 연결 실패 — 잠시 후 다시 시도해 주세요');if(cb)cb(false);return;}
-state=normalize(res.state);if(ui.week>totalWeeks())ui.week=totalWeeks()||1;try{applyWeekScope();}catch(eW){}
+state=normalize(res.state);momRefreshKey='';if(ui.week>totalWeeks())ui.week=totalWeeks()||1;try{applyWeekScope();}catch(eW){}
 try{saveCache();}catch(eC){}
 var cs=syncCfg();cs.rev=res.rev;cs.at=syncStamp();cs.lastSyncAt=new Date().toISOString();syncSet(cs);try{renderYearControls();renderToday();renderSquad();renderRank();renderData();renderSport();renderSportRank();renderLineup();renderVote();renderProfile();renderHomeHero();refreshBottomBar();}catch(eR){}
 if(cb)cb(true);});}
@@ -2379,7 +2379,8 @@ miss.slice(0,6).map(function(n){return'<span>'+esc(n)+'</span>';}).join('')+
 (miss.length>6?'<span>+'+(miss.length-6)+'명</span>':'')+'</div>':'<div class="ev-miss-h">🎉 전원 투표 완료<span>투표 '+voted+'/'+total+'</span></div>')+
 (isAdmin()?'<div class="hh-go">'+'<button type="button" data-go="vote">🗳️ 투표 현황</button>'+'<button type="button" data-go="sport">⚽ 경기 기록</button>'+'</div>'+
 homeExtraHtml(g,{voted:voted,left:left,total:total,miss:miss}):'');box.innerHTML=html;var htr=$('#homeQTrack');if(htr){qSlideBind(htr,{get:function(){return ui.homeQuarters;},onChange:homeSetQuarterList});qSlidePaint(htr,ui.homeQuarters);var hcap=$('#homeQCap');if(hcap)hcap.textContent=qs.length?(qs.length+'쿼터'):'';}
-if(iso&&wxStale(day,iso)){wxFetch(iso,function(got){if(got&&ui.cat==='home')renderHomeHero();});}}
+if(iso&&wxStale(day,iso)){wxFetch(iso,function(got){if(got&&ui.cat==='home')renderHomeHero();});}
+try{momRefresh(true);}catch(eMomHome){}}
 var HOME_PTS_ROWS=[{cls:'o',t:'🟢 풀참 (1~6쿼터)',p:'+100'},{cls:'a',t:'🟡 일부 참석 (풀참외)',p:'+70'},{cls:'',t:'🏅 조기 투표 1~10등',p:'+30'},{cls:'neg',t:'🚫 투표 기간 내 미투표',p:'-50'},{cls:'neg',t:'🌅 경기 당일 아침 취소',p:'-200'},{cls:'neg',t:'🏃 노쇼 · 지각',p:'-300 / -50'}];function homeEvKey(g,mid){return g.year+'-'+g.week+'-'+(mid||'');}
 function homeEvSync(g,mine,e){var key=homeEvKey(g,mine?mine.id:'');if(ui.homeEvKey!==key){ui.homeEvKey=key;ui.homeQuarters=e?voteQuartersOfEntry(e):[];ui.homeQOpen=null;}}
 function homeEvCapText(qs){var q=voteNormQuarters(qs);if(!q.length)return'쿼터 안 고르면 참석만(+70)';return voteQuartersText(q)+' · '+q.length+'쿼터';}
