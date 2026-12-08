@@ -2239,7 +2239,7 @@ kakaoPending=null;kakaoGateModePick(false);closeGate();enterApp(res.memberName||
 function kakaoHandleReturn(){var code=kakaoQuery('code');var err=kakaoQuery('error');if(!code&&!err)return false;kakaoStripUrl();openGate();kakaoGateModePick(false);if(err){kakaoGateMsg('카카오 로그인이 취소되었어요. 다시 시도해 주세요',true);return true;}
 kakaoGateMsg('💬 카카오 로그인 확인 중…',false);kakaoExchangeCode(code,function(e,res){if(e||!res||res.ok===false){var why=(res&&res.error)||(e&&e.message)||'';kakaoGateMsg('카카오 로그인 확인에 실패했어요. 다시 시도해 주세요'+
 (why?'<br><span style="opacity:.75">'+esc(why)+'</span>':''),true);return;}
-var already=res.memberName&&memberByName(res.memberName)&&res.auto!==true&&res.mapped!==false;if(already){kakaoEnterAs(res.memberName,res.token);return;}
+var already=!!(res.memberName&&res.token&&res.auto!==true&&res.mapped!==false);if(already){kakaoEnterAs(res.memberName,res.token);return;}
 kakaoShowPick(res.kakaoId,res.nickname,res.memberName||res.suggest);});return true;}
 var gatePickName='';var GATE_SEARCH_HINT='이름(예: 홍길동 / ㅎㄱㄷ)이나 전화번호 뒷자리 4자리를 입력해 주세요';var GATE_MSG_DEFAULT='한 번 입장하면 이 폰에 기억돼 다음부터 바로 열려요.';var gateFindCache={},gateFindTimer=null,gateFindSeq=0;function gateQueryKind(q){var s=String(q===undefined||q===null?'':q).replace(/\s+/g,'');if(!s)return'empty';if(/^[0-9]+$/.test(s))return s.length===4?'code':'digits';return'name';}
 function gateFind(q,cb){var key=String(q||'');if(Object.prototype.hasOwnProperty.call(gateFindCache,key)){cb(gateFindCache[key]);return;}
