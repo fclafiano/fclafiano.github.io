@@ -182,6 +182,33 @@ body.sportcat .cat.on{background:var(--blue-t);color:#dceeff;border-color:rgba(9
 .kcard.wide .knum{order:3;margin:0;font-size:11px;flex:none}
 .kcard.wide .kstat{order:4;margin:0;font-size:13px;flex:none}
 .kcard.wide .kgo{order:5;position:static;margin:0;flex:none}
+/* 🔥 리워드 TOP 3 · ⚠️ 하위 3 · 등급표 (2026-12-08) */
+.rking3{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.rk3{border:1px solid var(--line);border-radius:12px;background:#0b130e;padding:8px 8px 6px;min-width:0;overflow:hidden}
+.rk3.top{border-color:rgba(242,193,78,.4);background:linear-gradient(180deg,rgba(242,193,78,.09),transparent)}
+.rk3.low{border-color:rgba(255,107,107,.32);background:linear-gradient(180deg,rgba(255,107,107,.07),transparent)}
+.rk3-h{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;color:#ffe6ab;margin-bottom:5px}
+.rk3.low .rk3-h{color:#ffb3b3}
+.rk3-h em{margin-left:auto;font-style:normal;font-size:9.5px;color:var(--muted);font-weight:800}
+.rk3-row{display:flex;align-items:center;gap:4px;padding:4px 0;border-top:1px dashed rgba(255,255,255,.06);min-width:0}
+.rk3-row:first-of-type{border-top:0}
+.rk3-rk{flex:none;min-width:14px;text-align:center;font-size:10.5px;font-weight:900;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk3.low .rk3-rk{color:#ff9a9a;font-size:9.5px}
+.rk3.top .rk3-row:nth-of-type(1) .rk3-rk,.rk3.top .rk3-row:nth-of-type(2) .rk3-rk{color:#ffd979}
+.rk3-nm{flex:1;min-width:0;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk3-nm i{font-style:normal;font-size:9.5px;color:var(--dim);margin-left:3px}
+.rk3-pt{flex:none;font-size:11px;font-weight:900;color:#b9f5d6;font-variant-numeric:tabular-nums}
+.rk3.low .rk3-pt{color:#ffb3b3}
+.rk3-row .grade{flex:none;font-size:8.5px;padding:1px 4px;letter-spacing:0}
+.rk3.low .rk3-row .grade{max-width:58px;overflow:hidden;text-overflow:ellipsis}
+.rgrade{margin-top:8px;border-top:1px dashed rgba(255,255,255,.08);padding-top:7px}
+.rgrade summary{font-size:11px;font-weight:900;color:#cfe6d8;cursor:pointer;list-style:none}
+.rgrade summary::-webkit-details-marker{display:none}
+.rgrade summary span{font-weight:700;font-size:9.5px;color:var(--dim);margin-left:4px}
+.rgbody{display:grid;gap:3px;margin-top:6px}
+.rgrow{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#cfe0d6;font-weight:700}
+.rgrow .grade{flex:none}
+.rgrow em{margin-left:auto;font-style:normal;color:var(--dim);font-weight:800}
 .kcard{position:relative;border:1px solid var(--line);border-radius:12px;background:#0e1712;padding:14px 5px 8px;text-align:center;min-height:128px;display:flex;flex-direction:column;align-items:center}
 .kcard .klabel{font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#ffd98a;margin-bottom:1px;white-space:nowrap}
 .kcard .kava{position:relative;width:46px;height:46px;margin:9px 0 4px}
@@ -1673,6 +1700,11 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
       </div>
       <div class="kings-year" id="rewardYearWrap"></div>
       <div class="kings-grid one" id="rewardMonthWrap"></div>
+      <div class="rking3" id="rewardTop3"></div>
+      <details class="rgrade" id="rewardGradeBox">
+        <summary>🎖️ 리워드 등급표 <span>순위로 매기는 시즌 등급</span></summary>
+        <div class="rgbody" id="rewardGrades"></div>
+      </details>
     </section>
     <div class="errbar" id="storageWarn" style="display:none">⚠️ 이 브라우저에서는 자동 저장이 막혀 있습니다. 앱은 그대로 쓸 수 있지만 새로고침하면 입력한 내용이 사라집니다. 작업 후 <b>데이터 → JSON 백업</b>으로 파일을 받아 두세요.</div>
     <div class="robanner" id="rewardRoBanner">🔒 <span><b>읽기 전용</b> — 출결·태그·점수·AI 캡처는 운영진(관리자)만 수정할 수 있습니다. 관리자로 로그인하면 수정 버튼이 나타납니다.</span></div>
@@ -11336,6 +11368,89 @@ function computeYearKings(year){
 }
 var YEAR_KING_META = {key:'yearreward', label:'연간 리워드왕', unit:'점', icon:'👑'};
 var MONTH_KING_META = {key:'reward', label:'월별 리워드왕', unit:'점', icon:'🏆'};
+/* 🔥 리워드 TOP 3 · ⚠️ 분발 필요 하위 3 — 그 해 리워드 점수 순위 */
+var REWARD_GRADES = [
+  {rank:'1위',            name:'ICON',         cls:'g1', note:'시즌 최고'},
+  {rank:'2~5위',          name:'World Class',  cls:'g2', note:'상위 5명'},
+  {rank:'6~10위',         name:'Professional', cls:'g3', note:'상위 10명'},
+  {rank:'11~20위',        name:'Semi-Pro',     cls:'g4', note:'상위 20명'},
+  {rank:'21~40위',        name:'Amateur',      cls:'g5', note:'상위 40명'},
+  {rank:'41위~',          name:'Beginner',     cls:'g6', note:'그 아래'}
+];
+function rewardGradeTableHtml(){
+  return REWARD_GRADES.map(function(g){
+    return '<div class="rgrow"><span class="grade ' + g.cls + '">' + esc(g.name) + '</span>' +
+      '<span>' + esc(g.rank) + '</span><em>' + esc(g.note) + '</em></div>';
+  }).join('');
+}
+/* 그 해 리워드 점수 순위 (0점·기록 없음도 포함 — 하위 3을 보여 주려고) */
+function rewardYearRanking(year){
+  var y = Number(year);
+  var wkNodes = weeksOf(y) || {};
+  var sums = {}, att = {};
+  Object.keys(wkNodes).forEach(function(wk){
+    var n = Number(wk);
+    if (!(n >= 1)) return;
+    var node = wkNodes[wk] || {};
+    (state.members || []).forEach(function(m){
+      var b = weekBreakdown(node, m.id, n, y);
+      if (b && b.total) sums[m.id] = (sums[m.id] || 0) + b.total;
+    });
+    var a = node.att || {};
+    Object.keys(a).forEach(function(mid){
+      var v = String(a[mid] || '').toUpperCase();
+      if (v === 'O' || v === 'A' || v === 'S') att[mid] = (att[mid] || 0) + 1;
+    });
+  });
+  var rows = sortMembers(state.members || []).map(function(m){
+    return {id: m.id, name: m.name, number: m.number || '', pts: sums[m.id] || 0, att: att[m.id] || 0};
+  });
+  rows.sort(function(a, b){
+    if (b.pts !== a.pts) return b.pts - a.pts;
+    if (b.att !== a.att) return b.att - a.att;
+    return String(a.name).localeCompare(String(b.name), 'ko');
+  });
+  var rank = 0, prev = null;
+  rows.forEach(function(r, i){
+    if (prev === null || r.pts !== prev){ rank = i + 1; prev = r.pts; }
+    r.rank = rank;
+  });
+  return rows;
+}
+/* 🔥 TOP 3 · ⚠️ 하위 3 카드 */
+function renderRewardTop3(){
+  var box = $('#rewardTop3');
+  if (!box) return;
+  var y = activeYear();
+  var rows = [];
+  try { rows = rewardYearRanking(y); } catch (e){ rows = []; }
+  var grades = $('#rewardGrades');
+  if (grades) grades.innerHTML = rewardGradeTableHtml();
+  if (!rows.length){ box.innerHTML = ''; return; }
+  var top = rows.slice(0, 3);
+  var low = rows.length > 3 ? rows.slice(-3) : [];
+  function rowHtml(r, medal){
+    var g = gradeOf(r.rank);
+    return '<div class="rk3-row">' +
+      '<span class="rk3-rk">' + (medal || r.rank) + '</span>' +
+      '<span class="rk3-nm">' + esc(r.name) + (r.number ? '<i>#' + esc(r.number) + '</i>' : '') + '</span>' +
+      '<span class="grade ' + g.cls + '">' + esc(g.name) + '</span>' +
+      '<span class="rk3-pt">' + fmtPts(r.pts) + '</span>' +
+      '</div>';
+  }
+  var medals = ['🥇', '🥈', '🥉'];
+  var html = '<div class="rk3 top">' +
+    '<div class="rk3-h">🔥 리워드 TOP 3<em>' + y + '년 누적</em></div>' +
+    top.map(function(r, i){ return rowHtml(r, medals[i] || (i + 1)); }).join('') +
+    '</div>';
+  if (low.length){
+    html += '<div class="rk3 low">' +
+      '<div class="rk3-h">⚠️ 분발 필요 하위 3<em>꼴찌부터</em></div>' +
+      low.slice().reverse().map(function(r, i){ return rowHtml(r, '↓' + (i + 1)); }).join('') +
+      '</div>';
+  }
+  box.innerHTML = html;
+}
 /* 📋 리워드 탭 맨 위 — 👑 연간 리워드왕 + 🏆 월별 리워드왕 (12월 | 11월) */
 function renderRewardKings(){
   if (!HAS_DOM) return;
@@ -11355,6 +11470,7 @@ function renderRewardKings(){
   if (mw) mw.innerHTML = kingCardHtml(MONTH_KING_META, data.reward, 'wide');
   var note = $('#rkNote');
   if (note) note.textContent = ym.year + '년 ' + ym.month + '월 · 득점·도움왕 제외';
+  renderRewardTop3();
 }
 function renderMonthlyKings(){
   if (!HAS_DOM) return;
