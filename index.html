@@ -962,6 +962,74 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
   font-family:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;max-width:100%}
 .hh-stad:active{transform:scale(.98)}
 .hh-stad .ar{opacity:.65;font-weight:700;margin-left:1px}
+/* 🏠 이번 경기 카드 (Spond형) — 일시·장소·내 응답·바로 응답 3버튼 (2026-12-08) */
+.ev-time{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:900;color:#a9f5cf;
+  background:rgba(25,195,125,.13);border:1px solid rgba(25,195,125,.26);border-radius:999px;
+  padding:1px 7px;letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-me{margin-top:10px;border-radius:12px;border:1px solid var(--line);background:#0b130e;padding:9px 10px}
+.ev-me.miss{border-color:rgba(242,193,78,.48);background:linear-gradient(180deg,rgba(242,193,78,.11),rgba(242,193,78,.02))}
+.ev-me.o{border-color:rgba(25,195,125,.46);background:linear-gradient(180deg,rgba(25,195,125,.12),rgba(25,195,125,.02))}
+.ev-me.a{border-color:rgba(242,193,78,.46);background:linear-gradient(180deg,rgba(242,193,78,.12),rgba(242,193,78,.02))}
+.ev-me.x{border-color:rgba(255,107,107,.42);background:linear-gradient(180deg,rgba(255,107,107,.10),transparent)}
+.ev-me-h{display:flex;align-items:center;gap:6px;min-width:0}
+.ev-me-h b{font-size:13.5px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-me-q{margin-left:auto;font-size:11px;font-weight:900;color:#ffe6ab;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev-me.o .ev-me-q{color:#8df3c1}
+.ev-me.x .ev-me-q{color:#ff9a9a}
+.ev-badge{margin-left:auto;font-size:10px;font-weight:900;color:#2a1c05;letter-spacing:-.1px;
+  background:linear-gradient(180deg,#ffd979,#e8a92f);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ev-me-s{margin-top:4px;font-size:11px;color:#9db3a7;font-weight:700;line-height:1.5;letter-spacing:-.1px}
+.ev-me-s b{color:#c9ffe4;font-variant-numeric:tabular-nums}
+.ev-me.x .ev-me-s b{color:#ff9a9a}
+.ev-gate{margin-top:8px;width:100%;font-family:inherit;font-size:12.5px;font-weight:900;padding:10px 6px;
+  border-radius:11px;border:1px solid rgba(25,195,125,.5);background:rgba(25,195,125,.16);color:#c9ffe4;letter-spacing:-.2px}
+.ev-gate:active{transform:scale(.98)}
+.ev-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.ev-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:52px;padding:8px 2px;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.4px;
+  border-radius:12px;border:1px solid var(--line);background:#111c15;color:#dcece3;line-height:1.15}
+.ev-btn span{white-space:nowrap}
+.ev-btn em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--dim);letter-spacing:-.2px}
+.ev-btn:active{transform:scale(.965)}
+.ev-btn[disabled]{opacity:.62}
+.ev-btn.o{border-color:rgba(25,195,125,.3)}
+.ev-btn.a{border-color:rgba(242,193,78,.3)}
+.ev-btn.x{border-color:rgba(255,107,107,.28)}
+.ev-btn.o.on{border-color:rgba(25,195,125,.85);background:rgba(25,195,125,.22);color:#d6ffe9;box-shadow:0 0 0 1px rgba(25,195,125,.25) inset}
+.ev-btn.o.on em{color:#8df3c1}
+.ev-btn.a.on{border-color:rgba(242,193,78,.85);background:rgba(242,193,78,.2);color:#ffeec2;box-shadow:0 0 0 1px rgba(242,193,78,.22) inset}
+.ev-btn.a.on em{color:#f2c14e}
+.ev-btn.a.pending{border-color:rgba(242,193,78,.6);background:rgba(242,193,78,.08);color:#ffeec2}
+.ev-btn.a.pending em{color:#e7c98a}
+.ev-hint{margin:6px 1px 0;font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:-.1px;text-align:center}
+.ev-btn.x.on{border-color:rgba(255,107,107,.85);background:rgba(255,107,107,.16);color:#ffd6d6;box-shadow:0 0 0 1px rgba(255,107,107,.18) inset}
+.ev-btn.x.on em{color:#ff9a9a}
+.ev-q{margin-top:8px;border:1px solid rgba(242,193,78,.45);border-radius:12px;background:rgba(242,193,78,.05);
+  padding:9px 10px;animation:evq .18s ease-out}
+@keyframes evq{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.ev-q-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:#ffe6ab;min-width:0}
+.ev-q-h span{margin-left:auto;font-size:10.5px;font-weight:800;color:#e7d8b4;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-q .qchips{margin-top:7px;gap:4px;overflow:visible}
+.ev-q .qchips .qchip{flex:1 1 0;min-width:0;padding:8px 2px;font-size:12px}
+.ev-q .qchip.on{border-color:rgba(242,193,78,.75);background:rgba(242,193,78,.2);color:#ffeec2}
+.ev-save{margin-top:8px;width:100%;font-family:inherit;font-size:12.5px;font-weight:900;padding:10px 6px;
+  border-radius:11px;border:1px solid rgba(242,193,78,.55);background:rgba(242,193,78,.18);color:#ffeec2;letter-spacing:-.2px}
+.ev-save:active{transform:scale(.98)}
+.ev-save[disabled]{opacity:.62}
+.ev-rw{margin-top:7px}
+.ev-rw-t{display:flex;align-items:center;gap:5px;width:100%;font-family:inherit;font-size:11px;font-weight:800;
+  color:var(--muted);background:none;border:0;padding:3px 1px;text-align:left;letter-spacing:-.1px}
+.ev-rw-t .ar{margin-left:auto;font-size:10px;color:var(--dim)}
+.ev-rw-t:active{opacity:.7}
+.ev-rw-b{display:grid;gap:3px;margin-top:5px;padding:8px 10px;border-radius:11px;background:#0b130e;border:1px solid var(--line)}
+.ev-rw-l{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#cfe0d6;line-height:1.35}
+.ev-rw-l b{margin-left:auto;font-variant-numeric:tabular-nums;color:#b9f5d6;white-space:nowrap}
+.ev-rw-l.neg b{color:#ffb3b3}
+.ev-miss-h{display:flex;align-items:center;gap:5px;margin-top:9px;font-size:11px;font-weight:900;color:#ffe6ab}
+.ev-miss-h span{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted)}
+.ev-miss{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.ev-miss span{font-size:10.5px;font-weight:800;color:#e7d8b4;background:rgba(242,193,78,.1);
+  border:1px solid rgba(242,193,78,.26);border-radius:999px;padding:1px 6px}
 .stad-photo{width:100%;display:block;border-radius:12px;background:#0b130e;object-fit:cover;aspect-ratio:4/3}
 .stad-cap{font-size:11px;color:var(--dim);font-weight:700;margin:7px 0 11px;line-height:1.4}
 .stad-addr{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:10px;
@@ -5067,7 +5135,11 @@ var ui = {
   feePayDate: '',
   momSearch: '',
   momPick: '',
-  kingsMonth: 0
+  kingsMonth: 0,
+  homePts: false,        /* 🏠 배점 안내 펼침 */
+  homeEvKey: '',         /* 🏠 카드의 쿼터 상태가 어느 주차·회원 것인지 */
+  homeQuarters: [],
+  homeQOpen: null        /* null = 일부 참석일 때만 펼침 */
 };
 var listEl = null, squadEl = null, rankEl = null;
 var saveTimer = null, toastTimer = null;
@@ -12812,7 +12884,6 @@ function voteSave(){
     renderVote();
     return;
   }
-  var m = memberById(mid);
   var noteEl = $('#voteNote');
   var note = noteEl ? String(noteEl.value || '').trim().slice(0, 60) : '';
   var btn = $('#btnVoteSave');
@@ -12820,6 +12891,24 @@ function voteSave(){
   if (btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
   var hint = $('#voteSaveHint');
   if (hint) hint.textContent = '서버에 저장하는 중입니다…';
+  votePost(mid, st, qs, note, function(e, mm){
+    if (btn){ btn.disabled = false; btn.textContent = label || '✅ 투표 저장 / 변경'; }
+    if (noteEl && e) noteEl.value = e.note || '';
+    toast((mm ? mm.name : '') + ' · ' + VOTE_STATUS[st].long + ' 저장 완료');
+    if (hint) hint.textContent = '저장 완료! 이번 주 리워드 일지(출석·조기 투표)에도 반영됐습니다. 다시 저장하면 투표가 바뀝니다.';
+  }, function(err, res){
+    if (btn){ btn.disabled = false; btn.textContent = label || '✅ 투표 저장 / 변경'; }
+    var msg = (res && res.error) || (err && err.message) || '연결 오류';
+    toast('저장 실패 — ' + msg);
+    if (hint) hint.textContent = '서버에 저장되지 않았습니다. 잠시 후 다시 눌러 주세요.';
+  });
+}
+
+/* 🗳️ 투표 저장 공통 경로 — 🗳️ 투표 탭과 🏠 이번 경기 카드가 같은 규칙으로 저장한다 (2026-12-08)
+   ① 서버 saveVote 호출 → ② 이 주차 투표 병합 → ③ 리워드 일지(출석·조기 투표) 자동 반영
+   → ④ 이 기기 캐시 저장 → ⑤ 투표·홈 카드 화면 갱신   (ui.week·activeYear 기준) */
+function votePost(mid, st, qs, note, onOk, onFail){
+  var m = memberById(mid);
   voteSyncText('저장 중…');
   syncPostJson({
     action: 'vote',
@@ -12831,12 +12920,9 @@ function voteSave(){
     quarters: qs,
     note: note
   }, function(err, res){
-    if (btn){ btn.disabled = false; btn.textContent = label || '✅ 투표 저장 / 변경'; }
     if (err || !res || res.ok === false){
-      var msg = (res && res.error) || (err && err.message) || '연결 오류';
-      toast('저장 실패 — ' + msg);
-      voteSyncText('저장 실패 · ' + msg, true);
-      if (hint) hint.textContent = '서버에 저장되지 않았습니다. 잠시 후 다시 눌러 주세요.';
+      voteSyncText('저장 실패 · ' + ((res && res.error) || (err && err.message) || '연결 오류'), true);
+      if (onFail) onFail(err, res);
       return;
     }
     setVoteMap(activeYear(), ui.week, voteMergeMaps(voteMap(activeYear(), ui.week), res.votes || {}));
@@ -12849,13 +12935,12 @@ function voteSave(){
     ui.voteQuarters = voteQuartersOfEntry(voteEntryOf(mid, ui.week));
     ui.voteReopen = false;        /* 저장했으면 다시 잠그고 [재투표]만 보여 준다 */
     var e = voteEntryOf(mid, ui.week);
-    if (noteEl && e) noteEl.value = e.note || '';
     renderVote();
     renderToday();
     renderRank();
+    renderHomeHero();             /* 🏠 홈 카드와 🗳️ 투표 탭이 항상 같은 상태를 보도록 */
     voteSyncText('최신 · ' + voteTimeText((e && e.ts) || new Date().toISOString()) + ' 기준');
-    toast((m ? m.name : '') + ' · ' + VOTE_STATUS[st].long + ' 저장 완료');
-    if (hint) hint.textContent = '저장 완료! 이번 주 리워드 일지(출석·조기 투표)에도 반영됐습니다. 다시 저장하면 투표가 바뀝니다.';
+    if (onOk) onOk(e, m);
   });
 }
 
@@ -12915,6 +13000,8 @@ function autoSyncStart(){
     renderYearControls();
     renderToday(); renderSquad(); renderRank(); renderData();
     renderSport(); renderSportRank(); renderLineup(); renderVote(); renderProfile();
+    /* 🏠 첫 화면 '이번 경기' 카드도 서버 최신 투표로 다시 그린다 (예전에는 불러오기 전 상태로 남았다) */
+    renderHomeHero();
     refreshBottomBar();
     voteSyncText('최신 · ' + voteTimeText(res.updatedAt || new Date().toISOString()) + ' 기준');
     var cs = syncCfg();
@@ -14112,17 +14199,7 @@ function homeExtraHtml(g, sm){
         ' · 기록 인원 ' + last.totals.players + '명</div>' +
       '</div>';
   }
-  /* ③ 이번 주 미투표 독려 */
-  if (sm && sm.left > 0){
-    var total = Number(sm.total) || ((state && state.members) ? state.members.length : 0);
-    var names = (sm.miss || []).slice(0, 6).map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('');
-    if (sm.left > 6) names += '<span>+' + (sm.left - 6) + '명</span>';
-    out += '<div class="hhx warn" id="hhMiss">' +
-      '<div class="hhx-h"><b>🗳️ 이번 주 미투표 ' + sm.left + '명</b><span>투표 ' + (sm.voted || 0) + '/' + total + '</span></div>' +
-      '<div class="hhx-names">' + names + '</div>' +
-      '<button type="button" class="hhx-go" data-go="vote">🗳️ 바로 투표하기</button>' +
-      '</div>';
-  }
+  /* ③ 이번 주 미투표 독려 — 2026-12-08 이번 경기 카드 안으로 옮겼다 (중복 방지) */
   out += '</div>';
   return out;
 }
@@ -14145,27 +14222,238 @@ function renderHomeHero(){
   var momHtml = leader
     ? '<b>' + esc(leader.name) + '</b><span>MOM ' + leader.votes + '표</span>'
     : '<b>–</b><span>MOM 아직</span>';
-  box.innerHTML =
+  /* 👤 내 응답 — 이번 경기 주차 기준 (투표 탭과 같은 투표함을 본다) */
+  var mine = null;
+  try { mine = voteMyMember(); } catch (eM){ mine = null; }
+  var myE = mine ? (map[mine.id] || null) : null;
+  var mySt = myE ? String(myE.status || '').toUpperCase() : '';
+  homeEvSync(g, mine, myE);
+  var qOpen = (ui.homeQOpen === null || ui.homeQOpen === undefined) ? (mySt === 'A') : !!ui.homeQOpen;
+  var qs = voteNormQuarters(ui.homeQuarters);
+  var miss = [];
+  try {
+    miss = sortMembers((state && state.members) || []).filter(function(m){ return !map[m.id]; }).map(function(m){ return m.name; });
+  } catch (eMi){ miss = []; }
+  var html =
     '<div class="hh-top">' +
       '<div class="hh-wk"><em>이번 주</em></div>' +
-      '<div class="hh-date">' + esc(mdOf(iso)) + ' <em>(' + weekdayKo(iso) + ')</em></div>' +
-      '<span class="' + wxCls + '" id="homeWx" title="' + esc(WX_NAME + ' · 경기 ' + WX_GAME_TEXT + ' 기준') + '">' + esc(wxTxt) + '</span>' +
+      '<div class="hh-date">' + esc(mdOf(iso)) + ' <em>(' + weekdayKo(iso) + ')</em>' +
+        '<span class="ev-time">' + esc(WX_GAME_TEXT) + '</span></div>' +
+      '<span class="' + wxCls + '" id="homeWx" title="' + esc(WX_NAME + ' · ' + WX_GAME_TEXT + ' 기준') + '">' + esc(wxTxt) + '</span>' +
     '</div>' +
     '<button type="button" class="hh-stad" data-stadium="1" title="구장 오는길 · 잔디 구장 사진">📍 능곡중학교 <span class="ar">›</span></button>' +
+    homeEvMeHtml(mine, myE, mySt, map) +
+    '<div class="ev-btns" role="group" aria-label="이번 경기 참석 응답">' +
+      '<button type="button" class="ev-btn o' + (mySt === 'O' ? ' on' : '') + '" data-hv="O"' + (mySt === 'O' ? ' aria-pressed="true"' : '') + '><span>🟢 참석</span><em>1~6쿼터</em></button>' +
+      '<button type="button" class="ev-btn a' + (mySt === 'A' ? ' on' : '') + (qOpen && mySt !== 'A' ? ' pending' : '') + '" data-hv="A"' + (mySt === 'A' ? ' aria-pressed="true"' : '') + '><span>🟡 일부 참석</span><em>' + (mySt === 'A' ? esc(voteQuartersText(qs) || '쿼터 선택') : '쿼터 선택') + '</em></button>' +
+      '<button type="button" class="ev-btn x' + (mySt === 'X' ? ' on' : '') + '" data-hv="X"' + (mySt === 'X' ? ' aria-pressed="true"' : '') + '><span>🔴 불참</span><em>이번 주</em></button>' +
+    '</div>' +
+    (mine ? '<p class="ev-hint">' + (mySt ? '다른 버튼을 누르면 바로 바뀝니다' : '누르면 바로 저장돼요 — 언제든 바꿀 수 있어요') + '</p>' : '') +
+    (qOpen && mine ? '<div class="ev-q" id="homeQBox">' +
+      '<div class="ev-q-h">🗳️ 참석할 쿼터 <span id="homeQSum">' + esc(homeQSumText(qs)) + '</span></div>' +
+      '<div class="qchips" id="homeQChips" role="group" aria-label="참석 쿼터 선택">' +
+        VOTE_QUARTERS.map(function(q){
+          return '<button type="button" class="qchip' + (qs.indexOf(q) >= 0 ? ' on' : '') + '" data-q="' + q + '">' + q + 'Q</button>';
+        }).join('') +
+      '</div>' +
+      '<button type="button" class="ev-save" id="btnHomeQSave">' + (qs.length >= 6 ? '✅ 풀참으로 저장 (+100)' : '✅ 일부 참석 저장 (+70)') + '</button>' +
+    '</div>' : '') +
+    '<div class="ev-rw">' +
+      '<button type="button" class="ev-rw-t" id="btnHomePts" aria-expanded="' + (ui.homePts ? 'true' : 'false') + '">ℹ️ 리워드 배점 안내<span class="ar">' + (ui.homePts ? '▴' : '▾') + '</span></button>' +
+      (ui.homePts ? '<div class="ev-rw-b" id="homePtsBox">' + HOME_PTS_ROWS.map(function(r){
+        return '<div class="ev-rw-l' + (r.cls ? ' ' + r.cls : '') + '">' + esc(r.t) + '<b>' + esc(r.p) + '</b></div>';
+      }).join('') + '</div>' : '') +
+    '</div>' +
     '<div class="hh-stats">' +
       '<div class="hh-s"><b>' + voted + '</b><span>투표 참여</span></div>' +
       '<div class="hh-s"><b>' + left + '</b><span>미투표</span></div>' +
       '<div class="hh-s mom">' + momHtml + '</div>' +
     '</div>' +
+    (left > 0
+      ? '<div class="ev-miss-h">🗳️ 미투표 ' + left + '명<span>투표 ' + voted + '/' + total + '</span></div>' +
+        '<div class="ev-miss" id="homeMiss">' +
+          miss.slice(0, 6).map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') +
+          (miss.length > 6 ? '<span>+' + (miss.length - 6) + '명</span>' : '') +
+        '</div>'
+      : '<div class="ev-miss-h">🎉 전원 투표 완료<span>투표 ' + voted + '/' + total + '</span></div>') +
     '<div class="hh-go">' +
-      '<button type="button" data-go="vote">🗳️ 투표하기</button>' +
+      '<button type="button" data-go="vote">🗳️ 투표 현황</button>' +
       '<button type="button" data-go="sport">⚽ 경기 기록</button>' +
     '</div>' +
-    homeExtraHtml(g, {voted: voted, left: left, total: total, miss: (function(){ try { return voteSummary(g.week).miss; } catch (e){ return []; } })()});
+    homeExtraHtml(g, {voted: voted, left: left, total: total, miss: miss});
+  box.innerHTML = html;
   if (iso && wxStale(day, iso)){
     /* 받아 온 값이 있을 때만 다시 그린다 (연결이 없을 때 무한 반복 방지) */
     wxFetch(iso, function(got){ if (got && ui.cat === 'home') renderHomeHero(); });
   }
+}
+/* =========================================================
+   🏠 이번 경기 카드 (Spond형) — 일시·장소·내 응답·바로 응답 (2026-12-08)
+   · 홈 첫 화면에서 🟢 참석 / 🟡 일부 참석 / 🔴 불참 을 그 자리에서 저장한다.
+   · 저장은 🗳️ 투표 탭과 같은 경로(votePost)를 써서 리워드 일지·실시간 현황이 똑같이 움직인다.
+   · 쿼터는 '일부 참석'일 때만 펼치고, 배점은 접어 둔다.
+   ========================================================= */
+var HOME_PTS_ROWS = [
+  {cls:'o',   t:'🟢 풀참 (1~6쿼터)',        p:'+100'},
+  {cls:'a',   t:'🟡 일부 참석 (풀참외)',      p:'+70'},
+  {cls:'',    t:'🏅 조기 투표 1~10등',       p:'+30'},
+  {cls:'neg', t:'🚫 투표 기간 내 미투표',      p:'-50'},
+  {cls:'neg', t:'🌅 경기 당일 아침 취소',      p:'-200'},
+  {cls:'neg', t:'🏃 노쇼 · 지각',            p:'-300 / -50'}
+];
+/* 카드의 선택 상태(쿼터·펼침·배점)를 주차·회원이 바뀌면 그 주차 투표에 맞춘다 */
+function homeEvKey(g, mid){ return g.year + '-' + g.week + '-' + (mid || ''); }
+function homeEvSync(g, mine, e){
+  var key = homeEvKey(g, mine ? mine.id : '');
+  if (ui.homeEvKey !== key){
+    ui.homeEvKey = key;
+    ui.homeQuarters = e ? voteQuartersOfEntry(e) : [];
+    ui.homeQOpen = null;      /* null = 자동 (일부 참석이면 펼침) */
+  }
+}
+function homeQSumText(qs){
+  var q = voteNormQuarters(qs);
+  if (!q.length) return '쿼터 안 고르면 참석만(+70)';
+  return voteQuartersText(q) + ' · ' + (q.length >= 6 ? '풀참 +100' : '일부 참석 +70');
+}
+/* 내 응답 한 칸 — 미입장 / 미응답 / 응답 완료 */
+var HOME_ST = {
+  O: {cls:'o', label:'🟢 참석', pts:100},
+  A: {cls:'a', label:'🟡 일부 참석', pts:70},
+  X: {cls:'x', label:'🔴 불참', pts:0}
+};
+function homeStInfo(st){ return HOME_ST[st] || HOME_ST.X; }
+function homeEvMeHtml(mine, myE, mySt, map){
+  if (!mine){
+    return '<div class="ev-me none" id="evMeCard">' +
+      '<div class="ev-me-h"><b>👤 입장 후 투표할 수 있어요</b></div>' +
+      '<div class="ev-me-s">이름과 전화번호 뒷4자리로 본인 확인하면 바로 응답할 수 있어요.' +
+        (isAdmin() ? ' 관리자는 🗳️ 투표 탭에서 회원을 대신해 고칠 수 있습니다.' : '') + '</div>' +
+      '<button type="button" class="ev-gate" id="btnHomeGate">👤 본인 확인 / 입장</button>' +
+    '</div>';
+  }
+  if (!myE){
+    return '<div class="ev-me miss" id="evMeCard">' +
+      '<div class="ev-me-h"><b>' + esc(mine.name) + '님</b><span class="ev-badge">미응답</span></div>' +
+      '<div class="ev-me-s">아직 투표하지 않았어요 — 아래 버튼을 누르면 바로 저장됩니다.</div>' +
+    '</div>';
+  }
+  var st = homeStInfo(mySt);
+  var rank = (mySt === 'O' || mySt === 'A') ? homeVoteRank(mine.id, map) : 0;
+  var qtxt = mySt === 'X' ? '쿼터 없음' : (mySt === 'O' ? '1~6쿼터 풀참' : (voteQuartersText(voteQuartersOfEntry(myE)) || '참석만'));
+  var pts = st.pts ? ('+' + st.pts + '점') : '0점';
+  var early = (mySt !== 'X' && rank && rank <= 10) ? ' · 조기 투표 <b>+30</b>' : '';
+  var when = myE.ts ? ' · ' + esc(voteTimeText(myE.ts)) + ' 저장' : '';
+  return '<div class="ev-me ' + st.cls + '" id="evMeCard">' +
+    '<div class="ev-me-h"><b>' + st.label + '</b><span class="ev-me-q">' + esc(qtxt) + '</span></div>' +
+    '<div class="ev-me-s">예정 리워드 <b>' + esc(pts) + '</b>' + early + when + '</div>' +
+  '</div>';
+}
+/* 투표 시간순 순위 (1~10등 = 조기 투표 +30) — 그 주차 투표함만 본다 */
+function homeVoteRank(mid, map){
+  var rows = [];
+  Object.keys(map || {}).forEach(function(k){
+    var e = map[k] || {};
+    var st = String(e.status || '').toUpperCase();
+    if (st !== 'O' && st !== 'A') return;
+    rows.push({mid: String(k), ts: String(e.ts || '')});
+  });
+  rows.sort(function(a, b){
+    var ta = Date.parse(a.ts), tb = Date.parse(b.ts);
+    if (isNaN(ta)) ta = 0;
+    if (isNaN(tb)) tb = 0;
+    if (ta !== tb) return ta - tb;
+    return a.mid < b.mid ? -1 : (a.mid > b.mid ? 1 : 0);
+  });
+  for (var i = 0; i < rows.length; i++){ if (rows[i].mid === String(mid)) return i + 1; }
+  return 0;
+}
+/* 홈 카드 저장 공통 — 이번 경기 주차를 투표 탭 주차로 맞춘 뒤 같은 경로로 저장한다 */
+function homeVoteSave(st, qs, btn){
+  var g = currentGameWeek();
+  var mine = voteMyMember();
+  if (!mine){ toast('입장 후 투표할 수 있어요'); openGate(); return; }
+  st = String(st || '').toUpperCase();
+  if (st !== 'O' && st !== 'A' && st !== 'X') return;
+  qs = voteNormQuarters(qs);
+  if (st === 'O') qs = voteAllQuarters();
+  if (st === 'X') qs = [];
+  if (st === 'A' && qs.length >= 6) st = 'O';
+  if (Number(activeYear()) !== Number(g.year)){
+    try { setYear(g.year); } catch (eY){}
+  }
+  ui.week = g.week;
+  ui.voteMember = mine.id;
+  ui.voteReopen = false;
+  var prev = voteEntryOf(mine.id, ui.week);
+  var note = prev ? String(prev.note || '') : '';
+  var label = st === 'O' ? '참석' : (st === 'X' ? '불참' : '일부 참석');
+  homeEvBusy(btn, true);
+  votePost(mine.id, st, qs, note, function(e){
+    ui.homeQuarters = e ? voteQuartersOfEntry(e) : qs;
+    ui.homeQOpen = null;                 /* 저장 뒤에는 상태에 맞춰 자동으로 펼침/접힘 */
+    renderHomeHero();
+    toast(label + '으로 저장되었습니다');
+  }, function(err, res){
+    renderHomeHero();
+    toast('저장 실패 — ' + ((res && res.error) || (err && err.message) || '연결을 확인해 주세요'));
+  });
+}
+function homeEvBusy(btn, on){
+  if (!btn) return;
+  try {
+    if (on){
+      btn.setAttribute('data-lbl', btn.textContent);
+      btn.disabled = true;
+      btn.textContent = '저장 중…';
+    } else {
+      var l = btn.getAttribute('data-lbl');
+      if (l) btn.textContent = l;
+      btn.disabled = false;
+    }
+  } catch (e){}
+}
+/* 버튼 탭 — 참석·불참은 즉시 저장, 일부 참석은 쿼터 칩을 펼친다 */
+function homeVoteTap(st, btn){
+  var g = currentGameWeek();
+  var mine = voteMyMember();
+  if (!mine){ toast('입장 후 투표할 수 있어요'); openGate(); return; }
+  st = String(st || '').toUpperCase();
+  if (st === 'A'){
+    var e = (voteMap(g.year, g.week) || {})[mine.id] || null;
+    ui.homeEvKey = homeEvKey(g, mine.id);
+    ui.homeQuarters = (e && String(e.status).toUpperCase() === 'A') ? voteQuartersOfEntry(e) : [];
+    ui.homeQOpen = true;
+    renderHomeHero();
+    var box = $('#homeQBox');
+    if (box && box.scrollIntoView && ui.cat === 'home'){
+      try { box.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (eS){}
+    }
+    return;
+  }
+  homeVoteSave(st, st === 'O' ? voteAllQuarters() : [], btn);
+}
+/* 쿼터 칩 토글 · 일부 참석 저장 */
+function homeToggleQ(q){
+  var qs = voteNormQuarters(ui.homeQuarters);
+  var i = qs.indexOf(Number(q));
+  if (i >= 0) qs.splice(i, 1); else qs.push(Number(q));
+  ui.homeQuarters = voteNormQuarters(qs);
+  ui.homeQOpen = true;
+  var chips = $('#homeQChips');
+  if (chips){
+    $$('.qchip', chips).forEach(function(b){
+      b.classList.toggle('on', ui.homeQuarters.indexOf(Number(b.getAttribute('data-q'))) >= 0);
+    });
+  }
+  var sum = $('#homeQSum');
+  if (sum) sum.textContent = homeQSumText(ui.homeQuarters);
+  var sv = $('#btnHomeQSave');
+  if (sv) sv.textContent = ui.homeQuarters.length >= 6 ? '✅ 풀참으로 저장 (+100)' : '✅ 일부 참석 저장 (+70)';
+}
+function homeSaveQuarters(){
+  var qs = voteNormQuarters(ui.homeQuarters);
+  homeVoteSave(qs.length >= 6 ? 'O' : 'A', qs, $('#btnHomeQSave'));
 }
 /* 📍 능곡중학교 구장 안내 — 홈 상단 배지를 누르면 잔디 구장 사진·주소·지도·길찾기 */
 var STAD_NAME = '능곡중학교';
@@ -14404,9 +14692,16 @@ function init(){
   /* 👤 내 정보 · 회원 전환 */
   var btnMe = $('#btnMe');
   if (btnMe) btnMe.addEventListener('click', openMeSheet);
-  /* 🏠 홈 — 요약 카드 바로가기 · 공지 */
+  /* 🏠 홈 — 이번 경기 카드 응답(참석·일부 참석·불참) · 바로가기 · 공지 */
   var hero = $('#homeHero');
   if (hero) hero.addEventListener('click', function(e){
+    var hv = e.target.closest('[data-hv]');
+    if (hv){ homeVoteTap(hv.getAttribute('data-hv'), hv); return; }
+    var qc = e.target.closest('#homeQChips .qchip');
+    if (qc){ homeToggleQ(Number(qc.getAttribute('data-q'))); return; }
+    if (e.target.closest('#btnHomeQSave')){ homeSaveQuarters(); return; }
+    if (e.target.closest('#btnHomeGate')){ openGate(); return; }
+    if (e.target.closest('#btnHomePts')){ ui.homePts = !ui.homePts; renderHomeHero(); return; }
     var b = e.target.closest('[data-go]');
     if (b){ homeGo(b.getAttribute('data-go')); return; }
     if (e.target.closest('[data-stadium]')) openStadiumModal();
