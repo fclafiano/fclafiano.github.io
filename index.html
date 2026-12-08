@@ -4956,13 +4956,23 @@ function seasonCardDraw(ctx, o){
     ctx.font = scFont(introSize, 600);
     ctx.fillText(o.intro, 70, 978);
   }
-  /* 포지션 · 주발 */
-  ctx.fillStyle = '#cfe6d8';
-  ctx.font = scFont(30, 800);
-  ctx.fillText('포지션 ' + (o.position || '미입력'), 70, 1024);
-  ctx.fillStyle = 'rgba(198,224,208,0.8)';
-  ctx.font = scFont(26, 700);
-  ctx.fillText('주발 ' + (o.foot || '미입력'), 360, 1024);
+  /* 포지션 · 주발 (수상 카드는 비어 있는 항목을 "미입력"으로 밝히지 않는다) */
+  var posTxt = String(o.position || '').trim(), footTxt = String(o.foot || '').trim();
+  var posKnown = !!posTxt && posTxt !== '미입력', footKnown = !!footTxt && footTxt !== '미입력';
+  if (!o.award || posKnown || footKnown){
+    var px = 70;
+    ctx.fillStyle = '#cfe6d8';
+    ctx.font = scFont(30, 800);
+    if (posKnown || !o.award){
+      ctx.fillText('포지션 ' + (posKnown ? posTxt : '미입력'), px, 1024);
+      px = 360;
+    }
+    if (footKnown || !o.award){
+      ctx.fillStyle = 'rgba(198,224,208,0.8)';
+      ctx.font = scFont(26, 700);
+      ctx.fillText('주발 ' + (footKnown ? footTxt : '미입력'), px, 1024);
+    }
+  }
 
   /* 연속 출석 배지 */
   if (o.streak >= 3){
@@ -11216,7 +11226,11 @@ function awardSummaryHtml(ctx, mid){
   if (!o) return '';
   var s = o.stats, mo = o.month || {};
   var l1 = '🏅 ' + ctx.monthCn + ' ' + ctx.label + ' · ' + fmtNum(ctx.value) + ctx.unit;
-  var l2 = '👕 ' + esc(o.position) + ' · 주발 ' + esc(o.foot) + (o.number ? ' · #' + esc(o.number) : '');
+  var who = [];
+  if (o.position && o.position !== '미입력') who.push(esc(o.position));
+  if (o.foot && o.foot !== '미입력') who.push('주발 ' + esc(o.foot));
+  if (o.number) who.push('#' + esc(o.number));
+  var l2 = '👕 ' + (who.length ? who.join(' · ') : '프로필 미등록');
   var l3 = (ctx.kind === 'mom')
     ? ('📅 ' + esc(ctx.period) + ' MOM ' + fmtNum(ctx.value) + '표' + (ctx.total ? ' · ' + ctx.total + '명 참여' : ''))
     : ('📅 ' + ctx.period + ' 골 ' + mo.goals + ' · 어시 ' + mo.assists + ' · 출석 ' + mo.attendance + '회 · 리워드 ' + fmtNum(mo.reward) + '점');
@@ -11274,9 +11288,12 @@ function awardCardFileName(ctx, name){
 }
 function awardShareText(ctx, o){
   var s = o.stats;
+  var who = [];
+  if (o.position && o.position !== '미입력') who.push('포지션 ' + o.position);
+  if (o.foot && o.foot !== '미입력') who.push('주발 ' + o.foot);
   return '🃏 ' + o.club + ' ' + ctx.period + ' ' + ctx.label + ' · ' + o.name + (o.number ? ' #' + o.number : '') +
     '\n' + ctx.icon + ' ' + fmtNum(ctx.value) + ctx.unit +
-    '\n포지션 ' + o.position + ' · 주발 ' + o.foot +
+    (who.length ? '\n' + who.join(' · ') : '') +
     '\n시즌 출전 ' + s.apps + ' · 골 ' + s.goals + ' · 어시 ' + s.assists + ' · 공격P ' + s.ap;
 }
 function awardBlob(cb){
