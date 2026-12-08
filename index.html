@@ -12922,6 +12922,8 @@ function votePost(mid, st, qs, note, onOk, onFail){
   }, function(err, res){
     if (err || !res || res.ok === false){
       voteSyncText('저장 실패 · ' + ((res && res.error) || (err && err.message) || '연결 오류'), true);
+      /* 응답이 늦어 실패로 보였어도 서버에는 저장됐을 수 있다 — 잠시 뒤 그 주차 투표를 다시 읽어 화면을 맞춘다 */
+      voteRecheckSoon();
       if (onFail) onFail(err, res);
       return;
     }
@@ -12944,6 +12946,25 @@ function votePost(mid, st, qs, note, onOk, onFail){
   });
 }
 
+/* 저장 응답이 늦거나 실패로 끝났을 때, 실제로 저장됐는지 잠시 뒤 서버에서 다시 읽어 맞춘다 */
+function voteRecheckSoon(){
+  setTimeout(function(){
+    try {
+      var c = syncCfg();
+      if (!c.url) return;
+      var y = activeYear(), wk = ui.week;
+      syncRemote(c.url + '?action=votes&year=' + y + '&week=' + wk, function(e2, r2){
+        if (e2 || !r2 || r2.ok === false) return;
+        if (y !== activeYear() || wk !== ui.week) return;
+        setVoteMap(y, wk, voteMergeMaps(voteMap(y, wk), r2.votes || {}));
+        saveCache();
+        renderVote();
+        renderHomeHero();
+        voteSyncText('최신 · ' + voteTimeText(r2.updatedAt || new Date().toISOString()) + ' 기준');
+      });
+    } catch (e3){}
+  }, 3000);
+}
 /* 관리자: 투표 결과를 이번 주 행정 일지(출석·조기 투표 태그)에 반영 */
 function applyVotesToJournal(){
   if (!requireAdmin()) return;
