@@ -1565,7 +1565,7 @@ body.sportcat .bnav.on{color:#dceeff;background:var(--blue-t);border-color:rgba(
         <button type="button" class="wknav" id="voteWkNext" aria-label="다음 주차">›</button>
         <div class="wdate" id="voteWkDate"></div>
       </div>
-      <div class="field">
+      <div class="field" id="voteWeekField" style="display:none">
         <label>주차 · 경기일 <span id="voteWkYear" class="labelyear">2026년</span></label>
         <select id="voteWeekSel"></select>
       </div>
@@ -11622,7 +11622,7 @@ function openAwardCardSheet(kind, mid, offset){
     (ctx.kind === 'mom' && isAdmin() ? '<button type="button" class="btn ghost" id="awVoteGo">🏆 MOM 지정하러 가기</button>' : '');
   var foot = '<button type="button" class="btn primary" id="btnAwSave">💾 이미지 저장 (PNG)</button>' +
              '<button type="button" class="btn" id="btnAwShare">📤 카톡/공유</button>';
-  openSheet(ctx.icon + ' ' + ctx.period + ' ' + ctx.label + ' · 피파 카드', body, foot);
+  openSheet(ctx.icon + ' ' + ctx.period + ' ' + ctx.label, body, foot);
   var sv = document.getElementById('btnAwSave');
   if (sv) sv.onclick = function(){ awardCardSavePng(AWARD_VIEW.ctx || ctx, AWARD_VIEW.mid || sel); };
   var sh = document.getElementById('btnAwShare');
