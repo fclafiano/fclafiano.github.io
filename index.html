@@ -2356,13 +2356,14 @@ function voteRecheckSoon(){setTimeout(function(){try{var c=syncCfg();if(!c.url)r
 function applyVotesToJournal(){if(!requireAdmin())return;var plan=voteReflectPlan(ui.week);if(!plan.length){toast('반영할 투표가 없습니다 (참석 O·△ 투표 0명)');return;}
 var o=0,a=0,t10=0;plan.forEach(function(p){if(p.att==='O')o++;else a++;if(p.tag==='early10')t10++;});var msg=activeYear()+'년 '+ui.week+'주차 리워드 일지에 투표 결과를 반영합니다.\n\n'+'출석: O 풀참 '+o+'명 · △ 풀참외 '+a+'명\n'+'불참(✕) 투표자는 이전 출석이 O·△였다면 비웁니다.\n\n※ 투표는 저장될 때 자동 반영됩니다. 이 버튼은 화면 기준으로 한 번 더 정리할 때만 쓰세요.\n\n계속할까요?';if(typeof confirm==='function'&&!confirm(msg))return;voteApplyAdmin(ui.week);saveNow();renderToday();renderRank();renderVote();toast(plan.length+'명 출석 반영 완료');}
 function autoLoadAllowed(){var c=syncCfg();var lastSync=c.lastSyncAt?Date.parse(c.lastSyncAt):0;var localSaved=Date.parse(state.updatedAt||'');if(localSaved&&(!lastSync||localSaved>lastSync))return false;return true;}
-var stateLoading=false;function loadServerState(silent,cb){if(!HAS_DOM){if(cb)cb(false);return;}
+var stateLoading=false;var loadRetryTimer=null,loadRetryCount=0;function loadServerState(silent,cb){if(!HAS_DOM){if(cb)cb(false);return;}
 var c=syncCfg();if(!c.url){if(cb)cb(false);return;}
 if(!apiToken()&&!apiAdminToken()){if(cb)cb(false);return;}
 if(stateLoading){if(cb)cb(false);return;}
 stateLoading=true;syncRemote(c.url+'?action=load',function(err,res){stateLoading=false;if(err||!res||res.ok===false||!res.state){if(authHandledExpired(res)){if(cb)cb(false);return;}
-if(!silent)toast('서버 연결 실패 — 잠시 후 다시 시도해 주세요');if(cb)cb(false);return;}
-state=normalize(res.state);momRefreshKey='';if(ui.week>totalWeeks())ui.week=totalWeeks()||1;try{applyWeekScope();}catch(eW){}
+if(!silent)toast('서버 연결 실패 — 잠시 후 다시 시도해 주세요');if(!(res&&res.auth===false)&&loadRetryCount<2&&autoLoadAllowed()){loadRetryCount++;if(loadRetryTimer)clearTimeout(loadRetryTimer);loadRetryTimer=setTimeout(function(){loadServerState(true,cb);},loadRetryCount===1?3000:8000);}
+if(cb)cb(false);return;}
+loadRetryCount=0;state=normalize(res.state);momRefreshKey='';if(ui.week>totalWeeks())ui.week=totalWeeks()||1;try{applyWeekScope();}catch(eW){}
 try{saveCache();}catch(eC){}
 var cs=syncCfg();cs.rev=res.rev;cs.at=syncStamp();cs.lastSyncAt=new Date().toISOString();syncSet(cs);try{renderYearControls();renderToday();renderSquad();renderRank();renderData();renderSport();renderSportRank();renderLineup();renderVote();renderProfile();renderHomeHero();refreshBottomBar();}catch(eR){}
 if(cb)cb(true);});}
@@ -2463,7 +2464,11 @@ function authName(){var a=sessionGet();return a?String(a.name):'';}
 function authClear(){sessionClear();try{state=defaultState();}catch(eS){}
 applyAuth();try{renderYearControls();renderToday();renderSquad();renderRank();renderData();renderSport();renderSportRank();renderLineup();renderVote();renderProfile();renderHome();}catch(eR){}}
 function authSetWithToken(name,token,id){return sessionSet({token:token,name:name,id:id});}
-var authConfirmBusy=false;function authConfirmSession(){if(authConfirmBusy)return;if(!apiToken()&&!apiAdminToken())return;var c=syncCfg();if(!c.url)return;authConfirmBusy=true;syncRemote(c.url+'?action=me&_='+Date.now(),function(err,res){authConfirmBusy=false;if(err||!res)return;if(res.ok===true||res.auth===true)return;if(res.auth===false){sessionClear();applyAuth();openGate();var gm=document.getElementById('gateMsg');if(gm){gm.className='gate-msg';gm.textContent='입장 정보가 만료되어 다시 확인이 필요해요. 이름과 전화번호 뒷자리 4자리로 한 번만 더 입장해 주세요.';}}});}
+var authConfirmBusy=false;function authConfirmSession(){if(authConfirmBusy)return;if(!apiToken()&&!apiAdminToken())return;if(typeof navigator!=='undefined'&&navigator&&navigator.onLine===false)return;var c=syncCfg();if(!c.url)return;authConfirmBusy=true;syncRemote(c.url+'?action=me&_='+Date.now(),function(err,res){if(err||!res){authConfirmBusy=false;return;}
+if(res.ok===true||res.auth===true){authConfirmBusy=false;return;}
+if(res.auth!==false){authConfirmBusy=false;return;}
+setTimeout(function(){syncRemote(c.url+'?action=me&_='+Date.now(),function(err2,res2){authConfirmBusy=false;if(err2||!res2)return;if(res2.ok===true||res2.auth===true)return;if(res2.auth!==false)return;authConfirmClear();});},1200);});}
+function authConfirmClear(){sessionClear();applyAuth();openGate();var gm=document.getElementById('gateMsg');if(gm){gm.className='gate-msg';gm.textContent='입장 정보가 만료되어 다시 확인이 필요해요. 이름과 전화번호 뒷자리 4자리로 한 번만 더 입장해 주세요.';}}
 function authHandledExpired(res){if(!res||res.auth!==false)return false;if(!apiToken()&&!apiAdminToken())return true;authConfirmSession();return true;}
 function apiFailText(err,res){if(res&&res.auth===false)return'연결이 잠시 끊겼어요. 다시 시도해 주세요';return(res&&res.error)||(err&&err.message)||'연결을 확인해 주세요';}
 function gateBypass(){return false;}
