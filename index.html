@@ -2587,6 +2587,7 @@ var body='<input type="search" class="dirq" id="dirQ" placeholder="이름·초�
 var sb=$('#sheetBody');if(sb)sb.onclick=dirBodyClick;var fc=$('#dirFootClose');if(fc)fc.onclick=closeSheet;}
 function saveDirForm(){var name=profileTargetName();if(!name){toast('본인확인(입장) 후 저장할 수 있습니다');return;}
 if(!profileCanEdit(name)){toast('본인 또는 운영진만 저장할 수 있습니다');return;}
+if(!DIR){toast('회원 정보를 아직 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요');return;}
 var byEl=$('#profBirthInput'),telEl=$('#profTelInput');var body={action:'saveDir',name:name};if(byEl)body.by=String(byEl.value||'').replace(/[^\d]/g,'');if(telEl)body.tel=String(telEl.value||'').replace(/[^\d]/g,'');var btn=$('#btnDirSave');var label=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='저장 중…';}
 syncPostJson(body,function(err,res){if(btn){btn.disabled=false;btn.textContent=label||'📇 출생연도·연락처 저장';}
 if(err||!res||res.ok===false){toast('저장 실패 — '+((res&&res.error)||(err&&err.message)||'연결 오류'));return;}
