@@ -709,6 +709,21 @@ document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ finish
 <label>등번호</label>
 <input type="text" id="profNumInput" inputmode="numeric" maxlength="3" placeholder="예: 15">
 </div>
+<div class="field admin-only" style="margin-bottom:9px">
+<label>직책 (운영진 · 회원 목록 조직도에 표시)</label>
+<select id="profDutySel">
+<option value="">직책 없음</option>
+<option value="회장">회장</option>
+<option value="총무">총무</option>
+<option value="부총무">부총무</option>
+<option value="총괄매니저">총괄매니저</option>
+<option value="감독">감독</option>
+<option value="수석코치">수석코치</option>
+<option value="트레이닝코치">트레이닝코치</option>
+<option value="코치">코치</option>
+<option value="매니저">매니저</option>
+</select>
+</div>
 <div class="field" style="margin-bottom:9px">
 <label>주발</label>
 <select id="profFoot">
@@ -2588,7 +2603,7 @@ var sb=$('#sheetBody');if(sb)sb.onclick=dirBodyClick;var fc=$('#dirFootClose');i
 function saveDirForm(){var name=profileTargetName();if(!name){toast('본인확인(입장) 후 저장할 수 있습니다');return;}
 if(!profileCanEdit(name)){toast('본인 또는 운영진만 저장할 수 있습니다');return;}
 if(!DIR){toast('회원 정보를 아직 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요');return;}
-var byEl=$('#profBirthInput'),telEl=$('#profTelInput');var body={action:'saveDir',name:name};if(byEl)body.by=String(byEl.value||'').replace(/[^\d]/g,'');if(telEl)body.tel=String(telEl.value||'').replace(/[^\d]/g,'');var btn=$('#btnDirSave');var label=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='저장 중…';}
+var byEl=$('#profBirthInput'),telEl=$('#profTelInput');var body={action:'saveDir',name:name};if(byEl)body.by=String(byEl.value||'').replace(/[^\d]/g,'');if(telEl)body.tel=String(telEl.value||'').replace(/[^\d]/g,'');var dutyEl=$('#profDutySel');if(isAdmin()&&dutyEl)body.duty=String(dutyEl.value||'');var btn=$('#btnDirSave');var label=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='저장 중…';}
 syncPostJson(body,function(err,res){if(btn){btn.disabled=false;btn.textContent=label||'📇 출생연도·연락처 저장';}
 if(err||!res||res.ok===false){toast('저장 실패 — '+((res&&res.error)||(err&&err.message)||'연결 오류'));return;}
 if(res.dir&&typeof res.dir==='object')DIR=res.dir;renderProfile();toast(name+' 출생연도·연락처 저장 완료');});}
@@ -2610,6 +2625,7 @@ var introIn=$('#profIntroInput');if(introIn){introIn.value=profIntro(name);intro
 var byIn=$('#profBirthInput');if(byIn){byIn.value=dirBirthOf(name)||'';byIn.disabled=!canEdit;}
 var telIn=$('#profTelInput');if(telIn){telIn.value=dirTelOf(name);telIn.disabled=!canEdit;}
 var dirBtn=$('#btnDirSave');if(dirBtn){dirBtn.style.display=canEdit?'':'none';dirBtn.disabled=!canEdit;}
+var dutySel=$('#profDutySel');if(dutySel){dutySel.value=dirDutyOf(name);dutySel.disabled=!isAdmin();}
 if(footSel)footSel.disabled=!canEdit;var numIn=$('#profNumInput');if(numIn){numIn.value=profNumber(name);numIn.disabled=!canEdit;}
 var saveBtn=$('#btnProfileSave');if(saveBtn){saveBtn.style.display=canEdit?'':'none';saveBtn.disabled=!canEdit;}
 var hint=$('#profSaveHint');if(hint){hint.textContent=canEdit?'저장하면 서버에 보관되고, 다른 기기에서도 같은 프로필이 보입니다.':(name?'본인(현재 입장한 회원) 또는 관리자만 수정할 수 있습니다.':'먼저 본인확인(입장)을 해 주세요.');}}
