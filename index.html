@@ -300,7 +300,7 @@ document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ finish
 <button type="button" class="ntc-new admin-only" id="btnNoticeNew">＋ 공지 작성</button>
 </div>
 <div id="noticeList"><div class="empty">불러오는 중…</div></div>
-<p class="home-foot">FC 라피아노 · <span id="homeMe">팀원</span>으로 입장 중 · <span class="appver" id="homeVer">ver. 3.1</span></p>
+<p class="home-foot">FC 라피아노 · <span id="homeMe">팀원</span>으로 입장 중 · <span class="appver" id="homeVer">ver. 3.2</span></p>
 </section>
 <section class="view" id="view-today">
 <div class="hero-rw" id="rewardHero"></div>
@@ -845,7 +845,7 @@ document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ finish
 <p class="hint">개인정보 수집·이용 동의 내용과 경기·투표 알림 수신 설정을 언제든 확인하고 바꿀 수 있습니다.</p>
 <button type="button" class="btn wide" id="btnConsentSettings">📄 개인정보·알림 동의 설정</button>
 </div>
-<p class="prof-ver" id="profVer">FC 라피아노 · <b>ver. 3.1</b></p>
+<p class="prof-ver" id="profVer">FC 라피아노 · <b>ver. 3.2</b></p>
 </section>
 </main>
 <nav class="bottomnav" id="bottomNav" aria-label="메인 메뉴">
@@ -1039,7 +1039,7 @@ document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ finish
 <button type="button" class="ibtn mut" id="instClose">닫기</button>
 </div>
 </div>
-<script>'use strict';var APP_VER='ver. 3.1';var APP_SW='v31';var STORAGE_KEY='fcRapianoLog_v1';var YEAR_START=2026;var YEAR_DEFAULT=2026;var YEAR_AHEAD=3;var ROSTER=[];var MEMBER_IDS={};var NAME_ALIASES={};var DEFAULT_ALIASES={};var MEMBER_PROFILES={};var PROF_POSITIONS=['GK','CB','LB','RB','CDM','CM','CAM','LM','RM','LW','RW','ST'];var PROF_POS_MAX=3;var PROF_FEET=['','오른발','왼발','양발'];var PROF_ABILITIES=[{k:'speed',label:'스피드',old:'pace'},{k:'stamina',label:'체력'},{k:'dribble',label:'드리블'},{k:'shooting',label:'슈팅'},{k:'passing',label:'패스'},{k:'defense',label:'수비',old:'vision'}];var PROF_AB_MIN=1,PROF_AB_MAX=10;function profAbValue(src,ab){if(!src||typeof src!=='object')return undefined;var raw=src[ab.k];if((raw===undefined||raw===null||raw==='')&&ab.old)raw=src[ab.old];if(raw===undefined||raw===null||raw==='')return undefined;var v=Number(raw);if(!isFinite(v)||Math.round(v)!==v||v<PROF_AB_MIN||v>PROF_AB_MAX)return undefined;return v;}
+<script>'use strict';var APP_VER='ver. 3.2';var APP_SW='v32';var STORAGE_KEY='fcRapianoLog_v1';var YEAR_START=2026;var YEAR_DEFAULT=2026;var YEAR_AHEAD=3;var ROSTER=[];var MEMBER_IDS={};var NAME_ALIASES={};var DEFAULT_ALIASES={};var MEMBER_PROFILES={};var PROF_POSITIONS=['GK','CB','LB','RB','CDM','CM','CAM','LM','RM','LW','RW','ST'];var PROF_POS_MAX=3;var PROF_FEET=['','오른발','왼발','양발'];var PROF_ABILITIES=[{k:'speed',label:'스피드',old:'pace'},{k:'stamina',label:'체력'},{k:'dribble',label:'드리블'},{k:'shooting',label:'슈팅'},{k:'passing',label:'패스'},{k:'defense',label:'수비',old:'vision'}];var PROF_AB_MIN=1,PROF_AB_MAX=10;function profAbValue(src,ab){if(!src||typeof src!=='object')return undefined;var raw=src[ab.k];if((raw===undefined||raw===null||raw==='')&&ab.old)raw=src[ab.old];if(raw===undefined||raw===null||raw==='')return undefined;var v=Number(raw);if(!isFinite(v)||Math.round(v)!==v||v<PROF_AB_MIN||v>PROF_AB_MAX)return undefined;return v;}
 function profileOf(name){var n=String(name===undefined||name===null?'':name).trim();return Object.prototype.hasOwnProperty.call(MEMBER_PROFILES,n)?MEMBER_PROFILES[n]:null;}
 function applyProfile(m){if(!m)return m;var p=profileOf(m.name);if(p){if(p.number&&!String(m.number===undefined||m.number===null?'':m.number).trim())m.number=p.number;if(p.avatar&&!m.avatar)m.avatar=p.avatar;}
 try{profileSyncMember(m);}catch(e){}
@@ -3124,7 +3124,7 @@ function pushPrevSync(){var t=String(($('#pushTitle')||{}).value||'');var b=Stri
 function pushWhoSync(){var c=pushCountsLocal();var who=$('#pushWho');if(!who)return;who.textContent=(pushUI.target==='unvoted')?('이번 주 미투표자 '+c.unvoted+'명 중 알림을 켠 기기로 보냅니다.'):('알림에 동의한 회원 '+c.total+'명 중 알림을 켠 기기로 보냅니다.');}
 function pushWhoServer(){if(!isAdmin())return;var t=pushUI.target;syncPostJson({action:'pushSend',year:activeYear(),week:ui.week,target:t,dryRun:true},function(err,res){var el=$('#pushWho');if(!el)return;if(err||!res||res.ok===false){pushWhoSync();return;}
 if(res.dryRun!==true){el.textContent='⚠️ 서버에 푸시 발송 기능이 아직 없습니다. (Fcm.gs 붙이기 필요)';return;}
-var head=(t==='unvoted')?('이번 주 미투표자 '+res.unvotedMembers+'명 중 '):('동의한 회원 '+res.members+'명 중 ');el.textContent=head+'알림 켠 '+res.targets+'명 · 기기 '+res.devices+'대에 보냅니다.';});}
+var head=(t==='unvoted')?('이번 주 미투표자 '+res.unvotedMembers+'명 중 '):('동의한 회원 '+res.members+'명 중 ');var tn=Number(res.targets)||0;var dv=Number(res.devices)||0;var td=(res.targetDevices===undefined)?dv:(Number(res.targetDevices)||0);if(tn>0){el.textContent=head+'알림 켠 '+tn+'명 · 기기 '+td+'대에 보냅니다.';}else if(dv>0){el.textContent=head+'알림을 켠 기기가 없습니다. (등록된 기기 '+dv+'대)';}else{el.textContent=head+'아직 알림을 등록한 기기가 없습니다.';}});}
 function pushSendDo(){if(pushUI.busy)return;if(!isAdmin()){toast('운영진 로그인 후 보낼 수 있습니다');return;}
 var title=String(($('#pushTitle')||{}).value||'').replace(/\s+/g,' ').trim();var text=String(($('#pushBody')||{}).value||'').replace(/\s+/g,' ').trim();var resEl=$('#pushResult');function say(msg,cls){if(!resEl)return;resEl.className='pushres'+(cls?' '+cls:'');resEl.textContent=msg;try{var sb=$('#sheetBody');if(sb)sb.scrollTop=sb.scrollHeight;}catch(eScroll){}}
 if(title.length<2){say('제목을 2자 이상 입력해 주세요.','err');toast('제목을 입력해 주세요');return;}
@@ -3558,8 +3558,10 @@ function initFb(){if(messaging)return messaging;if(!firebaseReady())return null;
 try{messaging=firebase.messaging();}catch(e2){messaging=null;}
 if(messaging&&typeof messaging.onMessage==='function'){messaging.onMessage(function(payload){var n=(payload&&payload.notification)||{};banner(n.title||'🔔 FC 라파아노',n.body||'');});}
 return messaging;}
-function register(token){if(!token||typeof syncPostJson!=='function')return;if(typeof apiToken==='function'&&!apiToken())return;syncPostJson({action:'pushReg',token:token,notify:true,ua:String(navigator.userAgent||'').slice(0,120)},function(err,res){if(!err&&res&&res.ok)lsSet(REG_KEY,'1');});}
-function unregister(token){if(!token||typeof syncPostJson!=='function')return;if(typeof apiToken==='function'&&!apiToken())return;syncPostJson({action:'pushReg',token:token,remove:true},function(){});lsDel(REG_KEY);}
+function pushRegBody(extra){var body=extra||{};var hasMember=false;try{hasMember=!!(typeof sessionGet==='function'&&sessionGet());}catch(e){}
+if(hasMember)body.admin='';return body;}
+function register(token){if(!token||typeof syncPostJson!=='function')return;if(typeof apiToken==='function'&&!apiToken())return;syncPostJson(pushRegBody({action:'pushReg',pushToken:token,notify:true,ua:String(navigator.userAgent||'').slice(0,120)}),function(err,res){if(!err&&res&&res.ok)lsSet(REG_KEY,'1');});}
+function unregister(token){if(!token||typeof syncPostJson!=='function')return;if(typeof apiToken==='function'&&!apiToken())return;syncPostJson(pushRegBody({action:'pushReg',pushToken:token,remove:true}),function(){});lsDel(REG_KEY);}
 function getAndRegister(opts){var m=initFb();if(!m){guide('no-firebase',opts);return;}
 var p;try{p=m.getToken({vapidKey:FCM_VAPID});}catch(e){guide('error',opts);return;}
 Promise.resolve(p).then(function(token){if(!token){guide('error',opts);return;}
