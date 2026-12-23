@@ -5,7 +5,7 @@
      그 밖의 다른 출처 요청은 절대 가로채지 않는다. */
 'use strict';
 
-var CACHE = 'fcl-piano-v37';   /* sw v37 ↔ 앱 ver. 3.7 (index.src.html APP_VER) — 함께 올린다 */
+var CACHE = 'fcl-piano-v38';   /* sw v38 ↔ 앱 ver. 3.8 (index.src.html APP_VER) — 함께 올린다 */
 var CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './team_intro.jpg', './fcl_crest.png'];
 var NEVER_INTERCEPT = ['script.google.com', 'generativelanguage.googleapis.com'];
 
