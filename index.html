@@ -319,7 +319,7 @@ document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ finish
 <button type="button" class="ntc-new admin-only" id="btnNoticeNew">＋ 공지 작성</button>
 </div>
 <div id="noticeList"><div class="empty">불러오는 중…</div></div>
-<p class="home-foot">FC 라피아노 · <span id="homeMe">팀원</span>으로 입장 중 · <span class="appver" id="homeVer">ver. 4.4</span></p>
+<p class="home-foot">FC 라피아노 · <span id="homeMe">팀원</span>으로 입장 중 · <span class="appver" id="homeVer">ver. 4.5</span></p>
 </section>
 <section class="view" id="view-today">
 <div class="hero-rw" id="rewardHero"></div>
@@ -862,6 +862,7 @@ document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ finish
 <option value="총무">총무</option>
 <option value="부총무">부총무</option>
 <option value="총괄매니저">총괄매니저</option>
+<option value="행정매니저">행정매니저</option>
 <option value="감독">감독</option>
 <option value="수석코치">수석코치</option>
 <option value="트레이닝코치">트레이닝코치</option>
@@ -914,7 +915,7 @@ document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ finish
 <p class="hint">개인정보 수집·이용 동의 내용과 경기·투표 알림 수신 설정을 언제든 확인하고 바꿀 수 있습니다.</p>
 <button type="button" class="btn wide" id="btnConsentSettings">📄 개인정보·알림 동의 설정</button>
 </div>
-<p class="prof-ver" id="profVer">FC 라피아노 · <b>ver. 4.4</b></p>
+<p class="prof-ver" id="profVer">FC 라피아노 · <b>ver. 4.5</b></p>
 </section>
 </main>
 <nav class="bottomnav" id="bottomNav" aria-label="메인 메뉴">
@@ -1139,7 +1140,7 @@ document.addEventListener('keydown',function(e){ if(e&&e.key==='Escape'){ finish
 </div>
 </div>
 </div>
-<script>'use strict';var APP_VER='ver. 4.4';var APP_SW='v44';var STORAGE_KEY='fcRapianoLog_v1';var YEAR_START=2026;var YEAR_DEFAULT=2026;var YEAR_AHEAD=3;var YEAR_OPEN=2027;var YEAR_PREF_KEY='fcl_year_pref_v1';var ROSTER=[];var MEMBER_IDS={};var NAME_ALIASES={};var DEFAULT_ALIASES={};var MEMBER_PROFILES={};var PROF_POSITIONS=['GK','CB','LB','RB','CDM','CM','CAM','LM','RM','LW','RW','ST'];var PROF_POS_MAX=3;var PROF_FEET=['','오른발','왼발','양발'];var PROF_ABILITIES=[{k:'speed',label:'스피드',old:'pace'},{k:'stamina',label:'체력'},{k:'dribble',label:'드리블'},{k:'shooting',label:'슈팅'},{k:'passing',label:'패스'},{k:'defense',label:'수비',old:'vision'}];var PROF_AB_MIN=1,PROF_AB_MAX=10;function profAbValue(src,ab){if(!src||typeof src!=='object')return undefined;var raw=src[ab.k];if((raw===undefined||raw===null||raw==='')&&ab.old)raw=src[ab.old];if(raw===undefined||raw===null||raw==='')return undefined;var v=Number(raw);if(!isFinite(v)||Math.round(v)!==v||v<PROF_AB_MIN||v>PROF_AB_MAX)return undefined;return v;}
+<script>'use strict';var APP_VER='ver. 4.5';var APP_SW='v45';var STORAGE_KEY='fcRapianoLog_v1';var YEAR_START=2026;var YEAR_DEFAULT=2026;var YEAR_AHEAD=3;var YEAR_OPEN=2027;var YEAR_PREF_KEY='fcl_year_pref_v1';var ROSTER=[];var MEMBER_IDS={};var NAME_ALIASES={};var DEFAULT_ALIASES={};var MEMBER_PROFILES={};var PROF_POSITIONS=['GK','CB','LB','RB','CDM','CM','CAM','LM','RM','LW','RW','ST'];var PROF_POS_MAX=3;var PROF_FEET=['','오른발','왼발','양발'];var PROF_ABILITIES=[{k:'speed',label:'스피드',old:'pace'},{k:'stamina',label:'체력'},{k:'dribble',label:'드리블'},{k:'shooting',label:'슈팅'},{k:'passing',label:'패스'},{k:'defense',label:'수비',old:'vision'}];var PROF_AB_MIN=1,PROF_AB_MAX=10;function profAbValue(src,ab){if(!src||typeof src!=='object')return undefined;var raw=src[ab.k];if((raw===undefined||raw===null||raw==='')&&ab.old)raw=src[ab.old];if(raw===undefined||raw===null||raw==='')return undefined;var v=Number(raw);if(!isFinite(v)||Math.round(v)!==v||v<PROF_AB_MIN||v>PROF_AB_MAX)return undefined;return v;}
 function profileOf(name){var n=String(name===undefined||name===null?'':name).trim();return Object.prototype.hasOwnProperty.call(MEMBER_PROFILES,n)?MEMBER_PROFILES[n]:null;}
 function applyProfile(m){if(!m)return m;var p=profileOf(m.name);if(p){if(p.number&&!String(m.number===undefined||m.number===null?'':m.number).trim())m.number=p.number;if(p.avatar&&!m.avatar)m.avatar=p.avatar;}
 try{profileSyncMember(m);}catch(e){}
@@ -1534,7 +1535,7 @@ function seasonTitlesLine(name,year){return seasonTitlesFor(name,year).map(seaso
 function seasonCardRating(st){st=st||{};var ap=Math.min(20,Math.round((Number(st.ap)||0)*0.28));var rate=st.played?Math.round((Number(st.rate)||0)*0.18):0;var mom=Math.min(8,(Number(st.mom)||0)*2);var wall=Math.min(3,Math.round((Number(st.walls)||0)*0.5));var v=50+ap+rate+mom+wall;return Math.max(55,Math.min(99,v));}
 function seasonCardOpt(name,year){var y=(year===undefined?activeYear():Number(year));var m=memberByName(name);var nm=m?m.name:String(name||'');var st=profSeasonStats(nm);var att=attendanceStats(y);var a=m?(att.byId[m.id]||null):null;var rewardRank=0,sportRank=0,i;try{var rr=rankMembers(buildAggregate(null,y));for(i=0;i<rr.length;i++)if(m&&rr[i].id===m.id)rewardRank=rr[i].rank||0;}catch(e1){}
 try{var sa=sportRankMembers(buildSportAggregate(null,y),'ap');for(i=0;i<sa.length;i++)if(m&&sa[i].id===m.id)sportRank=sa[i].rank||0;}catch(e2){}
-var p=profileOf(nm)||{};var ps=profPositions(nm);var pos=ps.length?ps.join('·'):((m&&m.position)?m.position:'미입력');var foot=profFoot(nm);var goals=Number(st.goals)||0,assists=Number(st.assists)||0;var stats={apps:a?a.attended:(Number(st.attendance)||0),goals:goals,assists:assists,ap:goals+assists,mom:Number(st.mom)||0,walls:Number(st.walls)||0,wins:Number(st.wins)||0,draws:Number(st.draws)||0,losses:Number(st.losses)||0,played:a?a.played:0,rate:a?a.rate:0};var abil=profStatsLoose(nm);var av=(m&&m.avatar)||p.avatar||'';return{club:'FC 라피아노',clubEn:'FC LAFIANO',season:y+' 시즌',seasonYear:String(y),name:nm,number:profNumber(nm)||'',position:pos,foot:foot||'미입력',avatar:av,cutout:av?(SC_CUTOUT_DIR+encodeURIComponent(nm)+'.png'):'',intro:profIntro(nm),abilities:abil,abilitiesText:(abil?PROF_ABILITIES.map(function(a){return a.label+' '+(abil[a.k]===undefined?'–':abil[a.k]);}).join(' · '):''),stats:stats,rateText:(a&&a.played)?(a.rate+'%'):'–',streak:a?a.streak:0,longest:a?a.longest:0,rating:seasonCardRating(stats),rewardRank:rewardRank,sportRank:sportRank,grade:gradeOf(rewardRank).name,titles:seasonTitlesFor(nm,y)};}
+var p=profileOf(nm)||{};var ps=profPositions(nm);var pos=ps.length?ps.join('·'):((m&&m.position)?m.position:'미입력');var foot=profFoot(nm);var goals=Number(st.goals)||0,assists=Number(st.assists)||0;var stats={apps:a?a.attended:(Number(st.attendance)||0),goals:goals,assists:assists,ap:goals+assists,mom:Number(st.mom)||0,walls:Number(st.walls)||0,wins:Number(st.wins)||0,draws:Number(st.draws)||0,losses:Number(st.losses)||0,played:a?a.played:0,rate:a?a.rate:0};var abil=profStatsLoose(nm);var av=(m&&m.avatar)||p.avatar||'';return{club:'FC 라피아노',clubEn:'FC LAFIANO',season:y+' 시즌',seasonYear:String(y),name:nm,number:profNumber(nm)||'',position:pos,foot:foot||'미입력',avatar:av,cutout:av?(SC_CUTOUT_DIR+encodeURIComponent(nm)+'.png?v=45'):'',intro:profIntro(nm),abilities:abil,abilitiesText:(abil?PROF_ABILITIES.map(function(a){return a.label+' '+(abil[a.k]===undefined?'–':abil[a.k]);}).join(' · '):''),stats:stats,rateText:(a&&a.played)?(a.rate+'%'):'–',streak:a?a.streak:0,longest:a?a.longest:0,rating:seasonCardRating(stats),rewardRank:rewardRank,sportRank:sportRank,grade:gradeOf(rewardRank).name,titles:seasonTitlesFor(nm,y)};}
 function scFont(size,weight){return(weight||900)+' '+size+'px "Noto Sans KR","Pretendard Variable","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif';}
 function scFit(ctx,txt,maxW,size,weight){var s=size;if(!ctx||typeof ctx.measureText!=='function')return s;ctx.font=scFont(s,weight);while(s>16&&ctx.measureText(String(txt)).width>maxW){s-=2;ctx.font=scFont(s,weight);}
 return s;}
@@ -3237,7 +3238,7 @@ var rows=momTally(y,wk);if(rows.some(function(r){return r.rank===1&&String(r.mid
 function profileTargetName(){if(isAdmin()){if(ui.profName&&memberByName(ui.profName))return ui.profName;var a=authName();if(a&&memberByName(a))return a;var first=sortMembers(state.members)[0];return first?first.name:'';}
 return authName();}
 function profileCanEdit(name){if(!name)return false;if(isAdmin())return true;return!!authName()&&authName()===name;}
-var DIR=null;var DIR_UNITS=['행정반','운동부'];var DIR_DUTY_ORDER=['회장','총무','부총무','총괄매니저','감독','수석코치','트레이닝코치','코치','매니저'];function dirEntryOf(name){return(DIR&&DIR[String(name||'')])||null;}
+var DIR=null;var DIR_UNITS=['행정반','운동부'];var DIR_DUTY_ORDER=['회장','총무','부총무','총괄매니저','행정매니저','감독','수석코치','트레이닝코치','코치','매니저'];function dirEntryOf(name){return(DIR&&DIR[String(name||'')])||null;}
 function dirBirthOf(name){var d=dirEntryOf(name);return(d&&Number(d.by))?Number(d.by):0;}
 function dirTelOf(name){var d=dirEntryOf(name);return d?String(d.tel||''):'';}
 function dirDutyOf(name){var d=dirEntryOf(name);return d?String(d.duty||''):'';}
